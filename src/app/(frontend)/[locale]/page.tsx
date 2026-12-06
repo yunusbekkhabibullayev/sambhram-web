@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { NewsRow, ProgramCard } from '@/components/cards'
 import { type CarouselImage, ImageCarousel } from '@/components/client/ImageCarousel'
 import { type LinkItem, LinksCarousel } from '@/components/client/LinksCarousel'
+import { Typewriter } from '@/components/client/Typewriter'
 import { HeroSlider } from '@/components/HeroSlider'
 import { ApplySection } from '@/components/ApplySection'
 import { ArrowRight, ChevronRight } from '@/components/icons'
@@ -75,6 +76,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
     { value: t('home.aboutPrograms'), label: t('home.aboutProgramsLabel') },
   ]
   const rector = rectors.docs[0]
+  // Iqtibosning birinchi gapi sarlavha (harfma-harf yoziladi), qolgani ostidagi izoh
+  const quote = (site.rectorQuote ?? '').trim()
+  const cut = quote.search(/[.!?](\s|$)/)
+  const quoteHead = cut > 0 ? quote.slice(0, cut + 1) : quote
+  const quoteRest = cut > 0 ? quote.slice(cut + 1).trim() : ''
 
   const explore = [
     { title: t('home.exploreScience'), text: t('home.exploreScienceText'), href: '/ilm-fan' },
@@ -316,33 +322,49 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           <LinksCarousel title={t('home.usefulLinks')} items={usefulLinks} className="mt-14" />
         )}
       </section>
-      {/* Rektor murojaati */}
+      {/* Rektor murojaati (misoldagi "asoschi so'zi" kabi): qora qo'shtirnoq, qizil gradientli
+          iqtibos harfma-harf yoziladi, ostida davomi, muallif va o'ngda katta portret */}
       {(site.rectorQuote || rector) && (
         <section className="wrap section">
-          <div className="flex flex-wrap items-center gap-10">
-            <div className="flex flex-[1_1_340px] flex-col gap-5">
-              <div
-                className="text-[96px] leading-[.6] font-extrabold text-accent"
+          <div className="grid items-stretch gap-8 lap:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lap:gap-12">
+            <div data-reveal className="flex flex-col justify-center">
+              <svg
                 aria-hidden="true"
+                viewBox="0 0 77 60"
+                className="mb-6 h-[30px] w-[38px] text-ink tab:h-[60px] tab:w-[77px]"
+                fill="currentColor"
               >
-                “
-              </div>
-              {site.rectorQuote && (
-                <p className="m-0 text-xl leading-[1.55] font-medium tab:text-[22px]">
-                  {site.rectorQuote}
+                <path d="M0 60V36.5C0 17.6 9.4 5.4 28.2 0l3.6 7.2C21.4 11.2 16.3 18 15.6 27.6H32V60H0Zm45 0V36.5C45 17.6 54.4 5.4 73.2 0l3.6 7.2C66.4 11.2 61.3 18 60.6 27.6H77V60H45Z" />
+              </svg>
+              {quoteHead && (
+                <blockquote className="m-0 mb-5 text-[22px] leading-[1.28] font-semibold tracking-[-0.01em] tab:text-[26px] lap:text-[32px]">
+                  <Typewriter
+                    text={quoteHead}
+                    typedClassName="bg-[linear-gradient(90deg,#e11d3d_0.07%,#7e1022_78.51%)] bg-clip-text text-transparent"
+                  />
+                </blockquote>
+              )}
+              {quoteRest && (
+                <p className="m-0 mb-8 text-base leading-[1.5] font-medium text-body tab:text-lg">
+                  {quoteRest}
                 </p>
               )}
-              <div className="border-l-[3px] border-accent pl-3.5">
-                <div className="text-[17px] font-bold">{rector?.name}</div>
-                <div className="text-sm text-muted">{t('home.rectorRole')}</div>
-              </div>
+              {rector && (
+                <div className="border-l-[3px] border-accent pl-4">
+                  <div className="text-xl leading-[1.2] font-bold text-ink">{rector.name}</div>
+                  <div className="mt-1 text-base font-medium text-ink">{t('home.rectorRole')}</div>
+                </div>
+              )}
             </div>
-            <CmsImage
-              media={rector?.photo}
-              dark
-              label={rector?.name ?? ''}
-              className="min-h-[300px] flex-[1_1_280px] rounded-[28px] tab:min-h-[400px]"
-            />
+            <div data-reveal className="mx-auto w-full max-w-[400px] lap:max-w-none">
+              <CmsImage
+                media={rector?.photo}
+                dark
+                label={rector?.name ?? ''}
+                className="aspect-[4/5] rounded-[28px] bg-[#2a211c] lap:aspect-auto lap:h-full lap:min-h-[480px]"
+                sizes="(max-width: 1100px) 400px, 560px"
+              />
+            </div>
           </div>
         </section>
       )}
