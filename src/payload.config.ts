@@ -1,34 +1,79 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { searchPlugin } from '@payloadcms/plugin-search'
+import { seoPlugin } from '@payloadcms/plugin-seo'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { en } from '@payloadcms/translations/languages/en'
+import { ru } from '@payloadcms/translations/languages/ru'
 import path from 'path'
 import { buildConfig } from 'payload'
-import { fileURLToPath } from 'url'
 import sharp from 'sharp'
+import { fileURLToPath } from 'url'
 
-import { Users } from './collections/Users'
+import { anyone } from './access'
+import { contentCollections } from './collections/content'
+import { Applications, Messages } from './collections/forms'
 import { Media } from './collections/Media'
+import { Users } from './collections/Users'
+import { globals } from './globals'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
+const serverURL = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
 
 export default buildConfig({
+  serverURL,
+  secret: process.env.PAYLOAD_SECRET || '',
   admin: {
     user: Users.slug,
-    importMap: {
-      baseDir: path.resolve(dirname),
-    },
+    importMap: { baseDir: path.resolve(dirname) },
+    meta: { titleSuffix: ' — Sambhram CMS' },
   },
-  collections: [Users, Media],
+  i18n: { supportedLanguages: { ru, en }, fallbackLanguage: 'ru' },
+  localization: {
+    locales: [
+      { code: 'uz', label: "O'zbekcha" },
+      { code: 'en', label: 'English' },
+      { code: 'ru', label: 'Русский' },
+    ],
+    defaultLocale: 'uz',
+    fallback: true,
+  },
+  collections: [Users, Media, ...contentCollections, Applications, Messages],
+  globals,
   editor: lexicalEditor(),
-  secret: process.env.PAYLOAD_SECRET || '',
-  typescript: {
-    outputFile: path.resolve(dirname, 'payload-types.ts'),
-  },
+  typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({
-    pool: {
-      connectionString: process.env.DATABASE_URL || '',
-    },
+    pool: { connectionString: process.env.DATABASE_URL || '' },
   }),
   sharp,
-  plugins: [],
+  csrf: [serverURL],
+  plugins: [
+    searchPlugin({
+      collections: ['news', 'programs', 'documents'],
+      localize: true,
+      defaultPriorities: { programs: 30, news: 20, documents: 10 },
+      searchOverrides: {
+        labels: { singular: 'Qidiruv yozuvi', plural: 'Qidiruv indeksi' },
+        admin: { group: 'Tizim' },
+        access: { read: anyone },
+        fields: ({ defaultFields }) => [
+          ...defaultFields,
+          { name: 'slug', type: 'text', admin: { readOnly: true } },
+        ],
+      },
+      beforeSync: ({ originalDoc, searchDoc }) => ({
+        ...searchDoc,
+        slug: originalDoc?.slug,
+      }),
+    }),
+    seoPlugin({
+      collections: ['news', 'programs'],
+      uploadsCollection: 'media',
+      tabbedUI: true,
+      generateTitle: ({ doc }) => `${(doc as { title?: string })?.title ?? ''} — Sambhram Universiteti`,
+      generateDescription: ({ doc }) =>
+        (doc as { excerpt?: string; summary?: string })?.excerpt ?? (doc as { summary?: string })?.summary ?? '',
+    }),
+  ],
 })
+
