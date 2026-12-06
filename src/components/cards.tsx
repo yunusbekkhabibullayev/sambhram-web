@@ -1,0 +1,116 @@
+import { Link } from '@/i18n/navigation'
+import type { Media } from '@/payload-types'
+
+import { ArrowRight, DocIcon } from './icons'
+import { CmsImage, SmartLink } from './ui'
+
+export type NewsItem = {
+  slug: string
+  title: string
+  category: string
+  categoryLabel: string
+  date: string
+  excerpt?: string | null
+  cover?: number | Media | null
+}
+
+export const NewsCard = ({ n }: { n: NewsItem }) => (
+  <Link href={`/yangiliklar/${n.slug}`} className="flex flex-col gap-3">
+    <div className="relative">
+      <CmsImage media={n.cover} className="aspect-[16/10] rounded-[20px]" sizes="(max-width: 720px) 100vw, 33vw" />
+      <span className="absolute top-3.5 left-3.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold">{n.categoryLabel}</span>
+    </div>
+    <div className="text-[13px] font-bold text-accent">{n.date}</div>
+    <div className="text-lg leading-[1.35] font-bold">{n.title}</div>
+    {n.excerpt && <div className="text-sm leading-normal text-muted">{n.excerpt}</div>}
+  </Link>
+)
+
+export const NewsRow = ({ n }: { n: NewsItem }) => (
+  <Link href={`/yangiliklar/${n.slug}`} className="flex items-start gap-3.5">
+    <CmsImage media={n.cover} size="thumb" className="h-[78px] w-[104px] flex-none rounded-[14px]" sizes="120px" />
+    <div>
+      <div className="text-xs font-bold text-accent">
+        {n.date} · {n.categoryLabel}
+      </div>
+      <div className="mt-1 text-[15px] leading-[1.35] font-semibold">{n.title}</div>
+    </div>
+  </Link>
+)
+
+export type ProgramItem = {
+  slug: string
+  title: string
+  degree: string
+  levelLabel: string
+  years: number
+  summary?: string | null
+}
+
+export const ProgramCard = ({ p, yearsLabel, moreLabel }: { p: ProgramItem; yearsLabel: string; moreLabel: string }) => (
+  <Link href={`/talim/${p.slug}`} className="flex min-h-[260px] flex-col gap-5 rounded-3xl bg-soft p-6 tab:p-8">
+    <div className="flex items-center justify-between gap-3">
+      <span className="rounded-full bg-white px-3.5 py-2 text-xs font-bold tracking-[.05em] uppercase">{p.levelLabel}</span>
+      <span className="text-sm font-bold text-accent">{p.degree}</span>
+    </div>
+    <div className="text-[22px] leading-[1.3] font-bold tab:text-2xl">{p.title}</div>
+    {p.summary && <div className="flex-1 text-[15px] leading-[1.55] text-muted">{p.summary}</div>}
+    <div className="flex items-end justify-between gap-3 border-t border-line pt-[18px]">
+      <div className="flex items-baseline gap-1.5">
+        <span className="text-[40px] leading-none font-extrabold text-accent">{p.years}</span>
+        <span className="text-[15px] text-muted">{yearsLabel}</span>
+      </div>
+      <span className="flex items-center gap-1.5 text-sm font-bold">
+        {moreLabel} <ArrowRight size={16} />
+      </span>
+    </div>
+  </Link>
+)
+
+export const DocRow = ({ title, meta, href, action }: { title: string; meta?: string; href?: string | null; action: string }) => {
+  const inner = (
+    <>
+      <div className="flex min-w-0 items-center gap-3.5">
+        <div className="flex size-11 flex-none items-center justify-center rounded-xl bg-soft text-accent">
+          <DocIcon size={20} />
+        </div>
+        <div className="min-w-0">
+          <div className="text-base font-semibold">{title}</div>
+          {meta && <div className="mt-0.5 text-[13px] text-subtle">{meta}</div>}
+        </div>
+      </div>
+      {href && <span className="flex-none text-sm font-bold text-accent">{action}</span>}
+    </>
+  )
+  const cls = 'flex items-center justify-between gap-4 border-b border-line px-1 py-[18px]'
+  return href ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+      {inner}
+    </a>
+  ) : (
+    <div className={cls}>{inner}</div>
+  )
+}
+
+export const EventRow = ({ title, kind, date, href }: { title: string; kind?: string | null; date: { day: string; month: string } | null; href?: string | null }) => {
+  const inner = (
+    <>
+      <div className="flex w-16 flex-none flex-col items-center rounded-2xl bg-soft py-2.5">
+        <span className="text-2xl leading-none font-extrabold text-accent">{date?.day ?? '—'}</span>
+        <span className="text-xs font-semibold text-muted">{date?.month ?? ''}</span>
+      </div>
+      <div>
+        {kind && <div className="text-xs font-bold text-accent uppercase">{kind}</div>}
+        <div className="mt-1 text-base font-bold">{title}</div>
+      </div>
+    </>
+  )
+  const cls = 'flex items-center gap-4 border-b border-line py-4'
+  return href ? (
+    <SmartLink href={href} className={cls}>
+      {inner}
+    </SmartLink>
+  ) : (
+    <div className={cls}>{inner}</div>
+  )
+}

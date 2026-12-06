@@ -1,0 +1,70 @@
+import type { Metadata } from 'next'
+import { hasLocale, NextIntlClientProvider } from 'next-intl'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { Montserrat } from 'next/font/google'
+import { notFound } from 'next/navigation'
+import type { CSSProperties, ReactNode } from 'react'
+
+import { Footer } from '@/components/Footer'
+import { Header } from '@/components/Header'
+import type { Locale } from '@/i18n/locales'
+import { routing } from '@/i18n/routing'
+import { getGlobal } from '@/lib/cms'
+
+import '../globals.css'
+
+const montserrat = Montserrat({
+  subsets: ['latin', 'latin-ext', 'cyrillic'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-montserrat',
+  display: 'swap',
+})
+
+// Sahifalar birinchi so'rovda tayyorlanadi va keshlanadi (ISR); CMS o'zgarganda hook keshni yangilaydi.
+export const revalidate = 600
+export const dynamicParams = true
+export function generateStaticParams() {
+  return []
+}
+
+const serverURL = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'meta' })
+  return {
+    metadataBase: new URL(serverURL),
+    title: { default: t('siteName'), template: `%s — ${t('siteName')}` },
+    description: t('description'),
+    openGraph: { siteName: t('siteName'), locale, type: 'website' },
+  }
+}
+
+const a11yScript = `try{var a=localStorage.getItem('a11y');if(a)document.documentElement.dataset.a11y=a}catch(e){}`
+
+export default async function LocaleLayout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  if (!hasLocale(routing.locales, locale)) notFound()
+  setRequestLocale(locale)
+  const t = await getTranslations({ locale, namespace: 'common' })
+  const site = await getGlobal('site', locale as Locale)
+  const accent = site.accent || '#B3132B'
+
+  return (
+    <html lang={locale} className={montserrat.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: a11yScript }} />
+      </head>
+      <body style={{ '--accent': accent } as CSSProperties}>
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-3 focus:font-bold">
+          {t('skip')}
+        </a>
+        <NextIntlClientProvider>
+          <Header phone={site.phone} hemisUrl={site.hemisUrl} socials={site.socials} />
+          <main id="main">{children}</main>
+          <Footer locale={locale as Locale} />
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  )
+}
