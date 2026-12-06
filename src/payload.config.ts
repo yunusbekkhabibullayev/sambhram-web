@@ -7,6 +7,8 @@ import { ru } from '@payloadcms/translations/languages/ru'
 import path from 'path'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
+
+import { migrations } from './migrations'
 import { fileURLToPath } from 'url'
 
 import { anyone } from './access'
@@ -44,6 +46,8 @@ export default buildConfig({
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URL || '' },
+    // Dev'da sxema avtomatik (push); production'da src/migrations ishga tushishda bajariladi.
+    prodMigrations: migrations,
   }),
   sharp,
   csrf: [serverURL],

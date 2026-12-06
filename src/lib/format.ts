@@ -7,16 +7,32 @@ export const formatDate = (iso: string | null | undefined, locale: Locale): stri
   if (!iso) return ''
   const d = new Date(iso)
   if (Number.isNaN(d.getTime())) return ''
-  return new Intl.DateTimeFormat(intlLocale[locale], { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Tashkent' }).format(d)
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    timeZone: 'Asia/Tashkent',
+  }).formatToParts(d)
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? ''
+  return `${get('day')}.${get('month')}.${get('year')}`
 }
 
 /** Kalendar belgisi uchun: kun va oy qisqartmasi. */
-export const dayMonth = (iso: string | null | undefined, locale: Locale): { day: string; month: string } | null => {
+export const dayMonth = (
+  iso: string | null | undefined,
+  locale: Locale,
+): { day: string; month: string } | null => {
   if (!iso) return null
   const d = new Date(iso)
   if (Number.isNaN(d.getTime())) return null
-  const day = new Intl.DateTimeFormat(intlLocale[locale], { day: '2-digit', timeZone: 'Asia/Tashkent' }).format(d)
-  const month = new Intl.DateTimeFormat(intlLocale[locale], { month: 'short', timeZone: 'Asia/Tashkent' }).format(d)
+  const day = new Intl.DateTimeFormat(intlLocale[locale], {
+    day: '2-digit',
+    timeZone: 'Asia/Tashkent',
+  }).format(d)
+  const month = new Intl.DateTimeFormat(intlLocale[locale], {
+    month: 'short',
+    timeZone: 'Asia/Tashkent',
+  }).format(d)
   return { day, month }
 }
 
@@ -28,4 +44,6 @@ export const telHref = (phone: string | null | undefined) => {
 
 /** To'g'ri email bo'lsa mailto: havola, aks holda undefined. */
 export const mailHref = (email: string | null | undefined) =>
-  email && /^[^\s@[\]]+@[^\s@[\]]+\.[^\s@[\]]+$/.test(email.trim()) ? `mailto:${email.trim()}` : undefined
+  email && /^[^\s@[\]]+@[^\s@[\]]+\.[^\s@[\]]+$/.test(email.trim())
+    ? `mailto:${email.trim()}`
+    : undefined

@@ -4,7 +4,8 @@ import { locales } from '@/i18n/locales'
 import { getPayloadClient } from '@/lib/cms'
 import { serverURL } from '@/lib/seo'
 
-export const revalidate = 3600
+// Build paytida bazaga ulanmaslik uchun so'rov paytida yaratiladi.
+export const dynamic = 'force-dynamic'
 
 const STATIC = ['', '/universitet', '/talim', '/qabul', '/yangiliklar', '/ilm-fan', '/xalqaro', '/talabalar-hayoti', '/ochiq-malumotlar', '/aloqa']
 

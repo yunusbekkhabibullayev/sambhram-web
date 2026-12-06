@@ -1,67 +1,115 @@
-# Payload Blank Template
+# Sambhram Universiteti sayti
 
-This template comes configured with the bare minimum to get started on anything you need.
+Sambhram Universiteti (Jizzax) rasmiy sayti. Sayt uch tilda ishlaydi: o'zbek (asosiy), ingliz va rus. Kontentni universitet xodimlari admin paneldan boshqaradi.
 
-## Quick start
+**Texnologiyalar:**
+- Next.js 16 (App Router)
+- Payload CMS 3
+- PostgreSQL 17
+- Tailwind CSS 4
+- next-intl
 
-This template can be deployed directly from our Cloud hosting and it will setup MongoDB and cloud S3 object storage for media.
+Dizayn ma'lumotnomasi `docs/design/` papkasida turadi.
 
-## Quick Start - local setup
+## Tuzilma
 
-To spin up this template locally, follow these steps:
+```
+src/
+  app/(frontend)/[locale]/   sayt sahifalari (13 ta marshrut)
+  app/(frontend)/actions.ts  ariza va murojaat formalari (server action)
+  app/(payload)/             admin panel va API
+  collections/  globals/     CMS sxemasi
+  components/                UI komponentlar (client/ — brauzerda ishlaydiganlar)
+  i18n/  messages/           interfeys tarjimalari (uz/en/ru)
+  lib/                       CMS, sana, SEO va rate-limit yordamchilari
+  migrations/                production uchun baza migratsiyalari
+  seed/                      boshlang'ich kontent
+tests/  int/ (vitest)  e2e/ (Playwright)
+deploy/nginx/  scripts/backup.sh  docker-compose.prod.yml  Dockerfile
+```
 
-### Clone
+## Kompyuterda ishga tushirish
 
-After you click the `Deploy` button above, you'll want to have standalone copy of this repo on your machine. If you've already cloned this repo, skip to [Development](#development).
+Kerakli dasturlar: Node 24, npm va Docker Desktop.
 
-### Development
+```bash
+cp .env.example .env          # PAYLOAD_SECRET ni to'ldiring (fayl ichidagi buyruq bilan)
+npm install
+npm run db:up                 # PostgreSQL, 5435-port
+npm run seed                  # namuna kontent (qayta ishga tushirsa takrorlamaydi)
+npm run dev                   # http://localhost:3000
+```
 
-1. First [clone the repo](#clone) if you have not done so already
-2. `cd my-project && cp .env.example .env` to copy the example environment variables. You'll need to add the `MONGODB_URL` from your Cloud project to your `.env` if you want to use S3 storage and the MongoDB database that was created for you.
+- **Birinchi admin:** `http://localhost:3000/admin` sahifasini oching va email hamda parol kiriting. Birinchi yaratilgan foydalanuvchi avtomatik `admin` rolini oladi.
+- **Seed'ni boshidan:** `npm run seed -- --fresh` buyrug'i namuna kontentni o'chirib, qaytadan yozadi.
 
-3. `pnpm install && pnpm dev` to install dependencies and start the dev server
-4. open `http://localhost:3000` to open the app in your browser
+## Admin panel va rollar
 
-That's it! Changes made in `./src` will be reflected in your app. Follow the on-screen instructions to login and create your first admin user. Then check out [Production](#production) once you're ready to build and serve your app, and [Deployment](#deployment) when you're ready to go live.
+| Rol | Nima qila oladi |
+|---|---|
+| `admin` | Hammasi, jumladan foydalanuvchilar, ariza va murojaatlarni o'chirish |
+| `editor` | Yangiliklar, hujjatlar, sahifa matnlari, media |
+| `admissions` | Kelgan arizalar va murojaatlarni ko'rish, holatini o'zgartirish |
 
-#### Docker (Optional)
+- Ariza va murojaatlarni faqat sayt formalari yaratadi. Ommaviy API orqali ularni yaratib ham, o'qib ham bo'lmaydi.
+- `[...]` belgisi bilan qolgan joylar haqiqiy ma'lumot kiritilishini kutyapti. Ularni admin paneldan to'ldiring.
+- Sayt **uz** tilidagi matnni asos qilib oladi. Inglizcha yoki ruscha tarjima kiritilmagan maydonda o'zbekcha matn ko'rinadi. Tarjimani admin panelning yuqori qismidagi til tanlagichi orqali kiriting.
+- Kontent saqlanganda tegishli sahifalar avtomatik yangilanadi (ISR).
+- Ijtimoiy tarmoqlar, HEMIS va boshqa havolalar "Sayt sozlamalari" bo'limida kiritilmaguncha saytda ko'rinmaydi.
 
-If you prefer to use Docker for local development instead of a local MongoDB instance, the provided docker-compose.yml file can be used.
+## Testlar
 
-To do so, follow these steps:
+```bash
+npm run test:int     # unit testlar (vitest)
+npm run test:e2e     # brauzer testlari
+```
 
-- Modify the `MONGODB_URL` in your `.env` file to `mongodb://127.0.0.1/<dbname>`
-- Modify the `docker-compose.yml` file's `MONGODB_URL` to match the above `<dbname>`
-- Run `docker-compose up` to start the database, optionally pass `-d` to run in the background.
+- **Unit testlar** bazasiz ishlaydi.
+- **Brauzer testlari** (Playwright) uchun ishlab turgan baza va `npm run seed` kerak.
+  - Ular kompyuterdagi Microsoft Edge'ni ishlatadi. Chrome bilan ishga tushirish uchun `PW_CHANNEL=chrome` qo'shing.
+  - Qamrovi: barcha sahifalar 3 tilda, til almashtirgich, filtrlar, FAQ, qidiruv, formalar tekshiruvi, mobil menyu va 390/768/1024/1440 px kengliklar.
 
-## How it works
+## Serverga joylash (O'zbekistondagi server)
 
-The Payload config is tailored specifically to the needs of most websites. It is pre-configured in the following ways:
+1. Serverga Docker o'rnating va repozitoriyni, masalan `/opt/sambhram-web` papkasiga, ko'chiring.
+2. `.env.production` faylini yarating:
+   ```
+   POSTGRES_USER=sambhram
+   POSTGRES_PASSWORD=<kuchli parol>
+   POSTGRES_DB=sambhram
+   PAYLOAD_SECRET=<64 belgili tasodifiy qator>
+   NEXT_PUBLIC_SERVER_URL=https://sambhram.uz
+   ```
+3. SSL sertifikatini (masalan certbot bilan olingan) `deploy/certs/fullchain.pem` va `deploy/certs/privkey.pem` fayllariga joylang.
+4. Ishga tushiring:
+   ```bash
+   docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
+   ```
+   - Birinchi ishga tushishda `src/migrations` dagi migratsiyalar bazani avtomatik yaratadi.
+   - Keyin `https://sambhram.uz/admin` sahifasida birinchi admin foydalanuvchini yarating.
+5. **Zaxira nusxa.** `scripts/backup.sh` skripti baza va yuklangan fayllarni `backups/` papkasiga saqlaydi va 14 kundan eski nusxalarni o'chiradi. Uni cron'ga qo'shing:
+   ```
+   0 3 * * * cd /opt/sambhram-web && ./scripts/backup.sh >> backups/backup.log 2>&1
+   ```
+   Zaxiradan tiklash buyrug'i skriptning oxirida yozilgan.
 
-### Collections
+### Sxemani o'zgartirganda
 
-See the [Collections](https://payloadcms.com/docs/configuration/collections) docs for details on how to extend this functionality.
+Collection yoki global maydonlari o'zgarsa, deploy'dan oldin yangi migratsiya yarating:
 
-- #### Users (Authentication)
+```bash
+npx payload migrate:create <nomi>
+```
 
-  Users are auth-enabled collections that have access to the admin panel.
+Dev rejimda baza sxemasi avtomatik moslashadi. Production'da esa faqat migratsiya orqali o'zgaradi.
 
-  For additional help, see the official [Auth Example](https://github.com/payloadcms/payload/tree/3.x/examples/auth) or the [Authentication](https://payloadcms.com/docs/authentication/overview#authentication-overview) docs.
+## Xavfsizlik eslatmalari
 
-- #### Media
-
-  This is the uploads enabled collection. It features pre-configured sizes, focal point and manual resizing to help you manage your pictures.
-
-### Docker
-
-Alternatively, you can use [Docker](https://www.docker.com) to spin up this template locally. To do so, follow these steps:
-
-1. Follow [steps 1 and 2 from above](#development), the docker-compose file will automatically use the `.env` file in your project root
-1. Next run `docker-compose up`
-1. Follow [steps 4 and 5 from above](#development) to login and create your first admin user
-
-That's it! The Docker instance will help you get up and running quickly while also standardizing the development environment across your teams.
-
-## Questions
-
-If you have any issues or questions, reach out to us on [Discord](https://discord.com/invite/payload) or start a [GitHub discussion](https://github.com/payloadcms/payload/discussions).
+- `.env` va `.env.production` repozitoriyga qo'shilmaydi. Ularda sirli kalitlar saqlanadi.
+- **Formalar himoyasi:**
+  - zod tekshiruvi;
+  - yashirin "honeypot" maydoni;
+  - bitta IP'dan 10 daqiqada 5 tadan ko'p so'rov qabul qilinmaydi;
+  - IP manzil bazada faqat xesh ko'rinishida saqlanadi.
+- **Rate-limit chegarasi.** Rate-limit server xotirasida ishlaydi, ya'ni bitta app nusxasi uchun mo'ljallangan. Bir nechta nusxa ishga tushirilsa, Redis kerak bo'ladi.
+- **nginx.** U `X-Forwarded-For` sarlavhasini o'zi qo'yadi. Shu sababli rate-limit haqiqiy IP bo'yicha ishlaydi.

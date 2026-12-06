@@ -22,6 +22,8 @@ export const Media: CollectionConfig = {
     },
   ],
   upload: {
+    // Production'da Docker volume shu papkaga ulanadi (MEDIA_DIR=/app/media).
+    staticDir: process.env.MEDIA_DIR || 'media',
     mimeTypes: ['image/*', 'application/pdf'],
     imageSizes: [
       { name: 'thumb', width: 320 },

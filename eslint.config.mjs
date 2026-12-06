@@ -24,7 +24,7 @@ const eslintConfig = [
     },
   },
   {
-    ignores: ['.next/', 'next-env.d.ts', 'src/payload-types.ts', 'src/payload-generated-schema.ts', 'src/app/(payload)/**', 'docs/**'],
+    ignores: ['.next/', 'next-env.d.ts', 'src/payload-types.ts', 'src/payload-generated-schema.ts', 'src/app/(payload)/**', 'docs/**', 'src/migrations/**'],
   },
 ]
 
