@@ -5,6 +5,7 @@ import { NewsRow } from '@/components/cards'
 import { type CarouselImage, ImageCarousel } from '@/components/client/ImageCarousel'
 import { type LinkItem, LinksCarousel } from '@/components/client/LinksCarousel'
 import { FaqAccordion } from '@/components/client/FaqAccordion'
+import { PartnersMarquee } from '@/components/client/PartnersMarquee'
 import { Typewriter } from '@/components/client/Typewriter'
 import { HeroSlider } from '@/components/HeroSlider'
 import { ApplySection } from '@/components/ApplySection'
@@ -314,21 +315,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       <section className="wrap section">
         {partners.docs.length > 0 && (
           <>
-            <h2 className="h2 mb-6">{t('home.partners')}</h2>
-            <div className="grid grid-cols-2 gap-3 tab:grid-cols-[repeat(auto-fit,minmax(180px,1fr))] tab:gap-4">
-              {partners.docs.map((p) => (
-                <div
-                  key={p.id}
-                  data-reveal
-                  className="relative flex h-[110px] items-center justify-center overflow-hidden rounded-[20px] ph px-3 text-center text-[15px] font-semibold text-subtle"
-                >
-                  {mediaUrl(p.logo) ? (
-                    <CmsImage media={p.logo} className="absolute inset-4" sizes="200px" />
-                  ) : (
-                    p.name
-                  )}
-                </div>
-              ))}
+            <span className="mb-3 block text-xs font-bold tracking-[.12em] text-accent uppercase">
+              {t('home.partnersEyebrow')}
+            </span>
+            <h2 className="h2 mb-8 lap:mb-10">{t('home.partnersTitle')}</h2>
+            <div data-reveal>
+              <PartnersMarquee
+                label={t('home.partnersTitle')}
+                items={partners.docs.map((p) => ({
+                  id: p.id,
+                  name: p.name,
+                  logo: mediaUrl(p.logo),
+                  url: p.url || null,
+                }))}
+              />
             </div>
           </>
         )}
@@ -366,7 +366,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               {rector && (
                 <div className="border-l-[3px] border-accent pl-4">
                   <div className="text-xl leading-[1.2] font-bold text-ink">{rector.name}</div>
-                  <div className="mt-1 text-[17px] font-medium text-ink">{t('home.rectorRole')}</div>
+                  <div className="mt-1 text-[17px] font-medium text-ink">
+                    {t('home.rectorRole')}
+                  </div>
                 </div>
               )}
             </div>
