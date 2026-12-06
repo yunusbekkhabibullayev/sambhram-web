@@ -42,6 +42,10 @@ npm run dev                   # http://localhost:3000
 
 - **Birinchi admin:** `http://localhost:3000/admin` sahifasini oching va email hamda parol kiriting. Birinchi yaratilgan foydalanuvchi avtomatik `admin` rolini oladi.
 - **Seed'ni boshidan:** `npm run seed -- --fresh` buyrug'i namuna kontentni o'chirib, qaytadan yozadi.
+- **Real kontent:** `npm run seed` dan keyin `npm run seed:real` ishga tushiring.
+  - sambhram.uz'dan olingan matnlarni (`src/seed/data/*.json`) yozadi: 54 ta yangilik, rahbariyat, hamkorlar, yo'nalishlar, aloqa va sahifa matnlari.
+  - Rasmlar va memorandum PDF'larini birinchi marta sambhram.uz'dan `seed-data/sambhram/` papkasiga yuklab oladi. Bu papka git'ga qo'shilmaydi. Keyingi ishga tushirishlarda fayllar qayta yuklanmaydi.
+  - Yangiliklar, rahbariyat, hamkorlar va ilm-fan tadbirlarini o'chirib, qaytadan yozadi. Admin panelda bu bo'limlarga qo'lda kiritilgan o'zgarishlar yo'qoladi, shuning uchun skriptni faqat boshlang'ich to'ldirish uchun ishlating.
 
 ## Admin panel va rollar
 

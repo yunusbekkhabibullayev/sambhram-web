@@ -93,15 +93,42 @@
     "nextSlide": "Keyingi slayd"
   },
   "titles": {
-    "about": ["Universitet ", "haqida"],
-    "programs": ["Ta'lim ", "yo'nalishlari"],
-    "news": ["Yangiliklar va ", "e'lonlar"],
-    "science": ["Ilm-fan va ", "innovatsiyalar"],
-    "international": ["Xalqaro ", "aloqalar"],
-    "life": ["Talabalar ", "hayoti"],
-    "openData": ["Ochiq ", "ma'lumotlar"],
-    "contact": ["Biz bilan ", "bog'laning"],
-    "search": ["Qidiruv ", "natijalari"]
+    "about": [
+      "Universitet ",
+      "haqida"
+    ],
+    "programs": [
+      "Ta'lim ",
+      "yo'nalishlari"
+    ],
+    "news": [
+      "Yangiliklar va ",
+      "e'lonlar"
+    ],
+    "science": [
+      "Ilm-fan va ",
+      "innovatsiyalar"
+    ],
+    "international": [
+      "Xalqaro ",
+      "aloqalar"
+    ],
+    "life": [
+      "Talabalar ",
+      "hayoti"
+    ],
+    "openData": [
+      "Ochiq ",
+      "ma'lumotlar"
+    ],
+    "contact": [
+      "Biz bilan ",
+      "bog'laning"
+    ],
+    "search": [
+      "Qidiruv ",
+      "natijalari"
+    ]
   },
   "programs": {
     "lead": "Xalqaro o'quv rejalari asosidagi bakalavriat va magistratura dasturlari. Yo'nalishni tanlang va batafsil ma'lumot oling.",
@@ -156,7 +183,9 @@
     "successTitle": "Arizangiz qabul qilindi",
     "successText": "Qabul komissiyasi 1 ish kuni ichida siz bilan bog'lanadi.",
     "again": "Yana ariza yuborish",
-    "faq": "Ko'p beriladigan savollar"
+    "faq": "Ko'p beriladigan savollar",
+    "closed": "Qabul hozircha yopiq. Qabul ochilishi bilan shu yerda onlayn ariza formasi paydo bo‘ladi.",
+    "closedTelegram": "Telegram kanalimizni kuzating"
   },
   "errors": {
     "required": "Bu maydonni to'ldiring",
@@ -248,7 +277,8 @@
       "admission": "Qabul",
       "study": "O'quv jarayoni",
       "requisites": "Rekvizitlar"
-    }
+    },
+    "view": "Ko‘rish"
   },
   "contact": {
     "callCenter": "CALL-MARKAZ",
@@ -282,6 +312,10 @@
     "results": "“{q}” bo'yicha {count} ta natija",
     "empty": "Hech narsa topilmadi. Boshqa so'z bilan urinib ko'ring.",
     "hint": "Yo'nalish, yangilik yoki hujjat nomini kiriting.",
-    "types": { "news": "Yangilik", "programs": "Yo'nalish", "documents": "Hujjat" }
+    "types": {
+      "news": "Yangilik",
+      "programs": "Yo'nalish",
+      "documents": "Hujjat"
+    }
   }
 }

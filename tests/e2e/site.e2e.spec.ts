@@ -1,9 +1,12 @@
 import { expect, test, type Page } from '@playwright/test'
 
 /**
- * Seed qilingan baza kerak: `docker compose up -d && npm run seed`.
+ * Seed qilingan baza kerak: `npm run db:up && npm run seed && npm run seed:real`.
  * Formalar faqat tekshiruv (validatsiya) bo'yicha sinaladi — testlar bazaga ariza yozmaydi.
  */
+
+/** seed:real yozadigan yangilik (sambhram.uz'dagi real maqola). */
+const NEWS = '/yangiliklar/jizzax-sambhram-universiteti-vakillari-national-ai-hackathon-goliblari-safidan'
 
 const PAGES = [
   '',
@@ -12,7 +15,7 @@ const PAGES = [
   '/talim/bba',
   '/qabul',
   '/yangiliklar',
-  '/yangiliklar/namuna-yangilik-1',
+  NEWS,
   '/ilm-fan',
   '/xalqaro',
   '/talabalar-hayoti',
@@ -74,14 +77,18 @@ test("ochiq ma'lumotlar bo'limlari", async ({ page }) => {
   await expect(page.getByRole('heading', { level: 2, name: 'Moliyaviy hisobotlar' })).toBeVisible()
 })
 
-test("yo'nalishlar daraja filtri va o'quv reja tablari", async ({ page }) => {
+test("yo'nalishlar daraja filtri", async ({ page }) => {
   await page.goto('/uz/talim')
   await page.getByRole('button', { name: 'Magistratura' }).click()
   await expect(page.getByRole('link', { name: /MBA/ }).first()).toBeVisible()
   await page.goto('/uz/talim/bba')
+  await expect(page.locator('h1')).toContainText('BBA')
+  // O'quv reja admin paneldan kiritilgan bo'lsa, kurs tablari ishlashi kerak
   const tab = page.getByRole('button', { name: /2-kurs/ })
-  await tab.click()
-  await expect(tab).toHaveAttribute('aria-pressed', 'true')
+  if (await tab.count()) {
+    await tab.click()
+    await expect(tab).toHaveAttribute('aria-pressed', 'true')
+  }
 })
 
 test('FAQ ochiladi', async ({ page }) => {
@@ -100,6 +107,11 @@ test('qidiruv natija beradi', async ({ page }) => {
 test("ariza formasi bo'sh yuborilsa xato ko'rsatadi va qiymatni saqlaydi", async ({ page }) => {
   await page.goto('/uz/qabul')
   const form = page.locator('#ariza form')
+  if (!(await form.count())) {
+    // Qabul yopiq (admin panelda "Qabul ochiq" o'chirilgan): forma o'rniga xabar chiqadi
+    await expect(page.locator('#ariza').getByRole('status')).toContainText('Qabul hozircha yopiq')
+    return
+  }
   await form.getByLabel('Familiya va ism').fill('Sinov Testov')
   await form.getByRole('button', { name: 'Arizani yuborish' }).click()
   await expect(form.getByRole('alert').first()).toBeVisible()
@@ -127,7 +139,7 @@ test('mobil menyu ochiladi va yopiladi @mobile', async ({ page }) => {
 
 test.describe('responsive', () => {
   const widths = [390, 768, 1024, 1440]
-  const sample = ['', '/talim/bba', '/qabul', '/yangiliklar/namuna-yangilik-1', '/ochiq-malumotlar', '/aloqa']
+  const sample = ['', '/talim/bba', '/qabul', NEWS, '/ochiq-malumotlar', '/aloqa']
   for (const width of widths) {
     test(`${width}px: gorizontal toshish yo'q, tugmalar >= 44px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 })

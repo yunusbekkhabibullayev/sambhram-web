@@ -87,8 +87,8 @@ export default async function OpenDataPage({ params, searchParams }: Props) {
                     ? t('openData.uploaded', { date: formatDate(d.publishedAt, locale) })
                     : undefined
                 }
-                href={mediaUrl(d.file)}
-                action={t('openData.download')}
+                href={mediaUrl(d.file) || d.url}
+                action={mediaUrl(d.file) ? t('openData.download') : t('openData.view')}
               />
             ))
           )}

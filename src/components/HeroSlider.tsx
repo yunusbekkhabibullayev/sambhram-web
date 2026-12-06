@@ -34,7 +34,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
       {s.image ? (
         <>
           <Image src={s.image} alt={s.alt ?? ''} fill priority sizes="(max-width: 1280px) 100vw, 1280px" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/35 to-black/10" aria-hidden="true" />
+          <div className="absolute inset-0 bg-gradient-to-tr from-black/80 via-black/55 to-black/25" aria-hidden="true" />
         </>
       ) : (
         <div className="absolute top-5 right-6 text-xs font-semibold text-white/60" aria-hidden="true">

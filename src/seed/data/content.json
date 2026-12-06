@@ -1,0 +1,234 @@
+{
+  "_source": "https://www.sambhram.uz — 2026-12-06 holatiga ko'ra yig'ilgan. Faqat aniq faktlar olingan; tasdiqlanmagan marketing raqamlari va AI-generatsiya qilingan portretlar olinmagan.",
+  "site": {
+    "phone": "+998 (72) 221-58-68",
+    "email": "info@sambhram.uz",
+    "address": "Jizzax viloyati, Jizzax shahri, Nosirov ko‘chasi, 3-uy",
+    "socials": { "telegram": "https://t.me/SambhramUniversityJizzakh" },
+    "stats": [
+      ["1 450+", "talaba"],
+      ["3", "fakultet"],
+      ["53+", "professor-o‘qituvchi"],
+      ["14", "xorijiy (hindistonlik) professor-o‘qituvchi"],
+      ["5", "ta’lim dasturi"]
+    ],
+    "rectorQuote": "Sambhram University nafaqat bilim dargohi, balki kelajak yetakchilarini shakllantiradigan innovatsion markazdir. Bizning asosiy maqsadimiz — har bir talabaga jahon andozalari darajasidagi ta’lim berish va ularni global raqobatga tayyorlashdir.",
+    "usefulLinks": [
+      ["Oliy ta’lim, fan va innovatsiyalar vazirligi", "https://edu.uz"],
+      ["Universitetni tashkil etish to‘g‘risidagi VM 401-son qarori (lex.uz)", "https://lex.uz/uz/docs/-5481486"],
+      ["Davlat litsenziyasi № 0039 (license.gov.uz)", "https://license.gov.uz/registry?filter%5Btin%5D=308213693&filter%5Bnumber%5D=%D0%9E%D0%A2%200039"],
+      ["nurlib.uz — elektron kutubxona", "https://nurlib.uz"],
+      ["Career Edu — milliy karyera platformasi", "https://career.edu.uz"],
+      ["Bilim va malakalarni baholash agentligi", "https://uzbmb.uz"]
+    ]
+  },
+  "heroSlides": [
+    {
+      "tag": "Jizzax · 2021-yildan",
+      "titleA": "Jahon darajasidagi ",
+      "titleB": "ta’lim",
+      "titleC": " bilan",
+      "text": "Innovatsiyalar, xalqaro ta’lim va zamonaviy ilmiy tadqiqotlar orqali yorqin kelajakni barpo etamiz.",
+      "image": "/media/history/81c8b289b18d50581b1a63eaba9f0952.jpg",
+      "alt": "Jizzax Sambhram universitetining ochilish marosimi"
+    },
+    {
+      "tag": "Xalqaro hamkorlik",
+      "titleA": "O‘zbekiston, Hindiston va ",
+      "titleB": "dunyoni",
+      "titleC": " bog‘laymiz",
+      "text": "Bengaluru shahridagi Sambhram Group of Institutions bilan institutsional aloqa, talabalar almashinuvi va xorijiy professor-o‘qituvchilar.",
+      "image": "/media/international/activities/india-exchange-2024-cover.jpg",
+      "alt": "Talabalar almashinuvi dasturi — Hindiston, 2024"
+    },
+    {
+      "tag": "Qabul 2026",
+      "titleA": "Axborot texnologiyalari va ",
+      "titleB": "biznes",
+      "titleC": " yo‘nalishlari",
+      "text": "B.Tech IT, B.Sc IT, BBA bakalavriat hamda M.Sc IT va MBA magistratura dasturlari.",
+      "image": "NEWS:5",
+      "alt": "Ochiq eshiklar kuni"
+    }
+  ],
+  "programs": {
+    "B.Tech IT": {
+      "title": "Axborot texnologiyalari muhandisligi",
+      "summary": "Kelajakning raqamli dunyosini ilm va innovatsiyalar bilan rivojlantiring.",
+      "description": [
+        "Axborot texnologiyalari muhandisligi (B.Tech IT) dasturi zamonaviy axborot texnologiyalari sohasida yuqori malakali mutaxassislarni tayyorlashga qaratilgan. Dastur nazariy bilimlarni amaliy tajriba bilan uyg‘unlashtirib, talabalarni real sanoat muammolarini hal qila oladigan professional muhandis sifatida shakllantiradi.",
+        "Talabalar dasturlash tillari, algoritmlar, ma’lumotlar bazasi tizimlari, operatsion tizimlar, kompyuter tarmoqlari, sun’iy intellekt, mashinali o‘qitish, kiberxavfsizlik, bulutli hisoblash, mobil ilovalar ishlab chiqish, web dasturlash va dasturiy ta’minotni loyihalash kabi zamonaviy yo‘nalishlarni o‘rganadilar.",
+        "O‘qish davomida talabalar laboratoriya mashg‘ulotlari, jamoaviy loyihalar, amaliy topshiriqlar va mustaqil tadqiqotlar orqali muammolarni tahlil qilish, innovatsion yechimlar ishlab chiqish va zamonaviy texnologiyalardan samarali foydalanish ko‘nikmalarini rivojlantiradilar.",
+        "Mazkur dastur bitiruvchilarni xalqaro IT kompaniyalari, davlat tashkilotlari, xususiy korxonalar hamda ilmiy-tadqiqot markazlarida muvaffaqiyatli faoliyat yuritishga tayyorlaydi."
+      ],
+      "skills": ["Dasturlash tillari va algoritmlar", "Ma’lumotlar bazasi tizimlari", "Operatsion tizimlar va kompyuter tarmoqlari", "Sun’iy intellekt va mashinali o‘qitish", "Kiberxavfsizlik va bulutli hisoblash", "Web va mobil ilovalar ishlab chiqish"],
+      "careers": ["Software Engineer", "Full Stack Developer", "Cloud Engineer", "DevOps Engineer", "Cybersecurity Specialist", "Machine Learning Engineer", "Network Engineer", "IT Consultant"],
+      "credits": "240 ECTS",
+      "price": "17 000 000 so‘m / yil",
+      "requirements": "O‘rta ta’lim (yoki unga tenglashtirilgan) hujjati, pasport nusxasi, ariza; zarur hollarda suhbat yoki kirish sinovi"
+    },
+    "B.Sc IT": {
+      "title": "Axborot texnologiyalari fanlari",
+      "summary": "Dasturlash, sun’iy intellekt, ma’lumotlar tahlili va zamonaviy IT yechimlari bo‘yicha bilim hamda amaliy ko‘nikmalar.",
+      "description": [
+        "Axborot texnologiyalari (B.Sc) dasturi axborot texnologiyalarining nazariy asoslari va zamonaviy amaliy yo‘nalishlarini chuqur o‘rganishga qaratilgan. Dastur talabalarni kompyuter fanlari, algoritmlar, ma’lumotlar tuzilmalari, dasturlash, ma’lumotlar bazalari, sun’iy intellekt, ma’lumotlarni tahlil qilish, axborot tizimlari va kiberxavfsizlik sohalarida yuqori malakali mutaxassis sifatida tayyorlaydi.",
+        "Ta’lim jarayonida talabalar analitik fikrlash, ilmiy tadqiqot metodologiyasi, murakkab muammolarni tahlil qilish va zamonaviy texnologiyalar asosida innovatsion yechimlar ishlab chiqish ko‘nikmalarini rivojlantiradilar. Dastur nazariy bilimlarni laboratoriya mashg‘ulotlari, amaliy loyihalar va mustaqil tadqiqotlar bilan uyg‘unlashtiradi.",
+        "Bitiruvchilar IT kompaniyalari, moliya sektori, davlat tashkilotlari, ilmiy markazlar va startaplarda faoliyat yuritish yoki magistratura bosqichida ta’limni davom ettirish uchun zarur bilim va kompetensiyalarga ega bo‘ladilar."
+      ],
+      "skills": ["Kompyuter fanlari va algoritmlar", "Ma’lumotlar tuzilmalari va bazalari", "Sun’iy intellekt", "Ma’lumotlarni tahlil qilish", "Axborot tizimlari", "Kiberxavfsizlik"],
+      "careers": ["Dasturiy ta’minot muhandisi", "Ma’lumotlar tahlilchisi", "Sun’iy intellekt muhandisi", "Kiberxavfsizlik tahlilchisi", "Ma’lumotlar bazasi administratori", "Tarmoq administratori", "IT konsultant", "Data Scientist"],
+      "credits": "240 ECTS",
+      "price": "17 000 000 so‘m / yil",
+      "requirements": "O‘rta ta’lim (yoki unga tenglashtirilgan) hujjati, pasport nusxasi, ariza; zarur hollarda suhbat yoki kirish sinovi"
+    },
+    "BBA": {
+      "title": "Biznes boshqaruvi",
+      "summary": "Menejment, marketing, moliya va tadbirkorlik sohalarida zamonaviy bilim hamda amaliy ko‘nikmalar.",
+      "description": [
+        "Biznes boshqaruvi (BBA) dasturi zamonaviy biznes va menejment sohasida yetuk mutaxassislarni tayyorlashga qaratilgan. Dastur iqtisodiyot, menejment, marketing, moliya, buxgalteriya hisobi, tadbirkorlik, strategik boshqaruv va biznes tahlili kabi muhim yo‘nalishlarni qamrab oladi.",
+        "Talabalar biznes jarayonlarini tahlil qilish, strategik qarorlar qabul qilish, jamoalarni boshqarish, bozor tendensiyalarini o‘rganish va innovatsion biznes yechimlarini ishlab chiqish bo‘yicha bilim va ko‘nikmalarga ega bo‘ladilar.",
+        "Ta’lim jarayoni nazariy bilimlarni amaliy mashg‘ulotlar, biznes loyihalari, case study, prezentatsiyalar va jamoaviy ishlanmalar bilan uyg‘unlashtiradi. Dastur bitiruvchilarni xususiy sektor, davlat tashkilotlari, xalqaro kompaniyalar va o‘z biznesini yo‘lga qo‘yish uchun zarur kompetensiyalar bilan ta’minlaydi."
+      ],
+      "skills": ["Iqtisodiyot va menejment", "Marketing", "Moliya va buxgalteriya hisobi", "Tadbirkorlik", "Strategik boshqaruv", "Biznes tahlili"],
+      "careers": ["Biznes menejeri", "Marketing menejeri", "Moliya tahlilchisi", "Biznes tahlilchisi", "Loyiha menejeri", "Investitsiya tahlilchisi", "Xalqaro biznes bo‘yicha mutaxassis", "Startap asoschisi"],
+      "credits": "240 ECTS",
+      "price": "17 000 000 so‘m / yil",
+      "requirements": "O‘rta ta’lim (yoki unga tenglashtirilgan) hujjati, pasport nusxasi, ariza; zarur hollarda suhbat yoki kirish sinovi"
+    },
+    "M.Sc IT": {
+      "title": "Axborot texnologiyalari fanlari",
+      "summary": "Ilmiy tadqiqotlar, sun’iy intellekt, Big Data, bulutli arxitektura va ilg‘or dasturiy ta’minot muhandisligi.",
+      "description": [
+        "Axborot texnologiyalari magistraturasi (M.Sc IT) dasturi talabalarga kompyuter fanlari va axborot texnologiyalarining eng so‘nggi va ilg‘or yo‘nalishlari bo‘yicha chuqur ilmiy hamda amaliy bilimlarni berishga mo‘ljallangan. Dastur ilmiy-tadqiqot faoliyati, magistrlik dissertatsiyasi, zamonaviy sun’iy intellekt modellashtirish, ma’lumotlar muhandisligi va bulutli tizimlar arxitekturasiga alohida e’tibor qaratadi.",
+        "Talabalar o‘qish davomida mashinali o‘qitish chuqur modellari, taqsimlangan hisoblash tizimlari, kiberxavfsizlik strategiyalari, Big Data tahlili, dasturiy ta’minot arxitekturasi va ilmiy tadqiqot metodologiyasi fanlarini o‘rganadilar.",
+        "Bitiruvchilar texnologik kompaniyalar, IT tadqiqot markazlari, universitetlar, davlat tashkilotlari hamda xalqaro kompaniyalarda faoliyat yuritish, shuningdek, PhD doktoranturasida ta’limni davom ettirish imkoniyatiga ega bo‘ladilar."
+      ],
+      "skills": ["Chuqur o‘qitish modellari", "Taqsimlangan hisoblash tizimlari", "Big Data tahlili", "Dasturiy ta’minot arxitekturasi", "Kiberxavfsizlik strategiyalari", "Ilmiy tadqiqot metodologiyasi"],
+      "careers": ["AI Research Scientist", "Cloud Solutions Architect", "Senior Data Scientist", "Big Data Architect", "IT Project Director", "University Lecturer", "R&D Engineer"],
+      "credits": "120 ECTS",
+      "price": "21 000 000 so‘m / yil",
+      "requirements": "Bakalavr diplomi va ilovasi (Computer Science, IT yoki turdosh mutaxassislik), pasport nusxasi, ariza; zarur hollarda ilmiy suhbat yoki kirish imtihoni"
+    },
+    "MBA": {
+      "title": "Biznes boshqaruvi",
+      "summary": "Strategik menejment, moliyaviy tahlil, korporativ boshqaruv, global marketing va raqamli transformatsiya.",
+      "description": [
+        "Biznes boshqaruvi magistraturasi (MBA) dasturi zamonaviy biznes va global iqtisodiyot sharoitida yuqori bo‘g‘in rahbarlari, top-menejerlar va tadbirkorlarni tayyorlashga mo‘ljallangan ilmiy-amaliy magistrlik dasturidir. Dastur strategik boshqaruv, investitsion moliya, global bozorlar tahlili, inson kapitalini rivojlantirish va biznesdagi raqamli texnologiyalar integratsiyasini chuqur o‘rgatadi.",
+        "Talabalar o‘qish davomida korporativ case-study’lar, xalqaro biznes strategiyalari, risklarni boshqarish, moliyaviy tahlil, marketing tahlili va liderlik ko‘nikmalarini amaliy loyihalar orqali rivojlantiradilar."
+      ],
+      "skills": ["Strategik boshqaruv", "Investitsion moliya", "Global bozorlar tahlili", "Risklarni boshqarish", "Raqamli transformatsiya", "Liderlik"],
+      "careers": ["Kompaniya rahbari (CEO)", "Moliya direktori (CFO)", "Management Consultant", "Strategy Director", "Corporate Business Analyst", "Startup Founder"],
+      "credits": "120 ECTS",
+      "price": "21 000 000 so‘m / yil",
+      "requirements": "Bakalavr diplomi va ilovasi, pasport nusxasi, ariza (ish tajribasi tavsiya etiladi); zarur hollarda suhbat yoki kirish sinovi"
+    }
+  },
+  "leaders": [
+    { "name": "Prof. Dr. Xusanov Djuma", "position": "Rektor, fizika-matematika fanlari doktori, professor", "receptionHours": "Seshanba – Payshanba, 09:00–11:00 va 14:00–16:00", "isRector": true },
+    { "name": "Dr. Umarov Ilxomjon Akbarovich", "position": "Yoshlar masalalari va ma’naviy-ma’rifiy ishlar bo‘yicha birinchi prorektor, PhD, dotsent", "receptionHours": "Seshanba – Payshanba, 09:00–11:00 va 14:00–16:00" },
+    { "name": "Prof. Salieva Nargiza Ergashevna", "position": "Ilmiy ishlar va innovatsiyalar bo‘yicha prorektor, PhD, dotsent", "receptionHours": "Seshanba – Payshanba, 09:00–11:00 va 14:00–16:00" },
+    { "name": "Dr. Basavalingappa Rajappa", "position": "Moliya-iqtisod ishlari bo‘yicha prorektor, PhD", "receptionHours": "Payshanba, 11:00–14:00" },
+    { "name": "Muminjonova Umida Xaydarovna", "position": "Xotin-qizlar masalalari bo‘yicha rektor maslahatchisi", "receptionHours": "Har kuni, 14:00–17:00" }
+  ],
+  "about": {
+    "intro": "Jizzax Sambhram universiteti — O‘zbekiston Respublikasi Vazirlar Mahkamasining 2021-yil 29-iyundagi 401-son qarori bilan tashkil etilgan nodavlat oliy ta’lim muassasasi. Universitet Hindistonning Bengaluru shahridagi Sambhram Group of Institutions bilan institutsional aloqaga ega bo‘lib, axborot texnologiyalari va biznes boshqaruvi yo‘nalishlarida bakalavr va magistrlar tayyorlaydi.",
+    "values": "Sifat. Innovatsiya. Istiqbol.",
+    "history": [
+      ["1991", "Bengaluru (Hindiston) shahrida R. Venkatesh (1947–2018) boshchiligida Sambhram Education Trust ta’sis etildi."],
+      ["2001", "Bengaluruda Visvesvaraya Texnologik Universiteti qoshida Sambhram Texnologiya Instituti (SaIT) faoliyatini boshladi."],
+      ["2021", "Vazirlar Mahkamasining 29-iyundagi 401-son qarori bilan Jizzax shahrida Sambhram universiteti tashkil etildi; 16-noyabrda № 0039-sonli davlat litsenziyasi berildi."],
+      ["2022", "Jizzaxda o‘quv binosi, kompyuter sinflari va multimedia darsxonalari foydalanishga topshirildi; B.Tech IT, B.Sc IT va BBA dasturlarida ingliz tilida o‘qitish yo‘lga qo‘yildi."],
+      ["2026", "nurlib.uz elektron kutubxona tizimi joriy etildi; talabalar IT-loyihalari va ilmiy faoliyat rivojlantirilmoqda."]
+    ],
+    "faculties": [
+      "Axborot texnologiyalari muhandisligi fakulteti (B.Tech IT) — dekan Sh.A. Alishev",
+      "Axborot texnologiyalari fanlari fakulteti (B.Sc IT, M.Sc IT) — dekan U.A. Namozboyev",
+      "Biznes boshqaruvi fakulteti (BBA, MBA) — dekan F.K. Axmedov"
+    ],
+    "departments": [
+      "O‘quv-uslubiy bo‘lim",
+      "Tayyorlov va qabul bo‘limi",
+      "Sirtqi bo‘lim",
+      "Magistratura bo‘limi",
+      "Axborot-resurs markazi",
+      "Ilmiy tadqiqot va ilmiy-pedagogik kadrlar tayyorlash bo‘limi",
+      "Xalqaro hamkorlik bo‘limi",
+      "Ilmiy-innovatsion ishlanmalarni tijoratlashtirish bo‘limi",
+      "Robototexnika laboratoriyasi",
+      "Yoshlar bilan ishlash, ma’naviyat va ma’rifat bo‘limi",
+      "Sport bo‘limi",
+      "Talabalar turar joyi bilan ishlash bo‘limi",
+      "Talabalar amaliyoti va marketing bo‘limi",
+      "Inson resurslarini boshqarish bo‘limi",
+      "Moliya bo‘limi va buxgalteriya"
+    ],
+    "image": "/media/history/81c8b289b18d50581b1a63eaba9f0952.jpg"
+  },
+  "documents": [
+    { "title": "Vazirlar Mahkamasining 2021-yil 29-iyundagi 401-son qarori (universitetni tashkil etish)", "category": "legal", "url": "https://lex.uz/uz/docs/-5481486", "publishedAt": "2021-06-29", "showOnAbout": true },
+    { "title": "Ta’lim faoliyati davlat litsenziyasi № 0039 (16.11.2021)", "category": "legal", "url": "https://license.gov.uz/registry?filter%5Btin%5D=308213693&filter%5Bnumber%5D=%D0%9E%D0%A2%200039", "publishedAt": "2021-11-16", "showOnAbout": true }
+  ],
+  "partners": [
+    { "name": "Wuxi universiteti", "country": "Xitoy, Wuxi", "kind": "Bakalavriat dasturlari bo‘yicha memorandum", "mou": "/media/international/mou/wuxi-university.pdf" },
+    { "name": "International School of Finance Technology and Scientific Sciences (ISFT)", "country": "O‘zbekiston", "kind": "Hamkorlik memorandumi" },
+    { "name": "Qozon (Volgabo‘yi) federal universiteti", "country": "Rossiya, Qozon", "kind": "O‘zaro anglashuv memorandumi", "mou": "/media/international/mou/kazan-federal-university.pdf" },
+    { "name": "Óbuda universiteti", "country": "Vengriya, Budapesht", "kind": "Strategik sheriklik memorandumi", "mou": "/media/international/mou/obuda-university.pdf" },
+    { "name": "University of Wolverhampton", "country": "Buyuk Britaniya", "kind": "O‘zaro anglashuv memorandumi", "mou": "/media/international/mou/university-of-wolverhampton.pdf" },
+    { "name": "AI2 Amaliy sun’iy intellekt instituti", "country": "Fransiya", "kind": "Akademik hamkorlik", "mou": "/media/international/mou/ai2-applied-institute.pdf" },
+    { "name": "Osiyo texnologiya instituti (AIT)", "country": "Tailand, Pathum Thani", "kind": "Akademik hamkorlik memorandumi", "mou": "/media/international/mou/asian-institute-of-technology.pdf" },
+    { "name": "Shinawatra universiteti", "country": "Tailand, Pathum Thani", "kind": "O‘zaro anglashuv memorandumi", "mou": "/media/international/mou/shinawatra-university.pdf" }
+  ],
+  "international": {
+    "intro": "Xalqaro hamkorlik bo‘limi xorijiy universitetlar va ilmiy tashkilotlar bilan hamkorlikni rivojlantiradi, akademik mobillikni muvofiqlashtiradi. Faoliyat Hindistonning Bengaluru shahridagi Sambhram Group of Institutions bilan institutsional aloqaga asoslanadi.",
+    "stats": [["8", "xalqaro hamkor"], ["7", "davlat"], ["14", "xorijiy o‘qituvchi"], ["9", "PhD darajali xorijiy o‘qituvchi"]],
+    "programs": [
+      ["Talabalar almashinuvi — Hindiston", "2024-yil mart oyida 15 nafar 3-bosqich talabasi Bengaluru shahridagi Sambhram Texnologiya institutida 16 kunlik dasturda qatnashdi va IBM sertifikatlarini oldi."],
+      ["Xorijiy olimlar tashriflari", "Hamkor universitetlar professorlari universitetda mehmon darslari va seminarlar o‘tkazadi."],
+      ["Xalqaro onlayn akademik faoliyat", "Xorijiy professor va mutaxassislar ishtirokida onlayn ma’ruzalar, mehmon darslari va vebinarlar."]
+    ],
+    "foreignNote": "Universitetda 14 nafar hindistonlik professor-o‘qituvchi faoliyat yuritadi, ulardan 9 nafari PhD darajasiga ega. Hamkorlik takliflari va almashinuv dasturlari bo‘yicha xalqaro hamkorlik bo‘limiga murojaat qiling.",
+    "office": { "email": "international.sambhram@gmail.com" }
+  },
+  "science": {
+    "intro": "Universitetda har yili xalqaro ilmiy-texnik anjumanlar o‘tkaziladi; sun’iy intellekt va axborot texnologiyalari bo‘yicha ilmiy faoliyat rivojlantirilmoqda.",
+    "events": [
+      { "title": "II Xalqaro ilmiy-texnik anjuman: “Ilm-fan taraqqiyoti: ilmiy innovatsion yondashuvlar va strategik tahlillar”", "kind": "Xalqaro anjuman", "date": "2026-11-11" },
+      { "title": "Xalqaro ilmiy-amaliy anjuman: “Ilm-fan taraqqiyoti: ilmiy innovatsion yondashuvlar va strategik tahlillar”", "kind": "Xalqaro anjuman", "date": "2024-11-11" }
+    ]
+  },
+  "studentLife": {
+    "intro": "Talabalar sport musobaqalari, kibersport, madaniy bayramlar, tanlovlar va xalqaro almashinuv dasturlarida faol ishtirok etadi.",
+    "image": "NEWS:10",
+    "facilities": [
+      ["Talabalar turar joyi", "180 o‘rin: 90 o‘rin o‘g‘il bolalar va 90 o‘rin qizlar uchun (qizlar birinchi navbatda joylashtiriladi)"],
+      ["Axborot-resurs markazi", "nurlib.uz elektron kutubxona tizimi"],
+      ["Kompyuter sinflari", "Zamonaviy kompyuter va multimedia darsxonalari"],
+      ["Robototexnika laboratoriyasi", "Talabalar amaliy loyihalari uchun"]
+    ],
+    "supportTitle": "Kelajakka qadam va Career Edu",
+    "supportText": "“Kelajakka qadam” dasturi yoshlarga o‘z ishini boshlash va kasb egallash uchun imtiyozli imkoniyatlar beradi; Career Edu platformasi orqali amaliyot va vakansiyalarni topish mumkin."
+  },
+  "contactDepartments": [
+    ["Rektor qabulxonasi", "+998 (72) 221-58-68", "info@sambhram.uz"],
+    ["Talabalar amaliyoti va marketing bo‘limi", "+998 99 186 93 95", "marketing@sambhram.uz"],
+    ["Inson resurslarini boshqarish bo‘limi", "+998 99 920 09 93", "hr@sambhram.uz"],
+    ["Xalqaro hamkorlik bo‘limi", "", "international.sambhram@gmail.com"]
+  ],
+  "admission": {
+    "isOpen": false,
+    "title": "Qabul 2026",
+    "lead": "Hozircha yangi arizalar qabul qilinmayapti. Qabul ochilishi bilan shu sahifada ariza topshirish formasi paydo bo‘ladi — e’lon birinchi bo‘lib Telegram kanalimizda chiqadi.",
+    "steps": [
+      ["Yo‘nalishni tanlang", "Fakultetlar va ta’lim dasturlari bilan oldindan tanishib chiqing."],
+      ["Ariza topshiring", "Qabul ochilgach, onlayn ariza va hujjatlarni topshiring."],
+      ["Suhbat yoki kirish sinovi", "Zarur hollarda suhbat yoki kirish sinovidan o‘tasiz."],
+      ["Ariza holatini kuzating", "Ariza raqami yoki pasport ma’lumotlari orqali holatni tekshiring."]
+    ],
+    "documents": [
+      "Bakalavriat uchun: o‘rta ta’lim yoki unga tenglashtirilgan ta’lim hujjati",
+      "Magistratura uchun: bakalavr diplomi va ilovasi",
+      "Pasport nusxasi",
+      "Belgilangan tartibdagi ariza"
+    ]
+  }
+}

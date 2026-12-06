@@ -3,7 +3,7 @@ import type { Field } from 'payload'
 export const slugify = (value: string): string =>
   value
     .toLowerCase()
-    .replace(/[ʻʼ'’`]/g, '')
+    .replace(/[ʻʼ'‘’`]/g, '')
     .replace(/[^a-z0-9а-яёўқғҳ]+/gi, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 96)

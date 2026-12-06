@@ -161,8 +161,8 @@ export default async function AboutPage({ params }: Props) {
                     ? t('openData.uploaded', { date: formatDate(d.publishedAt, locale) })
                     : undefined
                 }
-                href={mediaUrl(d.file)}
-                action={t('about.downloadPdf')}
+                href={mediaUrl(d.file) || d.url}
+                action={mediaUrl(d.file) ? t('about.downloadPdf') : t('openData.view')}
               />
             ))}
           </div>

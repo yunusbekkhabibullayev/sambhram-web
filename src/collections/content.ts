@@ -179,6 +179,12 @@ export const Documents: CollectionConfig = {
     { name: 'title', label: 'Hujjat nomi', type: 'text', required: true, localized: true },
     { name: 'category', label: "Bo'lim", type: 'select', required: true, options: [...DOCUMENT_CATEGORIES] },
     { name: 'file', label: 'Fayl (PDF)', type: 'upload', relationTo: 'media' },
+    {
+      name: 'url',
+      label: 'Tashqi havola',
+      type: 'text',
+      admin: { description: "Fayl yuklanmagan bo'lsa ishlatiladi, masalan lex.uz yoki license.gov.uz sahifasi." },
+    },
     { name: 'publishedAt', label: 'Joylangan sana', type: 'date', admin: { date: { pickerAppearance: 'dayOnly', displayFormat: 'dd.MM.yyyy' } } },
     { name: 'showOnAbout', label: "\"Universitet haqida\" sahifasida ham ko'rsatish", type: 'checkbox', defaultValue: false },
     order,

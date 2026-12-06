@@ -398,6 +398,10 @@ export interface Document {
   title: string;
   category: 'legal' | 'finance' | 'tuition' | 'admission' | 'study' | 'requisites';
   file?: (number | null) | Media;
+  /**
+   * Fayl yuklanmagan bo'lsa ishlatiladi, masalan lex.uz yoki license.gov.uz sahifasi.
+   */
+  url?: string | null;
   publishedAt?: string | null;
   showOnAbout?: boolean | null;
   /**
@@ -880,6 +884,7 @@ export interface DocumentsSelect<T extends boolean = true> {
   title?: T;
   category?: T;
   file?: T;
+  url?: T;
   publishedAt?: T;
   showOnAbout?: T;
   order?: T;

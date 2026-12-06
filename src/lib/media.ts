@@ -2,11 +2,14 @@
 import type { Locale } from '@/i18n/locales'
 import type { Media } from '@/payload-types'
 
+/** Payload serverURL qo'shgan "http://host/api/media/..." ni nisbiy "/api/media/..." ga keltiradi. */
+const relative = (url: string | null | undefined): string | null => (url ? url.replace(/^https?:\/\/[^/]+(?=\/api\/media\/)/, '') : null)
+
 /** Media maydonidan (id yoki obyekt) rasm manzilini oladi. */
 export const mediaUrl = (m: number | Media | null | undefined, size?: 'thumb' | 'card' | 'hero'): string | null => {
   if (!m || typeof m === 'number') return null
-  if (size && m.sizes?.[size]?.url) return m.sizes[size]!.url ?? null
-  return m.url ?? null
+  if (size && m.sizes?.[size]?.url) return relative(m.sizes[size]!.url)
+  return relative(m.url)
 }
 
 export const mediaAlt = (m: number | Media | null | undefined): string =>

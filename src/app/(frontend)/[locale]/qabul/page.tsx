@@ -51,9 +51,11 @@ export default async function AdmissionPage({ params }: Props) {
             <p className="m-0 max-w-[680px] text-[17px] leading-[1.6] text-white/90">{a.lead}</p>
           )}
           <div className="flex flex-wrap gap-3">
-            <a href="#ariza" className="btn btn-white">
-              {t('admission.submit')}
-            </a>
+            {a.isOpen !== false && (
+              <a href="#ariza" className="btn btn-white">
+                {t('admission.submit')}
+              </a>
+            )}
             <Link href="/talim" className="btn btn-glass">
               {t('nav.programs')}
             </Link>
@@ -138,7 +140,14 @@ export default async function AdmissionPage({ params }: Props) {
             )}
           </div>
           {a.isOpen === false ? (
-            <p className="m-0 flex-[2_1_400px] text-[15px] text-muted">{t('common.tbd')}</p>
+            <div role="status" className="flex flex-[2_1_400px] flex-col items-start gap-4 rounded-[20px] bg-soft p-8">
+              <p className="m-0 text-[17px] leading-[1.6] font-semibold">{t('admission.closed')}</p>
+              {site.socials?.telegram && (
+                <a href={site.socials.telegram} target="_blank" rel="noopener noreferrer" className="btn btn-accent btn-md">
+                  {t('admission.closedTelegram')}
+                </a>
+              )}
+            </div>
           ) : (
             <AdmissionForm programs={options} />
           )}

@@ -53,3 +53,6 @@ node_modules/
 /backups
 /deploy/certs
 .env.production
+
+# sambhram.uz'dan yuklab olingan rasmlar (npm run seed:real)
+/seed-data

@@ -93,15 +93,42 @@
     "nextSlide": "Next slide"
   },
   "titles": {
-    "about": ["About the ", "university"],
-    "programs": ["Study ", "programmes"],
-    "news": ["News and ", "announcements"],
-    "science": ["Research and ", "innovation"],
-    "international": ["International ", "relations"],
-    "life": ["Student ", "life"],
-    "openData": ["Open ", "data"],
-    "contact": ["Get in ", "touch"],
-    "search": ["Search ", "results"]
+    "about": [
+      "About the ",
+      "university"
+    ],
+    "programs": [
+      "Study ",
+      "programmes"
+    ],
+    "news": [
+      "News and ",
+      "announcements"
+    ],
+    "science": [
+      "Research and ",
+      "innovation"
+    ],
+    "international": [
+      "International ",
+      "relations"
+    ],
+    "life": [
+      "Student ",
+      "life"
+    ],
+    "openData": [
+      "Open ",
+      "data"
+    ],
+    "contact": [
+      "Get in ",
+      "touch"
+    ],
+    "search": [
+      "Search ",
+      "results"
+    ]
   },
   "programs": {
     "lead": "Bachelor's and master's programmes based on international curricula. Choose a programme to learn more.",
@@ -156,7 +183,9 @@
     "successTitle": "Your application has been received",
     "successText": "The admissions office will contact you within 1 working day.",
     "again": "Submit another application",
-    "faq": "Frequently asked questions"
+    "faq": "Frequently asked questions",
+    "closed": "Admissions are currently closed. The online application form will appear here as soon as admissions open.",
+    "closedTelegram": "Follow our Telegram channel"
   },
   "errors": {
     "required": "Please fill in this field",
@@ -248,7 +277,8 @@
       "admission": "Admission",
       "study": "Academic process",
       "requisites": "Bank details"
-    }
+    },
+    "view": "View"
   },
   "contact": {
     "callCenter": "CALL CENTRE",
@@ -282,6 +312,10 @@
     "results": "{count} results for “{q}”",
     "empty": "Nothing found. Try another word.",
     "hint": "Enter a programme, news item or document name.",
-    "types": { "news": "News", "programs": "Programme", "documents": "Document" }
+    "types": {
+      "news": "News",
+      "programs": "Programme",
+      "documents": "Document"
+    }
   }
 }

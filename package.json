@@ -18,7 +18,8 @@
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
     "seed": "tsx --env-file=.env src/seed/index.ts",
     "db:up": "docker compose up -d",
-    "db:down": "docker compose down"
+    "db:down": "docker compose down",
+    "seed:real": "tsx --env-file=.env src/seed/real.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.2",
