@@ -177,7 +177,7 @@ html[data-a11y='contrast'] .phd {
     @apply m-0 text-[26px] leading-[1.2] font-bold tab:text-[30px] lap:text-[36px];
   }
   .lead {
-    @apply m-0 text-[17px] leading-[1.6] text-muted;
+    @apply m-0 text-lg leading-[1.65] text-muted lap:text-xl;
   }
   .crumbs {
     @apply text-[13px] font-semibold text-subtle;
@@ -243,15 +243,23 @@ html[data-a11y='contrast'] .phd {
   /* Rasm yo'q joylar uchun chiziqli fon */
   .ph {
     background-color: #e9ebf0;
-    background-image: repeating-linear-gradient(135deg, rgb(0 0 0 / 0.035) 0 12px, transparent 12px 24px);
+    background-image: repeating-linear-gradient(
+      135deg,
+      rgb(0 0 0 / 0.035) 0 12px,
+      transparent 12px 24px
+    );
   }
   .phd {
     background-color: var(--color-night);
-    background-image: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.04) 0 14px, transparent 14px 28px);
+    background-image: repeating-linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.04) 0 14px,
+      transparent 14px 28px
+    );
   }
 
   .prose-uz p {
-    @apply m-0 text-[17px] leading-[1.8] text-body tab:text-lg;
+    @apply m-0 text-lg leading-[1.75] text-body lap:text-xl;
   }
   .prose-uz > * + * {
     @apply mt-5;
@@ -271,7 +279,7 @@ html[data-a11y='contrast'] .phd {
   }
   .prose-uz ul,
   .prose-uz ol {
-    @apply pl-6 text-[17px] leading-[1.8] text-body tab:text-lg;
+    @apply pl-6 text-lg leading-[1.75] text-body lap:text-xl;
   }
   .prose-uz ul {
     @apply list-disc;

@@ -32,7 +32,10 @@ export default async function LeaderPage({ params }: Props) {
     list('leaders', locale, { sort: 'order' }),
   ])
   if (!l) notFound()
-  const bio = (l.bio ?? '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean)
+  const bio = (l.bio ?? '')
+    .split(/\n\s*\n/)
+    .map((x) => x.trim())
+    .filter(Boolean)
   const others = all.docs.filter((x) => x.id !== l.id)
 
   return (
@@ -58,11 +61,15 @@ export default async function LeaderPage({ params }: Props) {
         />
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-3">
-            <span className="self-start rounded-full bg-accent px-3.5 py-2 text-xs font-bold text-white">{l.position}</span>
+            <span className="self-start rounded-full bg-accent px-3.5 py-2 text-xs font-bold text-white">
+              {l.position}
+            </span>
             <h1 className="h1">{l.name}</h1>
-            {l.degree && <p className="m-0 text-[17px] font-semibold text-muted">{l.degree}</p>}
+            {l.degree && (
+              <p className="m-0 text-lg font-semibold text-muted lap:text-xl">{l.degree}</p>
+            )}
             {l.receptionHours && (
-              <p className="m-0 text-[15px]">
+              <p className="m-0 text-base tab:text-lg">
                 <span className="font-bold">{t('about.reception')}</span> {l.receptionHours}
               </p>
             )}
@@ -72,7 +79,7 @@ export default async function LeaderPage({ params }: Props) {
             <div className="flex flex-col gap-4">
               <h2 className="m-0 text-2xl font-bold">{t('about.biography')}</h2>
               {bio.map((x, i) => (
-                <p key={i} className="m-0 text-base leading-[1.7] text-body tab:text-[17px]">
+                <p key={i} className="m-0 text-lg leading-[1.7] text-body lap:text-xl">
                   {x}
                 </p>
               ))}
@@ -84,7 +91,7 @@ export default async function LeaderPage({ params }: Props) {
               <h2 className="m-0 text-2xl font-bold">{t('about.responsibilities')}</h2>
               <ul className="m-0 flex list-none flex-col gap-3 p-0">
                 {l.responsibilities.map((r, i) => (
-                  <li key={r.id ?? i} className="flex gap-3 text-[15px] leading-[1.6] tab:text-base">
+                  <li key={r.id ?? i} className="flex gap-3 text-lg leading-[1.6] lap:text-xl">
                     <CheckIcon size={18} className="mt-1 flex-none text-accent" />
                     {r.text}
                   </li>
@@ -98,7 +105,10 @@ export default async function LeaderPage({ params }: Props) {
               <h2 className="m-0 text-2xl font-bold">{t('about.career')}</h2>
               <ol className="m-0 flex list-none flex-col p-0">
                 {l.career.map((c, i) => (
-                  <li key={c.id ?? i} className="grid gap-1 border-b border-line py-3.5 last:border-0 tab:grid-cols-[130px_1fr] tab:gap-5">
+                  <li
+                    key={c.id ?? i}
+                    className="grid gap-1 border-b border-line py-3.5 last:border-0 tab:grid-cols-[130px_1fr] tab:gap-5"
+                  >
                     <span className="font-extrabold text-accent">{c.period}</span>
                     <span className="text-[15px] leading-[1.6] text-body">{c.text}</span>
                   </li>
@@ -114,9 +124,20 @@ export default async function LeaderPage({ params }: Props) {
           <h2 className="h2s mb-6">{t('about.otherLeaders')}</h2>
           <div className="grid grid-cols-2 gap-4 tab:grid-cols-4">
             {others.map((o) => (
-              <Link key={o.id} href={`/universitet/rahbariyat/${o.slug}`} className="group flex flex-col gap-2">
-                <CmsImage media={o.photo} label={t('common.photo')} className="aspect-[4/5] rounded-[20px]" sizes="(max-width: 720px) 50vw, 25vw" />
-                <span className="text-[15px] leading-snug font-bold transition-colors group-hover:text-accent">{o.name}</span>
+              <Link
+                key={o.id}
+                href={`/universitet/rahbariyat/${o.slug}`}
+                className="group flex flex-col gap-2"
+              >
+                <CmsImage
+                  media={o.photo}
+                  label={t('common.photo')}
+                  className="aspect-[4/5] rounded-[20px]"
+                  sizes="(max-width: 720px) 50vw, 25vw"
+                />
+                <span className="text-[15px] leading-snug font-bold transition-colors group-hover:text-accent">
+                  {o.name}
+                </span>
                 <span className="text-[13px] leading-normal text-muted">{o.position}</span>
               </Link>
             ))}

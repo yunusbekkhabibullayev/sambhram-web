@@ -74,7 +74,7 @@ export default async function OpenDataPage({ params, searchParams }: Props) {
         <div className="min-w-0 flex-[3_1_480px]">
           <h2 className="h2s mb-2">{t(`openData.categories.${cat}`)}</h2>
           {current.length === 0 ? (
-            <p className="m-0 rounded-[20px] bg-soft p-8 text-[15px] text-muted">
+            <p className="m-0 rounded-[20px] bg-soft p-8 text-lg text-muted lap:text-xl">
               {t('openData.empty')}
             </p>
           ) : (
@@ -100,7 +100,7 @@ export default async function OpenDataPage({ params, searchParams }: Props) {
           <div className="box flex flex-wrap items-center justify-between gap-6 rounded-[28px] bg-soft">
             <div className="flex-[1_1_320px]">
               <h2 className="m-0 text-2xl font-extrabold">{t('openData.rateTitle')}</h2>
-              <p className="m-0 mt-2 text-[15px] text-muted">{t('openData.rateText')}</p>
+              <p className="m-0 mt-2 text-lg text-muted lap:text-xl">{t('openData.rateText')}</p>
             </div>
             <SmartLink href={survey} className="btn btn-accent">
               {t('openData.survey')}

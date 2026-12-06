@@ -191,7 +191,7 @@ function AdmissionFormInner({
         >
           {pending ? t('admission.sending') : t('admission.submit')}
         </button>
-        <p className="m-0 max-w-[380px] flex-1 basis-[220px] text-[13px] leading-[1.5] text-muted">
+        <p className="m-0 max-w-[380px] flex-1 basis-[220px] text-[15px] leading-[1.5] text-muted">
           {t('admission.consentNote')}
         </p>
       </div>

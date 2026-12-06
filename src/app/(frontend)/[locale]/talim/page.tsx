@@ -45,7 +45,7 @@ export default async function ProgramsPage({ params }: Props) {
 
       <section id="narxlar" className="wrap section scroll-mt-6">
         <h2 className="h2 mb-2.5">{t('programs.tuitionTitle')}</h2>
-        <p className="mt-0 mb-6 text-[15px] text-muted">{t('programs.tuitionLead')}</p>
+        <p className="mt-0 mb-6 text-lg text-muted lap:text-xl">{t('programs.tuitionLead')}</p>
         <div className="overflow-x-auto rounded-[20px] border border-line">
           <table className="w-full min-w-[640px] border-collapse text-[15px]">
             <thead>

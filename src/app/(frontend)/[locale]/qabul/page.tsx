@@ -48,7 +48,9 @@ export default async function AdmissionPage({ params }: Props) {
           />
           <h1 className="h1 max-w-[820px]">{a.title || t('nav.admission')}</h1>
           {a.lead && (
-            <p className="m-0 max-w-[680px] text-[17px] leading-[1.6] text-white/90">{a.lead}</p>
+            <p className="m-0 max-w-[680px] text-lg leading-[1.6] text-white/90 lap:text-xl">
+              {a.lead}
+            </p>
           )}
           <div className="flex flex-wrap gap-3">
             {a.isOpen !== false && (
@@ -91,7 +93,7 @@ export default async function AdmissionPage({ params }: Props) {
                   className="flex justify-between gap-4 border-b border-line py-4 last:border-0"
                 >
                   <dt className="text-[15px] font-semibold">{d.label}</dt>
-                  <dd className="m-0 flex-none text-[15px] font-bold text-accent">
+                  <dd className="m-0 flex-none text-lg font-bold text-accent">
                     {d.date || t('common.tbd')}
                   </dd>
                 </div>
@@ -104,7 +106,7 @@ export default async function AdmissionPage({ params }: Props) {
             <h2 className="h2s mb-4">{t('admission.documents')}</h2>
             <ul className="m-0 flex list-none flex-col gap-3 p-0">
               {a.documents.map((d, i) => (
-                <li key={d.id ?? i} className="flex gap-3 text-[15px] leading-[1.5]">
+                <li key={d.id ?? i} className="flex gap-3 text-lg leading-[1.55] lap:text-xl">
                   <span
                     className="mt-2 size-1.5 flex-none rounded-full bg-accent"
                     aria-hidden="true"
@@ -119,7 +121,7 @@ export default async function AdmissionPage({ params }: Props) {
 
       {a.grantNote && (
         <section className="wrap">
-          <p className="m-0 rounded-[20px] bg-sun px-6 py-5 text-[15px] leading-[1.6] font-semibold text-sun-ink">
+          <p className="m-0 rounded-[20px] bg-sun px-6 py-5 text-lg leading-[1.6] font-semibold text-sun-ink lap:text-xl">
             {a.grantNote}
           </p>
         </section>
@@ -129,9 +131,11 @@ export default async function AdmissionPage({ params }: Props) {
         <div className="flex flex-wrap gap-10 rounded-[28px] border-[1.5px] border-line px-5 py-7 tab:p-10">
           <div className="flex flex-[1_1_260px] flex-col gap-4">
             <h2 className="h2 m-0">{t('admission.formTitle')}</h2>
-            <p className="m-0 text-[15px] leading-[1.6] text-muted">{t('admission.formLead')}</p>
+            <p className="m-0 text-lg leading-[1.6] text-muted lap:text-xl">
+              {t('admission.formLead')}
+            </p>
             {site.phone && (
-              <p className="m-0 text-[15px]">
+              <p className="m-0 text-lg lap:text-xl">
                 {t('admission.questions')}{' '}
                 <a href={telHref(site.phone)} className="font-bold text-accent">
                   {site.phone}
@@ -140,10 +144,20 @@ export default async function AdmissionPage({ params }: Props) {
             )}
           </div>
           {a.isOpen === false ? (
-            <div role="status" className="flex flex-[2_1_400px] flex-col items-start gap-4 rounded-[20px] card p-8">
-              <p className="m-0 text-[17px] leading-[1.6] font-semibold">{t('admission.closed')}</p>
+            <div
+              role="status"
+              className="flex flex-[2_1_400px] flex-col items-start gap-4 rounded-[20px] card p-8"
+            >
+              <p className="m-0 text-lg leading-[1.6] font-semibold lap:text-xl">
+                {t('admission.closed')}
+              </p>
               {site.socials?.telegram && (
-                <a href={site.socials.telegram} target="_blank" rel="noopener noreferrer" className="btn btn-accent btn-md">
+                <a
+                  href={site.socials.telegram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-accent btn-md"
+                >
                   {t('admission.closedTelegram')}
                 </a>
               )}
@@ -164,7 +178,7 @@ export default async function AdmissionPage({ params }: Props) {
                   {f.question}
                   <ChevronRight className="flex-none rotate-90 text-accent transition-transform group-open:-rotate-90" />
                 </summary>
-                <p className="m-0 px-6 pb-5 text-[15px] leading-[1.6] whitespace-pre-line text-muted">
+                <p className="m-0 px-6 pb-5 text-lg leading-[1.65] whitespace-pre-line text-muted lap:text-xl">
                   {f.answer}
                 </p>
               </details>

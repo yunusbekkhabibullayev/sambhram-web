@@ -113,7 +113,7 @@ export default async function LifePage({ params }: Props) {
             </span>
             {g.supportTitle && <h2 className="m-0 text-2xl font-extrabold">{g.supportTitle}</h2>}
             {g.supportText && (
-              <p className="m-0 text-[15px] leading-[1.6] text-white/90">{g.supportText}</p>
+              <p className="m-0 text-lg leading-[1.6] text-white/90 lap:text-xl">{g.supportText}</p>
             )}
             <Link href="/aloqa" className="btn btn-white btn-md self-start">
               {t('life.contactUs')}

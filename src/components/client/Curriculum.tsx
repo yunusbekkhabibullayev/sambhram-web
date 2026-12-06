@@ -15,14 +15,23 @@ export function Curriculum({ years }: { years: Year[] }) {
     <>
       <div role="group" aria-label={t('chooseCourse')} className="mb-5 flex flex-wrap gap-2.5">
         {sorted.map((y) => (
-          <button key={y.year} type="button" className="chip" aria-pressed={y.year === active} onClick={() => setActive(y.year)}>
+          <button
+            key={y.year}
+            type="button"
+            className="chip"
+            aria-pressed={y.year === active}
+            onClick={() => setActive(y.year)}
+          >
             {t('course', { n: y.year })}
           </button>
         ))}
       </div>
       <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-3 p-0">
         {current?.courses.map((c, i) => (
-          <li key={i} className="flex justify-between gap-3 rounded-2xl border border-line px-5 py-[18px] text-[15px]">
+          <li
+            key={i}
+            className="flex justify-between gap-3 rounded-2xl border border-line px-5 py-[18px] text-lg"
+          >
             <span className="font-semibold">{c.name}</span>
             {c.credits && (
               <span className="flex-none text-subtle">

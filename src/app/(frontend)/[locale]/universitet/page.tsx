@@ -62,7 +62,7 @@ export default async function AboutPage({ params }: Props) {
           />
           <div className="flex flex-col gap-4">
             <h2 className="h2">{t('about.ourMission')}</h2>
-            <p className="m-0 text-[17px] leading-[1.75] text-body tab:text-xl">{a.mission}</p>
+            <p className="m-0 text-lg leading-[1.7] text-body lap:text-xl">{a.mission}</p>
           </div>
         </section>
       )}
@@ -73,7 +73,7 @@ export default async function AboutPage({ params }: Props) {
           <h2 className="h2s">{t('about.aboutTitle')}</h2>
           <div className="flex flex-col gap-4">
             {paragraphs.map((x, i) => (
-              <p key={i} className="m-0 text-[17px] leading-[1.75] text-body tab:text-xl">
+              <p key={i} className="m-0 text-lg leading-[1.7] text-body lap:text-xl">
                 {x}
               </p>
             ))}
@@ -100,7 +100,7 @@ export default async function AboutPage({ params }: Props) {
                     <span className="absolute top-4 bottom-0 w-0.5 bg-accent/40" />
                   )}
                 </span>
-                <p className="m-0 pb-9 text-[17px] leading-[1.6] text-body tab:pt-0.5 tab:text-xl">
+                <p className="m-0 pb-9 text-lg leading-[1.6] text-body tab:pt-0.5 lap:text-xl">
                   {h.text}
                 </p>
               </li>
@@ -166,7 +166,7 @@ export default async function AboutPage({ params }: Props) {
                 </span>
                 <h3 className="m-0 text-xl font-bold">{v.title}</h3>
                 {v.text && (
-                  <p className="m-0 text-base leading-[1.65] text-body tab:text-lg">{v.text}</p>
+                  <p className="m-0 text-lg leading-[1.65] text-body lap:text-xl">{v.text}</p>
                 )}
               </div>
             ))}
@@ -194,11 +194,11 @@ export default async function AboutPage({ params }: Props) {
                 <div className="text-lg leading-snug font-bold transition-colors group-hover:text-accent">
                   {l.name}
                 </div>
-                <div className="text-[15px] leading-normal font-semibold text-body tab:text-base">
+                <div className="text-base leading-normal font-semibold text-body tab:text-lg">
                   {l.position}
                 </div>
                 {l.degree && (
-                  <div className="text-sm leading-normal text-muted tab:text-[15px]">
+                  <div className="text-[15px] leading-normal text-muted tab:text-base">
                     {l.degree}
                   </div>
                 )}
@@ -240,7 +240,7 @@ export default async function AboutPage({ params }: Props) {
         <section className="wrap section">
           <div className="rounded-[28px] bg-soft p-6 tab:p-10 lap:p-12">
             <h2 className="h2 mb-4">{t('admission.steps')}</h2>
-            <p className="m-0 mb-8 text-base leading-[1.6] text-body tab:text-lg">
+            <p className="m-0 mb-8 text-lg leading-[1.6] text-body lap:text-xl">
               {t('about.stepsLead')}
             </p>
             <ol className="m-0 flex list-none flex-col p-0">
@@ -253,13 +253,11 @@ export default async function AboutPage({ params }: Props) {
                     )}
                   </span>
                   <div className="flex flex-col gap-2 pb-7">
-                    <span className="text-base leading-snug font-bold text-ink tab:text-lg">
+                    <span className="text-lg leading-snug font-bold text-ink lap:text-xl">
                       {s.title}
                     </span>
                     {s.text && (
-                      <span className="text-base leading-[1.6] text-body tab:text-lg">
-                        {s.text}
-                      </span>
+                      <span className="text-lg leading-[1.6] text-body lap:text-xl">{s.text}</span>
                     )}
                   </div>
                 </li>

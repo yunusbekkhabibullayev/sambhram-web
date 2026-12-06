@@ -62,10 +62,12 @@ export default async function SciencePage({ params }: Props) {
                 />
                 <h3 className="m-0 text-lg font-bold">{c.title}</h3>
                 {c.description && (
-                  <p className="m-0 text-[15px] leading-[1.55] text-muted">{c.description}</p>
+                  <p className="m-0 text-lg leading-[1.6] text-muted lap:text-xl">
+                    {c.description}
+                  </p>
                 )}
                 {c.head && (
-                  <p className="m-0 text-[13px]">
+                  <p className="m-0 text-base">
                     <span className="font-bold">{t('science.head')}</span> {c.head}
                   </p>
                 )}
@@ -97,7 +99,9 @@ export default async function SciencePage({ params }: Props) {
             </span>
             <h2 className="m-0 text-2xl font-extrabold">{s.journal.name}</h2>
             {s.journal.description && (
-              <p className="m-0 text-[15px] leading-[1.6] text-white/80">{s.journal.description}</p>
+              <p className="m-0 text-lg leading-[1.65] text-white/80 lap:text-xl">
+                {s.journal.description}
+              </p>
             )}
             <div className="flex flex-wrap gap-3">
               {latest && (

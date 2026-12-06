@@ -97,11 +97,11 @@ export const ProgramCard = ({
       <span className="text-sm font-bold text-accent">{p.degree}</span>
     </div>
     <div className="text-[22px] leading-[1.3] font-bold tab:text-2xl">{p.title}</div>
-    {p.summary && <div className="flex-1 text-[15px] leading-[1.55] text-muted">{p.summary}</div>}
+    {p.summary && <div className="flex-1 text-lg leading-[1.55] text-muted">{p.summary}</div>}
     <div className="flex items-end justify-between gap-3 border-t border-line pt-[18px]">
       <div className="flex items-baseline gap-1.5">
         <span className="text-[40px] leading-none font-extrabold text-accent">{p.years}</span>
-        <span className="text-[15px] text-muted">{yearsLabel}</span>
+        <span className="text-base text-muted">{yearsLabel}</span>
       </div>
       <span className="flex items-center gap-1.5 text-sm font-bold">
         {moreLabel} <ArrowRight size={16} />
@@ -129,7 +129,7 @@ export const DocRow = ({
         </div>
         <div className="min-w-0">
           <div className="text-base font-semibold">{title}</div>
-          {meta && <div className="mt-0.5 text-[13px] text-subtle">{meta}</div>}
+          {meta && <div className="mt-0.5 text-[15px] text-subtle">{meta}</div>}
         </div>
       </div>
       {href && <span className="flex-none text-sm font-bold text-accent">{action}</span>}

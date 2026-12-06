@@ -103,7 +103,9 @@ export default async function InternationalPage({ params }: Props) {
               >
                 <h3 className="m-0 text-lg font-bold">{p.title}</h3>
                 {p.text && (
-                  <p className="m-0 flex-1 text-[15px] leading-[1.55] text-muted">{p.text}</p>
+                  <p className="m-0 flex-1 text-lg leading-[1.6] text-muted lap:text-xl">
+                    {p.text}
+                  </p>
                 )}
                 <a
                   href="#bolim"
@@ -124,7 +126,7 @@ export default async function InternationalPage({ params }: Props) {
           </span>
           <h2 className="m-0 text-[28px] font-extrabold">{t('international.studyAt')}</h2>
           {g.foreignNote && (
-            <p className="m-0 text-[15px] leading-[1.6] text-white/80">{g.foreignNote}</p>
+            <p className="m-0 text-lg leading-[1.65] text-white/80 lap:text-xl">{g.foreignNote}</p>
           )}
           <div className="flex flex-wrap gap-3">
             <Link href="/qabul" className="btn btn-white btn-md">
@@ -142,13 +144,21 @@ export default async function InternationalPage({ params }: Props) {
           className="flex flex-[1_1_300px] scroll-mt-6 flex-col gap-3 rounded-3xl card p-7 tab:p-10"
         >
           <h2 className="m-0 text-xl font-extrabold">{t('international.office')}</h2>
-          <p className="m-0 text-[15px]">
+          <p className="m-0 text-lg lap:text-xl">
             <span className="font-bold">{t('international.head')}</span>{' '}
             {office?.head || t('common.tbd')}
           </p>
-          <ContactValue kind="tel" value={office?.phone} className="inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-accent" />
-          <ContactValue kind="mail" value={office?.email} className="inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-accent" />
-          {office?.room && <p className="m-0 text-sm text-muted">{office.room}</p>}
+          <ContactValue
+            kind="tel"
+            value={office?.phone}
+            className="inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-accent"
+          />
+          <ContactValue
+            kind="mail"
+            value={office?.email}
+            className="inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-accent"
+          />
+          {office?.room && <p className="m-0 text-base text-muted">{office.room}</p>}
         </div>
       </section>
     </>

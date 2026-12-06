@@ -83,14 +83,14 @@ export default async function SearchPage({ params, searchParams }: Props) {
 
       <section className="wrap section">
         {q.length < 2 ? (
-          <p className="m-0 text-[15px] text-muted">{t('search.hint')}</p>
+          <p className="m-0 text-lg text-muted lap:text-xl">{t('search.hint')}</p>
         ) : (
           <>
-            <p className="mt-0 mb-6 text-[15px] font-semibold" role="status">
+            <p className="mt-0 mb-6 text-lg font-semibold lap:text-xl" role="status">
               {t('search.results', { q, count: results.length })}
             </p>
             {results.length === 0 ? (
-              <p className="m-0 rounded-[20px] bg-soft p-8 text-[15px] text-muted">
+              <p className="m-0 rounded-[20px] bg-soft p-8 text-lg text-muted lap:text-xl">
                 {t('search.empty')}
               </p>
             ) : (

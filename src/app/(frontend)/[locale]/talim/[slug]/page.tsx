@@ -84,7 +84,7 @@ export default async function ProgramPage({ params }: Props) {
               {p.title} ({p.degree})
             </h1>
             {p.summary && (
-              <p className="m-0 max-w-[680px] text-[17px] leading-[1.6] text-white/90">
+              <p className="m-0 max-w-[680px] text-lg leading-[1.6] text-white/90 lap:text-xl">
                 {p.summary}
               </p>
             )}
@@ -127,7 +127,10 @@ export default async function ProgramPage({ params }: Props) {
               <h3 className="m-0 text-lg font-extrabold">{t('program.learn')}</h3>
               <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
                 {p.skills.map((s) => (
-                  <li key={s.id} className="flex items-start gap-2.5 text-[15px] font-semibold">
+                  <li
+                    key={s.id}
+                    className="flex items-start gap-2.5 text-lg font-semibold lap:text-xl"
+                  >
                     <CheckIcon className="flex-none text-accent" />
                     {s.text}
                   </li>
@@ -141,7 +144,7 @@ export default async function ProgramPage({ params }: Props) {
       {years.length > 0 && (
         <section className="wrap section">
           <h2 className="h2s mb-2">{t('program.curriculum')}</h2>
-          <p className="mt-0 mb-5 text-sm text-subtle">{t('program.sampleNote')}</p>
+          <p className="mt-0 mb-5 text-base text-subtle">{t('program.sampleNote')}</p>
           <Curriculum years={years} />
         </section>
       )}

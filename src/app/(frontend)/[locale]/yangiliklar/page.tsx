@@ -118,7 +118,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
 
       <section className="wrap section">
         {news.docs.length === 0 ? (
-          <p className="m-0 rounded-[20px] bg-soft p-8 text-center text-[15px] text-muted">
+          <p className="m-0 rounded-[20px] bg-soft p-8 text-center text-lg text-muted lap:text-xl">
             {t('news.empty')}
           </p>
         ) : (
