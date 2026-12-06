@@ -57,8 +57,9 @@ export default async function AboutPage({ params }: Props) {
           <CmsImage
             media={a.missionImage}
             label={t('common.photo')}
-            className="aspect-[4/3] rounded-[28px]"
+            className="group aspect-[4/3] rounded-[28px]"
             sizes="(max-width: 1100px) 100vw, 620px"
+            zoom
           />
           <div className="flex flex-col gap-4">
             <h2 className="h2">{t('about.ourMission')}</h2>
@@ -73,7 +74,7 @@ export default async function AboutPage({ params }: Props) {
           <h2 className="h2s">{t('about.aboutTitle')}</h2>
           <div className="flex flex-col gap-4">
             {paragraphs.map((x, i) => (
-              <p key={i} className="m-0 text-lg leading-[1.7] text-body lap:text-xl">
+              <p key={i} data-reveal className="m-0 text-lg leading-[1.7] text-body lap:text-xl">
                 {x}
               </p>
             ))}
@@ -89,15 +90,16 @@ export default async function AboutPage({ params }: Props) {
             {a.history.map((h, i) => (
               <li
                 key={h.id ?? i}
+                data-reveal
                 className="grid grid-cols-[72px_24px_1fr] gap-x-3 tab:grid-cols-[120px_32px_1fr] tab:gap-x-6"
               >
                 <span className="text-[22px] leading-[1.2] font-extrabold text-ink tab:text-[28px]">
                   {h.year || '[...]'}
                 </span>
                 <span aria-hidden="true" className="relative flex justify-center">
-                  <span className="relative z-10 mt-2 size-3.5 rounded-full bg-accent tab:mt-2.5 tab:size-4" />
+                  <span className="pop relative z-10 mt-2 size-3.5 rounded-full bg-accent tab:mt-2.5 tab:size-4" />
                   {i < a.history!.length - 1 && (
-                    <span className="absolute top-4 bottom-0 w-0.5 bg-accent/40" />
+                    <span className="draw-y absolute top-4 bottom-0 w-0.5 bg-accent/40" />
                   )}
                 </span>
                 <p className="m-0 pb-9 text-lg leading-[1.6] text-body tab:pt-0.5 lap:text-xl">
@@ -120,7 +122,8 @@ export default async function AboutPage({ params }: Props) {
               {a.facts.map((f, i) => (
                 <div
                   key={f.id ?? i}
-                  className="flex flex-col items-center justify-center gap-3 rounded-3xl bg-[#fafafa] px-5 py-8 text-center tab:py-10"
+                  data-reveal
+                  className="flex flex-col items-center justify-center gap-3 rounded-3xl bg-[#fafafa] transition-transform duration-300 hover:-translate-y-1.5 motion-reduce:transition-none px-5 py-8 text-center tab:py-10"
                 >
                   <Image
                     src={logo}
@@ -142,7 +145,7 @@ export default async function AboutPage({ params }: Props) {
         </section>
       )}
 
-      {/* Qadriyatlar: 3D ikonka, tartib raqami, nomi va izohi */}
+      {/* Qadriyatlar: tartib raqami, nomi va izohi */}
       {values.length > 0 && (
         <section className="wrap section">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
@@ -190,6 +193,7 @@ export default async function AboutPage({ params }: Props) {
                   label={t('common.photo')}
                   className="aspect-[4/5] rounded-[20px]"
                   sizes="(max-width: 720px) 50vw, 20vw"
+                  zoom
                 />
                 <div className="text-lg leading-snug font-bold transition-colors group-hover:text-accent">
                   {l.name}
@@ -245,11 +249,11 @@ export default async function AboutPage({ params }: Props) {
             </p>
             <ol className="m-0 flex list-none flex-col p-0">
               {admission.steps.map((s, i) => (
-                <li key={s.id ?? i} className="grid grid-cols-[20px_1fr] gap-x-5">
+                <li key={s.id ?? i} data-reveal className="grid grid-cols-[20px_1fr] gap-x-5">
                   <span aria-hidden="true" className="relative flex justify-center">
-                    <span className="relative z-10 mt-1 size-4 rounded-full bg-accent" />
+                    <span className="pop relative z-10 mt-1 size-4 rounded-full bg-accent" />
                     {i < admission.steps!.length - 1 && (
-                      <span className="absolute top-6 bottom-1 w-px bg-ink/40" />
+                      <span className="draw-y absolute top-6 bottom-1 w-px bg-ink/40" />
                     )}
                   </span>
                   <div className="flex flex-col gap-2 pb-7">

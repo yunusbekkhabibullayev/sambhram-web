@@ -36,6 +36,7 @@ export const CmsImage = ({
   className = '',
   sizes = '(max-width: 720px) 100vw, 50vw',
   priority = false,
+  zoom = false,
 }: {
   media?: number | Media | null
   size?: 'thumb' | 'card' | 'hero'
@@ -44,12 +45,21 @@ export const CmsImage = ({
   className?: string
   sizes?: string
   priority?: boolean
+  /** Ota-ona `group` ustiga borilganda rasm sekin kattalashadi */
+  zoom?: boolean
 }) => {
   const url = mediaUrl(media, size)
   if (url) {
     return (
       <div className={`cms-img overflow-hidden ${/\b(absolute|fixed)\b/.test(className) ? '' : 'relative'} ${className}`}>
-        <Image src={url} alt={mediaAlt(media)} fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image
+          src={url}
+          alt={mediaAlt(media)}
+          fill
+          sizes={sizes}
+          priority={priority}
+          className={`object-cover ${zoom ? 'transition-transform duration-[900ms] ease-[cubic-bezier(.22,.61,.36,1)] group-hover:scale-[1.05] motion-reduce:transition-none' : ''}`}
+        />
       </div>
     )
   }

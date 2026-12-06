@@ -124,7 +124,7 @@ export const DocRow = ({
   const inner = (
     <>
       <div className="flex min-w-0 items-center gap-3.5">
-        <div className="flex size-11 flex-none items-center justify-center rounded-xl bg-soft text-accent">
+        <div className="flex size-11 flex-none items-center justify-center rounded-xl bg-soft text-accent transition-colors group-hover:bg-accent group-hover:text-white">
           <DocIcon size={20} />
         </div>
         <div className="min-w-0">
@@ -132,12 +132,24 @@ export const DocRow = ({
           {meta && <div className="mt-0.5 text-[15px] text-subtle">{meta}</div>}
         </div>
       </div>
-      {href && <span className="flex-none text-sm font-bold text-accent">{action}</span>}
+      {href && (
+        <span className="flex flex-none items-center gap-1.5 text-sm font-bold text-accent">
+          {action}
+          <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+        </span>
+      )}
     </>
   )
   const cls = 'flex items-center justify-between gap-4 border-b border-line px-1 py-[18px]'
   return href ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" data-reveal className={cls}>
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-reveal
+      // Ustiga borilganda qator foni kulrang bo'ladi, matn biroz o'ngga suriladi, strelka siljiydi
+      className={`group ${cls} transition-[background-color,padding] duration-300 hover:bg-soft hover:px-4 motion-reduce:transition-none`}
+    >
       {inner}
     </a>
   ) : (
