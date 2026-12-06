@@ -7,6 +7,7 @@ import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal, list } from '@/lib/cms'
 import { toProgramItem } from '@/lib/mappers'
+import { filled } from '@/lib/format'
 import { alternates } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
@@ -57,7 +58,7 @@ export default async function ProgramsPage({ params }: Props) {
           </>
         }
       >
-        {admission.grantNote && (
+        {filled(admission.grantNote) && (
           <div className="mt-6 flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-accent p-7 text-white tab:p-8">
             <div>
               <div className="text-[22px] font-extrabold">{t('programs.grantsTitle')}</div>

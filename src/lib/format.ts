@@ -47,3 +47,10 @@ export const mailHref = (email: string | null | undefined) =>
   email && /^[^\s@[\]]+@[^\s@[\]]+\.[^\s@[\]]+$/.test(email.trim())
     ? `mailto:${email.trim()}`
     : undefined
+
+/**
+ * CMS matnida hali to'ldirilmagan joy ("[ulush]%" kabi kvadrat qavsdagi belgi) bo'lsa null qaytaradi —
+ * saytda chala matn ko'rinmasin. Admin panelda to'ldirilgach o'zi chiqadi.
+ */
+export const filled = (text: string | null | undefined): string | null =>
+  text && text.trim() && !/\[[^\]]+\]/.test(text) ? text : null
