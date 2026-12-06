@@ -30,6 +30,19 @@ export async function applyTranslations(payload: Payload) {
       },
     })
   }
+  // Foydali havolalar nomlari (qatorlar id'si bilan, logo va havola umumiy)
+  const site = await payload.findGlobal({ slug: 'site', locale: 'uz', depth: 0, overrideAccess: true })
+  for (const locale of ['en', 'ru'] as const) {
+    await payload.updateGlobal({
+      slug: 'site',
+      locale,
+      context: ctx,
+      overrideAccess: true,
+      data: {
+        usefulLinks: (site.usefulLinks ?? []).map((row, i) => ({ id: row.id, url: row.url, logo: row.logo, label: tr.usefulLinks[locale][i] ?? row.label })),
+      },
+    })
+  }
   for (const [slug, byLocale] of Object.entries(tr.leaders)) {
     for (const [locale, [position, degree, receptionHours]] of Object.entries(byLocale) as ['en' | 'ru', string[]][]) {
       await payload.update({ collection: 'leaders', where: { slug: { equals: slug } }, locale, context: ctx, overrideAccess: true, data: { position, degree, receptionHours } })

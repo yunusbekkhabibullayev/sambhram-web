@@ -239,7 +239,10 @@ const run = async () => {
     socials: { ...site.socials, ...content.site.socials },
     stats: content.site.stats.map(pair),
     rectorQuote: content.site.rectorQuote,
-    usefulLinks: content.site.usefulLinks.map(([label, url]) => ({ label, url })),
+    // Logotiplar karsu.uz/official-logos'dan olingan: seed-data/sambhram/links__*.png
+    usefulLinks: await Promise.all(
+      content.site.usefulLinks.map(async ([label, url, logo]) => ({ label, url, logo: (await upload(logo, label)) ?? undefined })),
+    ),
     heroSlides,
   })
 

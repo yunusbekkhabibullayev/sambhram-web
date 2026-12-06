@@ -56,7 +56,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   const stats = site.stats ?? []
   const usefulLinks: LinkItem[] = (site.usefulLinks ?? [])
     .filter((l) => l.url)
-    .map((l) => ({ label: l.label, url: l.url!, logo: mediaUrl(l.logo, 'thumb') || undefined }))
+    .map((l) => ({ label: l.label, url: l.url!, logo: mediaUrl(l.logo) || undefined }))
   const aboutParagraphs = (about.intro ?? '')
     .split(/\n\s*\n/)
     .map((x) => x.trim())

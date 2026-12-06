@@ -14,12 +14,12 @@
     ],
     "rectorQuote": "Sambhram University nafaqat bilim dargohi, balki kelajak yetakchilarini shakllantiradigan innovatsion markazdir. Bizning asosiy maqsadimiz — har bir talabaga jahon andozalari darajasidagi ta’lim berish va ularni global raqobatga tayyorlashdir.",
     "usefulLinks": [
-      ["Oliy ta’lim, fan va innovatsiyalar vazirligi", "https://edu.uz"],
-      ["Universitetni tashkil etish to‘g‘risidagi VM 401-son qarori (lex.uz)", "https://lex.uz/uz/docs/-5481486"],
-      ["Davlat litsenziyasi № 0039 (license.gov.uz)", "https://license.gov.uz/registry?filter%5Btin%5D=308213693&filter%5Bnumber%5D=%D0%9E%D0%A2%200039"],
-      ["nurlib.uz — elektron kutubxona", "https://nurlib.uz"],
-      ["Career Edu — milliy karyera platformasi", "https://career.edu.uz"],
-      ["Bilim va malakalarni baholash agentligi", "https://uzbmb.uz"]
+      ["O‘zbekiston Respublikasi Prezidenti", "https://president.uz/", "links__president.png"],
+      ["O‘zbekiston Respublikasi Hukumat portali", "https://gov.uz/", "links__government.png"],
+      ["Yagona interaktiv davlat xizmatlari portali", "https://my.gov.uz/", "links__services.png"],
+      ["Qonunchilik ma’lumotlari milliy bazasi", "https://lex.uz/", "links__legislation.png"],
+      ["Ta’lim va ilm-fan vazirligi", "https://edu.uz/", "links__government.png"],
+      ["Ochiq ma’lumotlar portali", "https://data.egov.uz/", "links__open-data.png"]
     ]
   },
   "heroSlides": [

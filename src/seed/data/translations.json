@@ -174,5 +174,23 @@
         "Ежедневно, 14:00–17:00"
       ]
     }
+  },
+  "usefulLinks": {
+    "en": [
+      "President of the Republic of Uzbekistan",
+      "Government portal of the Republic of Uzbekistan",
+      "Single portal of interactive public services",
+      "National database of legislation",
+      "Ministry of Education and Science",
+      "Open data portal"
+    ],
+    "ru": [
+      "Президент Республики Узбекистан",
+      "Правительственный портал Республики Узбекистан",
+      "Единый портал интерактивных государственных услуг",
+      "Национальная база данных законодательства",
+      "Министерство образования и науки",
+      "Портал открытых данных"
+    ]
   }
 }
