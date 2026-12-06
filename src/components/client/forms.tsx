@@ -110,11 +110,12 @@ function AdmissionFormInner({
     <form
       action={action}
       noValidate
-      className="relative grid flex-[2_1_400px] grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-4"
+      className="relative grid flex-[2_1_400px] grid-cols-1 gap-x-5 gap-y-6 tab:grid-cols-2"
     >
       <Honeypot />
       <input type="hidden" name="locale" value={locale} />
-      <input type="hidden" name="level" value={level} />
+      {/* Ariza yuborilishi rozilik sifatida qabul qilinadi (tugma yonidagi izoh) */}
+      <input type="hidden" name="consent" value="on" />
       <label className="field">
         {t('admission.fullName')}
         <input
@@ -139,33 +140,29 @@ function AdmissionFormInner({
           inputMode="tel"
           autoComplete="tel"
           required
-          placeholder="+998"
+          placeholder="+998 __ ___-__-__"
           aria-invalid={!!fe.phone}
           aria-describedby="e-phone"
         />
         <FieldError id="e-phone" msg={err('phone')} />
       </label>
-      <div className="field">
-        <span id="lvl-l">{t('admission.level')}</span>
-        <div role="group" aria-labelledby="lvl-l" className="flex gap-2">
-          {(['bachelor', 'master'] as const).map((l) => (
-            <button
-              key={l}
-              type="button"
-              aria-pressed={l === level}
-              onClick={() => setLevel(l)}
-              className={`h-[52px] flex-1 cursor-pointer rounded-[14px] border-[1.5px] text-sm font-semibold ${l === level ? 'border-accent bg-accent text-white' : 'border-line bg-white text-ink'}`}
-            >
-              {l === 'bachelor' ? t('common.bachelor') : t('common.master')}
-            </button>
-          ))}
-        </div>
-      </div>
+      <label className="field">
+        {t('admission.level')}
+        <select
+          className="input select"
+          name="level"
+          value={level}
+          onChange={(e) => setLevel(e.target.value as 'bachelor' | 'master')}
+        >
+          <option value="bachelor">{t('common.bachelor')}</option>
+          <option value="master">{t('common.master')}</option>
+        </select>
+      </label>
       <label className="field">
         {t('admission.program')}
         <select
           key={level}
-          className="input"
+          className="input select"
           name="program"
           value={
             program && options.some((o) => String(o.id) === program)
@@ -185,27 +182,19 @@ function AdmissionFormInner({
         </select>
         <FieldError id="e-program" msg={err('program')} />
       </label>
-      <label className="col-span-full flex min-h-11 cursor-pointer items-center gap-2.5 text-[13px] font-medium">
-        <input
-          type="checkbox"
-          name="consent"
-          defaultChecked={v.consent === 'on'}
-          required
-          className="size-5 flex-none accent-accent"
-          aria-invalid={!!fe.consent}
-          aria-describedby="e-consent"
-        />
-        {t('admission.consent')}
-      </label>
-      <FieldError id="e-consent" msg={err('consent')} />
       <FormError state={state} />
-      <button
-        type="submit"
-        disabled={pending}
-        className="btn btn-accent col-span-full h-14 cursor-pointer text-base disabled:opacity-60"
-      >
-        {pending ? t('admission.sending') : t('admission.submit')}
-      </button>
+      <div className="col-span-full mt-2 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <button
+          type="submit"
+          disabled={pending}
+          className="btn btn-accent h-[60px] cursor-pointer rounded-[14px] px-8 text-base disabled:opacity-60"
+        >
+          {pending ? t('admission.sending') : t('admission.submit')}
+        </button>
+        <p className="m-0 max-w-[380px] flex-1 basis-[220px] text-[13px] leading-[1.5] text-muted">
+          {t('admission.consentNote')}
+        </p>
+      </div>
     </form>
   )
 }

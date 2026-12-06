@@ -187,7 +187,8 @@
     "again": "Yana ariza yuborish",
     "faq": "Ko'p beriladigan savollar",
     "closed": "Qabul hozircha yopiq. Qabul ochilishi bilan shu yerda onlayn ariza formasi paydo bo‘ladi.",
-    "closedTelegram": "Telegram kanalimizni kuzating"
+    "closedTelegram": "Telegram kanalimizni kuzating",
+    "consentNote": "Ariza yuborish bilan siz shaxsiy ma’lumotlaringiz qayta ishlanishiga rozilik bildirasiz."
   },
   "errors": {
     "required": "Bu maydonni to'ldiring",

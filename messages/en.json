@@ -187,7 +187,8 @@
     "again": "Submit another application",
     "faq": "Frequently asked questions",
     "closed": "Admissions are currently closed. The online application form will appear here as soon as admissions open.",
-    "closedTelegram": "Follow our Telegram channel"
+    "closedTelegram": "Follow our Telegram channel",
+    "consentNote": "By submitting the application, you agree to the processing of your personal data."
   },
   "errors": {
     "required": "Please fill in this field",
