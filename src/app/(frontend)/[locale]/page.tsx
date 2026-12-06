@@ -4,11 +4,12 @@ import Image from 'next/image'
 
 import { NewsRow, ProgramCard } from '@/components/cards'
 import { HeroSlider } from '@/components/HeroSlider'
-import { ArrowRight, ArrowUpRight, GradCapIcon } from '@/components/icons'
+import { ArrowRight, ArrowUpRight } from '@/components/icons'
 import { CmsImage } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal, list, mediaAlt, mediaUrl } from '@/lib/cms'
+import campusPhoto from '@/assets/campus.jpg'
 import { toNewsItem, toProgramItem } from '@/lib/mappers'
 import { alternates } from '@/lib/seo'
 
@@ -52,8 +53,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   const [mainNews, ...otherNews] = news.docs.map((n) => toNewsItem(n, locale, t))
   const stats = site.stats ?? []
   const rector = rectors.docs[0]
-  // Raqamlar bo'limidagi rasmli karta uchun: slayderning oxirgi rasmi (talabalar)
-  const statsPhoto = slides.at(-1)?.image ?? null
 
   const explore = [
     { title: t('home.exploreScience'), text: t('home.exploreScienceText'), href: '/ilm-fan' },
@@ -113,19 +112,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   <div
                     key={s.id}
                     data-reveal
-                    className="relative col-span-2 flex min-h-[240px] flex-col justify-end gap-4 overflow-hidden rounded-3xl bg-[linear-gradient(120deg,#f3f4f7_0%,#eef0f4_55%,color-mix(in_srgb,var(--accent)_9%,#f3f4f7)_100%)] p-6 tab:min-h-[320px] tab:gap-5 tab:p-10 lap:col-span-4"
+                    className="relative col-span-2 flex min-h-[200px] flex-col justify-end gap-3.5 overflow-hidden rounded-3xl bg-[linear-gradient(120deg,#f3f4f7_0%,#eef0f4_55%,color-mix(in_srgb,var(--accent)_9%,#f3f4f7)_100%)] p-6 tab:min-h-[250px] tab:gap-4 tab:p-8 lap:col-span-4"
                   >
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-6 right-6 flex size-16 items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_25%,color-mix(in_srgb,var(--accent)_80%,#ff5a72),var(--accent)_70%)] text-white shadow-[0_18px_36px_-14px_var(--accent)] tab:top-10 tab:right-10 tab:size-[120px]"
-                    >
-                      <GradCapIcon size={44} strokeWidth={1.8} className="size-8 tab:size-11" />
-                    </span>
-                    <div data-countup className="text-[56px] leading-none font-extrabold tracking-tight text-accent tab:text-[96px]">
+                    <div data-countup className="text-[48px] leading-none font-extrabold tracking-tight text-accent tab:text-[72px]">
                       {s.value}
                     </div>
                     {bar}
-                    <div className="max-w-[420px] text-base leading-normal text-muted tab:text-lg">{s.label}</div>
+                    <div className="max-w-[460px] text-[15px] leading-normal text-muted tab:text-base">{s.label}</div>
                   </div>
                 )
               if (i === 1)
@@ -133,40 +126,40 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   <div
                     key={s.id}
                     data-reveal
-                    className="phd group relative col-span-2 flex min-h-[240px] flex-col justify-end gap-4 overflow-hidden rounded-3xl p-6 text-white tab:min-h-[320px] tab:gap-5 tab:p-10"
+                    className="phd group relative col-span-2 flex min-h-[200px] flex-col justify-end gap-3.5 overflow-hidden rounded-3xl p-6 text-white tab:min-h-[250px] tab:gap-4 tab:p-8"
                   >
-                    {statsPhoto && (
-                      <Image
-                        src={statsPhoto}
+                    <Image
+                        src={campusPhoto}
                         alt=""
+                        placeholder="blur"
                         fill
                         sizes="(max-width: 1100px) 100vw, 420px"
                         className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
                       />
-                    )}
                     <div
                       aria-hidden="true"
                       className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.05)_0%,color-mix(in_srgb,var(--accent)_55%,transparent)_55%,color-mix(in_srgb,var(--accent)_92%,#000)_100%)]"
                     />
-                    <div data-countup className="relative text-[56px] leading-none font-extrabold tracking-tight tab:text-[72px]">
+                    <div data-countup className="relative text-[48px] leading-none font-extrabold tracking-tight tab:text-[60px]">
                       {s.value}
                     </div>
                     <span className="relative">{bar}</span>
-                    <div className="relative text-base font-medium tab:text-lg">{s.label}</div>
+                    <div className="relative text-[15px] leading-normal font-medium text-white/90 tab:text-base">{s.label}</div>
                   </div>
                 )
+              // Telefonda to'liq kenglik; planshetda ikki ustun, toq oxirgisi to'liq qator
               const last = i === stats.length - 1 && stats.length % 2 === 1
               return (
                 <div
                   key={s.id}
                   data-reveal
-                  className={`flex min-h-[170px] flex-col justify-end gap-3.5 rounded-3xl bg-soft p-5 tab:min-h-[230px] tab:gap-5 tab:p-10 lap:col-span-2 ${last ? 'col-span-2' : ''}`}
+                  className={`flex min-h-[160px] flex-col justify-end gap-3 rounded-3xl bg-soft p-5 tab:min-h-[200px] tab:gap-4 tab:p-8 lap:col-span-2 ${last ? 'col-span-2' : 'col-span-2 tab:col-span-1'}`}
                 >
-                  <div data-countup className="text-[40px] leading-none font-extrabold tracking-tight text-accent tab:text-[64px]">
+                  <div data-countup className="text-[38px] leading-none font-extrabold tracking-tight text-accent tab:text-[52px]">
                     {s.value}
                   </div>
                   {bar}
-                  <div className="text-[15px] leading-normal text-muted tab:text-lg">{s.label}</div>
+                  <div className="text-[15px] leading-normal text-muted tab:text-base">{s.label}</div>
                 </div>
               )
             })}

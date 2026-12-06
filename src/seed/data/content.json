@@ -6,11 +6,11 @@
     "address": "Jizzax viloyati, Jizzax shahri, Nosirov ko‘chasi, 3-uy",
     "socials": { "telegram": "https://t.me/SambhramUniversityJizzakh" },
     "stats": [
-      ["1 450+", "talaba"],
-      ["3", "fakultet"],
-      ["53+", "professor-o‘qituvchi"],
-      ["14", "xorijiy (hindistonlik) professor-o‘qituvchi"],
-      ["5", "ta’lim dasturi"]
+      ["1 450+", "talaba Jizzaxdagi kampusimizda bakalavriat va magistratura dasturlarida tahsil olmoqda"],
+      ["3", "fakultet: axborot texnologiyalari muhandisligi, axborot texnologiyalari fanlari va biznes boshqaruvi"],
+      ["53+", "professor-o‘qituvchi talabalarga bilimi va amaliy tajribasini ulashadi"],
+      ["14", "nafar xorijiy professor-o‘qituvchi Hindistondan kelib dars beradi"],
+      ["5", "ta’lim dasturi: B.Tech IT, B.Sc IT, BBA, M.Sc IT va MBA"]
     ],
     "rectorQuote": "Sambhram University nafaqat bilim dargohi, balki kelajak yetakchilarini shakllantiradigan innovatsion markazdir. Bizning asosiy maqsadimiz — har bir talabaga jahon andozalari darajasidagi ta’lim berish va ularni global raqobatga tayyorlashdir.",
     "usefulLinks": [
