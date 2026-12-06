@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
-import { NewsCard, ProgramCard } from '@/components/cards'
+import { NewsRow, ProgramCard } from '@/components/cards'
 import { HeroSlider } from '@/components/HeroSlider'
 import { ApplySection } from '@/components/ApplySection'
 import { ArrowRight, ArrowUpRight, ChevronRight } from '@/components/icons'
@@ -26,18 +26,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   setRequestLocale(locale)
   const t = await getTranslations({ locale })
 
-  const [site, admission, news, notices, programs, partners, rectors, faq] = await Promise.all([
+  const [site, admission, news, programs, partners, rectors, faq] = await Promise.all([
     getGlobal('site', locale),
     getGlobal('admission', locale),
     list('news', locale, {
       where: { isNotice: { not_equals: true }, _status: { equals: 'published' } },
       sort: '-publishedAt',
-      limit: 3,
-    }),
-    list('news', locale, {
-      where: { isNotice: { equals: true }, _status: { equals: 'published' } },
-      sort: '-publishedAt',
-      limit: 2,
+      limit: 4,
     }),
     list('programs', locale, { sort: 'order' }),
     list('partners', locale, { where: { showOnHome: { equals: true } }, sort: 'order', limit: 10 }),
@@ -54,7 +49,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
     image: mediaUrl(s.image, 'hero'),
     alt: mediaAlt(s.image),
   }))
-  const newsItems = news.docs.map((n) => toNewsItem(n, locale, t))
+  const [mainNews, ...otherNews] = news.docs.map((n) => toNewsItem(n, locale, t))
   const stats = site.stats ?? []
   const rector = rectors.docs[0]
 
@@ -156,39 +151,47 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         </section>
       )}
 
-      {/* Yangiliklar: sarlavha, qisqa izoh va "Barcha yangiliklar" tugmasi, ostida uchta karta */}
-      {newsItems.length > 0 && (
+      {/* Yangiliklar: sarlavha, qisqa izoh va "Barcha yangiliklar" tugmasi;
+          chapda asosiy yangilik, o'ngda keyingi uchtasi */}
+      {mainNews && (
         <section className="wrap section">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
             <div className="flex max-w-[680px] flex-col gap-3">
               <h2 className="h2">{t('home.newsTitle')}</h2>
-              <p className="m-0 text-base leading-[1.6] text-muted tab:text-lg">
-                {t('home.newsLead')}
-              </p>
+              <p className="m-0 text-base leading-[1.6] text-muted tab:text-lg">{t('home.newsLead')}</p>
             </div>
             <Link href="/yangiliklar" className="btn btn-outline btn-sm gap-2">
               {t('news.allNews')} <ArrowRight size={16} />
             </Link>
           </div>
-          <div className="grid gap-5 tab:grid-cols-2 lap:grid-cols-3 lap:gap-6">
-            {newsItems.map((n) => (
-              <NewsCard key={n.slug} n={n} />
-            ))}
+          <div className="flex flex-wrap gap-6">
+            <Link
+              href={`/yangiliklar/${mainNews.slug}`}
+              data-reveal
+              className="group flex flex-[2_1_400px] flex-col gap-4"
+            >
+              <CmsImage
+                media={mainNews.cover}
+                size="hero"
+                label={t('common.photo')}
+                className="aspect-video rounded-3xl"
+                sizes="(max-width: 1100px) 100vw, 60vw"
+              />
+              <div className="text-[13px] font-bold text-accent">
+                {mainNews.date} · {mainNews.categoryLabel}
+              </div>
+              <div className="text-[22px] leading-[1.3] font-bold transition-colors group-hover:text-accent tab:text-2xl">
+                {mainNews.title}
+              </div>
+            </Link>
+            {otherNews.length > 0 && (
+              <div className="flex flex-[1_1_260px] flex-col gap-4">
+                {otherNews.map((n) => (
+                  <NewsRow key={n.slug} n={n} />
+                ))}
+              </div>
+            )}
           </div>
-          {notices.docs.length > 0 && (
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-[20px] bg-soft px-5 py-4">
-              <span className="text-sm font-extrabold text-accent">{t('home.notices')}:</span>
-              {notices.docs.map((n) => (
-                <Link
-                  key={n.id}
-                  href={`/yangiliklar/${n.slug}`}
-                  className="flex min-h-11 items-center text-[15px] font-semibold transition-colors hover:text-accent"
-                >
-                  {n.title}
-                </Link>
-              ))}
-            </div>
-          )}
         </section>
       )}
 
