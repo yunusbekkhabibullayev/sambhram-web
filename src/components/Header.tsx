@@ -201,14 +201,14 @@ export function Header({ phone, hemisUrl, socials }: Props) {
             aria-label={t('header.mainMenu')}
             // Header hero bilan bir xil kenglikda (.wrap, 1280px). Bo'sh joy elementlar orasida teng
             // taqsimlanadi; ruscha yorliqlar uzun, shuning uchun ular 14px
-            className={`flex max-w-[900px] flex-1 justify-evenly gap-x-3 font-medium whitespace-nowrap ${locale === 'ru' ? 'text-sm' : 'text-[15px] min-[1440px]:text-base'}`}
+            className={`flex max-w-[900px] flex-1 justify-evenly font-semibold whitespace-nowrap ${locale === 'ru' ? 'gap-x-2 text-sm' : 'gap-x-3 text-[15px] min-[1440px]:text-base'}`}
           >
             {NAV.map((n) => (
               <Link
                 key={n.key}
                 href={n.href}
                 aria-current={isActive(n.href) ? 'page' : undefined}
-                className={`relative flex min-h-11 items-center transition-colors hover:text-accent ${isActive(n.href) ? 'font-semibold text-accent after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:rounded-full after:bg-accent' : ''}`}
+                className={`relative flex min-h-11 items-center transition-colors hover:text-accent ${isActive(n.href) ? 'font-bold text-accent after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:rounded-full after:bg-accent' : ''}`}
               >
                 {t(`nav.${n.key}`)}
               </Link>

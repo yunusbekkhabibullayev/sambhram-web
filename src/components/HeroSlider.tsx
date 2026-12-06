@@ -2,11 +2,11 @@
 
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 import { Link } from '@/i18n/navigation'
 
-import { ArrowRight, ChevronLeft, ChevronRight } from './icons'
+import { ChevronLeft, ChevronRight } from './icons'
 
 export type Slide = {
   tag?: string | null
@@ -18,82 +18,117 @@ export type Slide = {
   alt?: string
 }
 
+/**
+ * Bosh sahifa slayderi.
+ * - Planshet va kompyuterda matn chapda, rasm ustida chapdan o'ngga so'nadigan qoplama.
+ * - Telefonda baland karta, matn pastda, qoplama pastdan.
+ * - Strelkalar: ≥1500px da slaydning ikki yonida, undan tor ekranda slayd ostida.
+ * - Faqat faol slayd o'qiladi va fokuslanadi (qolganlari inert), sarlavhasi h1.
+ */
 export function HeroSlider({ slides }: { slides: Slide[] }) {
   const t = useTranslations()
   const [i, setI] = useState(0)
+  const touchX = useRef<number | null>(null)
   if (!slides.length) return null
-  const s = slides[i]
+  const many = slides.length > 1
   const go = (n: number) => setI((n + slides.length) % slides.length)
 
   return (
-    <div
-      className="phd relative flex min-h-[420px] items-end overflow-hidden rounded-[28px] text-white tab:min-h-[520px]"
-      aria-roledescription="carousel"
-      aria-label={t('home.slides')}
-    >
-      {s.image ? (
-        <>
-          <Image src={s.image} alt={s.alt ?? ''} fill priority sizes="(max-width: 1280px) 100vw, 1280px" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-tr from-black/80 via-black/55 to-black/25" aria-hidden="true" />
-        </>
-      ) : (
-        <div className="absolute top-5 right-6 text-xs font-semibold text-white/60" aria-hidden="true">
-          [{t('common.photo')} — 1920×1080]
-        </div>
-      )}
-      <div className="relative box flex max-w-[680px] flex-col gap-5" aria-live="polite">
-        {s.tag && <span className="self-start rounded-full bg-white/15 px-3.5 py-2 text-[13px] font-semibold">{s.tag}</span>}
-        <h1 className="h1">
-          {s.a}
-          <span className="text-accent-light">{s.b}</span>
-          {s.c}
-        </h1>
-        {s.text && <p className="m-0 text-[17px] leading-[1.6] text-white/90">{s.text}</p>}
-        <div className="flex flex-wrap gap-3 pt-2">
-          <Link href="/qabul#ariza" className="btn btn-white">
-            {t('nav.apply')} <ArrowRight />
-          </Link>
-          <Link href="/talim" className="btn btn-glass">
-            {t('home.programsCta')}
-          </Link>
-        </div>
-        {slides.length > 1 && (
-          <div role="group" aria-label={t('home.slides')} className="-ml-2.5 flex">
-            {slides.map((_, n) => (
-              <button
+    <div className="relative" aria-roledescription="carousel" aria-label={t('home.slides')}>
+      <div
+        className="overflow-hidden rounded-3xl"
+        onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+        onTouchEnd={(e) => {
+          if (touchX.current === null || !many) return
+          const dx = e.changedTouches[0].clientX - touchX.current
+          touchX.current = null
+          if (Math.abs(dx) > 50) go(dx < 0 ? i + 1 : i - 1)
+        }}
+      >
+        <div
+          className="flex transition-transform duration-700 ease-[cubic-bezier(.22,.61,.36,1)] motion-reduce:transition-none"
+          style={{ transform: `translateX(-${i * 100}%)` }}
+        >
+          {slides.map((s, n) => {
+            const active = n === i
+            const Title = active ? 'h1' : 'p'
+            return (
+              <div
                 key={n}
-                type="button"
-                onClick={() => go(n)}
+                role="group"
+                aria-roledescription="slide"
                 aria-label={t('home.slide', { n: n + 1 })}
-                aria-current={n === i ? 'true' : undefined}
-                className="flex size-11 cursor-pointer items-center justify-center"
+                aria-hidden={!active}
+                inert={!active}
+                className="phd relative flex h-[560px] w-full flex-none overflow-hidden rounded-3xl bg-night text-white tab:h-[480px] lap:h-[560px]"
               >
-                <span className={`block h-1.5 rounded-full transition-all ${n === i ? 'w-8 bg-white' : 'w-3 bg-white/45'}`} />
-              </button>
-            ))}
-          </div>
-        )}
+                {s.image && (
+                  <Image
+                    src={s.image}
+                    alt={s.alt ?? ''}
+                    fill
+                    priority={n === 0}
+                    sizes="(max-width: 1280px) 100vw, 1280px"
+                    className="object-cover"
+                  />
+                )}
+                {/* Telefonda pastdan, planshet/kompyuterda chapdan qoplama — matn har qanday rasmda o'qiladi */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[linear-gradient(0deg,rgba(10,6,8,.88)_0%,rgba(10,6,8,.6)_38%,rgba(10,6,8,.1)_70%,rgba(10,6,8,0)_100%)] tab:bg-[linear-gradient(90deg,rgba(10,6,8,.78)_0%,rgba(10,6,8,.66)_26%,rgba(10,6,8,.3)_52%,rgba(10,6,8,.06)_78%,rgba(10,6,8,0)_94%)]"
+                />
+                <div
+                  className="relative flex w-full flex-col justify-end gap-6 p-5 pb-6 tab:max-w-[56%] tab:justify-between tab:px-10 tab:py-10 lap:max-w-[50%] lap:px-20 lap:py-[60px]"
+                  aria-live={active ? 'polite' : undefined}
+                >
+                  <div className="flex flex-col gap-4 lap:gap-5">
+                    {s.tag && <span className="text-[13px] font-semibold tracking-[.06em] text-white/75 uppercase">{s.tag}</span>}
+                    <Title className="m-0 text-[32px] leading-[1.15] font-bold tab:text-[38px] lap:text-[46px] lap:leading-[1.2]">
+                      {s.a}
+                      <span className="text-accent-bright">{s.b}</span>
+                      {s.c}
+                    </Title>
+                    {s.text && (
+                      <p className="m-0 text-[15px] leading-[1.45] font-medium text-white/75 tab:text-[17px] lap:text-[20px] lap:leading-[1.4]">
+                        {s.text}
+                      </p>
+                    )}
+                  </div>
+                  <div>
+                    <Link
+                      href="/talim"
+                      className="inline-flex h-14 w-full items-center justify-center rounded-[14px] bg-white px-10 text-base font-bold whitespace-nowrap text-ink transition-colors hover:bg-white/90 tab:w-auto lap:h-[68px]"
+                    >
+                      {t('home.heroCta')}
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            )
+          })}
+        </div>
       </div>
-      {slides.length > 1 && (
-        <div className="absolute right-6 bottom-6 hidden gap-2.5 tab:flex">
-          <button
-            type="button"
-            onClick={() => go(i - 1)}
-            aria-label={t('home.prevSlide')}
-            className="flex size-12 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-white/60"
-          >
-            <ChevronLeft />
-          </button>
-          <button
-            type="button"
-            onClick={() => go(i + 1)}
-            aria-label={t('home.nextSlide')}
-            className="flex size-12 cursor-pointer items-center justify-center rounded-full bg-white text-ink"
-          >
-            <ChevronRight />
-          </button>
+
+      {many && (
+        <div className="mt-5 flex justify-center gap-4 tab:justify-end min-[1500px]:pointer-events-none min-[1500px]:absolute min-[1500px]:inset-0 min-[1500px]:mt-0">
+          <Arrow dir="prev" label={t('home.prevSlide')} onClick={() => go(i - 1)} />
+          <Arrow dir="next" label={t('home.nextSlide')} onClick={() => go(i + 1)} />
         </div>
       )}
     </div>
+  )
+}
+
+function Arrow({ dir, label, onClick }: { dir: 'prev' | 'next'; label: string; onClick: () => void }) {
+  const side = dir === 'prev' ? 'min-[1500px]:-left-[72px]' : 'min-[1500px]:-right-[72px]'
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      className={`flex size-12 cursor-pointer items-center justify-center rounded-full border border-accent bg-white text-accent transition-colors hover:bg-accent hover:text-white min-[1500px]:pointer-events-auto min-[1500px]:absolute min-[1500px]:top-1/2 min-[1500px]:-mt-6 ${side}`}
+    >
+      {dir === 'prev' ? <ChevronLeft size={22} /> : <ChevronRight size={22} />}
+    </button>
   )
 }

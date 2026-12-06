@@ -19,6 +19,7 @@
   --color-sun-ink: #5a3a00;
   --color-accent: var(--accent);
   --color-accent-light: var(--accent-light);
+  --color-accent-bright: var(--accent-bright);
 
   --breakpoint-tab: 45.0625rem; /* 721px */
   --breakpoint-lap: 68.8125rem; /* 1101px */
@@ -28,6 +29,8 @@
 :root {
   --accent: #b3132b;
   --accent-light: color-mix(in srgb, var(--accent) 28%, white);
+  /* Qorong'i rasm ustidagi ajratilgan so'z uchun yorqinroq qizil */
+  --accent-bright: color-mix(in srgb, var(--accent) 60%, #ff3b5c);
 }
 
 html {
