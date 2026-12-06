@@ -55,7 +55,7 @@ export default async function LeaderPage({ params }: Props) {
         <CmsImage
           media={l.photo}
           label={t('common.photo')}
-          className="aspect-[4/5] rounded-[28px] lap:sticky lap:top-6"
+          className="aspect-[4/5] rounded-[28px]"
           sizes="(max-width: 1100px) 100vw, 400px"
           priority
         />
