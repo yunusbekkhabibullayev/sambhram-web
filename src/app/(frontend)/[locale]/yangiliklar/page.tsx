@@ -7,7 +7,6 @@ import { NEWS_CATEGORIES } from '@/collections/content'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { list } from '@/lib/cms'
-import { formatDate } from '@/lib/format'
 import { toNewsItem } from '@/lib/mappers'
 import { alternates } from '@/lib/seo'
 
@@ -37,28 +36,15 @@ export default async function NewsListPage({ params, searchParams }: Props) {
   const t = await getTranslations({ locale })
   const published = { _status: { equals: 'published' } } as const
 
-  const [news, notices] = await Promise.all([
-    list('news', locale, {
-      where: {
-        and: [
-          published,
-          { isNotice: { not_equals: true } },
-          ...(cat ? [{ category: { equals: cat } }] : []),
-        ],
-      },
-      sort: '-publishedAt',
-      limit: PER_PAGE,
-      page,
-    }),
-    page === 1 && !cat
-      ? list('news', locale, {
-          where: { and: [published, { isNotice: { equals: true } }] },
-          sort: '-publishedAt',
-          limit: 3,
-          depth: 0,
-        })
-      : null,
-  ])
+  // E'lonlar alohida blokda ko'rsatilmaydi — ular oddiy yangiliklar qatorida chiqadi
+  const news = await list('news', locale, {
+    where: {
+      and: [published, ...(cat ? [{ category: { equals: cat } }] : [])],
+    },
+    sort: '-publishedAt',
+    limit: PER_PAGE,
+    page,
+  })
 
   const href = (c?: string, p?: number) => {
     const q = new URLSearchParams()
@@ -92,29 +78,6 @@ export default async function NewsListPage({ params, searchParams }: Props) {
           ))}
         </nav>
       </section>
-
-      {notices && notices.docs.length > 0 && (
-        <section className="wrap pt-8">
-          <h2 className="h2s mb-4">{t('news.notices')}</h2>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-4">
-            {notices.docs.map((n) => (
-              <Link
-                key={n.id}
-                href={`/yangiliklar/${n.slug}`}
-                className="flex flex-col gap-2.5 rounded-[20px] border-[1.5px] border-line p-6"
-              >
-                <span className="self-start rounded-full bg-sun px-3 py-1.5 text-xs font-bold text-sun-ink">
-                  {t('news.noticeTag')}
-                </span>
-                <span className="text-[13px] font-bold text-accent">
-                  {formatDate(n.publishedAt, locale)}
-                </span>
-                <span className="text-base leading-[1.4] font-bold">{n.title}</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
 
       <section className="wrap section">
         {news.docs.length === 0 ? (

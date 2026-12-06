@@ -86,6 +86,20 @@ export const PhoneIcon = (p: P) => (
   </Svg>
 )
 
+export const MailIcon = (p: P) => (
+  <Svg {...p}>
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <path d="m3 7 9 6 9-6" />
+  </Svg>
+)
+
+export const PinIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+    <circle cx="12" cy="10" r="3" />
+  </Svg>
+)
+
 export const ClockIcon = (p: P) => (
   <Svg {...p}>
     <circle cx="12" cy="12" r="9" />

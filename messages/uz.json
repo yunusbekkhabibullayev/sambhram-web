@@ -317,6 +317,13 @@
     "view": "Ko‘rish"
   },
   "contact": {
+    "lead": "Qabul komissiyasi, ma'muriyat va bo'limlar bilan bog'lanish uchun barcha ma'lumotlar.",
+    "general": "Universitet",
+    "workHours": "Ish vaqti",
+    "addressTitle": "Bizning manzilimiz",
+    "addressLead": "Universitetga kelishdan oldin qo'ng'iroq qilib, sizga qulay vaqtni kelishib oling.",
+    "yandex": "Yandex Xaritalar",
+    "google": "Google Xaritalar",
     "callCenter": "CALL-MARKAZ",
     "email": "ELEKTRON POCHTA",
     "emailNote": "Javob 1 ish kunida",

@@ -317,6 +317,13 @@
     "view": "View"
   },
   "contact": {
+    "lead": "All the details for reaching the admissions office, administration and departments.",
+    "general": "University",
+    "workHours": "Working hours",
+    "addressTitle": "Our address",
+    "addressLead": "Please call before visiting the university to agree on a convenient time.",
+    "yandex": "Yandex Maps",
+    "google": "Google Maps",
     "callCenter": "CALL CENTRE",
     "email": "EMAIL",
     "emailNote": "Reply within 1 working day",

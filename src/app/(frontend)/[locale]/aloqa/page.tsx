@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
-import { ContactForm, type Department } from '@/components/client/forms'
-import { ContactValue, PageHero, SmartLink } from '@/components/ui'
+import { ApplySection } from '@/components/ApplySection'
+import { ArrowUpRight, ClockIcon, MailIcon, PhoneIcon, PinIcon } from '@/components/icons'
 import { SocialLinks } from '@/components/SocialLinks'
+import { PageHero } from '@/components/ui'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal } from '@/lib/cms'
 import { mailHref, telHref } from '@/lib/format'
@@ -17,11 +18,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     alternates: alternates(locale, '/aloqa'),
     title: t.raw('titles.contact').join(''),
+    description: t('contact.lead'),
   }
 }
 
-const DEPTS = ['admission', 'rector', 'registrar', 'accounting'] as const
+type Office = { name: string; phone?: string | null; email?: string | null; hours?: string | null }
 
+/**
+ * Aloqa sahifasi (misol saytdagi "Aloqa" kabi):
+ * 1) kulrang blokda bo'limlar — qizil doira ichida ikonka, nomi, telefon, email va ish vaqti, ostida ijtimoiy tarmoqlar;
+ * 2) "Bizning manzilimiz" — chapda xarita, o'ngda manzil kartasi va Yandex/Google havolalari;
+ * 3) ariza qoldirish bo'limi.
+ */
 export default async function ContactPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
@@ -30,104 +38,131 @@ export default async function ContactPage({ params }: Props) {
     getGlobal('site', locale),
     getGlobal('contact', locale),
   ])
-  const departments: Department[] = DEPTS.map((value) => ({
-    value,
-    label: t(`contact.departments.${value}`),
-  }))
-  const embed = c.mapEmbedUrl?.startsWith('https://') ? c.mapEmbedUrl : null
 
-  const cards = [
-    { k: t('contact.callCenter'), v: site.phone, href: telHref(site.phone), note: site.workHours },
-    {
-      k: t('contact.email'),
-      v: site.email,
-      href: mailHref(site.email),
-      note: t('contact.emailNote'),
-    },
-    { k: t('contact.address'), v: site.address, href: c.mapUrl || undefined, note: null },
+  const offices: Office[] = [
+    { name: t('contact.general'), phone: site.phone, email: site.email, hours: site.workHours },
+    ...(c.departments ?? []).map((d) => ({ name: d.name, phone: d.phone, email: d.email })),
   ]
+
+  // Xarita: CMS'dagi embed bo'lmasa, manzil bo'yicha Google xaritasi
+  const address = site.address?.trim() || null
+  const q = address ? encodeURIComponent(`Sambhram University, ${address}`) : null
+  const embed = c.mapEmbedUrl?.startsWith('https://')
+    ? c.mapEmbedUrl
+    : q
+      ? `https://www.google.com/maps?q=${q}&output=embed`
+      : null
+  const googleUrl = c.mapUrl || (q ? `https://www.google.com/maps/search/?api=1&query=${q}` : null)
+  const yandexUrl = q ? `https://yandex.uz/maps/?text=${q}` : null
 
   return (
     <>
       <PageHero
         crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.contact') }]}
         parts={t.raw('titles.contact')}
+        lead={t('contact.lead')}
       />
 
-      <section className="wrap pt-6 grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-4">
-        {cards.map((x) => (
-          <div key={x.k} className="flex flex-col gap-2 rounded-3xl card p-6 tab:p-7">
-            <span className="text-xs font-bold tracking-[.08em] text-muted">{x.k}</span>
-            {x.v && x.href ? (
-              <SmartLink
-                href={x.href}
-                className="inline-flex min-h-11 items-center self-start text-lg font-extrabold break-words text-accent"
-              >
-                {x.v}
-              </SmartLink>
-            ) : (
-              <span className="text-lg font-extrabold break-words">{x.v || t('common.tbd')}</span>
-            )}
-            {x.note && <span className="text-sm text-muted">{x.note}</span>}
+      <section className="wrap section">
+        <div className="rounded-3xl bg-soft p-6 tab:p-10 tab:pb-[50px] lap:max-w-[920px]">
+          <div className="grid gap-x-6 gap-y-8 tab:grid-cols-2">
+            {offices.map((o, i) => (
+              <div key={i} data-reveal className="flex gap-3">
+                <span className="flex size-10 flex-none items-center justify-center rounded-full bg-accent text-white">
+                  <PhoneIcon size={18} />
+                </span>
+                <div className="flex min-w-0 flex-col gap-1 text-lg">
+                  <h2 className="m-0 mb-1 text-lg font-bold">{o.name}</h2>
+                  {o.phone && (
+                    <a
+                      href={telHref(o.phone)}
+                      className="self-start font-medium transition-colors hover:text-accent"
+                    >
+                      {o.phone}
+                    </a>
+                  )}
+                  {o.email && (
+                    <a
+                      href={mailHref(o.email)}
+                      className="flex items-center gap-2 self-start font-medium break-all transition-colors hover:text-accent"
+                    >
+                      <MailIcon size={16} className="flex-none text-subtle" />
+                      {o.email}
+                    </a>
+                  )}
+                  {o.hours && (
+                    <span className="mt-1 flex items-center gap-2 text-[15px] font-medium text-subtle">
+                      <ClockIcon size={16} className="flex-none" />
+                      {t('contact.workHours')}: {o.hours}
+                    </span>
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
-        ))}
-      </section>
-
-      <section className="wrap section flex flex-wrap gap-6">
-        <ContactForm departments={departments} />
-        <div className="flex flex-[1_1_320px] flex-col gap-4">
-          <h2 className="sr-only">{t('contact.map')}</h2>
-          {embed ? (
-            <iframe
-              src={embed}
-              title={t('contact.map')}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="min-h-[360px] w-full flex-1 rounded-[28px] border-0"
-            />
-          ) : (
-            <div className="ph flex min-h-[360px] flex-1 items-center justify-center rounded-[28px] text-[13px] font-semibold text-subtle">
-              [{t('contact.map')}]
-            </div>
-          )}
-          {c.mapUrl && (
-            <SmartLink href={c.mapUrl} className="btn btn-outline btn-md self-start">
-              {t('contact.openMap')}
-            </SmartLink>
-          )}
-          <SocialLinks socials={site.socials ?? undefined} />
+          <SocialLinks socials={site.socials ?? undefined} className="mt-8" />
         </div>
       </section>
 
-      {!!c.departments?.length && (
-        <section className="wrap pb-16 tab:pb-24">
-          <h2 className="h2 mb-6">{t('contact.phones')}</h2>
-          <div className="overflow-x-auto rounded-[20px] border border-line">
-            <table className="w-full min-w-[560px] border-collapse text-[15px]">
-              <thead>
-                <tr className="bg-soft text-left">
-                  <th className="px-5 py-4 font-bold">{t('contact.colDept')}</th>
-                  <th className="px-5 py-4 font-bold">{t('contact.colPhone')}</th>
-                  <th className="px-5 py-4 font-bold">{t('contact.colEmail')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {c.departments.map((d, i) => (
-                  <tr key={d.id ?? i} className="border-t border-line">
-                    <td className="px-5 py-4 font-semibold">{d.name}</td>
-                    <td className="px-5 py-4">
-                      <ContactValue kind="tel" value={d.phone} className="text-accent" fallback={t('common.tbd')} />
-                    </td>
-                    <td className="px-5 py-4">
-                      <ContactValue kind="mail" value={d.email} className="text-accent" fallback={t('common.tbd')} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+      {address && (
+        <section className="wrap section">
+          <h2 className="h2 mb-2.5">{t('contact.addressTitle')}</h2>
+          <p className="mt-0 mb-8 text-lg leading-[1.5] font-medium text-subtle lap:text-xl">
+            {t('contact.addressLead')}
+          </p>
+          <div className="grid gap-5 lap:grid-cols-[1.4fr_1fr]">
+            {embed ? (
+              <iframe
+                src={embed}
+                title={t('contact.map')}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-[360px] w-full rounded-3xl border-0 bg-soft tab:h-[440px] lap:h-[520px]"
+              />
+            ) : null}
+            <ul className="m-0 flex list-none flex-col gap-3 p-0">
+              <li
+                data-reveal
+                className="flex flex-col gap-3 rounded-2xl border border-accent bg-white px-4 py-3.5"
+              >
+                <div className="flex gap-2.5">
+                  <span className="flex size-8 flex-none items-center justify-center rounded-full bg-accent text-white">
+                    <PinIcon size={16} />
+                  </span>
+                  <div className="flex flex-col gap-1">
+                    <span className="text-base font-bold tracking-[.04em] uppercase">
+                      Sambhram University
+                    </span>
+                    <span className="text-lg leading-[1.5] lap:text-xl">{address}</span>
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-2 pl-[42px]">
+                  {[
+                    { href: yandexUrl, label: t('contact.yandex') },
+                    { href: googleUrl, label: t('contact.google') },
+                  ].map(
+                    (l) =>
+                      l.href && (
+                        <a
+                          key={l.label}
+                          href={l.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-white px-4 text-sm font-bold transition-colors hover:border-accent hover:text-accent"
+                        >
+                          {l.label}
+                          <ArrowUpRight size={14} />
+                        </a>
+                      ),
+                  )}
+                </div>
+              </li>
+            </ul>
           </div>
         </section>
       )}
+
+      <ApplySection locale={locale} />
     </>
   )
 }
