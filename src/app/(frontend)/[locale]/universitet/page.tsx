@@ -133,7 +133,7 @@ export default async function AboutPage({ params }: Props) {
                   />
                   <span
                     data-countup
-                    className="text-[48px] leading-none font-extrabold text-accent tab:text-[56px]"
+                    className="text-[48px] leading-none font-extrabold whitespace-nowrap text-accent tab:text-[52px] lap:text-[40px] min-[1280px]:text-[44px]"
                   >
                     {f.value}
                   </span>

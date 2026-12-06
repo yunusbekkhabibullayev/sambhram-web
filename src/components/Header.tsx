@@ -13,14 +13,14 @@ import { telHref } from '@/lib/format'
 import { CloseIcon, EyeIcon, MenuIcon, SearchIcon, UserIcon, ChevronRight } from './icons'
 import { SocialLinks, type Socials } from './SocialLinks'
 
-/** Desktop asosiy menyu. "Ochiq ma'lumotlar" yuqori panelda turadi. */
+/** Desktop asosiy menyu (misoldagi tartib: Qabul yangiliklardan oldin). "Ochiq ma'lumotlar" yuqori panelda turadi. */
 const NAV = [
   { key: 'about', href: '/universitet' },
   { key: 'programs', href: '/talim' },
-  { key: 'admissionShort', href: '/qabul' },
   { key: 'science', href: '/ilm-fan' },
   { key: 'international', href: '/xalqaro' },
   { key: 'life', href: '/talabalar-hayoti' },
+  { key: 'admissionShort', href: '/qabul' },
   { key: 'news', href: '/yangiliklar' },
   { key: 'contact', href: '/aloqa' },
 ] as const
@@ -29,10 +29,10 @@ const NAV = [
 const MOBILE_NAV = [
   { key: 'about', href: '/universitet' },
   { key: 'programs', href: '/talim' },
-  { key: 'admissionShort', href: '/qabul' },
   { key: 'science', href: '/ilm-fan' },
   { key: 'international', href: '/xalqaro' },
   { key: 'life', href: '/talabalar-hayoti' },
+  { key: 'admissionShort', href: '/qabul' },
   { key: 'openData', href: '/ochiq-malumotlar' },
   { key: 'news', href: '/yangiliklar' },
   { key: 'contact', href: '/aloqa' },
@@ -208,9 +208,9 @@ export function Header({ phone, hemisUrl, socials }: Props) {
           <Brand />
           <nav
             aria-label={t('header.mainMenu')}
-            // 17px, yarim qalin (600), bandlar orasida teng qat'iy oraliq,
+            // 16px, yarim qalin (600), bandlar orasida teng qat'iy oraliq,
             // menyu logotip va tugma o'rtasida joylashadi; ruscha yorliqlar uzun — 14px
-            className={`flex min-w-0 flex-1 items-center justify-center font-semibold whitespace-nowrap text-ink ${locale === 'ru' ? 'gap-x-3 text-sm' : 'gap-x-5 text-[17px]'}`}
+            className={`flex min-w-0 flex-1 items-center justify-center font-semibold whitespace-nowrap text-ink ${locale === 'ru' ? 'gap-x-3 text-sm' : 'gap-x-5 text-base'}`}
           >
             {NAV.map((n) => (
               <Link
