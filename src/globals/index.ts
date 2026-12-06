@@ -203,7 +203,7 @@ export const International: GlobalConfig = {
   fields: [
     area('intro', 'Kirish matni'),
     stats(),
-    { name: 'programs', label: 'Dasturlar', type: 'array', fields: [text('title', 'Nomi', { required: true }), area('text', 'Tavsif')] },
+    { name: 'programs', label: 'Dasturlar', type: 'array', fields: [text('title', 'Nomi', { required: true }), area('text', 'Tavsif'), { name: 'image', label: 'Rasm', type: 'upload', relationTo: 'media' }] },
     area('foreignNote', 'Xorijiy fuqarolar uchun matn'),
     { name: 'englishUrl', label: 'Inglizcha versiya havolasi', type: 'text' },
     {

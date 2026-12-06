@@ -1,10 +1,15 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
-import { CmsImage, ContactValue, PageHero, SmartLink, StatCard } from '@/components/ui'
+import { ApplySection } from '@/components/ApplySection'
+import { NewsCard } from '@/components/cards'
+import { ArrowRight, ArrowUpRight, DocIcon, MailIcon, PhoneIcon, PinIcon } from '@/components/icons'
+import { CmsImage, PageHero, SmartLink } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { cmsHref, getGlobal, list, mediaUrl } from '@/lib/cms'
+import { mailHref, telHref } from '@/lib/format'
+import { toNewsItem } from '@/lib/mappers'
 import { alternates } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
@@ -22,16 +27,41 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
+/** "Qozon (Volgabo'yi) federal universiteti" → "QF": logotip bo'lmasa monogramma */
+const monogram = (name: string) =>
+  name
+    .replace(/[^\p{L}\s]/gu, ' ')
+    .split(/\s+/)
+    .filter((w) => w.length > 2)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('')
+    .toUpperCase() || name.slice(0, 2).toUpperCase()
+
+const RED_GRADIENT =
+  'bg-[linear-gradient(120deg,color-mix(in_srgb,var(--accent)_80%,#000)_0%,var(--accent)_55%,color-mix(in_srgb,var(--accent)_75%,#ff3b5c)_100%)]'
+
+/**
+ * Xalqaro aloqalar: sarlavha → qizil "raqamlarda" bloki → hamkor universitetlar →
+ * dasturlar → xalqaro yangiliklar → xorijiy fuqarolar va bo'lim kontaktlari → ariza.
+ */
 export default async function InternationalPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
-  const [t, g, partners] = await Promise.all([
+  const [t, g, partners, news] = await Promise.all([
     getTranslations({ locale }),
     getGlobal('international', locale),
     list('partners', locale, { sort: 'order' }),
+    list('news', locale, {
+      where: { and: [{ _status: { equals: 'published' } }, { category: { equals: 'xalqaro' } }] },
+      sort: '-publishedAt',
+      limit: 3,
+    }),
   ])
   const english = cmsHref(g.englishUrl, locale)
   const office = g.office
+  const stats = g.stats ?? []
+  const programs = g.programs ?? []
 
   return (
     <>
@@ -41,19 +71,43 @@ export default async function InternationalPage({ params }: Props) {
         lead={g.intro}
       />
 
-      {!!g.stats?.length && (
-        <section className="wrap pt-6 grid grid-cols-2 gap-3 lap:grid-cols-4 tab:gap-4">
-          {g.stats.map((x, i) => (
-            <StatCard key={x.id ?? i} value={x.value} label={x.label} />
-          ))}
+      {stats.length > 0 && (
+        <section className="wrap section">
+          <div className={`rounded-[28px] p-5 tab:p-8 lap:p-12 ${RED_GRADIENT}`}>
+            <h2 className="m-0 mb-6 text-2xl font-bold text-white tab:mb-8 tab:text-[32px]">
+              {t('international.inNumbers')}
+            </h2>
+            <div className="grid grid-cols-2 gap-4 lap:grid-cols-4 tab:gap-5">
+              {stats.map((x, i) => (
+                <div
+                  key={x.id ?? i}
+                  data-reveal
+                  className="flex flex-col items-center justify-center gap-3 rounded-3xl bg-[#fafafa] px-4 py-8 text-center transition-transform duration-300 hover:-translate-y-1.5 motion-reduce:transition-none tab:py-10"
+                >
+                  <span
+                    data-countup
+                    className="text-[44px] leading-none font-extrabold whitespace-nowrap text-accent tab:text-[56px]"
+                  >
+                    {x.value}
+                  </span>
+                  {x.label && (
+                    <span className="text-[17px] leading-snug text-body tab:text-xl">
+                      {x.label}
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
         </section>
       )}
 
       {partners.docs.length > 0 && (
         <section className="wrap section">
           <h2 className="h2 mb-6">{t('international.partners')}</h2>
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(260px,100%),1fr))] gap-4">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(280px,100%),1fr))] gap-4">
             {partners.docs.map((p) => {
+              const isPdf = !!p.url && /\.pdf($|\?)/i.test(p.url)
               const inner = (
                 <>
                   {mediaUrl(p.logo) ? (
@@ -64,26 +118,41 @@ export default async function InternationalPage({ params }: Props) {
                       sizes="120px"
                     />
                   ) : (
-                    <div
-                      className="flex size-14 items-center justify-center rounded-2xl bg-soft text-lg font-extrabold text-accent"
+                    <span
                       aria-hidden="true"
+                      className="flex size-14 items-center justify-center rounded-2xl bg-accent/10 text-lg font-extrabold text-accent transition-colors group-hover:bg-accent group-hover:text-white"
                     >
-                      {p.name.slice(0, 2).toUpperCase()}
-                    </div>
+                      {monogram(p.name)}
+                    </span>
                   )}
-                  <div className="text-base font-bold">{p.name}</div>
-                  <div className="text-[13px] text-muted">
-                    {[p.country, p.kind].filter(Boolean).join(' · ')}
-                  </div>
+                  <h3 className="m-0 mt-2 text-lg leading-snug font-bold lap:text-xl">{p.name}</h3>
+                  {p.country && (
+                    <span className="flex items-center gap-1.5 text-base font-medium text-muted">
+                      <PinIcon size={16} className="flex-none text-accent" />
+                      {p.country}
+                    </span>
+                  )}
+                  {p.kind && <span className="text-base text-body">{p.kind}</span>}
+                  {p.url && (
+                    <span className="mt-auto flex items-center gap-1.5 pt-3 text-[15px] font-bold text-accent">
+                      {isPdf ? <DocIcon size={16} /> : null}
+                      {isPdf ? t('international.mou') : t('international.website')}
+                      <ArrowUpRight
+                        size={15}
+                        className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      />
+                    </span>
+                  )}
                 </>
               )
-              const cls = 'flex min-h-[180px] flex-col justify-end gap-2.5 rounded-3xl card p-6'
+              const cls =
+                'group flex flex-col gap-1.5 rounded-3xl border border-line bg-white p-6 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-[0_18px_40px_-24px_rgba(179,19,43,.45)] motion-reduce:transition-none'
               return p.url ? (
-                <SmartLink key={p.id} href={p.url} className={cls}>
+                <SmartLink key={p.id} href={p.url} data-reveal className={cls}>
                   {inner}
                 </SmartLink>
               ) : (
-                <div key={p.id} className={cls}>
+                <div key={p.id} data-reveal className={cls}>
                   {inner}
                 </div>
               )
@@ -92,24 +161,39 @@ export default async function InternationalPage({ params }: Props) {
         </section>
       )}
 
-      {!!g.programs?.length && (
+      {programs.length > 0 && (
         <section className="wrap section">
           <h2 className="h2 mb-6">{t('international.programs')}</h2>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-4">
-            {g.programs.map((p, i) => (
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-5">
+            {programs.map((p, i) => (
               <div
                 key={p.id ?? i}
-                className="flex flex-col gap-3 rounded-3xl border-[1.5px] border-line p-7"
+                data-reveal
+                className="group flex flex-col gap-3 rounded-3xl bg-soft p-6 tab:p-7"
               >
-                <h3 className="m-0 text-lg font-bold">{p.title}</h3>
+                {mediaUrl(p.image) ? (
+                  <CmsImage
+                    media={p.image}
+                    label={p.title}
+                    className="mb-2 aspect-[16/10] rounded-[20px]"
+                    sizes="(max-width: 720px) 100vw, 33vw"
+                    zoom
+                  />
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    className="text-[40px] leading-none font-extrabold text-accent/20 tab:text-[48px]"
+                  >
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                )}
+                <h3 className="m-0 text-xl font-bold">{p.title}</h3>
                 {p.text && (
-                  <p className="m-0 flex-1 text-lg leading-[1.6] text-muted lap:text-xl">
-                    {p.text}
-                  </p>
+                  <p className="m-0 flex-1 text-lg leading-[1.6] text-body lap:text-xl">{p.text}</p>
                 )}
                 <a
                   href="#bolim"
-                  className="inline-flex min-h-11 items-center self-start text-sm font-bold text-accent"
+                  className="inline-flex min-h-11 items-center self-start text-base font-bold text-accent"
                 >
                   {t('international.contactOffice')}
                 </a>
@@ -119,21 +203,47 @@ export default async function InternationalPage({ params }: Props) {
         </section>
       )}
 
-      <section className="wrap section flex flex-wrap gap-6">
-        <div className="flex flex-[1_1_360px] flex-col gap-4 rounded-3xl bg-night p-7 text-white tab:p-10">
-          <span className="text-xs font-bold tracking-[.08em] text-white/70">
+      {news.docs.length > 0 && (
+        <section className="wrap section">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div className="flex max-w-[720px] flex-col gap-2.5">
+              <h2 className="h2">{t('international.newsTitle')}</h2>
+              <p className="m-0 text-lg leading-[1.6] text-muted lap:text-xl">
+                {t('international.newsLead')}
+              </p>
+            </div>
+            <Link href="/yangiliklar?turkum=xalqaro" className="btn btn-line">
+              {t('international.allNews')} <ArrowRight size={18} />
+            </Link>
+          </div>
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-x-6 gap-y-10">
+            {news.docs.map((n) => (
+              <NewsCard key={n.id} n={toNewsItem(n, locale, t)} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="wrap section grid gap-6 lap:grid-cols-[3fr_2fr]">
+        <div
+          data-reveal
+          className={`flex flex-col gap-4 rounded-3xl p-7 text-white tab:p-10 ${RED_GRADIENT}`}
+        >
+          <span className="text-[13px] font-bold tracking-[.08em] text-white/80">
             {t('international.foreign')}
           </span>
-          <h2 className="m-0 text-[28px] font-extrabold">{t('international.studyAt')}</h2>
+          <h2 className="m-0 text-[28px] font-extrabold tab:text-[32px]">
+            {t('international.studyAt')}
+          </h2>
           {g.foreignNote && (
-            <p className="m-0 text-lg leading-[1.65] text-white/80 lap:text-xl">{g.foreignNote}</p>
+            <p className="m-0 text-lg leading-[1.65] text-white/90 lap:text-xl">{g.foreignNote}</p>
           )}
-          <div className="flex flex-wrap gap-3">
-            <Link href="/qabul" className="btn btn-white btn-md">
+          <div className="mt-2 flex flex-wrap gap-3">
+            <Link href="/qabul" className="btn btn-white">
               {t('international.admissionRules')}
             </Link>
             {english && (
-              <SmartLink href={english} className="btn btn-glass btn-md">
+              <SmartLink href={english} className="btn btn-glass">
                 {t('international.english')}
               </SmartLink>
             )}
@@ -141,26 +251,42 @@ export default async function InternationalPage({ params }: Props) {
         </div>
         <div
           id="bolim"
-          className="flex flex-[1_1_300px] scroll-mt-6 flex-col gap-3 rounded-3xl card p-7 tab:p-10"
+          data-reveal
+          className="flex scroll-mt-6 flex-col gap-4 rounded-3xl bg-soft p-7 tab:p-10"
         >
-          <h2 className="m-0 text-xl font-extrabold">{t('international.office')}</h2>
-          <p className="m-0 text-lg lap:text-xl">
-            <span className="font-bold">{t('international.head')}</span>{' '}
-            {office?.head || t('common.tbd')}
-          </p>
-          <ContactValue
-            kind="tel"
-            value={office?.phone}
-            className="inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-accent"
-          />
-          <ContactValue
-            kind="mail"
-            value={office?.email}
-            className="inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-accent"
-          />
-          {office?.room && <p className="m-0 text-base text-muted">{office.room}</p>}
+          <h2 className="m-0 text-2xl font-extrabold">{t('international.office')}</h2>
+          {office?.head && (
+            <p className="m-0 text-lg lap:text-xl">
+              <span className="font-bold">{t('international.head')}</span> {office.head}
+            </p>
+          )}
+          {office?.phone && (
+            <a
+              href={telHref(office.phone)}
+              className="flex items-center gap-3 self-start text-lg font-semibold transition-colors hover:text-accent lap:text-xl"
+            >
+              <span className="flex size-10 flex-none items-center justify-center rounded-full bg-accent text-white">
+                <PhoneIcon size={18} />
+              </span>
+              {office.phone}
+            </a>
+          )}
+          {office?.email && (
+            <a
+              href={mailHref(office.email)}
+              className="flex items-center gap-3 self-start text-lg font-semibold break-all transition-colors hover:text-accent lap:text-xl"
+            >
+              <span className="flex size-10 flex-none items-center justify-center rounded-full bg-accent text-white">
+                <MailIcon size={18} />
+              </span>
+              {office.email}
+            </a>
+          )}
+          {office?.room && <p className="m-0 text-lg text-muted">{office.room}</p>}
         </div>
       </section>
+
+      <ApplySection locale={locale} />
     </>
   )
 }

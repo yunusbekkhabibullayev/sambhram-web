@@ -281,6 +281,12 @@
     "done": "Completed"
   },
   "international": {
+    "inNumbers": "International activity in numbers",
+    "newsTitle": "International news",
+    "newsLead": "The latest on partnerships, exchange programmes and visits from abroad.",
+    "allNews": "All international news",
+    "mou": "Memorandum (PDF)",
+    "website": "Official website",
     "partners": "Partner universities",
     "programs": "Programmes",
     "contactOffice": "Contact the office →",

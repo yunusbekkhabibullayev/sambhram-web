@@ -1279,6 +1279,7 @@ export interface International {
     | {
         title: string;
         text?: string | null;
+        image?: (number | null) | Media;
         id?: string | null;
       }[]
     | null;
@@ -1529,6 +1530,7 @@ export interface InternationalSelect<T extends boolean = true> {
     | {
         title?: T;
         text?: T;
+        image?: T;
         id?: T;
       };
   foreignNote?: T;

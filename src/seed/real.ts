@@ -271,7 +271,9 @@ const run = async () => {
   await g('international', {
     intro: content.international.intro,
     stats: content.international.stats.map(pair),
-    programs: content.international.programs.map(([title, text]) => ({ title, text })),
+    programs: await Promise.all(
+      content.international.programs.map(async ([title, text, image]) => ({ title, text, image: (await upload(image, title)) ?? undefined })),
+    ),
     foreignNote: content.international.foreignNote,
     office: { email: content.international.office.email },
   })

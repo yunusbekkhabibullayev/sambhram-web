@@ -281,6 +281,12 @@
     "done": "Yakunlangan"
   },
   "international": {
+    "inNumbers": "Xalqaro faoliyat raqamlarda",
+    "newsTitle": "Xalqaro yangiliklar",
+    "newsLead": "Hamkorlik, almashinuv dasturlari va xorijiy tashriflar haqida so'nggi xabarlar.",
+    "allNews": "Barcha xalqaro yangiliklar",
+    "mou": "Memorandum (PDF)",
+    "website": "Rasmiy sayt",
     "partners": "Hamkor universitetlar",
     "programs": "Dasturlar",
     "contactOffice": "Bo'limga murojaat →",
