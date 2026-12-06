@@ -1,7 +1,10 @@
 'use client'
 
+import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
+
+import logo from '@/assets/sambhram-logo.png'
 
 import { Link, usePathname } from '@/i18n/navigation'
 import { localeLabels, locales } from '@/i18n/locales'
@@ -10,15 +13,32 @@ import { telHref } from '@/lib/format'
 import { CloseIcon, EyeIcon, MenuIcon, SearchIcon, UserIcon, ChevronRight } from './icons'
 import { SocialLinks, type Socials } from './SocialLinks'
 
-export const NAV = [
+/** Desktop asosiy menyu. "Ochiq ma'lumotlar" yuqori panelda turadi. */
+const NAV = [
   { key: 'about', href: '/universitet' },
   { key: 'programs', href: '/talim' },
+  { key: 'admissionShort', href: '/qabul' },
+  { key: 'science', href: '/ilm-fan' },
+  { key: 'international', href: '/xalqaro' },
+  { key: 'life', href: '/talabalar-hayoti' },
+  { key: 'news', href: '/yangiliklar' },
+  { key: 'contact', href: '/aloqa' },
+] as const
+
+/** Mobil menyu: barcha bo'limlar. */
+const MOBILE_NAV = [
+  { key: 'about', href: '/universitet' },
+  { key: 'programs', href: '/talim' },
+  { key: 'admissionShort', href: '/qabul' },
   { key: 'science', href: '/ilm-fan' },
   { key: 'international', href: '/xalqaro' },
   { key: 'life', href: '/talabalar-hayoti' },
   { key: 'openData', href: '/ochiq-malumotlar' },
   { key: 'news', href: '/yangiliklar' },
+  { key: 'contact', href: '/aloqa' },
 ] as const
+
+const Divider = () => <span aria-hidden="true" className="h-5 w-px bg-line" />
 
 type Props = { phone?: string | null; hemisUrl?: string | null; socials?: Socials }
 
@@ -71,29 +91,38 @@ export function Header({ phone, hemisUrl, socials }: Props) {
   return (
     <div className="bg-white">
       {/* Yuqori panel — desktop */}
-      <div className="hidden border-b border-line2 text-[13px] font-medium nav:block">
-        <div className="wrap flex min-h-11 max-w-[1376px] flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-5">
+      <div className="hidden nav:block">
+        <div className="wrap flex min-h-[52px] max-w-[1376px] items-center justify-between gap-4 border-b border-line2 text-sm font-medium">
+          <div className="flex items-center gap-5">
             <button
               type="button"
               onClick={() => setSearchOpen((v) => !v)}
               aria-expanded={searchOpen}
-              className="flex min-h-11 cursor-pointer items-center gap-1.5"
+              className="flex min-h-11 cursor-pointer items-center gap-2 transition-colors hover:text-accent"
             >
-              <SearchIcon size={16} />
+              <SearchIcon size={18} />
               {t('header.search')}
             </button>
-            <div className="flex gap-3" role="group" aria-label={t('header.language')}>
-              {langSwitch('')}
+            <Divider />
+            <div className="flex gap-4" role="group" aria-label={t('header.language')}>
+              {langSwitch('transition-colors hover:text-accent')}
             </div>
+            <Divider />
+            <Link
+              href="/ochiq-malumotlar"
+              aria-current={isActive('/ochiq-malumotlar') ? 'page' : undefined}
+              className={`transition-colors hover:text-accent ${isActive('/ochiq-malumotlar') ? 'text-accent' : ''}`}
+            >
+              {t('nav.openData')}
+            </Link>
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setA11yOpen((v) => !v)}
                 aria-expanded={a11yOpen}
-                className="flex min-h-11 cursor-pointer items-center gap-1.5"
+                className="flex min-h-11 cursor-pointer items-center gap-2 transition-colors hover:text-accent"
               >
-                <EyeIcon size={16} />
+                <EyeIcon size={18} />
                 {t('header.a11y')}
               </button>
               {a11yOpen && (
@@ -115,22 +144,24 @@ export function Header({ phone, hemisUrl, socials }: Props) {
               )}
             </div>
             {hemisUrl && (
-              <a href={hemisUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5">
-                <UserIcon size={16} />
+              <a
+                href={hemisUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 transition-colors hover:text-accent"
+              >
+                <UserIcon size={18} />
                 {t('header.cabinet')}
               </a>
             )}
           </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <Link href="/aloqa" className="font-semibold">
-              {t('nav.contact')}
-            </Link>
+          <div className="flex items-center gap-6">
+            <SocialLinks socials={socials} size={34} />
             {phone && (
-              <a href={telHref(phone)} className="font-bold">
+              <a href={telHref(phone)} className="text-lg font-semibold whitespace-nowrap transition-colors hover:text-accent">
                 {phone}
               </a>
             )}
-            <SocialLinks socials={socials} size={32} />
           </div>
         </div>
       </div>
@@ -162,35 +193,37 @@ export function Header({ phone, hemisUrl, socials }: Props) {
       )}
 
       {/* Asosiy sarlavha — desktop */}
-      <header className="hidden border-b border-line2 nav:block">
-        <div className="wrap flex min-h-[84px] max-w-[1376px] items-center justify-between gap-4 py-3">
+      <header className="hidden nav:block">
+        <div className="wrap flex min-h-[92px] max-w-[1376px] items-center justify-between gap-6 py-3 min-[1440px]:gap-8">
           <Brand />
-          <nav aria-label={t('header.mainMenu')} className="flex gap-x-[18px] text-sm font-semibold whitespace-nowrap">
+          <nav
+            aria-label={t('header.mainMenu')}
+            // Bo'sh joy elementlar orasida teng taqsimlanadi; ruscha yorliqlar uzun, shuning uchun doim 15px
+            className={`flex max-w-[900px] flex-1 justify-evenly gap-x-3 font-medium whitespace-nowrap ${locale === 'ru' ? 'text-[15px]' : 'text-[15px] min-[1440px]:text-base'}`}
+          >
             {NAV.map((n) => (
               <Link
                 key={n.key}
                 href={n.href}
                 aria-current={isActive(n.href) ? 'page' : undefined}
-                className={`border-b-2 py-1.5 ${isActive(n.href) ? 'border-accent text-accent' : 'border-transparent'}`}
+                className={`relative flex min-h-11 items-center transition-colors hover:text-accent ${isActive(n.href) ? 'font-semibold text-accent after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:rounded-full after:bg-accent' : ''}`}
               >
                 {t(`nav.${n.key}`)}
               </Link>
             ))}
           </nav>
-          <div className="flex items-center gap-2.5">
-            <Link href="/qabul" className="btn btn-outline h-12 px-[22px] text-[15px]">
-              {t('nav.admission')}
-            </Link>
-            <Link href="/qabul#ariza" className="btn btn-accent h-12 px-[22px] text-[15px]">
-              {t('nav.apply')}
-            </Link>
-          </div>
+          <Link
+            href="/qabul#ariza"
+            className="inline-flex h-12 flex-none items-center justify-center rounded-[14px] border-[1.5px] border-accent px-5 text-[15px] min-[1440px]:px-6 font-bold whitespace-nowrap text-accent transition-colors hover:bg-accent hover:text-white"
+          >
+            {t('nav.apply')}
+          </Link>
         </div>
       </header>
 
       {/* Mobil va planshet sarlavhasi */}
       <header className="border-b border-line2 nav:hidden">
-        <div className="flex items-center justify-between gap-3 px-4 py-3 tab:px-8">
+        <div className="flex min-h-[68px] items-center justify-between gap-3 px-4 py-2.5 tab:px-8">
           <Brand compact />
           <div className="flex items-center gap-2">
             <Link href="/qabul#ariza" className="btn btn-accent h-11 px-4 text-[13px]">
@@ -220,7 +253,7 @@ export function Header({ phone, hemisUrl, socials }: Props) {
                 className="min-w-0 flex-1 bg-transparent text-[15px] font-medium outline-none"
               />
             </form>
-            {NAV.map((n) => (
+            {MOBILE_NAV.map((n) => (
               <Link
                 key={n.key}
                 href={n.href}
@@ -231,11 +264,8 @@ export function Header({ phone, hemisUrl, socials }: Props) {
                 <ChevronRight size={16} className="text-subtle" />
               </Link>
             ))}
-            <Link href="/qabul" className="btn btn-outline mt-4">
-              {t('nav.admission')}
-            </Link>
-            <Link href="/aloqa" className="btn btn-line mt-2">
-              {t('nav.contact')}
+            <Link href="/qabul#ariza" className="btn btn-outline mt-4">
+              {t('nav.apply')}
             </Link>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm font-semibold">
               <div className="flex gap-1" role="group" aria-label={t('header.language')}>
@@ -270,17 +300,15 @@ export function Header({ phone, hemisUrl, socials }: Props) {
 function Brand({ compact = false }: { compact?: boolean }) {
   const t = useTranslations('header')
   return (
-    <Link href="/" className="flex items-center gap-2.5 tab:gap-3">
-      <span
-        className={`flex items-center justify-center bg-accent font-extrabold text-white ${compact ? 'size-11 rounded-xl text-[19px]' : 'size-[52px] rounded-[14px] text-[22px]'}`}
-        aria-hidden="true"
-      >
-        S
-      </span>
-      <span className="leading-[1.15]">
-        <span className={`block font-extrabold tracking-[.02em] ${compact ? 'text-[15px]' : 'text-[17px]'}`}>SAMBHRAM</span>
-        <span className={`block font-semibold text-muted ${compact ? 'text-xs' : 'text-xs'}`}>{t('brandSub')}</span>
-      </span>
+    <Link href="/" className="flex flex-none items-center" aria-label={`SAMBHRAM ${t('brandSub')}`}>
+      {/* unoptimized: PNG qayta siqilmaydi, harflar tiniq qoladi */}
+      <Image
+        src={logo}
+        alt=""
+        priority
+        unoptimized
+        className={compact ? 'h-10 w-auto tab:h-11' : 'h-[54px] w-auto'}
+      />
     </Link>
   )
 }

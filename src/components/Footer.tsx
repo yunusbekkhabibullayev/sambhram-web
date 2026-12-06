@@ -1,4 +1,7 @@
+import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
+
+import logo from '@/assets/sambhram-logo.png'
 
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
@@ -18,16 +21,9 @@ export async function Footer({ locale }: { locale: Locale }) {
       <div className="box rounded-[28px] bg-accent">
         <div className="flex flex-wrap justify-between gap-10">
           <div className="flex flex-[1_1_280px] flex-col gap-3.5">
-            <div className="flex items-center gap-3">
-              <span className="flex size-12 items-center justify-center rounded-xl bg-white text-xl font-extrabold text-accent" aria-hidden="true">
-                S
-              </span>
-              <span className="text-[17px] leading-[1.2] font-extrabold">
-                SAMBHRAM
-                <br />
-                <span className="text-xs font-semibold">{t('header.brandSub')}</span>
-              </span>
-            </div>
+            <Link href="/" className="self-start rounded-2xl bg-white px-4 py-3" aria-label={`SAMBHRAM ${t('header.brandSub')}`}>
+              <Image src={logo} alt="" unoptimized className="h-12 w-auto" />
+            </Link>
             <ContactValue kind="tel" value={site.phone} className="flex min-h-11 items-center text-2xl font-bold" />
             <ContactValue kind="mail" value={site.email} className="flex min-h-11 items-center text-[15px]" />
             {site.address && <address className="text-sm leading-normal text-white/90 not-italic">{site.address}</address>}
