@@ -108,7 +108,7 @@ export const PageBanner = ({ crumbs, parts, media }: { crumbs: Crumb[]; parts: [
       )}
       <div className="relative flex flex-col gap-3 p-6 tab:p-10 lap:px-12 lap:pb-12">
         <Crumbs light items={crumbs} />
-        <AccentTitle parts={parts} light className="h1 text-white" />
+        <h1 className="h1 text-white">{parts.join('')}</h1>
       </div>
     </div>
   </section>

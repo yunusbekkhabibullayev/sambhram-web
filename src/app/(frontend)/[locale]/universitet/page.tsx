@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
+import Image from 'next/image'
 
 import { DocRow } from '@/components/cards'
 import { ArrowRight } from '@/components/icons'
@@ -11,6 +12,10 @@ import { formatDate } from '@/lib/format'
 import { alternates } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
+
+/** 3D ikonkalar (Microsoft Fluent Emoji, MIT): raqamlar va qadriyatlar tartibida. */
+const FACT_ICONS = ['/icons/3d/graduation-cap.png', '/icons/3d/teacher.png', '/icons/3d/classical-building.png', '/icons/3d/books.png', '/icons/3d/globe.png']
+const VALUE_ICONS = ['/icons/3d/gem.png', '/icons/3d/light-bulb.png', '/icons/3d/rocket.png']
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
@@ -36,11 +41,29 @@ export default async function AboutPage({ params }: Props) {
 
   return (
     <>
+      {/* Bo'limlar tartibi misol saytdagi "About" sahifasidek:
+          banner → missiya → universitet haqida → tarix → raqamlar → qadriyatlar → ... */}
       <PageBanner
         crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.about') }]}
         parts={t.raw('titles.about')}
         media={a.image}
       />
+
+      {/* Missiya: chapda rasm, o'ngda matn */}
+      {a.mission && (
+        <section className="wrap section grid items-center gap-6 lap:grid-cols-2 lap:gap-12">
+          <CmsImage
+            media={a.missionImage}
+            label={t('common.photo')}
+            className="aspect-[4/3] rounded-[28px]"
+            sizes="(max-width: 1100px) 100vw, 620px"
+          />
+          <div className="flex flex-col gap-4">
+            <h2 className="h2">{t('about.ourMission')}</h2>
+            <p className="m-0 text-base leading-[1.7] text-body tab:text-lg">{a.mission}</p>
+          </div>
+        </section>
+      )}
 
       {/* Universitet haqida: chapda sarlavha, o'ngda matn */}
       {paragraphs.length > 0 && (
@@ -56,33 +79,52 @@ export default async function AboutPage({ params }: Props) {
         </section>
       )}
 
-      {/* Missiya va vizyon: chapda rasm, o'ngda matn */}
-      {(a.mission || a.vision) && (
-        <section className="wrap section grid items-center gap-6 lap:grid-cols-2 lap:gap-12">
-          <CmsImage
-            media={a.missionImage}
-            label={t('common.photo')}
-            className="aspect-[4/3] rounded-[28px]"
-            sizes="(max-width: 1100px) 100vw, 620px"
-          />
-          <div className="flex flex-col gap-8">
-            {a.mission && (
-              <div className="flex flex-col gap-3">
-                <h2 className="h2s">{t('about.ourMission')}</h2>
-                <p className="m-0 text-base leading-[1.7] text-body tab:text-[17px]">{a.mission}</p>
-              </div>
-            )}
-            {a.vision && (
-              <div className="flex flex-col gap-3 border-l-[3px] border-accent pl-5">
-                <h3 className="m-0 text-xl font-bold tab:text-[22px]">{t('about.ourVision')}</h3>
-                <p className="m-0 text-base leading-[1.7] text-body">{a.vision}</p>
-              </div>
-            )}
+      {/* Tarix: kulrang blokda yil (katta), nuqta va voqea */}
+      {!!a.history?.length && (
+        <section className="wrap section">
+          <h2 className="h2 mb-6">{t('about.history')}</h2>
+          <ol className="m-0 flex list-none flex-col rounded-3xl bg-soft p-6 tab:p-10 lap:p-12">
+            {a.history.map((h, i) => (
+              <li
+                key={h.id ?? i}
+                className="grid grid-cols-[72px_24px_1fr] gap-x-3 tab:grid-cols-[120px_32px_1fr] tab:gap-x-6"
+              >
+                <span className="text-[22px] leading-[1.2] font-extrabold text-ink tab:text-[28px]">{h.year || '[...]'}</span>
+                <span aria-hidden="true" className="relative flex justify-center">
+                  <span className="relative z-10 mt-2 size-3.5 rounded-full bg-accent tab:mt-2.5 tab:size-4" />
+                  {i < a.history!.length - 1 && <span className="absolute top-4 bottom-0 w-0.5 bg-accent/40" />}
+                </span>
+                <p className="m-0 pb-9 text-base leading-[1.6] text-body tab:pt-0.5 tab:text-lg">{h.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {/* Qizil blok: universitet raqamlarda (misoldagi "ekotizim" bloki kabi), har kartada 3D ikonka */}
+      {!!a.facts?.length && (
+        <section className="wrap section">
+          <div className="rounded-[28px] bg-[linear-gradient(120deg,color-mix(in_srgb,var(--accent)_80%,#000)_0%,var(--accent)_55%,color-mix(in_srgb,var(--accent)_75%,#ff3b5c)_100%)] p-5 tab:p-8">
+            <h2 className="m-0 mb-5 text-xl font-bold text-white tab:text-2xl">{t('about.inNumbers')}</h2>
+            <div className="grid grid-cols-2 gap-3 tab:grid-cols-3 lap:grid-cols-5 tab:gap-4">
+              {a.facts.map((f, i) => (
+                <div
+                  key={f.id ?? i}
+                  className={`flex flex-col items-center justify-center gap-2 rounded-[20px] bg-white px-4 py-6 text-center tab:py-8 ${i === a.facts!.length - 1 && a.facts!.length % 2 === 1 ? 'col-span-2 tab:col-span-1' : ''}`}
+                >
+                  <Image src={FACT_ICONS[i % FACT_ICONS.length]} alt="" width={72} height={72} className="mb-1 size-14 tab:size-[72px]" />
+                  <span data-countup className="text-[36px] leading-none font-extrabold text-accent tab:text-[44px]">
+                    {f.value}
+                  </span>
+                  <span className="text-[13px] leading-snug font-medium text-muted tab:text-sm">{f.label}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       )}
 
-      {/* Qadriyatlar */}
+      {/* Qadriyatlar: 3D ikonka, tartib raqami, nomi va izohi */}
       {values.length > 0 && (
         <section className="wrap section">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
@@ -95,51 +137,11 @@ export default async function AboutPage({ params }: Props) {
                 <span aria-hidden="true" className="absolute top-5 right-6 text-[40px] leading-none font-extrabold text-accent/15 tab:text-[48px]">
                   {String(i + 1).padStart(2, '0')}
                 </span>
+                <Image src={VALUE_ICONS[i % VALUE_ICONS.length]} alt="" width={64} height={64} className="size-14 tab:size-16" />
                 <h3 className="m-0 text-xl font-bold">{v.title}</h3>
                 {v.text && <p className="m-0 text-[15px] leading-[1.6] text-muted">{v.text}</p>}
               </div>
             ))}
-          </div>
-        </section>
-      )}
-
-      {/* Tarix: kulrang blokda yil, nuqta va voqea */}
-      {!!a.history?.length && (
-        <section className="wrap section">
-          <h2 className="h2 mb-6">{t('about.history')}</h2>
-          <ol className="m-0 flex list-none flex-col rounded-3xl bg-soft p-6 tab:p-10">
-            {a.history.map((h, i) => (
-              <li key={h.id ?? i} className="grid grid-cols-[64px_20px_1fr] gap-x-3 tab:grid-cols-[96px_24px_1fr] tab:gap-x-5">
-                <span className="pt-0.5 text-base font-extrabold text-ink tab:text-lg">{h.year || '[...]'}</span>
-                <span aria-hidden="true" className="relative flex justify-center">
-                  <span className="relative z-10 mt-2 size-3 rounded-full bg-accent" />
-                  {i < a.history!.length - 1 && <span className="absolute top-3 bottom-0 w-0.5 bg-accent/40" />}
-                </span>
-                <p className="m-0 pb-7 text-[15px] leading-[1.6] text-body tab:text-base">{h.text}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
-
-      {/* Qizil blok: universitet raqamlarda (misoldagi "ekotizim" bloki kabi) */}
-      {!!a.facts?.length && (
-        <section className="wrap section">
-          <div className="rounded-[28px] bg-[linear-gradient(120deg,color-mix(in_srgb,var(--accent)_80%,#000)_0%,var(--accent)_55%,color-mix(in_srgb,var(--accent)_75%,#ff3b5c)_100%)] p-5 tab:p-8">
-            <h2 className="m-0 mb-5 text-xl font-bold text-white tab:text-2xl">{t('about.inNumbers')}</h2>
-            <div className="grid grid-cols-2 gap-3 tab:grid-cols-3 lap:grid-cols-5 tab:gap-4">
-              {a.facts.map((f, i) => (
-                <div
-                  key={f.id ?? i}
-                  className={`flex flex-col items-center justify-center gap-2 rounded-[20px] bg-white px-4 py-6 text-center tab:py-8 ${i === a.facts!.length - 1 && a.facts!.length % 2 === 1 ? 'col-span-2 tab:col-span-1' : ''}`}
-                >
-                  <span data-countup className="text-[36px] leading-none font-extrabold text-accent tab:text-[44px]">
-                    {f.value}
-                  </span>
-                  <span className="text-[13px] leading-snug font-medium text-muted tab:text-sm">{f.label}</span>
-                </div>
-              ))}
-            </div>
           </div>
         </section>
       )}
