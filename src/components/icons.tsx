@@ -20,6 +20,13 @@ const Svg = ({ size = 18, children, ...rest }: P & { children: React.ReactNode }
   </svg>
 )
 
+export const GradCapIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M22 10L12 5 2 10l10 5 10-5z" />
+    <path d="M6 12v5c0 1.1 2.7 3 6 3s6-1.9 6-3v-5" />
+    <path d="M22 10v5" />
+  </Svg>
+)
 export const SearchIcon = (p: P) => (
   <Svg {...p}>
     <circle cx="11" cy="11" r="7" />

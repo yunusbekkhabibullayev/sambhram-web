@@ -123,7 +123,7 @@ function countUp(scope: HTMLElement, instant: boolean) {
     const m = text.match(/^(\D*)([\d\s ]+)(.*)$/)
     if (!m || instant) continue
     const target = Number(m[2].replace(/\D/g, ''))
-    if (!target || target < 3) continue
+    if (!target || target < 10) continue
     const fmt = (n: number) => m[1] + (target >= 1000 ? n.toLocaleString('ru-RU').replace(/,/g, ' ') : String(n)) + m[3]
     const duration = 1400
     const start = performance.now()
