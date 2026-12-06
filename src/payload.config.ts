@@ -1,6 +1,7 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { searchPlugin } from '@payloadcms/plugin-search'
 import { seoPlugin } from '@payloadcms/plugin-seo'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { en } from '@payloadcms/translations/languages/en'
 import { ru } from '@payloadcms/translations/languages/ru'
@@ -52,6 +53,12 @@ export default buildConfig({
   sharp,
   csrf: [serverURL],
   plugins: [
+    // Vercel'da fayllar Vercel Blob'da saqlanadi (token bo'lsagina yoqiladi); lokal va Docker'da — media papkasi
+    vercelBlobStorage({
+      enabled: !!process.env.BLOB_READ_WRITE_TOKEN,
+      collections: { media: true },
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+    }),
     searchPlugin({
       collections: ['news', 'programs', 'documents'],
       localize: true,
@@ -74,10 +81,12 @@ export default buildConfig({
       collections: ['news', 'programs'],
       uploadsCollection: 'media',
       tabbedUI: true,
-      generateTitle: ({ doc }) => `${(doc as { title?: string })?.title ?? ''} — Sambhram Universiteti`,
+      generateTitle: ({ doc }) =>
+        `${(doc as { title?: string })?.title ?? ''} — Sambhram Universiteti`,
       generateDescription: ({ doc }) =>
-        (doc as { excerpt?: string; summary?: string })?.excerpt ?? (doc as { summary?: string })?.summary ?? '',
+        (doc as { excerpt?: string; summary?: string })?.excerpt ??
+        (doc as { summary?: string })?.summary ??
+        '',
     }),
   ],
 })
-
