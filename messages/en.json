@@ -93,7 +93,12 @@
     "slide": "Slide {n}",
     "prevSlide": "Previous slide",
     "nextSlide": "Next slide",
-    "newsLead": "What is happening at the university: events, student achievements, research and international news."
+    "newsLead": "What is happening at the university: events, student achievements, research and international news.",
+    "aboutTitle": "About us",
+    "aboutYear": "2021",
+    "aboutYearLabel": "the year we began teaching students",
+    "aboutPrograms": "5",
+    "aboutProgramsLabel": "degree programmes: bachelor’s and master’s"
   },
   "titles": {
     "about": [

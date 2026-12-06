@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { NewsRow, ProgramCard } from '@/components/cards'
+import { type CarouselImage, ImageCarousel } from '@/components/client/ImageCarousel'
 import { HeroSlider } from '@/components/HeroSlider'
 import { ApplySection } from '@/components/ApplySection'
 import { ArrowRight, ArrowUpRight, ChevronRight } from '@/components/icons'
@@ -26,8 +27,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   setRequestLocale(locale)
   const t = await getTranslations({ locale })
 
-  const [site, admission, news, programs, partners, rectors, faq] = await Promise.all([
+  const [site, about, admission, news, programs, partners, rectors, faq] = await Promise.all([
     getGlobal('site', locale),
+    getGlobal('about', locale),
     getGlobal('admission', locale),
     list('news', locale, {
       where: { isNotice: { not_equals: true }, _status: { equals: 'published' } },
@@ -51,6 +53,23 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   }))
   const [mainNews, ...otherNews] = news.docs.map((n) => toNewsItem(n, locale, t))
   const stats = site.stats ?? []
+  const aboutParagraphs = (about.intro ?? '')
+    .split(/\n\s*\n/)
+    .map((x) => x.trim())
+    .filter(Boolean)
+  // "Biz haqimizda" karuseli: universitet rasmlari va hero slayd rasmlari
+  const aboutImages: CarouselImage[] = [
+    about.image,
+    about.missionImage,
+    ...(site.heroSlides ?? []).map((x) => x.image),
+  ]
+    .map((m) => ({ src: mediaUrl(m, 'hero'), alt: mediaAlt(m) }))
+    .filter((x): x is CarouselImage => !!x.src)
+    .filter((x, i, all) => all.findIndex((y) => y.src === x.src) === i)
+  const highlights = [
+    { value: t('home.aboutYear'), label: t('home.aboutYearLabel') },
+    { value: t('home.aboutPrograms'), label: t('home.aboutProgramsLabel') },
+  ]
   const rector = rectors.docs[0]
 
   const explore = [
@@ -98,6 +117,42 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               )}
             </div>
           </div>
+        </section>
+      )}
+
+      {/* Biz haqimizda: chapda matn, ikki raqam va "Batafsil", o'ngda rasmlar karuseli */}
+      {aboutParagraphs.length > 0 && (
+        <section className="wrap section grid items-center gap-8 lap:grid-cols-2 lap:gap-12">
+          <div className="flex flex-col gap-6">
+            <h2 className="h2">{t('home.aboutTitle')}</h2>
+            <div className="flex flex-col gap-4">
+              {aboutParagraphs.map((x, i) => (
+                <p key={i} className="m-0 text-base leading-[1.7] text-body tab:text-lg">
+                  {x}
+                </p>
+              ))}
+            </div>
+            <div className="flex flex-wrap">
+              {highlights.map((h, i) => (
+                <div
+                  key={i}
+                  className={`flex min-w-[200px] flex-col gap-2 py-2 ${i > 0 ? 'border-l border-line pl-8 tab:pl-12' : 'pr-8 tab:pr-12'}`}
+                >
+                  <span aria-hidden="true" className="h-[3px] w-8 rounded-full bg-accent" />
+                  <span className="text-[44px] leading-none font-extrabold tracking-tight text-accent tab:text-[60px]">
+                    {h.value}
+                  </span>
+                  <span className="max-w-[200px] text-[15px] leading-snug text-body tab:text-base">
+                    {h.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <Link href="/universitet" className="btn btn-outline self-start">
+              {t('common.more')}
+            </Link>
+          </div>
+          <ImageCarousel images={aboutImages} className="aspect-[4/3] lap:aspect-[13/10]" />
         </section>
       )}
 
@@ -158,7 +213,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
             <div className="flex max-w-[680px] flex-col gap-3">
               <h2 className="h2">{t('home.newsTitle')}</h2>
-              <p className="m-0 text-base leading-[1.6] text-muted tab:text-lg">{t('home.newsLead')}</p>
+              <p className="m-0 text-base leading-[1.6] text-muted tab:text-lg">
+                {t('home.newsLead')}
+              </p>
             </div>
             <Link href="/yangiliklar" className="btn btn-outline btn-sm gap-2">
               {t('news.allNews')} <ArrowRight size={16} />
