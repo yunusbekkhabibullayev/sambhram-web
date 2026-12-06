@@ -16,6 +16,10 @@ const nextConfig: NextConfig = {
       {
         pathname: '/api/media/file/**',
       },
+      // 3D ikonkalar (public/icons)
+      {
+        pathname: '/icons/**',
+      },
     ],
   },
   webpack: (webpackConfig) => {
