@@ -1125,6 +1125,7 @@ export interface Site {
     | {
         label: string;
         url?: string | null;
+        logo?: (number | null) | Media;
         id?: string | null;
       }[]
     | null;
@@ -1378,6 +1379,7 @@ export interface SiteSelect<T extends boolean = true> {
     | {
         label?: T;
         url?: T;
+        logo?: T;
         id?: T;
       };
   heroSlides?:

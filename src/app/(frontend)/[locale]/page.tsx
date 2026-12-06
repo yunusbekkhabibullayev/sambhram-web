@@ -3,9 +3,10 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { NewsRow, ProgramCard } from '@/components/cards'
 import { type CarouselImage, ImageCarousel } from '@/components/client/ImageCarousel'
+import { type LinkItem, LinksCarousel } from '@/components/client/LinksCarousel'
 import { HeroSlider } from '@/components/HeroSlider'
 import { ApplySection } from '@/components/ApplySection'
-import { ArrowRight, ArrowUpRight, ChevronRight } from '@/components/icons'
+import { ArrowRight, ChevronRight } from '@/components/icons'
 import { CmsImage } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
@@ -53,6 +54,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   }))
   const [mainNews, ...otherNews] = news.docs.map((n) => toNewsItem(n, locale, t))
   const stats = site.stats ?? []
+  const usefulLinks: LinkItem[] = (site.usefulLinks ?? [])
+    .filter((l) => l.url)
+    .map((l) => ({ label: l.label, url: l.url!, logo: mediaUrl(l.logo, 'thumb') || undefined }))
   const aboutParagraphs = (about.intro ?? '')
     .split(/\n\s*\n/)
     .map((x) => x.trim())
@@ -148,9 +152,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 </div>
               ))}
             </div>
-            <Link href="/universitet" className="btn btn-outline self-start">
-              {t('common.more')}
-            </Link>
           </div>
           <ImageCarousel images={aboutImages} className="aspect-[4/3] lap:aspect-[13/10]" />
         </section>
@@ -311,25 +312,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             </div>
           </>
         )}
-        {!!site.usefulLinks?.length && (
-          <>
-            <h3 className="mt-12 mb-4 text-[22px] font-bold">{t('home.usefulLinks')}</h3>
-            <div className="flex flex-wrap gap-2.5">
-              {site.usefulLinks.map((l) =>
-                l.url ? (
-                  <a
-                    key={l.id}
-                    href={l.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex min-h-11 items-center gap-2 rounded-full border border-line px-[18px] text-sm font-semibold"
-                  >
-                    {l.label} <ArrowUpRight size={14} />
-                  </a>
-                ) : null,
-              )}
-            </div>
-          </>
+        {usefulLinks.length > 0 && (
+          <LinksCarousel title={t('home.usefulLinks')} items={usefulLinks} className="mt-14" />
         )}
       </section>
       {/* Rektor murojaati */}
@@ -352,9 +336,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 <div className="text-[17px] font-bold">{rector?.name}</div>
                 <div className="text-sm text-muted">{t('home.rectorRole')}</div>
               </div>
-              <Link href="/universitet#rahbariyat" className="btn btn-outline btn-sm self-start">
-                {t('home.meetLeadership')}
-              </Link>
             </div>
             <CmsImage
               media={rector?.photo}

@@ -85,7 +85,10 @@ export const Site: GlobalConfig = {
               name: 'usefulLinks',
               label: 'Foydali havolalar',
               type: 'array',
-              fields: [{ type: 'row', fields: [text('label', 'Nomi', { required: true }), { name: 'url', label: 'Havola', type: 'text' }] }],
+              fields: [
+                { type: 'row', fields: [text('label', 'Nomi', { required: true }), { name: 'url', label: 'Havola', type: 'text' }] },
+                { name: 'logo', label: 'Logotip (kvadrat, shaffof fon tavsiya etiladi)', type: 'upload', relationTo: 'media' },
+              ],
             },
           ],
         },
