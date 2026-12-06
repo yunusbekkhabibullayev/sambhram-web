@@ -65,7 +65,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               className={`grid transition-[grid-template-rows] duration-[420ms] ease-[cubic-bezier(.22,.61,.36,1)] motion-reduce:transition-none ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
             >
               <div className="overflow-hidden" inert={!isOpen}>
-                <p className="m-0 pr-14 pb-[26px] pl-14 text-[17px] leading-[1.65] whitespace-pre-line text-body tab:text-lg tab:pr-[60px] tab:pl-[72px]">
+                <p className="m-0 pr-14 pb-[26px] pl-14 text-lg leading-[1.65] whitespace-pre-line text-body lap:text-xl tab:pr-[60px] tab:pl-[72px]">
                   {f.answer}
                 </p>
               </div>

@@ -113,7 +113,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                     {s.text && (
                       <p
                         style={rise(2)}
-                        className={`${anim} m-0 text-[15px] leading-[1.45] font-medium text-white/75 tab:text-[17px] lap:text-[20px] lap:leading-[1.4]`}
+                        className={`${anim} m-0 text-[17px] leading-[1.45] font-medium text-white/85 tab:text-lg lap:text-[22px] lap:leading-[1.4]`}
                       >
                         {s.text}
                       </p>
