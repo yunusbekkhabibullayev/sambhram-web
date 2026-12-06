@@ -229,7 +229,16 @@
     "faculties": "Faculties",
     "departments": "Departments and centres",
     "documents": "Regulatory documents",
-    "downloadPdf": "Download PDF"
+    "downloadPdf": "Download PDF",
+    "aboutTitle": "About Sambhram University",
+    "ourMission": "Our mission",
+    "ourVision": "Our vision",
+    "ourValues": "Our values",
+    "biography": "Biography",
+    "career": "Career",
+    "responsibilities": "Responsibilities",
+    "otherLeaders": "Other leaders",
+    "backToLeadership": "Back to leadership"
   },
   "science": {
     "centers": "Research centres and laboratories",

@@ -151,9 +151,32 @@ export const Leaders: CollectionConfig = {
   defaultSort: 'order',
   fields: [
     { name: 'name', label: 'F.I.Sh.', type: 'text', required: true },
+    slugField('name'),
     { name: 'position', label: 'Lavozimi', type: 'text', required: true, localized: true },
+    { name: 'degree', label: 'Ilmiy darajasi / unvoni', type: 'text', localized: true },
     { name: 'receptionHours', label: 'Qabul kunlari', type: 'text', localized: true },
     { name: 'photo', label: 'Portret', type: 'upload', relationTo: 'media' },
+    { name: 'bio', label: 'Biografiya', type: 'textarea', localized: true, admin: { description: "Xatboshilarni bo'sh qator bilan ajrating." } },
+    {
+      name: 'career',
+      label: 'Mehnat faoliyati',
+      type: 'array',
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'period', label: 'Yillar', type: 'text', required: true },
+            { name: 'text', label: 'Lavozim va joy', type: 'text', required: true, localized: true },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'responsibilities',
+      label: 'Vazifalari',
+      type: 'array',
+      fields: [{ name: 'text', label: 'Vazifa', type: 'text', required: true, localized: true }],
+    },
     { name: 'isRector', label: 'Rektor (bosh sahifada murojaat bilan chiqadi)', type: 'checkbox', defaultValue: false },
     order,
   ],

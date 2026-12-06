@@ -378,9 +378,31 @@ export interface Program {
 export interface Leader {
   id: number;
   name: string;
+  /**
+   * Bo'sh qoldirilsa sarlavhadan avtomatik yasaladi.
+   */
+  slug?: string | null;
   position: string;
+  degree?: string | null;
   receptionHours?: string | null;
   photo?: (number | null) | Media;
+  /**
+   * Xatboshilarni bo'sh qator bilan ajrating.
+   */
+  bio?: string | null;
+  career?:
+    | {
+        period: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  responsibilities?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
   isRector?: boolean | null;
   /**
    * Kichik raqam oldinda chiqadi.
@@ -868,9 +890,25 @@ export interface ProgramsSelect<T extends boolean = true> {
  */
 export interface LeadersSelect<T extends boolean = true> {
   name?: T;
+  slug?: T;
   position?: T;
+  degree?: T;
   receptionHours?: T;
   photo?: T;
+  bio?: T;
+  career?:
+    | T
+    | {
+        period?: T;
+        text?: T;
+        id?: T;
+      };
+  responsibilities?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
   isRector?: T;
   order?: T;
   updatedAt?: T;
@@ -1154,11 +1192,22 @@ export interface Admission {
  */
 export interface About {
   id: number;
+  /**
+   * Xatboshilarni bo'sh qator bilan ajrating.
+   */
   intro?: string | null;
   image?: (number | null) | Media;
   mission?: string | null;
   vision?: string | null;
   values?: string | null;
+  missionImage?: (number | null) | Media;
+  valuesList?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   history?:
     | {
         year?: string | null;
@@ -1390,6 +1439,14 @@ export interface AboutSelect<T extends boolean = true> {
   mission?: T;
   vision?: T;
   values?: T;
+  missionImage?: T;
+  valuesList?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
   history?:
     | T
     | {

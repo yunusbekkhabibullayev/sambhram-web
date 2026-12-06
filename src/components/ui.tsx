@@ -93,6 +93,27 @@ export const Badge = ({ children, tone = 'sun' }: { children: ReactNode; tone?: 
   </span>
 )
 
+/** Ichki sahifa sarlavhasi rasm ustida (misol saytdagidek): rasm bo'lmasa to'q fon. */
+export const PageBanner = ({ crumbs, parts, media }: { crumbs: Crumb[]; parts: [string, string]; media?: number | Media | null }) => (
+  <section className="wrap pt-6">
+    <div className="phd relative flex min-h-[260px] flex-col justify-end overflow-hidden rounded-[28px] text-white tab:min-h-[360px] lap:min-h-[440px]">
+      {mediaUrl(media, 'hero') && (
+        <>
+          <CmsImage media={media} size="hero" className="absolute inset-0" sizes="1280px" priority />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[linear-gradient(0deg,rgba(10,6,8,.78)_0%,rgba(10,6,8,.35)_45%,rgba(10,6,8,0)_75%)]"
+          />
+        </>
+      )}
+      <div className="relative flex flex-col gap-3 p-6 tab:p-10 lap:px-12 lap:pb-12">
+        <Crumbs light items={crumbs} />
+        <AccentTitle parts={parts} light className="h1 text-white" />
+      </div>
+    </div>
+  </section>
+)
+
 /** Ichki sahifalarning kulrang sarlavha bloki. */
 export const PageHero = ({ crumbs, parts, lead, children }: { crumbs: Crumb[]; parts: [string, string]; lead?: string | null; children?: ReactNode }) => (
   <section className="wrap pt-6">

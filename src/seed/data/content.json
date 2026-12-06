@@ -124,15 +124,179 @@
     }
   },
   "leaders": [
-    { "name": "Prof. Dr. Xusanov Djuma", "photo": "/media/leaders/xusanov-djuma.jpg", "position": "Rektor, fizika-matematika fanlari doktori, professor", "receptionHours": "Seshanba – Payshanba, 09:00–11:00 va 14:00–16:00", "isRector": true },
-    { "name": "Dr. Umarov Ilxomjon Akbarovich", "photo": "/media/leaders/umarov-ilxomjon.jpg", "position": "Yoshlar masalalari va ma’naviy-ma’rifiy ishlar bo‘yicha birinchi prorektor, PhD, dotsent", "receptionHours": "Seshanba – Payshanba, 09:00–11:00 va 14:00–16:00" },
-    { "name": "Prof. Salieva Nargiza Ergashevna", "photo": "/media/leaders/salieva-nargiza.jpg", "position": "Ilmiy ishlar va innovatsiyalar bo‘yicha prorektor, PhD, dotsent", "receptionHours": "Seshanba – Payshanba, 09:00–11:00 va 14:00–16:00" },
-    { "name": "Dr. Basavalingappa Rajappa", "photo": "/media/leaders/basavalingappa-rajappa.jpg", "position": "Moliya-iqtisod ishlari bo‘yicha prorektor, PhD", "receptionHours": "Payshanba, 11:00–14:00" },
-    { "name": "Muminjonova Umida Xaydarovna", "photo": "/media/leaders/muminjonova-umida.jpg", "position": "Xotin-qizlar masalalari bo‘yicha rektor maslahatchisi", "receptionHours": "Har kuni, 14:00–17:00" }
+    {
+      "name": "Prof. Dr. Xusanov Djuma",
+      "slug": "xusanov-djuma",
+      "photo": "/media/leaders/xusanov-djuma.jpg",
+      "position": "Rektor",
+      "degree": "Fizika-matematika fanlari doktori, professor",
+      "receptionHours": "Seshanba – Payshanba, 09:00–11:00 va 14:00–16:00",
+      "isRector": true,
+      "bio": "2022-yil 4-avgustdan buyon Jizzax “SAMBHRAM” universiteti rektori. Fizika-matematika fanlari doktori, professor.\n\n1975-yilda Samarqand davlat universitetini matematika mutaxassisligi bo‘yicha tamomlagan. Ingliz, rus va tojik tillarini biladi.\n\n“Do‘stlik” ordeni bilan taqdirlangan, “Qoraqalpog‘iston Respublikasida xizmat ko‘rsatgan fan arbobi”.",
+      "career": [
+        {
+          "period": "1975–1976",
+          "text": "Samarqand shahridagi 11-sonli ishchi yoshlar o‘rta maktabi matematika o‘qituvchisi"
+        },
+        {
+          "period": "1976–1980",
+          "text": "Toshkent politexnika instituti Oliy matematika kafedrasi assistenti"
+        },
+        {
+          "period": "1980–1983",
+          "text": "Moskva davlat texnika universiteti aspiranti"
+        },
+        {
+          "period": "1984–1987",
+          "text": "Toshkent politexnika instituti Oliy matematika kafedrasi dotsenti"
+        },
+        {
+          "period": "1991–1994",
+          "text": "Toshkent politexnika instituti tayyorlov fakulteti dekani, litsey-internat direktori"
+        },
+        {
+          "period": "1994–1997",
+          "text": "O‘zbekiston Respublikasi Oliy va o‘rta maxsus ta’lim vazirligi Bosh boshqarmasi boshlig‘i"
+        },
+        {
+          "period": "1997–2000",
+          "text": "O‘zbekiston Respublikasi Prezidenti Devonining maslahatchisi, yetakchi maslahatchisi"
+        },
+        {
+          "period": "2000–2005",
+          "text": "O‘zbekiston Respublikasi Oliy va o‘rta maxsus ta’lim vazirining birinchi o‘rinbosari, O‘rta maxsus kasb-hunar ta’limi markazi bosh direktori"
+        },
+        {
+          "period": "2005–2008",
+          "text": "“NGI investent” MChJ direktor o‘rinbosari"
+        },
+        {
+          "period": "2008–2011",
+          "text": "“ALSKOM” sug‘urta kompaniyasi departament boshlig‘i"
+        },
+        {
+          "period": "2011–2012",
+          "text": "“ALSKOM TRANS SERVIS” sho‘ba korxonasi direktori"
+        },
+        {
+          "period": "2012–2016",
+          "text": "Toshkent kimyo-texnologiya instituti Oliy matematika kafedrasi professori"
+        },
+        {
+          "period": "2016–2022",
+          "text": "Toshkent davlat texnika universiteti qoshidagi Kompyuter texnologiyalari akademik litseyi bo‘lim mudiri"
+        },
+        {
+          "period": "2019–2022",
+          "text": "Jizzax politexnika instituti Oliy matematika kafedrasi professori"
+        },
+        {
+          "period": "2022 – h.v.",
+          "text": "Jizzax “SAMBHRAM” universiteti rektori"
+        }
+      ],
+      "responsibilities": [
+        {
+          "text": "Universitetning strategik rivojlanish konsepsiyasini belgilash"
+        },
+        {
+          "text": "Xalqaro akademik hamkorlik va qo‘shma ta’lim dasturlarini boshqarish"
+        },
+        {
+          "text": "Universitet moliyaviy va kampus infratuzilmasini takomillashtirish"
+        },
+        {
+          "text": "Professor-o‘qituvchilar va talabalar uchun akademik erkinlik hamda innovatsiya muhitini yaratish"
+        }
+      ]
+    },
+    {
+      "name": "Dr. Umarov Ilxomjon Akbarovich",
+      "slug": "umarov-ilxomjon",
+      "photo": "/media/leaders/umarov-ilxomjon.jpg",
+      "position": "Yoshlar masalalari va ma’naviy-ma’rifiy ishlar bo‘yicha birinchi prorektor",
+      "degree": "Filologiya fanlari bo‘yicha falsafa doktori (PhD), dotsent",
+      "receptionHours": "Seshanba – Payshanba, 09:00–11:00 va 14:00–16:00",
+      "bio": "Yoshlar masalalari va ma’naviy-ma’rifiy ishlar bo‘yicha birinchi prorektor O‘zbekiston Respublikasi qonunlari, Prezident farmonlari va qarorlari, shuningdek yoshlar siyosati va ta’lim-tarbiya sohasiga oid me’yoriy-huquqiy hujjatlar ijrosini universitet miqyosida tashkil etadi hamda ularning bajarilishini nazorat qiladi."
+    },
+    {
+      "name": "Prof. Salieva Nargiza Ergashevna",
+      "slug": "salieva-nargiza",
+      "photo": "/media/leaders/salieva-nargiza.jpg",
+      "position": "Ilmiy ishlar va innovatsiyalar bo‘yicha prorektor",
+      "degree": "Siyosiy fanlar bo‘yicha falsafa doktori (PhD), dotsent",
+      "receptionHours": "Seshanba – Payshanba, 09:00–11:00 va 14:00–16:00",
+      "bio": "Ilmiy ishlar va innovatsiyalar bo‘yicha prorektor universitetda ilmiy faoliyatni tashkil etish, rivojlantirish va muvofiqlashtirishga mas’ul. O‘zbekiston Respublikasi qonunlari, Prezident farmonlari va farmoyishlari, shuningdek Oliy Majlis hamda Vazirlar Mahkamasining ta’lim va kadrlar tayyorlash sohasiga oid qarorlari ijrosini ta’minlaydi.",
+      "responsibilities": [
+        {
+          "text": "Ilmiy-tadqiqot laboratoriyalari va sun’iy intellekt markazlari faoliyatini boshqarish"
+        },
+        {
+          "text": "Xalqaro grant va fundamental loyihalarni jalb etish"
+        },
+        {
+          "text": "Ilmiy nashrlar (Scopus / Web of Science) sifatini oshirish"
+        },
+        {
+          "text": "Doktorantura va magistratura ilmiy izlanishlarini nazorat qilish"
+        }
+      ]
+    },
+    {
+      "name": "Dr. Basavalingappa Rajappa",
+      "slug": "basavalingappa-rajappa",
+      "photo": "/media/leaders/basavalingappa-rajappa.jpg",
+      "position": "Moliya-iqtisod ishlari bo‘yicha prorektor",
+      "degree": "Ekologiya fanlari bo‘yicha falsafa doktori (PhD)",
+      "receptionHours": "Payshanba, 11:00–14:00",
+      "bio": "Moliya-iqtisod ishlari bo‘yicha prorektor O‘zbekiston Respublikasi qonunlari, Prezident farmonlari va farmoyishlari, shuningdek Oliy Majlis hamda Vazirlar Mahkamasining ta’lim va kadrlar tayyorlash sohasiga oid qarorlarini universitet miqyosida amalga oshirishni tashkil etadi: hujjatlar mazmunini xodimlarga yetkazadi, ijrosini tizimli nazorat qiladi va amaliyotga tatbiq etilishini ta’minlaydi."
+    },
+    {
+      "name": "Muminjonova Umida Xaydarovna",
+      "slug": "muminjonova-umida",
+      "photo": "/media/leaders/muminjonova-umida.jpg",
+      "position": "Xotin-qizlar masalalari bo‘yicha rektor maslahatchisi",
+      "degree": "“Fundamental, ijtimoiy-gumanitar fanlar” kafedrasi katta o‘qituvchisi",
+      "receptionHours": "Har kuni, 14:00–17:00",
+      "bio": "Universitetda xotin-qizlarni qo‘llab-quvvatlashga doir davlat siyosatining samarali amalga oshirilishini ta’minlaydi, ularning huquqlari va qonuniy manfaatlarini himoya qiladi hamda jamiyat hayotidagi faolligini oshirish ishlarini tashkil etadi.",
+      "responsibilities": [
+        {
+          "text": "Universitetda xotin-qizlarning huquq va qonuniy manfaatlarini himoya qilish"
+        },
+        {
+          "text": "Talaba-qizlar va xotin-qizlar muammolarini o‘rganish hamda ularning yechimi bo‘yicha takliflar ishlab chiqish"
+        },
+        {
+          "text": "Xotin-qizlarni ijtimoiy, ma’naviy va moddiy jihatdan qo‘llab-quvvatlash choralarini tashkil etish"
+        },
+        {
+          "text": "Tazyiq va zo‘ravonlikning oldini olish bo‘yicha profilaktik ishlarni olib borish"
+        },
+        {
+          "text": "Xotin-qizlarning ta’lim olishi, kasbiy rivojlanishi va ijtimoiy faolligini oshirishga ko‘maklashish"
+        },
+        {
+          "text": "Gender tengligini ta’minlashga qaratilgan tadbir va loyihalarni amalga oshirish"
+        },
+        {
+          "text": "Talaba-qizlar bilan muntazam uchrashuvlar va davra suhbatlarini tashkil etish"
+        },
+        {
+          "text": "Xotin-qizlar murojaatlarini qabul qilish, o‘rganish va tegishli choralar ko‘rilishini muvofiqlashtirish"
+        },
+        {
+          "text": "Universitetda sog‘lom ma’naviy-psixologik muhitni shakllantirishga hissa qo‘shish"
+        }
+      ]
+    }
   ],
   "about": {
-    "intro": "Jizzax Sambhram universiteti — O‘zbekiston Respublikasi Vazirlar Mahkamasining 2021-yil 29-iyundagi 401-son qarori bilan tashkil etilgan nodavlat oliy ta’lim muassasasi. Universitet Hindistonning Bengaluru shahridagi Sambhram Group of Institutions bilan institutsional aloqaga ega bo‘lib, axborot texnologiyalari va biznes boshqaruvi yo‘nalishlarida bakalavr va magistrlar tayyorlaydi.",
+    "intro": "Jizzax Sambhram universiteti — O‘zbekiston Respublikasi Vazirlar Mahkamasining 2021-yil 29-iyundagi 401-son qarori bilan tashkil etilgan nodavlat oliy ta’lim muassasasi. Universitet Hindistonning Bengaluru shahridagi Sambhram Group of Institutions bilan institutsional aloqaga ega bo‘lib, axborot texnologiyalari va biznes boshqaruvi yo‘nalishlarida bakalavr va magistrlar tayyorlaydi.\n\nO‘qish ingliz tilida, kunduzgi shaklda olib boriladi. Universitetda 3 ta fakultet va 5 ta ta’lim dasturi bor: bakalavriatda B.Tech IT, B.Sc IT va BBA, magistraturada M.Sc IT va MBA. Bugun 1 450 dan ortiq talabaga 53 dan ortiq professor-o‘qituvchi dars beradi, ulardan 14 nafari Hindistondan.",
     "values": "Sifat. Innovatsiya. Istiqbol.",
+    "mission": "Jizzaxda xalqaro darajadagi IT va biznes ta’limini yaratish: talabalarga ingliz tilida zamonaviy bilim, amaliy ko‘nikma va loyiha tajribasini berib, ularni O‘zbekiston va jahon mehnat bozorida raqobatbardosh mutaxassis qilib tayyorlash.",
+    "vision": "Markaziy Osiyoda axborot texnologiyalari va biznes boshqaruvi bo‘yicha yetakchi xalqaro universitetlardan biriga aylanish — ilm-fan, innovatsiya va sanoat hamkorligi markazi bo‘lish.",
+    "missionImage": "/media/news/gallery/photo_2026-07-07_16-50-15.jpg",
+    "valuesList": [["Sifat", "Ta’lim dasturlarimiz xalqaro standartlarga tayanadi, darslarni tajribali mahalliy va xorijiy professor-o‘qituvchilar olib boradi."], ["Innovatsiya", "Talabalar sun’iy intellekt, dasturlash va startap loyihalari ustida ishlaydi, hakaton va tanlovlarda qatnashadi."], ["Istiqbol", "Amaliyot, xalqaro hamkorlik va karyera imkoniyatlari orqali har bir bitiruvchi kelajagiga ishonch bilan qadam qo‘yadi."]],
     "history": [
       ["1991", "Bengaluru (Hindiston) shahrida R. Venkatesh (1947–2018) boshchiligida Sambhram Education Trust ta’sis etildi."],
       ["2001", "Bengaluruda Visvesvaraya Texnologik Universiteti qoshida Sambhram Texnologiya Instituti (SaIT) faoliyatini boshladi."],
@@ -162,7 +326,7 @@
       "Inson resurslarini boshqarish bo‘limi",
       "Moliya bo‘limi va buxgalteriya"
     ],
-    "image": "/media/history/81c8b289b18d50581b1a63eaba9f0952.jpg"
+    "image": "/media/news/main/photo_2025-06-04_16-15-33.jpg"
   },
   "documents": [
     { "title": "Vazirlar Mahkamasining 2021-yil 29-iyundagi 401-son qarori (universitetni tashkil etish)", "category": "legal", "url": "https://lex.uz/uz/docs/-5481486", "publishedAt": "2021-06-29", "showOnAbout": true },

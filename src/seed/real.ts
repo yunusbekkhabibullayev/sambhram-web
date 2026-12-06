@@ -252,8 +252,12 @@ const run = async () => {
 
   await g('about', {
     intro: content.about.intro,
+    mission: content.about.mission,
+    vision: content.about.vision,
     values: content.about.values,
-    image: await upload(resolveImage(content.about.image), 'Jizzax Sambhram universitetining ochilish marosimi'),
+    valuesList: content.about.valuesList.map(([title, text]) => ({ title, text })),
+    image: await upload(resolveImage(content.about.image), 'Jizzax Sambhram universiteti binosi'),
+    missionImage: await upload(resolveImage(content.about.missionImage), 'Talabalar National AI Hackathon musobaqasida'),
     history: content.about.history.map(([year, text]) => ({ year, text })),
     faculties: content.about.faculties.map((name) => ({ name })),
     departments: content.about.departments.map((name) => ({ name })),

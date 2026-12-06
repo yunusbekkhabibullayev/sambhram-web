@@ -36,7 +36,7 @@ export const list = async <S extends CollectionSlug>(collection: S, locale: Loca
   return res as Omit<typeof res, 'docs'> & { docs: Collections[S][] }
 }
 
-export const findBySlug = async <S extends 'news' | 'programs'>(collection: S, slug: string, locale: Locale) => {
+export const findBySlug = async <S extends 'news' | 'programs' | 'leaders'>(collection: S, slug: string, locale: Locale) => {
   const { docs } = await list(collection, locale, { where: { slug: { equals: slug } }, limit: 1, depth: 2 })
   return docs[0] ?? null
 }

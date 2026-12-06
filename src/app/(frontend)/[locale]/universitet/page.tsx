@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { DocRow } from '@/components/cards'
-import { CmsImage, PageHero } from '@/components/ui'
+import { ArrowRight } from '@/components/icons'
+import { CmsImage, PageBanner } from '@/components/ui'
+import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal, list, mediaUrl } from '@/lib/cms'
 import { formatDate } from '@/lib/format'
@@ -29,66 +31,91 @@ export default async function AboutPage({ params }: Props) {
     list('leaders', locale, { sort: 'order' }),
     list('documents', locale, { where: { showOnAbout: { equals: true } }, sort: 'order' }),
   ])
-  const mvv = [
-    { k: t('about.mission'), v: a.mission },
-    { k: t('about.vision'), v: a.vision },
-    { k: t('about.values'), v: a.values },
-  ].filter((x) => x.v)
+  const paragraphs = (a.intro ?? '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean)
+  const values = a.valuesList ?? []
 
   return (
     <>
-      <PageHero
+      <PageBanner
         crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.about') }]}
         parts={t.raw('titles.about')}
-        lead={a.intro}
+        media={a.image}
       />
 
-      <section className="wrap pt-6">
-        <CmsImage
-          media={a.image}
-          size="hero"
-          label={t('common.photo')}
-          className="aspect-[16/9] rounded-[28px] tab:aspect-[21/9]"
-          sizes="1280px"
-          priority
-        />
-      </section>
-
-      {mvv.length > 0 && (
-        <section className="wrap section grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-4">
-          {mvv.map((x, i) => (
-            <div
-              key={x.k}
-              className={`flex flex-col gap-3 rounded-3xl p-7 tab:p-8 ${i === 0 ? 'bg-accent text-white' : 'card'}`}
-            >
-              <span
-                className={`text-xs font-bold tracking-[.08em] ${i === 0 ? 'text-white/80' : 'text-accent'}`}
-              >
-                {x.k}
-              </span>
-              <p className="m-0 text-[17px] leading-[1.55] font-semibold">{x.v}</p>
-            </div>
-          ))}
+      {/* Universitet haqida: chapda sarlavha, o'ngda matn */}
+      {paragraphs.length > 0 && (
+        <section className="wrap section grid gap-5 lap:grid-cols-[5fr_7fr] lap:gap-12">
+          <h2 className="h2s">{t('about.aboutTitle')}</h2>
+          <div className="flex flex-col gap-4">
+            {paragraphs.map((x, i) => (
+              <p key={i} className="m-0 text-base leading-[1.7] text-body tab:text-[17px]">
+                {x}
+              </p>
+            ))}
+          </div>
         </section>
       )}
 
+      {/* Missiya va vizyon: chapda rasm, o'ngda matn */}
+      {(a.mission || a.vision) && (
+        <section className="wrap section grid items-center gap-6 lap:grid-cols-2 lap:gap-12">
+          <CmsImage
+            media={a.missionImage}
+            label={t('common.photo')}
+            className="aspect-[4/3] rounded-[28px]"
+            sizes="(max-width: 1100px) 100vw, 620px"
+          />
+          <div className="flex flex-col gap-8">
+            {a.mission && (
+              <div className="flex flex-col gap-3">
+                <h2 className="h2s">{t('about.ourMission')}</h2>
+                <p className="m-0 text-base leading-[1.7] text-body tab:text-[17px]">{a.mission}</p>
+              </div>
+            )}
+            {a.vision && (
+              <div className="flex flex-col gap-3 border-l-[3px] border-accent pl-5">
+                <h3 className="m-0 text-xl font-bold tab:text-[22px]">{t('about.ourVision')}</h3>
+                <p className="m-0 text-base leading-[1.7] text-body">{a.vision}</p>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* Qadriyatlar */}
+      {values.length > 0 && (
+        <section className="wrap section">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+            <h2 className="h2">{t('about.ourValues')}</h2>
+            {a.values && <span className="text-[15px] font-semibold text-accent">{a.values}</span>}
+          </div>
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-4">
+            {values.map((v, i) => (
+              <div key={v.id ?? i} data-reveal className="relative flex flex-col gap-3 rounded-3xl bg-soft p-6 tab:p-8">
+                <span aria-hidden="true" className="absolute top-5 right-6 text-[40px] leading-none font-extrabold text-accent/15 tab:text-[48px]">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <h3 className="m-0 text-xl font-bold">{v.title}</h3>
+                {v.text && <p className="m-0 text-[15px] leading-[1.6] text-muted">{v.text}</p>}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Tarix: kulrang blokda yil, nuqta va voqea */}
       {!!a.history?.length && (
         <section className="wrap section">
           <h2 className="h2 mb-6">{t('about.history')}</h2>
-          <ol className="m-0 list-none border-l-2 border-line p-0">
+          <ol className="m-0 flex list-none flex-col rounded-3xl bg-soft p-6 tab:p-10">
             {a.history.map((h, i) => (
-              <li
-                key={h.id ?? i}
-                className="relative flex flex-wrap gap-x-6 gap-y-1 pb-7 pl-7 last:pb-0"
-              >
-                <span
-                  className="absolute top-1.5 -left-[7px] size-3 rounded-full bg-accent"
-                  aria-hidden="true"
-                />
-                <span className="w-24 flex-none text-lg font-extrabold text-accent">
-                  {h.year || '[...]'}
+              <li key={h.id ?? i} className="grid grid-cols-[64px_20px_1fr] gap-x-3 tab:grid-cols-[96px_24px_1fr] tab:gap-x-5">
+                <span className="pt-0.5 text-base font-extrabold text-ink tab:text-lg">{h.year || '[...]'}</span>
+                <span aria-hidden="true" className="relative flex justify-center">
+                  <span className="relative z-10 mt-2 size-3 rounded-full bg-accent" />
+                  {i < a.history!.length - 1 && <span className="absolute top-3 bottom-0 w-0.5 bg-accent/40" />}
                 </span>
-                <span className="flex-[1_1_300px] text-[15px] leading-[1.6]">{h.text}</span>
+                <p className="m-0 pb-7 text-[15px] leading-[1.6] text-body tab:text-base">{h.text}</p>
               </li>
             ))}
           </ol>
@@ -100,21 +127,20 @@ export default async function AboutPage({ params }: Props) {
           <h2 className="h2 mb-6">{t('about.leadership')}</h2>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(min(240px,100%),1fr))] gap-6">
             {leaders.docs.map((l) => (
-              <div key={l.id} className="flex flex-col gap-3">
+              <Link key={l.id} href={`/universitet/rahbariyat/${l.slug}`} data-reveal className="group flex flex-col gap-3">
                 <CmsImage
                   media={l.photo}
                   label={t('common.photo')}
                   className="aspect-[4/5] rounded-[20px]"
                   sizes="(max-width: 720px) 100vw, 25vw"
                 />
-                <div className="text-lg font-bold">{l.name}</div>
-                <div className="text-sm text-muted">{l.position}</div>
-                {l.receptionHours && (
-                  <div className="text-[13px]">
-                    <span className="font-bold">{t('about.reception')}</span> {l.receptionHours}
-                  </div>
-                )}
-              </div>
+                <div className="text-lg leading-snug font-bold transition-colors group-hover:text-accent">{l.name}</div>
+                <div className="text-sm leading-normal font-semibold text-body">{l.position}</div>
+                {l.degree && <div className="text-[13px] leading-normal text-muted">{l.degree}</div>}
+                <span className="mt-1 flex items-center gap-1.5 text-sm font-bold text-accent">
+                  {t('common.more')} <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
             ))}
           </div>
         </section>
@@ -123,14 +149,14 @@ export default async function AboutPage({ params }: Props) {
       {(!!a.faculties?.length || !!a.departments?.length) && (
         <section className="wrap section">
           <h2 className="h2 mb-6">{t('about.structure')}</h2>
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap items-start gap-4">
             {[
               { title: t('about.faculties'), items: a.faculties },
               { title: t('about.departments'), items: a.departments },
             ]
               .filter((g) => g.items?.length)
               .map((g) => (
-                <div key={g.title} className="flex-[1_1_320px] rounded-3xl card p-7">
+                <div key={g.title} className="flex-[1_1_320px] rounded-3xl bg-soft p-6 tab:p-8">
                   <h3 className="m-0 mb-4 text-lg font-extrabold">{g.title}</h3>
                   <ul className="m-0 flex list-none flex-col gap-3 p-0">
                     {g.items!.map((x, i) => (

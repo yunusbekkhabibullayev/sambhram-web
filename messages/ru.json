@@ -229,7 +229,16 @@
     "faculties": "Факультеты",
     "departments": "Отделы и центры",
     "documents": "Нормативные документы",
-    "downloadPdf": "Скачать PDF"
+    "downloadPdf": "Скачать PDF",
+    "aboutTitle": "О Sambhram University",
+    "ourMission": "Наша миссия",
+    "ourVision": "Наше видение",
+    "ourValues": "Наши ценности",
+    "biography": "Биография",
+    "career": "Трудовая деятельность",
+    "responsibilities": "Обязанности",
+    "otherLeaders": "Другие руководители",
+    "backToLeadership": "Вернуться к руководству"
   },
   "science": {
     "centers": "Научные центры и лаборатории",

@@ -229,7 +229,16 @@
     "faculties": "Fakultetlar",
     "departments": "Bo'lim va markazlar",
     "documents": "Me'yoriy hujjatlar",
-    "downloadPdf": "PDF yuklab olish"
+    "downloadPdf": "PDF yuklab olish",
+    "aboutTitle": "Sambhram University haqida",
+    "ourMission": "Bizning missiyamiz",
+    "ourVision": "Bizning vizyonimiz",
+    "ourValues": "Bizning qadriyatlarimiz",
+    "biography": "Biografiya",
+    "career": "Mehnat faoliyati",
+    "responsibilities": "Vazifalari",
+    "otherLeaders": "Boshqa rahbarlar",
+    "backToLeadership": "Rahbariyatga qaytish"
   },
   "science": {
     "centers": "Ilmiy markazlar va laboratoriyalar",

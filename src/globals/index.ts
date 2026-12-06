@@ -147,9 +147,16 @@ export const About: GlobalConfig = {
   access,
   hooks,
   fields: [
-    area('intro', 'Kirish matni'),
-    { name: 'image', label: 'Bosh bino rasmi', type: 'upload', relationTo: 'media' },
-    { type: 'row', fields: [area('mission', 'Missiya'), area('vision', 'Vizyon'), area('values', 'Qadriyatlar')] },
+    area('intro', 'Universitet haqida matni', { admin: { description: "Xatboshilarni bo'sh qator bilan ajrating." } }),
+    { name: 'image', label: 'Bosh bino rasmi (sahifa boshida)', type: 'upload', relationTo: 'media' },
+    { type: 'row', fields: [area('mission', 'Missiya'), area('vision', 'Vizyon'), area('values', 'Qadriyatlar (shior)')] },
+    { name: 'missionImage', label: 'Missiya yonidagi rasm', type: 'upload', relationTo: 'media' },
+    {
+      name: 'valuesList',
+      label: 'Qadriyatlar (kartalar)',
+      type: 'array',
+      fields: [{ type: 'row', fields: [text('title', 'Nomi', { required: true }), area('text', 'Izoh')] }],
+    },
     {
       name: 'history',
       label: 'Tarix',
