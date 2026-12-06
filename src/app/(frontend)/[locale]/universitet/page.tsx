@@ -123,7 +123,7 @@ export default async function AboutPage({ params }: Props) {
                 <div
                   key={f.id ?? i}
                   data-reveal
-                  className="flex flex-col items-center justify-center gap-3 rounded-3xl bg-[#fafafa] transition-transform duration-300 hover:-translate-y-1.5 motion-reduce:transition-none px-5 py-8 text-center tab:py-10"
+                  className="flex flex-col items-center justify-center gap-3 rounded-3xl bg-[#fafafa] transition-transform duration-300 hover:-translate-y-1.5 motion-reduce:transition-none px-5 py-8 text-center tab:py-10 lap:px-3"
                 >
                   <Image
                     src={logo}
