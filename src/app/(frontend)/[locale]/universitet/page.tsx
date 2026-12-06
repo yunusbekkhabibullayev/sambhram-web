@@ -42,7 +42,10 @@ export default async function AboutPage({ params }: Props) {
     label: `${p.title} (${p.degree})`,
     level: p.level,
   }))
-  const paragraphs = (a.intro ?? '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean)
+  const paragraphs = (a.intro ?? '')
+    .split(/\n\s*\n/)
+    .map((x) => x.trim())
+    .filter(Boolean)
   const values = a.valuesList ?? []
 
   return (
@@ -95,12 +98,18 @@ export default async function AboutPage({ params }: Props) {
                 key={h.id ?? i}
                 className="grid grid-cols-[72px_24px_1fr] gap-x-3 tab:grid-cols-[120px_32px_1fr] tab:gap-x-6"
               >
-                <span className="text-[22px] leading-[1.2] font-extrabold text-ink tab:text-[28px]">{h.year || '[...]'}</span>
+                <span className="text-[22px] leading-[1.2] font-extrabold text-ink tab:text-[28px]">
+                  {h.year || '[...]'}
+                </span>
                 <span aria-hidden="true" className="relative flex justify-center">
                   <span className="relative z-10 mt-2 size-3.5 rounded-full bg-accent tab:mt-2.5 tab:size-4" />
-                  {i < a.history!.length - 1 && <span className="absolute top-4 bottom-0 w-0.5 bg-accent/40" />}
+                  {i < a.history!.length - 1 && (
+                    <span className="absolute top-4 bottom-0 w-0.5 bg-accent/40" />
+                  )}
                 </span>
-                <p className="m-0 pb-9 text-base leading-[1.6] text-body tab:pt-0.5 tab:text-lg">{h.text}</p>
+                <p className="m-0 pb-9 text-base leading-[1.6] text-body tab:pt-0.5 tab:text-lg">
+                  {h.text}
+                </p>
               </li>
             ))}
           </ol>
@@ -111,15 +120,25 @@ export default async function AboutPage({ params }: Props) {
       {!!a.facts?.length && (
         <section className="wrap section">
           <div className="rounded-[28px] bg-[linear-gradient(120deg,color-mix(in_srgb,var(--accent)_80%,#000)_0%,var(--accent)_55%,color-mix(in_srgb,var(--accent)_75%,#ff3b5c)_100%)] p-5 tab:p-8 lap:p-12">
-            <h2 className="m-0 mb-6 text-2xl font-bold text-white tab:mb-8 tab:text-[32px]">{t('about.inNumbers')}</h2>
+            <h2 className="m-0 mb-6 text-2xl font-bold text-white tab:mb-8 tab:text-[32px]">
+              {t('about.inNumbers')}
+            </h2>
             <div className="grid grid-cols-1 gap-4 tab:grid-cols-3 lap:grid-cols-5 tab:gap-5">
               {a.facts.map((f, i) => (
                 <div
                   key={f.id ?? i}
                   className="flex flex-col items-center justify-center gap-3 rounded-3xl bg-[#fafafa] px-5 py-8 text-center tab:py-10"
                 >
-                  <Image src={logo} alt="" unoptimized className="mb-2 h-auto w-full max-w-[170px]" />
-                  <span data-countup className="text-[48px] leading-none font-extrabold text-accent tab:text-[56px]">
+                  <Image
+                    src={logo}
+                    alt=""
+                    unoptimized
+                    className="mb-2 h-auto w-full max-w-[170px]"
+                  />
+                  <span
+                    data-countup
+                    className="text-[48px] leading-none font-extrabold text-accent tab:text-[56px]"
+                  >
                     {f.value}
                   </span>
                   <span className="text-base leading-snug text-body tab:text-lg">{f.label}</span>
@@ -139,8 +158,15 @@ export default async function AboutPage({ params }: Props) {
           </div>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-4">
             {values.map((v, i) => (
-              <div key={v.id ?? i} data-reveal className="relative flex flex-col gap-3 rounded-3xl bg-soft p-6 pt-16 tab:p-8 tab:pt-20">
-                <span aria-hidden="true" className="absolute top-5 right-6 text-[40px] leading-none font-extrabold text-accent/15 tab:text-[48px]">
+              <div
+                key={v.id ?? i}
+                data-reveal
+                className="relative flex flex-col gap-3 rounded-3xl bg-soft p-6 pt-16 tab:p-8 tab:pt-20"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute top-5 right-6 text-[40px] leading-none font-extrabold text-accent/15 tab:text-[48px]"
+                >
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <h3 className="m-0 text-xl font-bold">{v.title}</h3>
@@ -156,18 +182,31 @@ export default async function AboutPage({ params }: Props) {
           <h2 className="h2 mb-6">{t('about.leadership')}</h2>
           <div className="grid grid-cols-2 gap-x-4 gap-y-8 tab:grid-cols-3 lap:grid-cols-5 lap:gap-5">
             {leaders.docs.map((l) => (
-              <Link key={l.id} href={`/universitet/rahbariyat/${l.slug}`} data-reveal className="group flex flex-col gap-3">
+              <Link
+                key={l.id}
+                href={`/universitet/rahbariyat/${l.slug}`}
+                data-reveal
+                className="group flex flex-col gap-3"
+              >
                 <CmsImage
                   media={l.photo}
                   label={t('common.photo')}
                   className="aspect-[4/5] rounded-[20px]"
                   sizes="(max-width: 720px) 50vw, 20vw"
                 />
-                <div className="text-lg leading-snug font-bold transition-colors group-hover:text-accent">{l.name}</div>
+                <div className="text-lg leading-snug font-bold transition-colors group-hover:text-accent">
+                  {l.name}
+                </div>
                 <div className="text-sm leading-normal font-semibold text-body">{l.position}</div>
-                {l.degree && <div className="text-[13px] leading-normal text-muted">{l.degree}</div>}
+                {l.degree && (
+                  <div className="text-[13px] leading-normal text-muted">{l.degree}</div>
+                )}
                 <span className="mt-1 flex items-center gap-1.5 text-sm font-bold text-accent">
-                  {t('common.more')} <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                  {t('common.more')}{' '}
+                  <ArrowRight
+                    size={16}
+                    className="transition-transform group-hover:translate-x-1"
+                  />
                 </span>
               </Link>
             ))}
@@ -200,17 +239,27 @@ export default async function AboutPage({ params }: Props) {
         <section className="wrap section">
           <div className="rounded-[28px] bg-soft p-6 tab:p-10 lap:p-12">
             <h2 className="h2 mb-4">{t('admission.steps')}</h2>
-            <p className="m-0 mb-8 text-base leading-[1.6] text-body tab:text-lg">{t('about.stepsLead')}</p>
+            <p className="m-0 mb-8 text-base leading-[1.6] text-body tab:text-lg">
+              {t('about.stepsLead')}
+            </p>
             <ol className="m-0 flex list-none flex-col p-0">
               {admission.steps.map((s, i) => (
                 <li key={s.id ?? i} className="grid grid-cols-[20px_1fr] gap-x-5">
                   <span aria-hidden="true" className="relative flex justify-center">
                     <span className="relative z-10 mt-1 size-4 rounded-full bg-accent" />
-                    {i < admission.steps!.length - 1 && <span className="absolute top-6 bottom-1 w-px bg-ink/40" />}
+                    {i < admission.steps!.length - 1 && (
+                      <span className="absolute top-6 bottom-1 w-px bg-ink/40" />
+                    )}
                   </span>
                   <div className="flex flex-col gap-2 pb-7">
-                    <span className="text-base leading-snug font-bold text-ink tab:text-lg">{s.title}</span>
-                    {s.text && <span className="text-base leading-[1.6] text-body tab:text-lg">{s.text}</span>}
+                    <span className="text-base leading-snug font-bold text-ink tab:text-lg">
+                      {s.title}
+                    </span>
+                    {s.text && (
+                      <span className="text-base leading-[1.6] text-body tab:text-lg">
+                        {s.text}
+                      </span>
+                    )}
                   </div>
                 </li>
               ))}
@@ -220,42 +269,24 @@ export default async function AboutPage({ params }: Props) {
       )}
 
       {/* Ariza qoldirish: chapda izoh va telefon, o'ngda forma */}
-      {admission.isOpen !== false && (
-        <section id="ariza" className="wrap section scroll-mt-6">
-          <h2 className="h2 mb-6">{t('about.applyTitle')}</h2>
-          <div className="flex flex-wrap gap-10 rounded-[28px] border-[1.5px] border-line px-5 py-7 tab:p-12">
-            <div className="flex flex-[1_1_260px] flex-col gap-6">
-              <p className="m-0 max-w-[440px] text-lg leading-[1.6] text-ink tab:text-[22px]">{t('about.applyLead')}</p>
-              {site.phone && (
-                <a
-                  href={telHref(site.phone)}
-                  className="flex max-w-[300px] items-center gap-3 border-t border-line pt-6 text-[22px] font-extrabold text-accent tab:text-[26px]"
-                >
-                  <PhoneIcon size={20} className="flex-none text-ink" />
-                  {site.phone}
-                </a>
-              )}
-            </div>
-            <AdmissionForm programs={options} />
+      <section id="ariza" className="wrap section scroll-mt-6">
+        <h2 className="h2 mb-6">{t('about.applyTitle')}</h2>
+        <div className="flex flex-wrap gap-10 rounded-[28px] border-[1.5px] border-line px-5 py-7 tab:p-12">
+          <div className="flex flex-[1_1_260px] flex-col gap-6">
+            <p className="m-0 max-w-[440px] text-lg leading-[1.6] text-ink tab:text-[22px]">
+              {t('about.applyLead')}
+            </p>
+            {site.phone && (
+              <a
+                href={telHref(site.phone)}
+                className="flex max-w-[300px] items-center gap-3 border-t border-line pt-6 text-[22px] font-extrabold text-accent tab:text-[26px]"
+              >
+                <PhoneIcon size={20} className="flex-none text-ink" />
+                {site.phone}
+              </a>
+            )}
           </div>
-        </section>
-      )}
-
-      {/* Qabulga chaqiruv */}
-      <section className="wrap section">
-        <div className="box flex flex-wrap items-center justify-between gap-6 rounded-[28px] bg-soft">
-          <div className="flex max-w-[640px] flex-col gap-3">
-            <h2 className="h2s">{t('about.ctaTitle')}</h2>
-            <p className="m-0 text-base leading-[1.6] text-muted">{t('about.ctaText')}</p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/qabul#ariza" className="btn btn-accent">
-              {t('home.applyNow')}
-            </Link>
-            <Link href="/talim" className="btn btn-line">
-              {t('home.heroCta')}
-            </Link>
-          </div>
+          <AdmissionForm programs={options} />
         </div>
       </section>
     </>
