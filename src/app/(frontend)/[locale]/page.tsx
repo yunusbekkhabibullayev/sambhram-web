@@ -88,7 +88,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   return (
     <>
       {/* Bo'limlar tartibi misol saytdagidek: hero → qabul → biz haqimizda → raqamlar → rektor → yo'nalishlar →
-          hamkorlar → yangiliklar → savollar → ariza */}
+          yangiliklar → hamkorlar → savollar → ariza */}
       <section className="wrap pt-6">
         <HeroSlider slides={slides} />
       </section>
@@ -314,32 +314,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         </div>
       </section>
 
-      {/* Hamkorlar va foydali havolalar */}
-      <section className="wrap section">
-        {partners.docs.length > 0 && (
-          <>
-            <span className="mb-3 block text-xs font-bold tracking-[.12em] text-accent uppercase">
-              {t('home.partnersEyebrow')}
-            </span>
-            <h2 className="h2 mb-8 lap:mb-10">{t('home.partnersTitle')}</h2>
-            <div data-reveal>
-              <PartnersMarquee
-                label={t('home.partnersTitle')}
-                items={partners.docs.map((p) => ({
-                  id: p.id,
-                  name: p.name,
-                  logo: mediaUrl(p.logo),
-                  url: p.url || null,
-                }))}
-              />
-            </div>
-          </>
-        )}
-        {usefulLinks.length > 0 && (
-          <LinksCarousel title={t('home.usefulLinks')} items={usefulLinks} className="mt-14" />
-        )}
-      </section>
-
       {/* Yangiliklar: sarlavha, qisqa izoh va "Barcha yangiliklar" tugmasi;
           chapda asosiy yangilik, o'ngda keyingi uchtasi */}
       {mainNews && (
@@ -385,6 +359,32 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           </div>
         </section>
       )}
+
+      {/* Hamkorlar va foydali havolalar */}
+      <section className="wrap section">
+        {partners.docs.length > 0 && (
+          <>
+            <span className="mb-3 block text-xs font-bold tracking-[.12em] text-accent uppercase">
+              {t('home.partnersEyebrow')}
+            </span>
+            <h2 className="h2 mb-8 lap:mb-10">{t('home.partnersTitle')}</h2>
+            <div data-reveal>
+              <PartnersMarquee
+                label={t('home.partnersTitle')}
+                items={partners.docs.map((p) => ({
+                  id: p.id,
+                  name: p.name,
+                  logo: mediaUrl(p.logo),
+                  url: p.url || null,
+                }))}
+              />
+            </div>
+          </>
+        )}
+        {usefulLinks.length > 0 && (
+          <LinksCarousel title={t('home.usefulLinks')} items={usefulLinks} className="mt-14" />
+        )}
+      </section>
 
       {/* Ko'p beriladigan savollar (misoldagidek): chapda sarlavha va qizil "savol qoldiring" bloki,
           o'ngda raqamlangan savol-javoblar */}
