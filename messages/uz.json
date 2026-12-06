@@ -266,6 +266,11 @@
     "applyLead": "Formani to‘ldirib, aloqa ma’lumotlaringizni qoldiring. Qabul bo‘limi siz bilan bog‘lanadi, savollaringizga javob beradi va yo‘nalish tanlashga yordam beradi."
   },
   "science": {
+    "inNumbers": "Ilm-fan raqamlarda",
+    "newsTitle": "Ilm-fan yangiliklari",
+    "newsLead": "Anjumanlar, tanlovlar va ilmiy faoliyat haqida so'nggi xabarlar.",
+    "allNews": "Barcha ilm-fan yangiliklari",
+    "pastEvents": "O'tgan tadbirlar",
     "centers": "Ilmiy markazlar va laboratoriyalar",
     "head": "Rahbar:",
     "events": "Konferensiya va seminarlar",

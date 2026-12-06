@@ -1,11 +1,16 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
-import { EventRow } from '@/components/cards'
-import { CmsImage, PageHero, SmartLink, StatCard } from '@/components/ui'
+import { ApplySection } from '@/components/ApplySection'
+import { EventRow, NewsCard } from '@/components/cards'
+import { ArrowRight } from '@/components/icons'
+import { NumbersBlock, RED_GRADIENT } from '@/components/NumbersBlock'
+import { CmsImage, PageHero, SmartLink } from '@/components/ui'
+import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
-import { cmsHref, getGlobal, list } from '@/lib/cms'
-import { dayMonth } from '@/lib/format'
+import { cmsHref, getGlobal, list, mediaUrl } from '@/lib/cms'
+import { dayMonth, filled } from '@/lib/format'
+import { toNewsItem } from '@/lib/mappers'
 import { alternates } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
@@ -20,18 +25,50 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
+/**
+ * Ilm-fan: sarlavha → qizil raqamlar bloki → tadqiqot markazlari → ilm-fan yangiliklari →
+ * tadbirlar (yaqin / o'tgan) va ilmiy jurnal → grantlar → ariza.
+ * "[Loyiha nomi]" kabi to'ldirilmagan namunaviy ma'lumotlar ko'rsatilmaydi.
+ */
 export default async function SciencePage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
-  const [t, s, centers, events, grants] = await Promise.all([
+  const [t, s, centers, events, grants, news] = await Promise.all([
     getTranslations({ locale }),
     getGlobal('science', locale),
     list('research-centers', locale, { sort: 'order' }),
     list('events', locale, { where: { section: { equals: 'science' } }, sort: 'date' }),
     list('grants', locale, { sort: 'order' }),
+    list('news', locale, {
+      where: { and: [{ _status: { equals: 'published' } }, { category: { equals: 'ilm-fan' } }] },
+      sort: '-publishedAt',
+      limit: 3,
+    }),
   ])
   const latest = cmsHref(s.journal?.latestUrl, locale)
   const submit = cmsHref(s.journal?.submitUrl, locale)
+  const journalName = filled(s.journal?.name)
+  const journalText = filled(s.journal?.description)
+
+  // Tadbirlar: bugundan keyingilari "yaqin" (eng yaqini birinchi), qolganlari "o'tgan" (eng yangisi birinchi)
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+  const isUpcoming = (d?: string | null) => !d || new Date(d) >= today
+  const upcoming = events.docs.filter((e) => isUpcoming(e.date))
+  const past = events.docs.filter((e) => !isUpcoming(e.date)).reverse()
+
+  const realGrants = grants.docs.filter((g) => filled(g.title))
+
+  const eventList = (items: typeof events.docs) =>
+    items.map((e) => (
+      <EventRow
+        key={e.id}
+        title={e.title}
+        kind={e.kind}
+        date={dayMonth(e.date, locale)}
+        href={cmsHref(e.link, locale)}
+      />
+    ))
 
   return (
     <>
@@ -41,89 +78,131 @@ export default async function SciencePage({ params }: Props) {
         lead={s.intro}
       />
 
-      {!!s.stats?.length && (
-        <section className="wrap pt-6 grid grid-cols-2 gap-3 lap:grid-cols-4 tab:gap-4">
-          {s.stats.map((x, i) => (
-            <StatCard key={x.id ?? i} value={x.value} label={x.label} />
-          ))}
-        </section>
-      )}
+      <NumbersBlock title={t('science.inNumbers')} stats={s.stats ?? []} />
 
       {centers.docs.length > 0 && (
         <section className="wrap section">
           <h2 className="h2 mb-6">{t('science.centers')}</h2>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-6">
-            {centers.docs.map((c) => (
-              <div key={c.id} className="flex flex-col gap-3">
-                <CmsImage
-                  media={c.photo}
-                  className="aspect-[16/10] rounded-[20px]"
-                  sizes="(max-width: 720px) 100vw, 33vw"
-                />
-                <h3 className="m-0 text-lg font-bold">{c.title}</h3>
-                {c.description && (
-                  <p className="m-0 text-lg leading-[1.6] text-muted lap:text-xl">
-                    {c.description}
-                  </p>
-                )}
-                {c.head && (
-                  <p className="m-0 text-base">
-                    <span className="font-bold">{t('science.head')}</span> {c.head}
-                  </p>
-                )}
-              </div>
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-5">
+            {centers.docs.map((c, i) => {
+              const head = filled(c.head)
+              return (
+                <div
+                  key={c.id}
+                  data-reveal
+                  className="group flex flex-col gap-3 rounded-3xl bg-soft p-6 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none tab:p-7"
+                >
+                  {mediaUrl(c.photo) ? (
+                    <CmsImage
+                      media={c.photo}
+                      label={c.title}
+                      className="mb-2 aspect-[16/10] rounded-[20px]"
+                      sizes="(max-width: 720px) 100vw, 33vw"
+                      zoom
+                    />
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className="text-[40px] leading-none font-extrabold text-accent/20 tab:text-[48px]"
+                    >
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                  )}
+                  <h3 className="m-0 text-xl font-bold">{c.title}</h3>
+                  {c.description && (
+                    <p className="m-0 text-lg leading-[1.6] text-body lap:text-xl">
+                      {c.description}
+                    </p>
+                  )}
+                  {head && (
+                    <p className="m-0 mt-auto text-lg">
+                      <span className="font-bold">{t('science.head')}</span> {head}
+                    </p>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        </section>
+      )}
+
+      {news.docs.length > 0 && (
+        <section className="wrap section">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div className="flex max-w-[720px] flex-col gap-2.5">
+              <h2 className="h2">{t('science.newsTitle')}</h2>
+              <p className="m-0 text-lg leading-[1.6] text-muted lap:text-xl">
+                {t('science.newsLead')}
+              </p>
+            </div>
+            <Link href="/yangiliklar?turkum=ilm-fan" className="btn btn-line">
+              {t('science.allNews')} <ArrowRight size={18} />
+            </Link>
+          </div>
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-x-6 gap-y-10">
+            {news.docs.map((n) => (
+              <NewsCard key={n.id} n={toNewsItem(n, locale, t)} />
             ))}
           </div>
         </section>
       )}
 
-      <section className="wrap section flex flex-wrap gap-6">
-        {events.docs.length > 0 && (
-          <div className="flex flex-[2_1_440px] flex-col">
-            <h2 className="h2s mb-4">{t('science.events')}</h2>
-            {events.docs.map((e) => (
-              <EventRow
-                key={e.id}
-                title={e.title}
-                kind={e.kind}
-                date={dayMonth(e.date, locale)}
-                href={cmsHref(e.link, locale)}
-              />
-            ))}
-          </div>
-        )}
-        {s.journal?.name && (
-          <div className="flex flex-[1_1_300px] flex-col gap-4 self-start rounded-3xl bg-night p-7 text-white tab:p-8">
-            <span className="text-xs font-bold tracking-[.08em] text-white/70">
-              {t('science.journal')}
-            </span>
-            <h2 className="m-0 text-2xl font-extrabold">{s.journal.name}</h2>
-            {s.journal.description && (
-              <p className="m-0 text-lg leading-[1.65] text-white/80 lap:text-xl">
-                {s.journal.description}
-              </p>
-            )}
-            <div className="flex flex-wrap gap-3">
-              {latest && (
-                <SmartLink href={latest} className="btn btn-white btn-md">
-                  {t('science.latestIssue')}
-                </SmartLink>
+      {(events.docs.length > 0 || journalName) && (
+        <section
+          className={`wrap section grid gap-8 ${events.docs.length > 0 && journalName ? 'lap:grid-cols-[2fr_1fr]' : ''}`}
+        >
+          {events.docs.length > 0 && (
+            <div className="flex flex-col gap-10">
+              {upcoming.length > 0 && (
+                <div className="flex flex-col">
+                  <h2 className="h2s mb-4">{t('science.events')}</h2>
+                  {eventList(upcoming)}
+                </div>
               )}
-              {submit && (
-                <SmartLink href={submit} className="btn btn-glass btn-md">
-                  {t('science.submit')}
-                </SmartLink>
+              {past.length > 0 && (
+                <div className="flex flex-col">
+                  <h2 className="h2s mb-4">{t('science.pastEvents')}</h2>
+                  {eventList(past)}
+                </div>
               )}
             </div>
-          </div>
-        )}
-      </section>
+          )}
+          {journalName && (
+            <div
+              data-reveal
+              className={`flex flex-col gap-4 self-start rounded-3xl p-7 text-white tab:p-8 ${RED_GRADIENT}`}
+            >
+              <span className="text-[13px] font-bold tracking-[.08em] text-white/80">
+                {t('science.journal')}
+              </span>
+              <h2 className="m-0 text-2xl font-extrabold">{journalName}</h2>
+              {journalText && (
+                <p className="m-0 text-lg leading-[1.65] text-white/90 lap:text-xl">
+                  {journalText}
+                </p>
+              )}
+              <div className="flex flex-wrap gap-3">
+                {latest && (
+                  <SmartLink href={latest} className="btn btn-white">
+                    {t('science.latestIssue')}
+                  </SmartLink>
+                )}
+                {submit && (
+                  <SmartLink href={submit} className="btn btn-glass">
+                    {t('science.submit')}
+                  </SmartLink>
+                )}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
 
-      {grants.docs.length > 0 && (
+      {realGrants.length > 0 && (
         <section className="wrap section">
           <h2 className="h2 mb-6">{t('science.grants')}</h2>
           <div className="overflow-x-auto rounded-[20px] border border-line">
-            <table className="w-full min-w-[640px] border-collapse text-[15px]">
+            <table className="w-full min-w-[640px] border-collapse text-base tab:text-lg">
               <thead>
                 <tr className="bg-soft text-left">
                   <th className="px-5 py-4 font-bold">{t('science.colProject')}</th>
@@ -133,14 +212,14 @@ export default async function SciencePage({ params }: Props) {
                 </tr>
               </thead>
               <tbody>
-                {grants.docs.map((g) => (
-                  <tr key={g.id} className="border-t border-line">
+                {realGrants.map((g) => (
+                  <tr key={g.id} className="border-t border-line transition-colors hover:bg-soft">
                     <td className="px-5 py-4 font-semibold">{g.title}</td>
-                    <td className="px-5 py-4">{g.funder || t('common.tbd')}</td>
-                    <td className="px-5 py-4">{g.period || t('common.tbd')}</td>
+                    <td className="px-5 py-4">{filled(g.funder) || '—'}</td>
+                    <td className="px-5 py-4">{filled(g.period) || '—'}</td>
                     <td className="px-5 py-4">
                       <span
-                        className={`rounded-full px-3 py-1.5 text-xs font-bold ${g.status === 'done' ? 'bg-soft text-muted' : 'bg-accent text-white'}`}
+                        className={`rounded-full px-3 py-1.5 text-[13px] font-bold whitespace-nowrap ${g.status === 'done' ? 'bg-soft text-muted' : 'bg-accent text-white'}`}
                       >
                         {g.status === 'done' ? t('science.done') : t('science.active')}
                       </span>
@@ -152,6 +231,8 @@ export default async function SciencePage({ params }: Props) {
           </div>
         </section>
       )}
+
+      <ApplySection locale={locale} />
     </>
   )
 }

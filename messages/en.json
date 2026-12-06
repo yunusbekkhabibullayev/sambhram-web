@@ -266,6 +266,11 @@
     "applyLead": "Fill in the form and leave your contact details. The admissions office will contact you, answer your questions and help you choose a programme."
   },
   "science": {
+    "inNumbers": "Research in numbers",
+    "newsTitle": "Research news",
+    "newsLead": "The latest on conferences, competitions and research activity.",
+    "allNews": "All research news",
+    "pastEvents": "Past events",
     "centers": "Research centres and laboratories",
     "head": "Head:",
     "events": "Conferences and seminars",
