@@ -75,7 +75,7 @@
     "newsTitle": "News and announcements",
     "notices": "Important notices",
     "programsTitle": "Study programmes",
-    "programsLead": "Bachelor's and master's programmes built on international curricula.",
+    "programsLead": "Three bachelor’s and two master’s programmes in information technology and business management: modern knowledge, practical skills and project experience.",
     "programsCta": "Programmes",
     "heroCta": "See the programmes",
     "lifeTitle": "Life at the university",
@@ -98,7 +98,8 @@
     "aboutYear": "2021",
     "aboutYearLabel": "the year we began teaching students",
     "aboutPrograms": "5",
-    "aboutProgramsLabel": "degree programmes: bachelor’s and master’s"
+    "aboutProgramsLabel": "degree programmes: bachelor’s and master’s",
+    "programsLeadStrong": "At Sambhram University, teaching is in English and follows international curricula."
   },
   "titles": {
     "about": [

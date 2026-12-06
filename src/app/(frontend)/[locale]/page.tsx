@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
-import { NewsRow, ProgramCard } from '@/components/cards'
+import { NewsRow } from '@/components/cards'
 import { type CarouselImage, ImageCarousel } from '@/components/client/ImageCarousel'
 import { type LinkItem, LinksCarousel } from '@/components/client/LinksCarousel'
 import { Typewriter } from '@/components/client/Typewriter'
@@ -12,7 +12,7 @@ import { CmsImage } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal, list, mediaAlt, mediaUrl } from '@/lib/cms'
-import { toNewsItem, toProgramItem } from '@/lib/mappers'
+import { toNewsItem } from '@/lib/mappers'
 import { alternates } from '@/lib/seo'
 
 export async function generateMetadata({
@@ -259,18 +259,57 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         </section>
       )}
 
-      {/* Ta'lim yo'nalishlari */}
+      {/* Ta'lim yo'nalishlari (misoldagi "Ta'lim dasturi" kabi): chapda sarlavha, o'ngda izoh;
+          kulrang kartalar, ustiga kelganda yo'nalish rasmi ochiladi va matn oqaradi */}
       <section id="dasturlar" className="wrap section">
-        <h2 className="h2 mb-2.5">{t('home.programsTitle')}</h2>
-        <p className="mt-0 mb-6 max-w-[720px] text-base text-muted">{t('home.programsLead')}</p>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-4">
+        <div className="mb-8 grid items-start gap-4 lap:mb-12 lap:grid-cols-2 lap:gap-12">
+          <h2 className="h2">{t('home.programsTitle')}</h2>
+          <p className="m-0 text-base leading-[1.45] font-medium text-ink tab:text-lg">
+            <b className="font-bold">{t('home.programsLeadStrong')}</b> {t('home.programsLead')}
+          </p>
+        </div>
+        <div className="grid gap-4 tab:grid-cols-2 lap:grid-cols-5 lap:gap-5">
           {programs.docs.map((p) => (
-            <ProgramCard
-              key={p.id}
-              p={toProgramItem(p, t)}
-              yearsLabel={t('common.years')}
-              moreLabel={t('common.more')}
-            />
+            <div key={p.id} data-reveal className="h-full">
+              <Link
+                href={`/talim/${p.slug}`}
+                className="group relative isolate flex h-full min-h-[200px] flex-col justify-between overflow-hidden rounded-3xl bg-soft px-5 pt-[62px] pb-6 text-ink transition-[transform,box-shadow,color] duration-300 lap:min-h-[308px] lap:px-6 [@media(hover:hover)]:hover:-translate-y-1.5 [@media(hover:hover)]:hover:shadow-[0_24px_48px_-24px_rgb(10_10_11/0.45)] focus-visible:text-white hover:text-white motion-reduce:transform-none"
+              >
+                {mediaUrl(p.cover) && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 -z-10 opacity-0 transition-opacity duration-400 group-hover:opacity-100 group-focus-visible:opacity-100 after:absolute after:inset-0 after:bg-[linear-gradient(rgba(10,10,11,.25),rgba(10,10,11,.45)_45%,rgba(10,10,11,.72))]"
+                  >
+                    <CmsImage
+                      media={p.cover}
+                      className="absolute inset-0 transition-transform duration-[1400ms] ease-[cubic-bezier(.22,.61,.36,1)] [@media(hover:hover)]:group-hover:scale-110"
+                      sizes="(max-width: 1100px) 50vw, 260px"
+                    />
+                  </span>
+                )}
+                {!mediaUrl(p.cover) && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 -z-10 bg-accent opacity-0 transition-opacity duration-400 group-hover:opacity-100"
+                  />
+                )}
+                <span className="absolute top-5 left-5 rounded-full border border-line bg-white/70 px-3 py-1 text-xs font-bold tracking-[.04em] text-accent transition-colors group-hover:border-white group-hover:bg-white/15 group-hover:text-white lap:top-6 lap:left-6">
+                  {p.degree}
+                </span>
+                <h3 className="m-0 text-lg leading-[1.3] font-bold transition-transform duration-500 lap:text-[22px] [@media(hover:hover)]:group-hover:-translate-y-1">
+                  {p.title}
+                </h3>
+                <div className="mt-6 flex flex-col text-[22px] leading-[1.3] font-bold text-subtle transition-[transform,color] duration-500 group-hover:text-white [@media(hover:hover)]:group-hover:-translate-y-1.5">
+                  <b className="mb-3 bg-[linear-gradient(281deg,#8d0b20_11.88%,#e11d3d_84.86%)] bg-clip-text text-[54px] leading-none font-black text-transparent group-hover:bg-none group-hover:text-white lap:mb-4 lap:text-[70px]">
+                    {p.years}
+                  </b>
+                  <span>
+                    {t('common.years')} ·{' '}
+                    {p.level === 'master' ? t('common.master') : t('common.bachelor')}
+                  </span>
+                </div>
+              </Link>
+            </div>
           ))}
         </div>
       </section>

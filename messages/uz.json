@@ -75,7 +75,7 @@
     "newsTitle": "Yangiliklar va e'lonlar",
     "notices": "Muhim e'lonlar",
     "programsTitle": "Ta'lim yo'nalishlari",
-    "programsLead": "Xalqaro o'quv rejalari asosida tuzilgan bakalavriat va magistratura dasturlari.",
+    "programsLead": "Axborot texnologiyalari va biznes boshqaruvi bo‘yicha bakalavriatda 3 ta, magistraturada 2 ta yo‘nalish: zamonaviy bilim, amaliy ko‘nikma va loyiha tajribasi.",
     "programsCta": "Yo'nalishlar",
     "heroCta": "Yo'nalishlarni ko'rish",
     "lifeTitle": "Universitetda hayot",
@@ -98,7 +98,8 @@
     "aboutYear": "2021",
     "aboutYearLabel": "yildan beri talabalarni o‘qitamiz",
     "aboutPrograms": "5 ta",
-    "aboutProgramsLabel": "ta’lim dasturi: bakalavriat va magistratura"
+    "aboutProgramsLabel": "ta’lim dasturi: bakalavriat va magistratura",
+    "programsLeadStrong": "Sambhram University’da ta’lim ingliz tilida, xalqaro o‘quv rejalari asosida olib boriladi."
   },
   "titles": {
     "about": [
