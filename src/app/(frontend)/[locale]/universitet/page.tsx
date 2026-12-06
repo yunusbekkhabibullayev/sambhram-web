@@ -4,13 +4,13 @@ import Image from 'next/image'
 
 import logo from '@/assets/sambhram-logo.png'
 import { DocRow } from '@/components/cards'
-import { AdmissionForm, type ProgramOption } from '@/components/client/forms'
-import { ArrowRight, PhoneIcon } from '@/components/icons'
+import { ApplySection } from '@/components/ApplySection'
+import { ArrowRight } from '@/components/icons'
 import { CmsImage, PageBanner } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal, list, mediaUrl } from '@/lib/cms'
-import { formatDate, telHref } from '@/lib/format'
+import { formatDate } from '@/lib/format'
 import { alternates } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
@@ -28,20 +28,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function AboutPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
-  const [t, a, leaders, docs, admission, site, programs] = await Promise.all([
+  const [t, a, leaders, docs, admission] = await Promise.all([
     getTranslations({ locale }),
     getGlobal('about', locale),
     list('leaders', locale, { sort: 'order' }),
     list('documents', locale, { where: { showOnAbout: { equals: true } }, sort: 'order' }),
     getGlobal('admission', locale),
-    getGlobal('site', locale),
-    list('programs', locale, { sort: 'order', depth: 0 }),
   ])
-  const options: ProgramOption[] = programs.docs.map((p) => ({
-    id: p.id,
-    label: `${p.title} (${p.degree})`,
-    level: p.level,
-  }))
   const paragraphs = (a.intro ?? '')
     .split(/\n\s*\n/)
     .map((x) => x.trim())
@@ -154,7 +147,9 @@ export default async function AboutPage({ params }: Props) {
         <section className="wrap section">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
             <h2 className="h2">{t('about.ourValues')}</h2>
-            {a.values && <span className="text-base font-semibold text-accent tab:text-lg">{a.values}</span>}
+            {a.values && (
+              <span className="text-base font-semibold text-accent tab:text-lg">{a.values}</span>
+            )}
           </div>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-4">
             {values.map((v, i) => (
@@ -170,7 +165,9 @@ export default async function AboutPage({ params }: Props) {
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <h3 className="m-0 text-xl font-bold">{v.title}</h3>
-                {v.text && <p className="m-0 text-base leading-[1.65] text-body tab:text-lg">{v.text}</p>}
+                {v.text && (
+                  <p className="m-0 text-base leading-[1.65] text-body tab:text-lg">{v.text}</p>
+                )}
               </div>
             ))}
           </div>
@@ -197,9 +194,13 @@ export default async function AboutPage({ params }: Props) {
                 <div className="text-lg leading-snug font-bold transition-colors group-hover:text-accent">
                   {l.name}
                 </div>
-                <div className="text-[15px] leading-normal font-semibold text-body tab:text-base">{l.position}</div>
+                <div className="text-[15px] leading-normal font-semibold text-body tab:text-base">
+                  {l.position}
+                </div>
                 {l.degree && (
-                  <div className="text-sm leading-normal text-muted tab:text-[15px]">{l.degree}</div>
+                  <div className="text-sm leading-normal text-muted tab:text-[15px]">
+                    {l.degree}
+                  </div>
                 )}
                 <span className="mt-1 flex items-center gap-1.5 text-[15px] font-bold text-accent">
                   {t('common.more')}{' '}
@@ -268,27 +269,7 @@ export default async function AboutPage({ params }: Props) {
         </section>
       )}
 
-      {/* Ariza qoldirish: chapda izoh va telefon, o'ngda forma */}
-      <section id="ariza" className="wrap section scroll-mt-6">
-        <h2 className="h2 mb-6">{t('about.applyTitle')}</h2>
-        <div className="flex flex-wrap gap-10 rounded-[28px] border-[1.5px] border-line px-5 py-7 tab:p-12">
-          <div className="flex flex-[1_1_260px] flex-col gap-6">
-            <p className="m-0 max-w-[440px] text-lg leading-[1.6] text-ink tab:text-[22px]">
-              {t('about.applyLead')}
-            </p>
-            {site.phone && (
-              <a
-                href={telHref(site.phone)}
-                className="flex max-w-[300px] items-center gap-3 border-t border-line pt-6 text-[22px] font-extrabold text-accent tab:text-[26px]"
-              >
-                <PhoneIcon size={20} className="flex-none text-ink" />
-                {site.phone}
-              </a>
-            )}
-          </div>
-          <AdmissionForm programs={options} />
-        </div>
-      </section>
+      <ApplySection locale={locale} />
     </>
   )
 }

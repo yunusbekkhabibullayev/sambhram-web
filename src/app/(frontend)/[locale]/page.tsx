@@ -3,7 +3,8 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { NewsRow, ProgramCard } from '@/components/cards'
 import { HeroSlider } from '@/components/HeroSlider'
-import { ArrowRight, ArrowUpRight } from '@/components/icons'
+import { ApplySection } from '@/components/ApplySection'
+import { ArrowRight, ArrowUpRight, ChevronRight } from '@/components/icons'
 import { CmsImage } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
@@ -11,7 +12,11 @@ import { getGlobal, list, mediaAlt, mediaUrl } from '@/lib/cms'
 import { toNewsItem, toProgramItem } from '@/lib/mappers'
 import { alternates } from '@/lib/seo'
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: Locale }>
+}): Promise<Metadata> {
   const { locale } = await params
   return { alternates: alternates(locale, '/') }
 }
@@ -21,7 +26,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   setRequestLocale(locale)
   const t = await getTranslations({ locale })
 
-  const [site, admission, news, notices, programs, partners, rectors] = await Promise.all([
+  const [site, admission, news, notices, programs, partners, rectors, faq] = await Promise.all([
     getGlobal('site', locale),
     getGlobal('admission', locale),
     list('news', locale, {
@@ -37,6 +42,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
     list('programs', locale, { sort: 'order' }),
     list('partners', locale, { where: { showOnHome: { equals: true } }, sort: 'order', limit: 10 }),
     list('leaders', locale, { where: { isRector: { equals: true } }, limit: 1 }),
+    list('faq', locale, { sort: 'order', limit: 6 }),
   ])
 
   const slides = (site.heroSlides ?? []).map((s) => ({
@@ -60,6 +66,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
 
   return (
     <>
+      {/* Bo'limlar tartibi misol saytdagidek: hero → qabul → raqamlar → yangiliklar → nega biz →
+          hamkorlar → fikrlar (rektor) → savollar → ariza */}
       <section className="wrap pt-6">
         <HeroSlider slides={slides} />
       </section>
@@ -132,8 +140,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   >
                     {s.value}
                   </div>
-                  <span aria-hidden="true" className="block h-[3px] w-14 rounded-full bg-accent tab:w-[70px]" />
-                  <div className={`text-[15px] leading-normal text-muted tab:text-base ${big ? 'max-w-[460px]' : ''}`}>{s.label}</div>
+                  <span
+                    aria-hidden="true"
+                    className="block h-[3px] w-14 rounded-full bg-accent tab:w-[70px]"
+                  />
+                  <div
+                    className={`text-[15px] leading-normal text-muted tab:text-base ${big ? 'max-w-[460px]' : ''}`}
+                  >
+                    {s.label}
+                  </div>
                 </div>
               )
             })}
@@ -230,40 +245,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         </div>
       </section>
 
-      {/* Rektor murojaati */}
-      {(site.rectorQuote || rector) && (
-        <section className="wrap section">
-          <div className="flex flex-wrap items-center gap-10">
-            <div className="flex flex-[1_1_340px] flex-col gap-5">
-              <div
-                className="text-[96px] leading-[.6] font-extrabold text-accent"
-                aria-hidden="true"
-              >
-                “
-              </div>
-              {site.rectorQuote && (
-                <p className="m-0 text-xl leading-[1.55] font-medium tab:text-[22px]">
-                  {site.rectorQuote}
-                </p>
-              )}
-              <div className="border-l-[3px] border-accent pl-3.5">
-                <div className="text-[17px] font-bold">{rector?.name}</div>
-                <div className="text-sm text-muted">{t('home.rectorRole')}</div>
-              </div>
-              <Link href="/universitet#rahbariyat" className="btn btn-outline btn-sm self-start">
-                {t('home.meetLeadership')}
-              </Link>
-            </div>
-            <CmsImage
-              media={rector?.photo}
-              dark
-              label={rector?.name ?? ''}
-              className="min-h-[300px] flex-[1_1_280px] rounded-[28px] tab:min-h-[400px]"
-            />
-          </div>
-        </section>
-      )}
-
       {/* Hamkorlar va foydali havolalar */}
       <section className="wrap section">
         {partners.docs.length > 0 && (
@@ -307,6 +288,66 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           </>
         )}
       </section>
+      {/* Rektor murojaati */}
+      {(site.rectorQuote || rector) && (
+        <section className="wrap section">
+          <div className="flex flex-wrap items-center gap-10">
+            <div className="flex flex-[1_1_340px] flex-col gap-5">
+              <div
+                className="text-[96px] leading-[.6] font-extrabold text-accent"
+                aria-hidden="true"
+              >
+                “
+              </div>
+              {site.rectorQuote && (
+                <p className="m-0 text-xl leading-[1.55] font-medium tab:text-[22px]">
+                  {site.rectorQuote}
+                </p>
+              )}
+              <div className="border-l-[3px] border-accent pl-3.5">
+                <div className="text-[17px] font-bold">{rector?.name}</div>
+                <div className="text-sm text-muted">{t('home.rectorRole')}</div>
+              </div>
+              <Link href="/universitet#rahbariyat" className="btn btn-outline btn-sm self-start">
+                {t('home.meetLeadership')}
+              </Link>
+            </div>
+            <CmsImage
+              media={rector?.photo}
+              dark
+              label={rector?.name ?? ''}
+              className="min-h-[300px] flex-[1_1_280px] rounded-[28px] tab:min-h-[400px]"
+            />
+          </div>
+        </section>
+      )}
+
+      {/* Ko'p beriladigan savollar */}
+      {faq.docs.length > 0 && (
+        <section id="faq" className="wrap section scroll-mt-6">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <h2 className="h2">{t('admission.faq')}</h2>
+            <Link href="/qabul#faq" className="btn btn-outline btn-sm">
+              {t('common.all')}
+            </Link>
+          </div>
+          <div className="flex flex-col gap-3">
+            {faq.docs.map((f) => (
+              <details key={f.id} className="group rounded-[20px] card">
+                <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 text-base font-bold tab:text-lg [&::-webkit-details-marker]:hidden">
+                  {f.question}
+                  <ChevronRight className="flex-none rotate-90 text-accent transition-transform group-open:-rotate-90" />
+                </summary>
+                <p className="m-0 px-6 pb-5 text-base leading-[1.6] whitespace-pre-line text-body">
+                  {f.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <ApplySection locale={locale} />
     </>
   )
 }
