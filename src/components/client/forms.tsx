@@ -95,7 +95,7 @@ function AdmissionFormInner({
   if (state.ok) {
     return (
       <Success
-        className="min-h-[280px] flex-[2_1_400px] rounded-[20px] bg-soft p-8"
+        className="min-h-[280px] flex-[2_1_400px] rounded-[20px] card p-8"
         title={t('admission.successTitle')}
         text={t('admission.successText')}
         again={t('admission.again')}

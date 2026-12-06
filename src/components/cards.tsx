@@ -48,9 +48,9 @@ export type ProgramItem = {
 }
 
 export const ProgramCard = ({ p, yearsLabel, moreLabel }: { p: ProgramItem; yearsLabel: string; moreLabel: string }) => (
-  <Link href={`/talim/${p.slug}`} className="flex min-h-[260px] flex-col gap-5 rounded-3xl bg-soft p-6 tab:p-8">
+  <Link href={`/talim/${p.slug}`} className="flex min-h-[260px] flex-col gap-5 rounded-3xl card p-6 tab:p-8">
     <div className="flex items-center justify-between gap-3">
-      <span className="rounded-full bg-white px-3.5 py-2 text-xs font-bold tracking-[.05em] uppercase">{p.levelLabel}</span>
+      <span className="rounded-full bg-soft px-3.5 py-2 text-xs font-bold tracking-[.05em] uppercase">{p.levelLabel}</span>
       <span className="text-sm font-bold text-accent">{p.degree}</span>
     </div>
     <div className="text-[22px] leading-[1.3] font-bold tab:text-2xl">{p.title}</div>

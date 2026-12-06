@@ -59,7 +59,7 @@ export default async function AboutPage({ params }: Props) {
           {mvv.map((x, i) => (
             <div
               key={x.k}
-              className={`flex flex-col gap-3 rounded-3xl p-7 tab:p-8 ${i === 0 ? 'bg-accent text-white' : 'bg-soft'}`}
+              className={`flex flex-col gap-3 rounded-3xl p-7 tab:p-8 ${i === 0 ? 'bg-accent text-white' : 'card'}`}
             >
               <span
                 className={`text-xs font-bold tracking-[.08em] ${i === 0 ? 'text-white/80' : 'text-accent'}`}
@@ -130,7 +130,7 @@ export default async function AboutPage({ params }: Props) {
             ]
               .filter((g) => g.items?.length)
               .map((g) => (
-                <div key={g.title} className="flex-[1_1_320px] rounded-3xl bg-soft p-7">
+                <div key={g.title} className="flex-[1_1_320px] rounded-3xl card p-7">
                   <h3 className="m-0 mb-4 text-lg font-extrabold">{g.title}</h3>
                   <ul className="m-0 flex list-none flex-col gap-3 p-0">
                     {g.items!.map((x, i) => (

@@ -69,6 +69,32 @@ html[data-a11y='contrast'] .phd {
 }
 
 @layer components {
+  /* Karta: oq fon, och kulrang ingichka chegara va yumshoq soya */
+  .card {
+    @apply border border-line bg-white;
+    box-shadow:
+      0 1px 2px rgb(10 10 11 / 0.04),
+      0 12px 32px -24px rgb(10 10 11 / 0.35);
+  }
+  a.card {
+    transition:
+      box-shadow 0.2s,
+      border-color 0.2s,
+      transform 0.2s;
+  }
+  a.card:hover {
+    opacity: 1;
+    border-color: color-mix(in srgb, var(--accent) 30%, var(--color-line));
+    box-shadow:
+      0 1px 2px rgb(10 10 11 / 0.04),
+      0 18px 36px -22px rgb(10 10 11 / 0.4);
+    transform: translateY(-2px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a.card:hover {
+      transform: none;
+    }
+  }
   .wrap {
     @apply mx-auto w-full max-w-[1280px] px-4 tab:px-8;
   }

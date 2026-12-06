@@ -68,7 +68,7 @@ export default async function AdmissionPage({ params }: Props) {
           <h2 className="h2 mb-6">{t('admission.steps')}</h2>
           <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-4 p-0">
             {a.steps.map((s, i) => (
-              <li key={s.id ?? i} className="flex flex-col gap-3 rounded-3xl bg-soft p-6 tab:p-7">
+              <li key={s.id ?? i} className="flex flex-col gap-3 rounded-3xl card p-6 tab:p-7">
                 <span className="text-[40px] leading-none font-extrabold text-accent">
                   {String(i + 1).padStart(2, '0')}
                 </span>
@@ -100,7 +100,7 @@ export default async function AdmissionPage({ params }: Props) {
           </div>
         )}
         {!!a.documents?.length && (
-          <div className="flex-[1_1_340px] rounded-3xl bg-soft p-6 tab:p-8">
+          <div className="flex-[1_1_340px] rounded-3xl card p-6 tab:p-8">
             <h2 className="h2s mb-4">{t('admission.documents')}</h2>
             <ul className="m-0 flex list-none flex-col gap-3 p-0">
               {a.documents.map((d, i) => (
@@ -140,7 +140,7 @@ export default async function AdmissionPage({ params }: Props) {
             )}
           </div>
           {a.isOpen === false ? (
-            <div role="status" className="flex flex-[2_1_400px] flex-col items-start gap-4 rounded-[20px] bg-soft p-8">
+            <div role="status" className="flex flex-[2_1_400px] flex-col items-start gap-4 rounded-[20px] card p-8">
               <p className="m-0 text-[17px] leading-[1.6] font-semibold">{t('admission.closed')}</p>
               {site.socials?.telegram && (
                 <a href={site.socials.telegram} target="_blank" rel="noopener noreferrer" className="btn btn-accent btn-md">
@@ -159,7 +159,7 @@ export default async function AdmissionPage({ params }: Props) {
           <h2 className="h2 mb-6">{t('admission.faq')}</h2>
           <div className="flex flex-col gap-3">
             {faq.docs.map((f) => (
-              <details key={f.id} className="group rounded-[20px] bg-soft">
+              <details key={f.id} className="group rounded-[20px] card">
                 <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 text-base font-bold [&::-webkit-details-marker]:hidden">
                   {f.question}
                   <ChevronRight className="flex-none rotate-90 text-accent transition-transform group-open:-rotate-90" />

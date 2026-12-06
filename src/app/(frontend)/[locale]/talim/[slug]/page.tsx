@@ -108,7 +108,7 @@ export default async function ProgramPage({ params }: Props) {
         </nav>
         <dl className="m-0 grid grid-cols-2 gap-3 tab:grid-cols-[repeat(auto-fit,minmax(200px,1fr))] tab:gap-4">
           {facts.map((f) => (
-            <div key={f.k} className="rounded-[20px] bg-soft p-[18px] tab:p-6">
+            <div key={f.k} className="rounded-[20px] card p-[18px] tab:p-6">
               <dt className="text-[13px] font-semibold text-muted">{f.k}</dt>
               <dd className="m-0 mt-2 text-lg font-extrabold text-accent tab:text-[22px]">{f.v}</dd>
             </div>
@@ -123,7 +123,7 @@ export default async function ProgramPage({ params }: Props) {
             <RichText data={p.description} />
           </div>
           {!!p.skills?.length && (
-            <div className="flex flex-[1_1_280px] flex-col gap-3.5 rounded-3xl bg-soft p-7 tab:p-8">
+            <div className="flex flex-[1_1_280px] flex-col gap-3.5 rounded-3xl card p-7 tab:p-8">
               <h3 className="m-0 text-lg font-extrabold">{t('program.learn')}</h3>
               <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
                 {p.skills.map((s) => (
@@ -153,7 +153,7 @@ export default async function ProgramPage({ params }: Props) {
             {p.careers.map((c) => (
               <div
                 key={c.id}
-                className="flex min-h-[100px] items-end rounded-[20px] bg-soft p-6 text-[17px] font-bold"
+                className="flex min-h-[100px] items-end rounded-[20px] card p-6 text-[17px] font-bold"
               >
                 {c.text}
               </div>

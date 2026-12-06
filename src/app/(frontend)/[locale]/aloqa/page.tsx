@@ -56,7 +56,7 @@ export default async function ContactPage({ params }: Props) {
 
       <section className="wrap pt-6 grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-4">
         {cards.map((x) => (
-          <div key={x.k} className="flex flex-col gap-2 rounded-3xl bg-soft p-6 tab:p-7">
+          <div key={x.k} className="flex flex-col gap-2 rounded-3xl card p-6 tab:p-7">
             <span className="text-xs font-bold tracking-[.08em] text-muted">{x.k}</span>
             {x.v && x.href ? (
               <SmartLink

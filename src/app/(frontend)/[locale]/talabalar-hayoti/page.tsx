@@ -57,7 +57,7 @@ export default async function LifePage({ params }: Props) {
             {clubs.docs.map((c) => (
               <div
                 key={c.id}
-                className="flex min-h-[140px] flex-col justify-end gap-1.5 rounded-3xl bg-soft p-5 tab:p-6"
+                className="flex min-h-[140px] flex-col justify-end gap-1.5 rounded-3xl card p-5 tab:p-6"
               >
                 <div className="text-base font-bold tab:text-lg">{c.title}</div>
                 {c.description && (

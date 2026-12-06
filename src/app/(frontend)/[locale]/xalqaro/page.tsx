@@ -65,7 +65,7 @@ export default async function InternationalPage({ params }: Props) {
                     />
                   ) : (
                     <div
-                      className="flex size-14 items-center justify-center rounded-2xl bg-white text-lg font-extrabold text-accent"
+                      className="flex size-14 items-center justify-center rounded-2xl bg-soft text-lg font-extrabold text-accent"
                       aria-hidden="true"
                     >
                       {p.name.slice(0, 2).toUpperCase()}
@@ -77,7 +77,7 @@ export default async function InternationalPage({ params }: Props) {
                   </div>
                 </>
               )
-              const cls = 'flex min-h-[180px] flex-col justify-end gap-2.5 rounded-3xl bg-soft p-6'
+              const cls = 'flex min-h-[180px] flex-col justify-end gap-2.5 rounded-3xl card p-6'
               return p.url ? (
                 <SmartLink key={p.id} href={p.url} className={cls}>
                   {inner}
@@ -139,7 +139,7 @@ export default async function InternationalPage({ params }: Props) {
         </div>
         <div
           id="bolim"
-          className="flex flex-[1_1_300px] scroll-mt-6 flex-col gap-3 rounded-3xl bg-soft p-7 tab:p-10"
+          className="flex flex-[1_1_300px] scroll-mt-6 flex-col gap-3 rounded-3xl card p-7 tab:p-10"
         >
           <h2 className="m-0 text-xl font-extrabold">{t('international.office')}</h2>
           <p className="m-0 text-[15px]">

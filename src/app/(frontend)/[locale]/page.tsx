@@ -76,7 +76,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               const href = cmsHref(s.url, locale)
               const body = (
                 <>
-                  <span className="flex size-11 flex-none items-center justify-center rounded-xl bg-white text-accent">
+                  <span className="flex size-11 flex-none items-center justify-center rounded-xl bg-soft text-accent">
                     <GridPlusIcon size={20} />
                   </span>
                   <span>
@@ -88,7 +88,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 </>
               )
               const cls =
-                'flex min-h-[76px] flex-col items-start gap-3.5 rounded-[20px] bg-soft p-[18px] tab:flex-row tab:items-center tab:p-[22px]'
+                'flex min-h-[76px] flex-col items-start gap-3.5 rounded-[20px] card p-[18px] tab:flex-row tab:items-center tab:p-[22px]'
               return href ? (
                 <SmartLink key={s.id} href={href} className={cls}>
                   {body}
@@ -146,7 +146,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               i === 0 ? (
                 <div
                   key={s.id}
-                  className="col-span-2 flex flex-col justify-between gap-4 rounded-3xl bg-soft p-[18px] tab:min-h-[220px] tab:p-8"
+                  className="col-span-2 flex flex-col justify-between gap-4 rounded-3xl card p-[18px] tab:min-h-[220px] tab:p-8"
                 >
                   <div className="text-[44px] leading-none font-extrabold text-accent tab:text-[64px]">
                     {s.value}
@@ -164,7 +164,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               ) : (
                 <div
                   key={s.id}
-                  className="flex flex-col justify-end rounded-3xl bg-soft p-[18px] tab:min-h-[160px] tab:p-8"
+                  className="flex flex-col justify-end rounded-3xl card p-[18px] tab:min-h-[160px] tab:p-8"
                 >
                   <div className="text-[30px] font-extrabold text-accent tab:text-[44px]">
                     {s.value}
@@ -211,7 +211,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               <NewsRow key={n.slug} n={n} />
             ))}
             {notices.docs.length > 0 && (
-              <div className="flex flex-col gap-3 rounded-[20px] bg-soft p-5">
+              <div className="flex flex-col gap-3 rounded-[20px] card p-5">
                 <div className="text-base font-extrabold">{t('home.notices')}</div>
                 {notices.docs.map((n) => (
                   <Link
