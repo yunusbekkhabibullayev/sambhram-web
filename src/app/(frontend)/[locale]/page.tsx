@@ -101,7 +101,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 {t('home.admissionOpen')}
               </span>
               <h2 className="h2 font-extrabold">{admission.title}</h2>
-              <div className="flex flex-wrap gap-x-6 gap-y-2 text-[15px] font-semibold">
+              <div className="flex flex-wrap gap-x-6 gap-y-2 text-base font-semibold tab:text-lg">
                 <span>{t('home.admissionPoint1')}</span>
                 <span>{t('home.admissionPoint2')}</span>
                 <span>{t('home.admissionPoint3')}</span>
@@ -133,7 +133,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             <h2 className="h2">{t('home.aboutTitle')}</h2>
             <div className="flex flex-col gap-4">
               {aboutParagraphs.map((x, i) => (
-                <p key={i} className="m-0 text-base leading-[1.7] text-body tab:text-lg">
+                <p key={i} className="m-0 text-[17px] leading-[1.65] text-body tab:text-lg">
                   {x}
                 </p>
               ))}
@@ -148,7 +148,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   <span className="text-[44px] leading-none font-extrabold tracking-tight text-accent tab:text-[60px]">
                     {h.value}
                   </span>
-                  <span className="max-w-[200px] text-[15px] leading-snug text-body tab:text-base">
+                  <span className="max-w-[220px] text-base leading-snug text-body tab:text-lg">
                     {h.label}
                   </span>
                 </div>
@@ -198,7 +198,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     className="block h-[3px] w-14 rounded-full bg-accent tab:w-[70px]"
                   />
                   <div
-                    className={`text-[15px] leading-normal text-muted tab:text-base ${big ? 'max-w-[460px]' : ''}`}
+                    className={`text-base leading-normal text-body tab:text-lg ${big ? 'max-w-[460px]' : ''}`}
                   >
                     {s.label}
                   </div>
@@ -216,7 +216,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
             <div className="flex max-w-[680px] flex-col gap-3">
               <h2 className="h2">{t('home.newsTitle')}</h2>
-              <p className="m-0 text-base leading-[1.6] text-muted tab:text-lg">
+              <p className="m-0 text-[17px] leading-[1.65] text-muted tab:text-lg">
                 {t('home.newsLead')}
               </p>
             </div>
@@ -237,7 +237,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 className="aspect-video rounded-3xl"
                 sizes="(max-width: 1100px) 100vw, 60vw"
               />
-              <div className="text-[13px] font-bold text-accent">
+              <div className="text-sm font-bold text-accent">
                 {mainNews.date} · {mainNews.categoryLabel}
               </div>
               <div className="text-[22px] leading-[1.3] font-bold transition-colors group-hover:text-accent tab:text-2xl">
@@ -260,7 +260,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       <section id="dasturlar" className="wrap section">
         <div className="mb-8 grid items-start gap-4 lap:mb-12 lap:grid-cols-2 lap:gap-12">
           <h2 className="h2">{t('home.programsTitle')}</h2>
-          <p className="m-0 text-base leading-[1.45] font-medium text-ink tab:text-lg">
+          <p className="m-0 text-[17px] leading-[1.65] font-medium text-ink tab:text-lg">
             <b className="font-bold">{t('home.programsLeadStrong')}</b> {t('home.programsLead')}
           </p>
         </div>
@@ -320,7 +320,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 <div
                   key={p.id}
                   data-reveal
-                  className="relative flex h-[110px] items-center justify-center overflow-hidden rounded-[20px] ph px-3 text-center text-[13px] font-semibold text-subtle"
+                  className="relative flex h-[110px] items-center justify-center overflow-hidden rounded-[20px] ph px-3 text-center text-[15px] font-semibold text-subtle"
                 >
                   {mediaUrl(p.logo) ? (
                     <CmsImage media={p.logo} className="absolute inset-4" sizes="200px" />
@@ -359,7 +359,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 </blockquote>
               )}
               {quoteRest && (
-                <p className="m-0 mb-8 text-base leading-[1.5] font-medium text-body tab:text-lg">
+                <p className="m-0 mb-8 text-[17px] leading-[1.65] font-medium text-body tab:text-lg">
                   {quoteRest}
                 </p>
               )}
@@ -393,14 +393,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 {t('home.faqEyebrow')}
               </span>
               <h2 className="h2 mb-3">{t('admission.faq')}</h2>
-              <p className="m-0 text-base leading-[1.5] font-medium text-muted tab:text-lg">
+              <p className="m-0 text-[17px] leading-[1.65] font-medium text-muted tab:text-lg">
                 {t('home.faqLead')}
               </p>
               <div className="relative isolate mt-7 overflow-hidden rounded-3xl bg-[radial-gradient(120%_90%_at_100%_0,rgba(255,255,255,.14)_0,transparent_55%),linear-gradient(160deg,#c8102e_0,#8d0b20_60%,#5c0b18_100%)] p-7 text-white">
                 <h3 className="m-0 mb-2 text-[22px] leading-[1.3] font-bold">
                   {t('home.faqAskTitle')}
                 </h3>
-                <p className="m-0 mb-5 text-base leading-[1.5] font-medium text-white/85">
+                <p className="m-0 mb-5 text-[17px] leading-[1.6] font-medium text-white/85">
                   {t('home.faqAskText')}
                 </p>
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-3">

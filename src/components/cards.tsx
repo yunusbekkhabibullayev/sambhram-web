@@ -58,10 +58,10 @@ export const NewsRow = ({ n }: { n: NewsItem }) => (
       sizes="120px"
     />
     <div>
-      <div className="text-xs font-bold text-accent">
+      <div className="text-[13px] font-bold text-accent">
         {n.date} · {n.categoryLabel}
       </div>
-      <div className="mt-1 text-[15px] leading-[1.35] font-semibold transition-colors group-hover:text-accent">
+      <div className="mt-1 text-base leading-[1.4] font-semibold transition-colors group-hover:text-accent tab:text-[17px]">
         {n.title}
       </div>
     </div>

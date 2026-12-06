@@ -5,11 +5,11 @@ import { useId, useState } from 'react'
 export type FaqItem = { id: string | number; question: string; answer: string }
 
 /**
- * Raqamlangan savol-javoblar: bir vaqtda bittasi ochiq (birinchisi ochiq boshlanadi).
+ * Raqamlangan savol-javoblar: bir vaqtda bittasi ochiq (boshida hammasi yopiq).
  * Ochilganda chapda qizil chiziq o'sadi, "+" 45° aylanib "×" bo'ladi, javob silliq ochiladi.
  */
 export function FaqAccordion({ items }: { items: FaqItem[] }) {
-  const [open, setOpen] = useState<number | null>(0)
+  const [open, setOpen] = useState<number | null>(null)
   const base = useId()
 
   return (
@@ -33,7 +33,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                 onClick={() => setOpen(isOpen ? null : i)}
                 className="group flex w-full cursor-pointer items-center gap-4 py-[22px] text-left text-[17px] leading-[1.35] font-bold text-ink tab:py-[26px] lap:text-xl"
               >
-                <span className="w-9 flex-none text-sm font-extrabold tracking-[.04em] text-accent tabular-nums tab:w-12">
+                <span className="w-10 flex-none text-xl leading-none font-extrabold text-accent tabular-nums tab:w-14 tab:text-2xl">
                   {i + 1}
                 </span>
                 <span
@@ -65,7 +65,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               className={`grid transition-[grid-template-rows] duration-[420ms] ease-[cubic-bezier(.22,.61,.36,1)] motion-reduce:transition-none ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
             >
               <div className="overflow-hidden" inert={!isOpen}>
-                <p className="m-0 pr-14 pb-[26px] pl-[52px] text-base leading-[1.65] whitespace-pre-line text-body tab:pr-[60px] tab:pl-16">
+                <p className="m-0 pr-14 pb-[26px] pl-14 text-[17px] leading-[1.65] whitespace-pre-line text-body tab:text-lg tab:pr-[60px] tab:pl-[72px]">
                   {f.answer}
                 </p>
               </div>
