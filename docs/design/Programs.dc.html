@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Ta'lim yo'nalishlari</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}a:hover{opacity:.85}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+@media (max-width:720px){.wrap{padding:0 16px}.h1{font-size:34px !important}.h2{font-size:28px !important}}
+@media (max-width:720px){[style*="padding:48px"],[style*="padding: 48px"],[style*="padding:56px"],[style*="padding: 56px"],[style*="padding:44px"],[style*="padding: 44px"],[style*="padding:40px"],[style*="padding: 40px"]{padding:28px 20px !important}}
+@media (max-width:720px){.g2{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important}.g2 > *{padding:18px !important}.g2 > a{flex-direction:column;align-items:flex-start !important}[style*="min-height:150px"],[style*="min-height: 150px"],[style*="min-height:160px"],[style*="min-height: 160px"],[style*="min-height:200px"],[style*="min-height: 200px"],[style*="min-height:220px"],[style*="min-height: 220px"],[style*="min-height:240px"],[style*="min-height: 240px"],[style*="min-height:250px"],[style*="min-height: 250px"]{min-height:0 !important}[style*="min-height:300px"],[style*="min-height: 300px"],[style*="min-height:360px"],[style*="min-height: 360px"],[style*="min-height:400px"],[style*="min-height: 400px"],[style*="min-height:480px"],[style*="min-height: 480px"]{min-height:220px !important}}
+@media (min-width:721px) and (max-width:1100px){.h1{font-size:40px !important}.h2{font-size:32px !important}[style*="padding:48px"],[style*="padding: 48px"],[style*="padding:56px 48px"],[style*="padding: 56px 48px"],[style*="padding:44px"],[style*="padding: 44px"]{padding:32px !important}}
+</style>
+</helmet>
+<div style="font-family:'Montserrat',system-ui,sans-serif;color:#0A0A0B;background:#fff">
+<dc-import name="Header" accent="{{accent}}" active="programs" hint-size="100%,130px"></dc-import>
+
+<section class="wrap" style="padding-top:24px">
+<div style="background:#F3F4F7;border-radius:28px;padding:48px;display:flex;flex-direction:column;gap:16px">
+<div style="font-size:13px;color:#74777E;font-weight:600"><a href="Main.dc.html">Bosh sahifa</a> / Ta'lim</div>
+<h1 class="h1" style="margin:0;font-size:52px;font-weight:800;line-height:1.1">Ta'lim <span style="color:{{accent}}">yo'nalishlari</span></h1>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#4D4F55;max-width:720px">Xalqaro o'quv rejalari asosidagi bakalavriat va magistratura dasturlari. Yo'nalishni tanlang va batafsil ma'lumot oling.</p>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:40px">
+<div role="group" aria-label="Daraja bo'yicha saralash" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<sc-if value="{{t.on}}" hint-placeholder-val="{{ false }}"><button onClick="{{t.pick}}" aria-pressed="true" style="height:44px;padding:0 20px;border-radius:999px;border:1.5px solid {{accent}};background:{{accent}};color:#fff;font:600 14px Montserrat,sans-serif;cursor:pointer">{{t.label}}</button></sc-if>
+<sc-if value="{{t.off}}" hint-placeholder-val="{{ true }}"><button onClick="{{t.pick}}" aria-pressed="false" style="height:44px;padding:0 20px;border-radius:999px;border:1.5px solid #E4E7EC;background:#fff;color:#0A0A0B;font:600 14px Montserrat,sans-serif;cursor:pointer">{{t.label}}</button></sc-if>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:16px">
+<sc-for list="{{shown}}" as="p" hint-placeholder-count="5">
+<a href="Program.dc.html" style="background:#F3F4F7;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:20px;min-height:300px;box-sizing:border-box">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+<span style="background:#fff;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em">{{p.level}}</span>
+<span style="font-size:14px;font-weight:700;color:{{accent}}">{{p.deg}}</span>
+</div>
+<div style="font-size:24px;font-weight:700;line-height:1.3">{{p.name}}</div>
+<div style="font-size:15px;color:#4D4F55;line-height:1.55;flex:1">{{p.desc}}</div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-top:1px solid #E4E7EC;padding-top:18px">
+<div style="display:flex;align-items:baseline;gap:6px"><span style="font-size:40px;font-weight:800;color:{{accent}};line-height:1">{{p.yrs}}</span><span style="font-size:15px;color:#4D4F55">yil · kunduzgi</span></div>
+<span style="font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px">Batafsil <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</div>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section id="narxlar" class="wrap" style="padding-top:72px">
+<h2 class="h2" style="margin:0 0 10px;font-size:40px;font-weight:700">Kontrakt narxlari</h2>
+<p style="margin:0 0 24px;color:#4D4F55;font-size:15px">2026–2027 o'quv yili uchun, bir yillik to'lov.</p>
+<div style="overflow-x:auto;border:1px solid #E4E7EC;border-radius:20px">
+<table style="width:100%;min-width:640px;border-collapse:collapse;font-size:15px">
+<thead><tr style="background:#F3F4F7;text-align:left">
+<th style="padding:16px 20px;font-weight:700">Yo'nalish</th><th style="padding:16px 20px;font-weight:700">Daraja</th><th style="padding:16px 20px;font-weight:700">Ta'lim tili</th><th style="padding:16px 20px;font-weight:700;text-align:right">Narx (so'm)</th>
+</tr></thead>
+<tbody>
+<tr style="border-top:1px solid #E4E7EC">
+<td style="padding:16px 20px;font-weight:600">Axborot texnologiyalari muhandisligi</td><td style="padding:16px 20px">B.Tech IT</td><td style="padding:16px 20px">[Ingliz / O'zbek]</td><td style="padding:16px 20px;text-align:right;font-weight:700">[Narx]</td>
+</tr>
+<tr style="border-top:1px solid #E4E7EC">
+<td style="padding:16px 20px;font-weight:600">Axborot texnologiyalari fanlari</td><td style="padding:16px 20px">B.Sc IT</td><td style="padding:16px 20px">[Ingliz / O'zbek]</td><td style="padding:16px 20px;text-align:right;font-weight:700">[Narx]</td>
+</tr>
+<tr style="border-top:1px solid #E4E7EC">
+<td style="padding:16px 20px;font-weight:600">Biznes boshqaruvi</td><td style="padding:16px 20px">BBA</td><td style="padding:16px 20px">[Ingliz / O'zbek]</td><td style="padding:16px 20px;text-align:right;font-weight:700">[Narx]</td>
+</tr>
+<tr style="border-top:1px solid #E4E7EC">
+<td style="padding:16px 20px;font-weight:600">Axborot texnologiyalari fanlari</td><td style="padding:16px 20px">M.Sc IT</td><td style="padding:16px 20px">[Ingliz / O'zbek]</td><td style="padding:16px 20px;text-align:right;font-weight:700">[Narx]</td>
+</tr>
+<tr style="border-top:1px solid #E4E7EC">
+<td style="padding:16px 20px;font-weight:600">Biznes boshqaruvi</td><td style="padding:16px 20px">MBA</td><td style="padding:16px 20px">[Ingliz / O'zbek]</td><td style="padding:16px 20px;text-align:right;font-weight:700">[Narx]</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="margin-top:24px;background:{{accent}};color:#fff;border-radius:24px;padding:32px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px">
+<div><div style="font-size:22px;font-weight:800">Rektorat grantlari</div><div style="font-size:15px;opacity:.9;margin-top:6px">Yuqori natija ko'rsatgan abituriyentlar uchun [ulush]% gacha chegirma.</div></div>
+<a href="Admission.dc.html" style="height:52px;padding:0 26px;background:#fff;color:#0A0A0B;border-radius:999px;display:flex;align-items:center;font-weight:700">Qabul shartlari</a>
+</div>
+</section>
+
+<dc-import name="Footer" accent="{{accent}}" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#B3132B","options":["#B3132B","#0B4FA8","#0F6B5C","#1E2A44"]},"$preview":{"width":1440,"height":2471}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { level: 'all' }; }
+renderVals() {
+const programs = [
+{ lv: 'bak', level: 'Bakalavriat', name: 'Axborot texnologiyalari muhandisligi', deg: 'B.Tech IT', yrs: '4', desc: 'Dasturiy ta\'minot, tarmoqlar va kompyuter tizimlari muhandisligi bo\'yicha amaliy tayyorgarlik.' },
+{ lv: 'bak', level: 'Bakalavriat', name: 'Axborot texnologiyalari fanlari', deg: 'B.Sc IT', yrs: '4', desc: 'Dasturlash, sun\'iy intellekt, ma\'lumotlar tahlili va zamonaviy IT yechimlari.' },
+{ lv: 'bak', level: 'Bakalavriat', name: 'Biznes boshqaruvi', deg: 'BBA', yrs: '4', desc: 'Menejment, marketing, moliya va tadbirkorlik sohalarida bilim va ko\'nikmalar.' },
+{ lv: 'mag', level: 'Magistratura', name: 'Axborot texnologiyalari fanlari', deg: 'M.Sc IT', yrs: '2', desc: 'Sun\'iy intellekt, Big Data, bulutli arxitektura va ilmiy tadqiqotlar.' },
+{ lv: 'mag', level: 'Magistratura', name: 'Biznes boshqaruvi', deg: 'MBA', yrs: '2', desc: 'Strategik menejment, moliyaviy tahlil va raqamli transformatsiya.' }
+];
+const level = this.state.level;
+const tabs = [['all', 'Barchasi'], ['bak', 'Bakalavriat'], ['mag', 'Magistratura']].map(([k, label]) => ({
+label, on: k === level, off: k !== level, pick: () => this.setState({ level: k })
+}));
+return {
+accent: this.props.accent ?? '#B3132B',
+tabs, programs,
+shown: level === 'all' ? programs : programs.filter((p) => p.lv === level)
+};
+}
+}
+</script>
+</body>
+</html>

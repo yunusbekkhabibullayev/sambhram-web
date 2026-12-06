@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Xalqaro aloqalar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}a:hover{opacity:.85}
+.ph{background-color:#E9EBF0;background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.035) 0 12px,transparent 12px 24px)}
+.phd{background-color:#2B2F38;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 14px,transparent 14px 28px)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+@media (max-width:720px){.wrap{padding:0 16px}.h1{font-size:34px !important}.h2{font-size:28px !important}}
+@media (max-width:720px){[style*="padding:48px"],[style*="padding: 48px"],[style*="padding:56px"],[style*="padding: 56px"],[style*="padding:44px"],[style*="padding: 44px"],[style*="padding:40px"],[style*="padding: 40px"]{padding:28px 20px !important}}
+@media (max-width:720px){.g2{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important}.g2 > *{padding:18px !important}.g2 > a{flex-direction:column;align-items:flex-start !important}[style*="min-height:150px"],[style*="min-height: 150px"],[style*="min-height:160px"],[style*="min-height: 160px"],[style*="min-height:200px"],[style*="min-height: 200px"],[style*="min-height:220px"],[style*="min-height: 220px"],[style*="min-height:240px"],[style*="min-height: 240px"],[style*="min-height:250px"],[style*="min-height: 250px"]{min-height:0 !important}[style*="min-height:300px"],[style*="min-height: 300px"],[style*="min-height:360px"],[style*="min-height: 360px"],[style*="min-height:400px"],[style*="min-height: 400px"],[style*="min-height:480px"],[style*="min-height: 480px"]{min-height:220px !important}}
+@media (min-width:721px) and (max-width:1100px){.h1{font-size:40px !important}.h2{font-size:32px !important}[style*="padding:48px"],[style*="padding: 48px"],[style*="padding:56px 48px"],[style*="padding: 56px 48px"],[style*="padding:44px"],[style*="padding: 44px"]{padding:32px !important}}
+</style>
+</helmet>
+<div style="font-family:'Montserrat',system-ui,sans-serif;color:#0A0A0B;background:#fff">
+<dc-import name="Header" accent="{{accent}}" active="international" hint-size="100%,130px"></dc-import>
+
+<section class="wrap" style="padding-top:24px">
+<div class="phd" style="border-radius:28px;padding:56px 48px;color:#fff;display:flex;flex-direction:column;gap:16px;min-height:360px;justify-content:flex-end;box-sizing:border-box">
+<div style="font-size:13px;color:rgba(255,255,255,.7);font-weight:600"><a href="Main.dc.html">Bosh sahifa</a> / Xalqaro aloqalar</div>
+<h1 class="h1" style="margin:0;font-size:52px;font-weight:800;line-height:1.1">Xalqaro <span style="color:{{accentLight}}">aloqalar</span></h1>
+<p style="margin:0;font-size:17px;line-height:1.6;color:rgba(255,255,255,.88);max-width:640px">Hamkor universitetlar, akademik almashinuv va qo'shma ta'lim dasturlari.</p>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:24px">
+<div class="g2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px">
+<div style="background:#F3F4F7;border-radius:24px;padding:28px"><div style="font-size:44px;font-weight:800;color:{{accent}}">[N]</div><div style="font-size:15px;color:#4D4F55">hamkor universitet</div></div>
+<div style="background:#F3F4F7;border-radius:24px;padding:28px"><div style="font-size:44px;font-weight:800;color:{{accent}}">[N]</div><div style="font-size:15px;color:#4D4F55">mamlakat</div></div>
+<div style="background:#F3F4F7;border-radius:24px;padding:28px"><div style="font-size:44px;font-weight:800;color:{{accent}}">20+</div><div style="font-size:15px;color:#4D4F55">xorijiy o'qituvchi</div></div>
+<div style="background:#F3F4F7;border-radius:24px;padding:28px"><div style="font-size:44px;font-weight:800;color:{{accent}}">[N]</div><div style="font-size:15px;color:#4D4F55">almashinuv talabasi</div></div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:72px">
+<h2 class="h2" style="margin:0 0 24px;font-size:40px;font-weight:700">Hamkor universitetlar</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:16px">
+<sc-for list="{{partners}}" as="p" hint-placeholder-count="6">
+<div style="border:1px solid #E4E7EC;border-radius:20px;padding:20px;display:flex;gap:16px;align-items:center">
+<div class="ph" style="width:64px;height:64px;flex:none;border-radius:16px"></div>
+<div><div style="font-weight:700;font-size:16px">[Hamkor universitet nomi]</div><div style="font-size:13px;color:#4D4F55;margin-top:4px">{{p}}</div></div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:72px">
+<h2 class="h2" style="margin:0 0 24px;font-size:40px;font-weight:700">Dasturlar</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px">
+<sc-for list="{{programs}}" as="p" hint-placeholder-count="3">
+<div style="background:#F3F4F7;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:14px;min-height:240px">
+<div style="width:52px;height:52px;border-radius:14px;background:{{accent}};color:#fff;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg></div>
+<div style="font-size:22px;font-weight:700">{{p.t}}</div>
+<div style="font-size:15px;color:#4D4F55;line-height:1.55;flex:1">{{p.d}}</div>
+<a href="Contact.dc.html" style="align-self:flex-start;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:14px;color:{{accent}}">Bo'limga murojaat →</a>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:72px">
+<div style="display:flex;flex-wrap:wrap;gap:24px">
+<div style="flex:2 1 340px;background:{{accent}};color:#fff;border-radius:28px;padding:44px;display:flex;flex-direction:column;gap:14px">
+<div style="font-size:13px;font-weight:700;letter-spacing:.08em;opacity:.85">XORIJIY FUQAROLAR UCHUN</div>
+<div style="font-size:32px;font-weight:800;line-height:1.2">Study at Sambhram</div>
+<div style="font-size:15px;line-height:1.6;opacity:.92">Xorijiy abituriyentlar uchun qabul tartibi, viza qo'llab-quvvatlash va yashash joyi haqida ma'lumot.</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px">
+<a href="Admission.dc.html" style="height:48px;padding:0 22px;background:#fff;color:#0A0A0B;border-radius:999px;display:flex;align-items:center;font-weight:700;font-size:14px">Qabul tartibi</a>
+<a href="#" style="height:48px;padding:0 22px;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;display:flex;align-items:center;font-weight:700;font-size:14px">English version</a>
+</div>
+</div>
+<div style="flex:1 1 320px;background:#F3F4F7;border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:12px">
+<div style="font-weight:800;font-size:18px">Xalqaro aloqalar bo'limi</div>
+<div style="font-size:15px;color:#4D4F55">Bo'lim boshlig'i: [F.I.Sh.]</div>
+<div style="font-size:15px;font-weight:600">[Telefon]</div>
+<div style="font-size:15px;font-weight:600">[international@sambhram.uz]</div>
+<div style="font-size:14px;color:#4D4F55">[Xona raqami, qabul vaqti]</div>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" accent="{{accent}}" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#B3132B","options":["#B3132B","#0B4FA8","#0F6B5C","#1E2A44"]},"$preview":{"width":1440,"height":2485}}'>
+class Component extends DCLogic {
+renderVals() {
+const accent = this.props.accent ?? '#B3132B';
+const tint = (h, a) => { const n = parseInt(h.slice(1), 16); const m = (c) => Math.round(c + (255 - c) * a).toString(16).padStart(2, '0'); return '#' + m(n >> 16) + m((n >> 8) & 255) + m(n & 255); };
+return {
+accent,
+accentLight: tint(accent, 0.72),
+partners: ['[Mamlakat] · Memorandum', '[Mamlakat] · Qo\'shma dastur', '[Mamlakat] · Almashinuv', '[Mamlakat] · Memorandum', '[Mamlakat] · Ilmiy hamkorlik', '[Mamlakat] · Almashinuv'],
+programs: [
+{ t: 'Akademik almashinuv', d: 'Hamkor universitetlarda bir semestr o\'qish imkoniyati.' },
+{ t: 'Qo\'shma ta\'lim', d: 'Ikki diplomli (double degree) dasturlar va kredit transferi.' },
+{ t: 'Yozgi maktablar', d: 'Xorijiy professorlar bilan qisqa muddatli intensiv kurslar.' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

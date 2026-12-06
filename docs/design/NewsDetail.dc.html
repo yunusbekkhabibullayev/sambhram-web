@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Yangilik</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}a:hover{opacity:.85}
+.ph{background-color:#E9EBF0;background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.035) 0 12px,transparent 12px 24px)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+@media (max-width:720px){.wrap{padding:0 16px}.h1{font-size:30px !important}}
+@media (max-width:720px){[style*="padding:48px"],[style*="padding: 48px"],[style*="padding:56px"],[style*="padding: 56px"],[style*="padding:44px"],[style*="padding: 44px"],[style*="padding:40px"],[style*="padding: 40px"]{padding:28px 20px !important}}
+@media (max-width:720px){.g2{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important}.g2 > *{padding:18px !important}.g2 > a{flex-direction:column;align-items:flex-start !important}[style*="min-height:150px"],[style*="min-height: 150px"],[style*="min-height:160px"],[style*="min-height: 160px"],[style*="min-height:200px"],[style*="min-height: 200px"],[style*="min-height:220px"],[style*="min-height: 220px"],[style*="min-height:240px"],[style*="min-height: 240px"],[style*="min-height:250px"],[style*="min-height: 250px"]{min-height:0 !important}[style*="min-height:300px"],[style*="min-height: 300px"],[style*="min-height:360px"],[style*="min-height: 360px"],[style*="min-height:400px"],[style*="min-height: 400px"],[style*="min-height:480px"],[style*="min-height: 480px"]{min-height:220px !important}}
+@media (min-width:721px) and (max-width:1100px){.h1{font-size:40px !important}.h2{font-size:32px !important}[style*="padding:48px"],[style*="padding: 48px"],[style*="padding:56px 48px"],[style*="padding: 56px 48px"],[style*="padding:44px"],[style*="padding: 44px"]{padding:32px !important}}
+</style>
+</helmet>
+<div style="font-family:'Montserrat',system-ui,sans-serif;color:#0A0A0B;background:#fff">
+<dc-import name="Header" accent="{{accent}}" active="news" hint-size="100%,130px"></dc-import>
+
+<article class="wrap" style="padding-top:40px;display:flex;flex-wrap:wrap;gap:48px">
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div style="font-size:13px;color:#74777E;font-weight:600"><a href="Main.dc.html">Bosh sahifa</a> / <a href="News.dc.html">Yangiliklar</a> / Ilm-fan</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px;font-weight:700">
+<span style="background:{{accent}};color:#fff;border-radius:999px;padding:6px 12px">Ilm-fan</span>
+<span style="color:#4D4F55">[Sana] · [O'qish vaqti] daqiqa</span>
+</div>
+<h1 class="h1" style="margin:0;font-size:44px;font-weight:800;line-height:1.15">[Yangilik sarlavhasi — universitet hayotidagi muhim voqea haqida]</h1>
+<div class="ph" style="border-radius:28px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:#74777E;font-size:13px;font-weight:600">[Asosiy fotosurat]</div>
+<p style="margin:0;font-size:19px;line-height:1.7;font-weight:600">[Lid: yangilikning eng muhim mazmuni bitta xatboshida.]</p>
+<p style="margin:0;font-size:17px;line-height:1.8;color:#2B2D31">[Asosiy matn. Voqea qachon, qayerda va kim ishtirokida bo'lgani; natijalari va universitet uchun ahamiyati.]</p>
+<blockquote style="margin:8px 0;padding:24px 28px;background:#F3F4F7;border-radius:20px;font-size:20px;line-height:1.55;font-weight:600">“[Ishtirokchi yoki rahbar iqtibosi.]”<div style="font-size:14px;color:#4D4F55;font-weight:600;margin-top:12px">— [F.I.Sh., lavozimi]</div></blockquote>
+<p style="margin:0;font-size:17px;line-height:1.8;color:#2B2D31">[Davomi: keyingi rejalar, qo'shimcha tafsilotlar.]</p>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+<div class="ph" style="border-radius:16px;aspect-ratio:4/3"></div><div class="ph" style="border-radius:16px;aspect-ratio:4/3"></div><div class="ph" style="border-radius:16px;aspect-ratio:4/3"></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;border-top:1px solid #E4E7EC;padding-top:20px">
+<span style="font-size:14px;font-weight:700;margin-right:6px">Ulashish:</span>
+<a href="#" style="height:44px;padding:0 18px;border:1.5px solid #E4E7EC;border-radius:999px;display:flex;align-items:center;font-size:14px;font-weight:600">Telegram</a>
+<a href="#" style="height:44px;padding:0 18px;border:1.5px solid #E4E7EC;border-radius:999px;display:flex;align-items:center;font-size:14px;font-weight:600">Facebook</a>
+<button type="button" onClick="{{copy}}" aria-live="polite" style="height:44px;padding:0 18px;border:1.5px solid #E4E7EC;border-radius:999px;background:#fff;font:600 14px Montserrat,sans-serif;cursor:pointer;color:#0A0A0B">{{copyLabel}}</button>
+</div>
+</div>
+<aside style="flex:1 1 300px;display:flex;flex-direction:column;gap:16px">
+<div style="font-weight:800;font-size:20px">So'nggi yangiliklar</div>
+<sc-for list="{{latest}}" as="n" hint-placeholder-count="4">
+<a href="NewsDetail.dc.html" style="display:flex;gap:14px;align-items:flex-start">
+<div class="ph" style="width:104px;height:78px;flex:none;border-radius:14px"></div>
+<div><div style="font-size:12px;color:{{accent}};font-weight:700">[Sana] · {{n}}</div><div style="font-size:15px;font-weight:600;line-height:1.35;margin-top:4px">[Yangilik sarlavhasi]</div></div>
+</a>
+</sc-for>
+<a href="News.dc.html" style="margin-top:8px;height:48px;border:1.5px solid {{accent}};color:{{accent}};border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px">Barcha yangiliklar</a>
+</aside>
+</article>
+
+<dc-import name="Footer" accent="{{accent}}" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#B3132B","options":["#B3132B","#0B4FA8","#0F6B5C","#1E2A44"]},"$preview":{"width":1440,"height":2159}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { copied: false }; }
+renderVals() {
+return {
+accent: this.props.accent ?? '#B3132B',
+copyLabel: this.state.copied ? '✓ Nusxalandi' : 'Havolani nusxalash',
+copy: () => this.setState({ copied: true }),
+latest: ['Universitet hayoti', 'Xalqaro aloqalar', 'Qabul', 'Sport']
+};
+}
+}
+</script>
+</body>
+</html>

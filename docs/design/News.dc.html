@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Yangiliklar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}a:hover{opacity:.85}
+.ph{background-color:#E9EBF0;background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.035) 0 12px,transparent 12px 24px)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+@media (max-width:720px){.wrap{padding:0 16px}.h1{font-size:34px !important}}
+@media (max-width:720px){[style*="padding:48px"],[style*="padding: 48px"],[style*="padding:56px"],[style*="padding: 56px"],[style*="padding:44px"],[style*="padding: 44px"],[style*="padding:40px"],[style*="padding: 40px"]{padding:28px 20px !important}}
+@media (max-width:720px){.g2{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important}.g2 > *{padding:18px !important}.g2 > a{flex-direction:column;align-items:flex-start !important}[style*="min-height:150px"],[style*="min-height: 150px"],[style*="min-height:160px"],[style*="min-height: 160px"],[style*="min-height:200px"],[style*="min-height: 200px"],[style*="min-height:220px"],[style*="min-height: 220px"],[style*="min-height:240px"],[style*="min-height: 240px"],[style*="min-height:250px"],[style*="min-height: 250px"]{min-height:0 !important}[style*="min-height:300px"],[style*="min-height: 300px"],[style*="min-height:360px"],[style*="min-height: 360px"],[style*="min-height:400px"],[style*="min-height: 400px"],[style*="min-height:480px"],[style*="min-height: 480px"]{min-height:220px !important}}
+@media (min-width:721px) and (max-width:1100px){.h1{font-size:40px !important}.h2{font-size:32px !important}[style*="padding:48px"],[style*="padding: 48px"],[style*="padding:56px 48px"],[style*="padding: 56px 48px"],[style*="padding:44px"],[style*="padding: 44px"]{padding:32px !important}}
+</style>
+</helmet>
+<div style="font-family:'Montserrat',system-ui,sans-serif;color:#0A0A0B;background:#fff">
+<dc-import name="Header" accent="{{accent}}" active="news" hint-size="100%,130px"></dc-import>
+
+<section class="wrap" style="padding-top:24px">
+<div style="background:#F3F4F7;border-radius:28px;padding:48px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font-size:13px;color:#74777E;font-weight:600"><a href="Main.dc.html">Bosh sahifa</a> / Yangiliklar</div>
+<h1 class="h1" style="margin:0;font-size:52px;font-weight:800;line-height:1.1">Yangiliklar va <span style="color:{{accent}}">e'lonlar</span></h1>
+</div>
+<label style="display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:0 20px;height:52px;min-width:min(300px,100%);box-sizing:border-box">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#74777E" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<span style="position:absolute;left:-9999px">Yangiliklardan qidirish</span>
+<input type="search" placeholder="Yangiliklardan qidirish" style="border:none;outline:none;font:500 15px Montserrat,sans-serif;flex:1;background:transparent">
+</label>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:32px">
+<div role="group" aria-label="Turkum bo'yicha saralash" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="6">
+<sc-if value="{{c.on}}" hint-placeholder-val="{{ false }}"><button onClick="{{c.pick}}" aria-pressed="true" style="height:44px;padding:0 18px;border-radius:999px;border:1.5px solid {{accent}};background:{{accent}};color:#fff;font:600 14px Montserrat,sans-serif;cursor:pointer">{{c.label}}</button></sc-if>
+<sc-if value="{{c.off}}" hint-placeholder-val="{{ true }}"><button onClick="{{c.pick}}" aria-pressed="false" style="height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #E4E7EC;background:#fff;color:#0A0A0B;font:600 14px Montserrat,sans-serif;cursor:pointer">{{c.label}}</button></sc-if>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:28px 20px">
+<sc-for list="{{items}}" as="n" hint-placeholder-count="9">
+<a href="NewsDetail.dc.html" style="display:flex;flex-direction:column;gap:12px">
+<div class="ph" style="border-radius:20px;aspect-ratio:16/10;position:relative">
+<span style="position:absolute;left:14px;top:14px;background:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700">{{n.c}}</span>
+</div>
+<div style="font-size:13px;color:{{accent}};font-weight:700">[Sana]</div>
+<div style="font-size:18px;font-weight:700;line-height:1.35">[Yangilik sarlavhasi — ikki qatorgacha]</div>
+<div style="font-size:14px;color:#4D4F55;line-height:1.5">[Qisqa annotatsiya, bir-ikki jumla.]</div>
+</a>
+</sc-for>
+</div>
+<nav aria-label="Sahifalar" style="display:flex;justify-content:center;gap:8px;margin-top:40px"><button type="button" onClick="{{prevPage}}" aria-label="Oldingi sahifa" style="width:44px;height:44px;border-radius:50%;border:1.5px solid #E4E7EC;background:#fff;color:#0A0A0B;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button><sc-for list="{{pages}}" as="g" hint-placeholder-count="3"><sc-if value="{{g.on}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{g.pick}}" aria-current="page" style="width:44px;height:44px;border-radius:50%;border:none;background:{{accent}};color:#fff;display:flex;align-items:center;justify-content:center;font:700 15px Montserrat,sans-serif;cursor:pointer">{{g.label}}</button></sc-if><sc-if value="{{g.off}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{g.pick}}" style="width:44px;height:44px;border-radius:50%;border:1.5px solid #E4E7EC;background:#fff;color:#0A0A0B;display:flex;align-items:center;justify-content:center;font:700 15px Montserrat,sans-serif;cursor:pointer">{{g.label}}</button></sc-if></sc-for><button type="button" onClick="{{nextPage}}" aria-label="Keyingi sahifa" style="width:44px;height:44px;border-radius:50%;border:1.5px solid #E4E7EC;background:#fff;color:#0A0A0B;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></nav>
+</section>
+
+<section class="wrap" style="padding-top:72px">
+<div style="background:#F3F4F7;border-radius:28px;padding:40px">
+<h2 style="margin:0 0 20px;font-size:28px;font-weight:700">Muhim e'lonlar</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px">
+<sc-for list="{{notices}}" as="e" hint-placeholder-count="3">
+<a href="NewsDetail.dc.html" style="background:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:12px;font-weight:700;color:{{accent}}">E'LON · [Sana]</span>
+<span style="font-size:16px;font-weight:700;line-height:1.4">{{e}}</span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" accent="{{accent}}" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#B3132B","options":["#B3132B","#0B4FA8","#0F6B5C","#1E2A44"]},"$preview":{"width":1440,"height":2557}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { cat: 'Barchasi', page: 1 }; }
+renderVals() {
+const names = ['Barchasi', 'Universitet hayoti', 'Ilm-fan', 'Xalqaro aloqalar', 'Qabul', 'Sport'];
+const all = ['Universitet hayoti', 'Ilm-fan', 'Xalqaro aloqalar', 'Qabul', 'Sport', 'Universitet hayoti', 'Ilm-fan', 'Xalqaro aloqalar', 'Universitet hayoti'].map((c) => ({ c }));
+const cat = this.state.cat;
+const pg = this.state.page;
+const setPg = (n) => () => this.setState({ page: Math.min(3, Math.max(1, n)) });
+return {
+accent: this.props.accent ?? '#B3132B',
+pages: [1, 2, 3].map((n) => ({ label: String(n), on: n === pg, off: n !== pg, pick: setPg(n) })),
+prevPage: setPg(pg - 1), nextPage: setPg(pg + 1),
+cats: names.map((label) => ({ label, on: label === cat, off: label !== cat, pick: () => this.setState({ cat: label, page: 1 }) })),
+items: cat === 'Barchasi' ? all : all.filter((n) => n.c === cat),
+notices: ['[E\'lon: dars jadvalidagi o\'zgarish]', '[E\'lon: ochiq eshiklar kuni]', '[E\'lon: stipendiya to\'lovi muddati]']
+};
+}
+}
+</script>
+</body>
+</html>

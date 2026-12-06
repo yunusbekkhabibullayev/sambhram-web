@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Universitet haqida</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}a:hover{opacity:.85}
+.ph{background-color:#E9EBF0;background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.035) 0 12px,transparent 12px 24px)}
+.phd{background-color:#2B2F38;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 14px,transparent 14px 28px)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+@media (max-width:720px){.wrap{padding:0 16px}.h1{font-size:34px !important}.h2{font-size:28px !important}}
+@media (max-width:720px){[style*="padding:48px"],[style*="padding: 48px"],[style*="padding:56px"],[style*="padding: 56px"],[style*="padding:44px"],[style*="padding: 44px"],[style*="padding:40px"],[style*="padding: 40px"]{padding:28px 20px !important}}
+@media (max-width:720px){.g2{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important}.g2 > *{padding:18px !important}.g2 > a{flex-direction:column;align-items:flex-start !important}[style*="min-height:150px"],[style*="min-height: 150px"],[style*="min-height:160px"],[style*="min-height: 160px"],[style*="min-height:200px"],[style*="min-height: 200px"],[style*="min-height:220px"],[style*="min-height: 220px"],[style*="min-height:240px"],[style*="min-height: 240px"],[style*="min-height:250px"],[style*="min-height: 250px"]{min-height:0 !important}[style*="min-height:300px"],[style*="min-height: 300px"],[style*="min-height:360px"],[style*="min-height: 360px"],[style*="min-height:400px"],[style*="min-height: 400px"],[style*="min-height:480px"],[style*="min-height: 480px"]{min-height:220px !important}}
+@media (min-width:721px) and (max-width:1100px){.h1{font-size:40px !important}.h2{font-size:32px !important}[style*="padding:48px"],[style*="padding: 48px"],[style*="padding:56px 48px"],[style*="padding: 56px 48px"],[style*="padding:44px"],[style*="padding: 44px"]{padding:32px !important}}
+</style>
+</helmet>
+<div style="font-family:'Montserrat',system-ui,sans-serif;color:#0A0A0B;background:#fff">
+<dc-import name="Header" accent="{{accent}}" active="about" hint-size="100%,130px"></dc-import>
+
+<section class="wrap" style="padding-top:24px">
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:stretch">
+<div style="flex:1 1 340px;background:#F3F4F7;border-radius:28px;padding:48px;display:flex;flex-direction:column;justify-content:center;gap:18px">
+<div style="font-size:13px;color:#74777E;font-weight:600"><a href="Main.dc.html">Bosh sahifa</a> / Universitet</div>
+<h1 class="h1" style="margin:0;font-size:52px;font-weight:800;line-height:1.1">Universitet <span style="color:{{accent}}">haqida</span></h1>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#4D4F55">Sambhram Universiteti — Jizzaxdagi xalqaro yo'nalishdagi oliy ta'lim muassasasi. Axborot texnologiyalari va biznes sohalarida bakalavr va magistrlar tayyorlaydi.</p>
+</div>
+<div class="phd" style="flex:1 1 300px;border-radius:28px;min-height:400px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);font-size:13px;font-weight:600">[Bosh bino fotosurati]</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:72px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px">
+<div style="background:{{accent}};color:#fff;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:12px;min-height:220px">
+<div style="font-size:13px;font-weight:700;letter-spacing:.08em;opacity:.85">MISSIYA</div>
+<div style="font-size:20px;font-weight:700;line-height:1.4">[Universitet missiyasi — 1–2 jumla]</div>
+</div>
+<div style="background:#F3F4F7;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:12px;min-height:220px">
+<div style="font-size:13px;font-weight:700;letter-spacing:.08em;color:{{accent}}">VIZYON</div>
+<div style="font-size:20px;font-weight:700;line-height:1.4">[Universitetning 10 yillik maqsadi]</div>
+</div>
+<div style="background:#F3F4F7;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:12px;min-height:220px">
+<div style="font-size:13px;font-weight:700;letter-spacing:.08em;color:{{accent}}">QADRIYATLAR</div>
+<div style="font-size:20px;font-weight:700;line-height:1.4">Sifat. Innovatsiya. Istiqbol.</div>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:72px">
+<h2 class="h2" style="margin:0 0 28px;font-size:40px;font-weight:700">Tarix</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px">
+<sc-for list="{{history}}" as="h" hint-placeholder-count="4">
+<div style="border-top:3px solid {{accent}};padding-top:18px;display:flex;flex-direction:column;gap:8px">
+<div style="font-size:36px;font-weight:800;color:{{accent}}">[Yil]</div>
+<div style="font-size:16px;font-weight:600;line-height:1.45">{{h}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="rahbariyat" class="wrap" style="padding-top:72px">
+<h2 class="h2" style="margin:0 0 24px;font-size:40px;font-weight:700">Rahbariyat</h2>
+<div class="g2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px">
+<sc-for list="{{leaders}}" as="l" hint-placeholder-count="4">
+<div style="background:#F3F4F7;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:14px">
+<div class="ph" style="border-radius:18px;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;color:#74777E;font-size:13px;font-weight:600">[Portret]</div>
+<div style="padding:0 8px 8px"><div style="font-weight:700;font-size:17px">[F.I.Sh.]</div><div style="font-size:14px;color:#4D4F55;margin-top:4px">{{l}}</div>
+<div style="font-size:13px;color:{{accent}};font-weight:600;margin-top:10px">Qabul kunlari: [Kun, soat]</div></div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:72px">
+<h2 class="h2" style="margin:0 0 24px;font-size:40px;font-weight:700">Tashkiliy tuzilma</h2>
+<div style="display:flex;flex-wrap:wrap;gap:24px">
+<div style="flex:1 1 280px;background:#F3F4F7;border-radius:24px;padding:32px">
+<div style="font-weight:800;font-size:18px;margin-bottom:16px">Fakultetlar</div>
+<div style="display:flex;flex-direction:column;gap:12px;font-size:15px;font-weight:600">
+<div>[Axborot texnologiyalari fakulteti]</div><div style="border-top:1px solid #E4E7EC;padding-top:12px">[Biznes va boshqaruv fakulteti]</div><div style="border-top:1px solid #E4E7EC;padding-top:12px">[Magistratura bo'limi]</div>
+</div>
+</div>
+<div style="flex:2 1 360px;background:#F3F4F7;border-radius:24px;padding:32px">
+<div style="font-weight:800;font-size:18px;margin-bottom:16px">Bo'lim va markazlar</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<sc-for list="{{depts}}" as="d" hint-placeholder-count="8">
+<span style="background:#fff;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600">{{d}}</span>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:72px">
+<h2 class="h2" style="margin:0 0 24px;font-size:40px;font-weight:700">Me'yoriy hujjatlar</h2>
+<div style="display:flex;flex-direction:column;border-top:1px solid #E4E7EC">
+<sc-for list="{{docs}}" as="d" hint-placeholder-count="5">
+<a href="#" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 4px;border-bottom:1px solid #E4E7EC">
+<div style="display:flex;align-items:center;gap:14px"><div style="width:44px;height:44px;border-radius:12px;background:#F3F4F7;color:{{accent}};display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6v18h12V7z"></path><path d="M14 3v4h4"></path></svg></div><span style="font-weight:600;font-size:16px">{{d}}</span></div>
+<span style="font-size:14px;font-weight:700;color:{{accent}}">PDF yuklab olish</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<dc-import name="Footer" accent="{{accent}}" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#B3132B","options":["#B3132B","#0B4FA8","#0F6B5C","#1E2A44"]},"$preview":{"width":1440,"height":3293}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+accent: this.props.accent ?? '#B3132B',
+history: ['[Universitet tashkil etildi]', '[Birinchi talabalar qabul qilindi]', '[Magistratura dasturlari ochildi]', '[Xalqaro hamkorlik shartnomalari]'],
+leaders: ['Rektor', 'O\'quv ishlari bo\'yicha prorektor', 'Ilmiy ishlar va innovatsiyalar bo\'yicha prorektor', 'Xalqaro aloqalar bo\'yicha prorektor'],
+depts: ['Qabul komissiyasi', 'Registrator ofisi', 'O\'quv-uslubiy boshqarma', 'Xalqaro aloqalar bo\'limi', 'Axborot-resurs markazi', 'Karyera markazi', 'Ilmiy bo\'lim', 'Buxgalteriya', 'Devonxona'],
+docs: ['Universitet ustavi', 'Ta\'lim faoliyati litsenziyasi', 'Akkreditatsiya guvohnomasi', 'Ichki tartib qoidalari', 'Universitet rekvizitlari']
+};
+}
+}
+</script>
+</body>
+</html>
