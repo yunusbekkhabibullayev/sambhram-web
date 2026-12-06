@@ -21,6 +21,7 @@ import { slugify } from '../fields/slug'
 import { mediaUrl } from '../lib/media'
 import content from './data/content.json'
 import news from './data/news.json'
+import { applyTranslations } from './translations'
 
 const ORIGIN = 'https://www.sambhram.uz'
 const ASSET_DIR = path.resolve(process.cwd(), 'seed-data/sambhram')
@@ -256,6 +257,7 @@ const run = async () => {
     vision: content.about.vision,
     values: content.about.values,
     valuesList: content.about.valuesList.map(([title, text]) => ({ title, text })),
+    facts: content.about.facts.map(pair),
     image: await upload(resolveImage(content.about.image), 'Jizzax Sambhram universiteti binosi'),
     missionImage: await upload(resolveImage(content.about.missionImage), 'Talabalar National AI Hackathon musobaqasida'),
     history: content.about.history.map(([year, text]) => ({ year, text })),
@@ -291,6 +293,9 @@ const run = async () => {
   await g('contact', {
     departments: content.contactDepartments.map(([name, phone, email]) => ({ name, phone: phone || undefined, email })),
   })
+
+  await applyTranslations(payload)
+  log('tarjimalar (en, ru)')
 
   log('tayyor')
   process.exit(0)

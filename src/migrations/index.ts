@@ -1,6 +1,7 @@
 import * as migration_20261206_083510_initial from './20261206_083510_initial';
 import * as migration_20261206_090053_documents_url from './20261206_090053_documents_url';
 import * as migration_20261206_114332_leaders_bio_about_values from './20261206_114332_leaders_bio_about_values';
+import * as migration_20261206_140652_about_facts from './20261206_140652_about_facts';
 
 export const migrations = [
   {
@@ -16,6 +17,11 @@ export const migrations = [
   {
     up: migration_20261206_114332_leaders_bio_about_values.up,
     down: migration_20261206_114332_leaders_bio_about_values.down,
-    name: '20261206_114332_leaders_bio_about_values'
+    name: '20261206_114332_leaders_bio_about_values',
+  },
+  {
+    up: migration_20261206_140652_about_facts.up,
+    down: migration_20261206_140652_about_facts.down,
+    name: '20261206_140652_about_facts'
   },
 ];

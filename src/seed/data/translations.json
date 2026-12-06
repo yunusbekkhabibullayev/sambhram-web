@@ -1,0 +1,178 @@
+{
+  "about": {
+    "en": {
+      "intro": "Sambhram University in Jizzakh is a non-state higher education institution established by Resolution No. 401 of the Cabinet of Ministers of the Republic of Uzbekistan of 29 June 2021. The university is institutionally linked to the Sambhram Group of Institutions in Bengaluru, India, and trains bachelor’s and master’s students in information technology and business administration.\n\nTeaching is in English and full-time. The university has 3 faculties and 5 programmes: B.Tech IT, B.Sc IT and BBA at bachelor’s level, M.Sc IT and MBA at master’s level. Today more than 53 faculty members teach over 1,450 students, 14 of them from India.",
+      "mission": "To build international-standard IT and business education in Jizzakh: to give students modern knowledge, practical skills and project experience in English, and to prepare them as competitive specialists for Uzbekistan and the global labour market.",
+      "vision": "To become one of Central Asia’s leading international universities in information technology and business administration — a hub for research, innovation and industry partnership.",
+      "values": "Quality. Innovation. Prospects.",
+      "valuesList": [
+        [
+          "Quality",
+          "Our programmes are built on international standards and taught by experienced local and international faculty."
+        ],
+        [
+          "Innovation",
+          "Students work on artificial intelligence, programming and startup projects and take part in hackathons and competitions."
+        ],
+        [
+          "Prospects",
+          "Through internships, international partnerships and career opportunities, every graduate steps into the future with confidence."
+        ]
+      ],
+      "facts": [
+        "students",
+        "faculty members",
+        "faculties",
+        "degree programmes",
+        "international partner universities"
+      ],
+      "history": [
+        "Sambhram Education Trust was founded in Bengaluru (India) under the leadership of R. Venkatesh (1947–2018).",
+        "Sambhram Institute of Technology (SaIT) began operating in Bengaluru under Visvesvaraya Technological University.",
+        "Sambhram University was established in Jizzakh by Cabinet of Ministers Resolution No. 401 of 29 June; state licence No. 0039 was issued on 16 November.",
+        "The academic building, computer labs and multimedia classrooms opened in Jizzakh; teaching in English began on the B.Tech IT, B.Sc IT and BBA programmes.",
+        "The nurlib.uz e-library system was introduced; student IT projects and research activity are being developed."
+      ],
+      "faculties": [
+        "Faculty of Information Technology Engineering (B.Tech IT) — Dean Sh.A. Alishev",
+        "Faculty of Information Technology Sciences (B.Sc IT, M.Sc IT) — Dean U.A. Namozboyev",
+        "Faculty of Business Administration (BBA, MBA) — Dean F.K. Axmedov"
+      ],
+      "departments": [
+        "Academic Affairs Office",
+        "Pre-university and Admissions Office",
+        "Distance Learning Office",
+        "Master’s Programmes Office",
+        "Information Resource Centre",
+        "Research and Academic Staff Development Office",
+        "International Relations Office",
+        "Office for Commercialisation of Research and Innovation",
+        "Robotics Laboratory",
+        "Youth Affairs, Spiritual and Educational Work Office",
+        "Sports Office",
+        "Student Housing Office",
+        "Student Internships and Marketing Office",
+        "Human Resources Office",
+        "Finance Office and Accounting"
+      ]
+    },
+    "ru": {
+      "intro": "Джизакский университет Sambhram — негосударственное высшее учебное заведение, созданное постановлением Кабинета Министров Республики Узбекистан № 401 от 29 июня 2021 года. Университет институционально связан с Sambhram Group of Institutions (Бенгалуру, Индия) и готовит бакалавров и магистров в области информационных технологий и делового администрирования.\n\nОбучение ведётся на английском языке в очной форме. В университете 3 факультета и 5 образовательных программ: в бакалавриате — B.Tech IT, B.Sc IT и BBA, в магистратуре — M.Sc IT и MBA. Сегодня более 1 450 студентов обучают свыше 53 преподавателей, 14 из них — из Индии.",
+      "mission": "Создать в Джизаке IT- и бизнес-образование международного уровня: давать студентам на английском языке современные знания, практические навыки и опыт проектной работы и готовить конкурентоспособных специалистов для Узбекистана и мирового рынка труда.",
+      "vision": "Стать одним из ведущих международных университетов Центральной Азии в области информационных технологий и делового администрирования — центром науки, инноваций и сотрудничества с индустрией.",
+      "values": "Качество. Инновации. Перспектива.",
+      "valuesList": [
+        [
+          "Качество",
+          "Наши программы опираются на международные стандарты, занятия ведут опытные местные и зарубежные преподаватели."
+        ],
+        [
+          "Инновации",
+          "Студенты работают над проектами в области искусственного интеллекта, программирования и стартапов, участвуют в хакатонах и конкурсах."
+        ],
+        [
+          "Перспектива",
+          "Благодаря практике, международному сотрудничеству и карьерным возможностям каждый выпускник уверенно смотрит в будущее."
+        ]
+      ],
+      "facts": [
+        "студентов",
+        "преподавателей",
+        "факультета",
+        "образовательных программ",
+        "международных вузов-партнёров"
+      ],
+      "history": [
+        "В Бенгалуру (Индия) под руководством Р. Венкатеша (1947–2018) учреждён Sambhram Education Trust.",
+        "В Бенгалуру при Технологическом университете Висвешварая начал работу Технологический институт Sambhram (SaIT).",
+        "Постановлением Кабинета Министров № 401 от 29 июня в Джизаке создан университет Sambhram; 16 ноября выдана государственная лицензия № 0039.",
+        "В Джизаке введены в эксплуатацию учебный корпус, компьютерные классы и мультимедийные аудитории; начато обучение на английском языке по программам B.Tech IT, B.Sc IT и BBA.",
+        "Внедрена система электронной библиотеки nurlib.uz; развиваются студенческие IT-проекты и научная деятельность."
+      ],
+      "faculties": [
+        "Факультет инженерии информационных технологий (B.Tech IT) — декан Ш.А. Алишев",
+        "Факультет информационно-технологических наук (B.Sc IT, M.Sc IT) — декан У.А. Намозбоев",
+        "Факультет делового администрирования (BBA, MBA) — декан Ф.К. Ахмедов"
+      ],
+      "departments": [
+        "Учебно-методический отдел",
+        "Отдел довузовской подготовки и приёма",
+        "Заочное отделение",
+        "Отдел магистратуры",
+        "Информационно-ресурсный центр",
+        "Отдел научных исследований и подготовки научно-педагогических кадров",
+        "Отдел международного сотрудничества",
+        "Отдел коммерциализации научно-инновационных разработок",
+        "Лаборатория робототехники",
+        "Отдел по работе с молодёжью, духовности и просвещения",
+        "Спортивный отдел",
+        "Отдел по работе со студенческим общежитием",
+        "Отдел студенческой практики и маркетинга",
+        "Отдел управления человеческими ресурсами",
+        "Финансовый отдел и бухгалтерия"
+      ]
+    }
+  },
+  "leaders": {
+    "xusanov-djuma": {
+      "en": [
+        "Rector",
+        "Doctor of Physical and Mathematical Sciences, Professor",
+        "Tuesday – Thursday, 09:00–11:00 and 14:00–16:00"
+      ],
+      "ru": [
+        "Ректор",
+        "Доктор физико-математических наук, профессор",
+        "Вторник – четверг, 09:00–11:00 и 14:00–16:00"
+      ]
+    },
+    "umarov-ilxomjon": {
+      "en": [
+        "First Vice-Rector for Youth Affairs and Spiritual and Educational Work",
+        "PhD in Philology, Associate Professor",
+        "Tuesday – Thursday, 09:00–11:00 and 14:00–16:00"
+      ],
+      "ru": [
+        "Первый проректор по делам молодёжи и духовно-просветительской работе",
+        "Доктор философии (PhD) по филологическим наукам, доцент",
+        "Вторник – четверг, 09:00–11:00 и 14:00–16:00"
+      ]
+    },
+    "salieva-nargiza": {
+      "en": [
+        "Vice-Rector for Research and Innovation",
+        "PhD in Political Science, Associate Professor",
+        "Tuesday – Thursday, 09:00–11:00 and 14:00–16:00"
+      ],
+      "ru": [
+        "Проректор по научной работе и инновациям",
+        "Доктор философии (PhD) по политическим наукам, доцент",
+        "Вторник – четверг, 09:00–11:00 и 14:00–16:00"
+      ]
+    },
+    "basavalingappa-rajappa": {
+      "en": [
+        "Vice-Rector for Finance and Economics",
+        "PhD in Ecology",
+        "Thursday, 11:00–14:00"
+      ],
+      "ru": [
+        "Проректор по финансово-экономическим вопросам",
+        "Доктор философии (PhD) по экологическим наукам",
+        "Четверг, 11:00–14:00"
+      ]
+    },
+    "muminjonova-umida": {
+      "en": [
+        "Advisor to the Rector on Women’s Affairs",
+        "Senior Lecturer, Department of Fundamental, Social and Humanitarian Sciences",
+        "Daily, 14:00–17:00"
+      ],
+      "ru": [
+        "Советник ректора по вопросам женщин",
+        "Старший преподаватель кафедры «Фундаментальные и социально-гуманитарные науки»",
+        "Ежедневно, 14:00–17:00"
+      ]
+    }
+  }
+}

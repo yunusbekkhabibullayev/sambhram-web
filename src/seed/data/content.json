@@ -295,6 +295,7 @@
     "values": "Sifat. Innovatsiya. Istiqbol.",
     "mission": "Jizzaxda xalqaro darajadagi IT va biznes ta’limini yaratish: talabalarga ingliz tilida zamonaviy bilim, amaliy ko‘nikma va loyiha tajribasini berib, ularni O‘zbekiston va jahon mehnat bozorida raqobatbardosh mutaxassis qilib tayyorlash.",
     "vision": "Markaziy Osiyoda axborot texnologiyalari va biznes boshqaruvi bo‘yicha yetakchi xalqaro universitetlardan biriga aylanish — ilm-fan, innovatsiya va sanoat hamkorligi markazi bo‘lish.",
+    "facts": [["1 450+", "talaba"], ["53+", "professor-o‘qituvchi"], ["3", "fakultet"], ["5", "ta’lim dasturi"], ["8", "xalqaro hamkor universitet"]],
     "missionImage": "/media/news/gallery/photo_2026-07-07_16-50-15.jpg",
     "valuesList": [["Sifat", "Ta’lim dasturlarimiz xalqaro standartlarga tayanadi, darslarni tajribali mahalliy va xorijiy professor-o‘qituvchilar olib boradi."], ["Innovatsiya", "Talabalar sun’iy intellekt, dasturlash va startap loyihalari ustida ishlaydi, hakaton va tanlovlarda qatnashadi."], ["Istiqbol", "Amaliyot, xalqaro hamkorlik va karyera imkoniyatlari orqali har bir bitiruvchi kelajagiga ishonch bilan qadam qo‘yadi."]],
     "history": [

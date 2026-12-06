@@ -122,17 +122,39 @@ export default async function AboutPage({ params }: Props) {
         </section>
       )}
 
+      {/* Qizil blok: universitet raqamlarda (misoldagi "ekotizim" bloki kabi) */}
+      {!!a.facts?.length && (
+        <section className="wrap section">
+          <div className="rounded-[28px] bg-[linear-gradient(120deg,color-mix(in_srgb,var(--accent)_80%,#000)_0%,var(--accent)_55%,color-mix(in_srgb,var(--accent)_75%,#ff3b5c)_100%)] p-5 tab:p-8">
+            <h2 className="m-0 mb-5 text-xl font-bold text-white tab:text-2xl">{t('about.inNumbers')}</h2>
+            <div className="grid grid-cols-2 gap-3 tab:grid-cols-3 lap:grid-cols-5 tab:gap-4">
+              {a.facts.map((f, i) => (
+                <div
+                  key={f.id ?? i}
+                  className={`flex flex-col items-center justify-center gap-2 rounded-[20px] bg-white px-4 py-6 text-center tab:py-8 ${i === a.facts!.length - 1 && a.facts!.length % 2 === 1 ? 'col-span-2 tab:col-span-1' : ''}`}
+                >
+                  <span data-countup className="text-[36px] leading-none font-extrabold text-accent tab:text-[44px]">
+                    {f.value}
+                  </span>
+                  <span className="text-[13px] leading-snug font-medium text-muted tab:text-sm">{f.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {leaders.docs.length > 0 && (
         <section id="rahbariyat" className="wrap section scroll-mt-6">
           <h2 className="h2 mb-6">{t('about.leadership')}</h2>
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(240px,100%),1fr))] gap-6">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 tab:grid-cols-3 lap:grid-cols-5 lap:gap-5">
             {leaders.docs.map((l) => (
               <Link key={l.id} href={`/universitet/rahbariyat/${l.slug}`} data-reveal className="group flex flex-col gap-3">
                 <CmsImage
                   media={l.photo}
                   label={t('common.photo')}
                   className="aspect-[4/5] rounded-[20px]"
-                  sizes="(max-width: 720px) 100vw, 25vw"
+                  sizes="(max-width: 720px) 50vw, 20vw"
                 />
                 <div className="text-lg leading-snug font-bold transition-colors group-hover:text-accent">{l.name}</div>
                 <div className="text-sm leading-normal font-semibold text-body">{l.position}</div>
@@ -194,6 +216,23 @@ export default async function AboutPage({ params }: Props) {
           </div>
         </section>
       )}
+      {/* Qabulga chaqiruv */}
+      <section className="wrap section">
+        <div className="box flex flex-wrap items-center justify-between gap-6 rounded-[28px] bg-soft">
+          <div className="flex max-w-[640px] flex-col gap-3">
+            <h2 className="h2s">{t('about.ctaTitle')}</h2>
+            <p className="m-0 text-base leading-[1.6] text-muted">{t('about.ctaText')}</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/qabul#ariza" className="btn btn-accent">
+              {t('home.applyNow')}
+            </Link>
+            <Link href="/talim" className="btn btn-line">
+              {t('home.heroCta')}
+            </Link>
+          </div>
+        </div>
+      </section>
     </>
   )
 }

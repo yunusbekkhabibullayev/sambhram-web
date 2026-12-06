@@ -51,7 +51,7 @@ export default async function ProgramPage({ params }: Props) {
 
   return (
     <>
-      <section className="wrap pt-6">
+      <section className="wrap pt-6" data-no-reveal>
         <div className="phd relative flex min-h-[300px] flex-col justify-end gap-[18px] overflow-hidden rounded-[28px] text-white tab:min-h-[380px]">
           {mediaUrl(p.cover) && (
             <>

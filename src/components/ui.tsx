@@ -48,7 +48,7 @@ export const CmsImage = ({
   const url = mediaUrl(media, size)
   if (url) {
     return (
-      <div className={`cms-img relative overflow-hidden ${className}`}>
+      <div className={`cms-img overflow-hidden ${/\b(absolute|fixed)\b/.test(className) ? '' : 'relative'} ${className}`}>
         <Image src={url} alt={mediaAlt(media)} fill sizes={sizes} priority={priority} className="object-cover" />
       </div>
     )
@@ -95,7 +95,7 @@ export const Badge = ({ children, tone = 'sun' }: { children: ReactNode; tone?: 
 
 /** Ichki sahifa sarlavhasi rasm ustida (misol saytdagidek): rasm bo'lmasa to'q fon. */
 export const PageBanner = ({ crumbs, parts, media }: { crumbs: Crumb[]; parts: [string, string]; media?: number | Media | null }) => (
-  <section className="wrap pt-6">
+  <section className="wrap pt-6" data-no-reveal>
     <div className="phd relative flex min-h-[260px] flex-col justify-end overflow-hidden rounded-[28px] text-white tab:min-h-[360px] lap:min-h-[440px]">
       {mediaUrl(media, 'hero') && (
         <>

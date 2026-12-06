@@ -1201,6 +1201,13 @@ export interface About {
   vision?: string | null;
   values?: string | null;
   missionImage?: (number | null) | Media;
+  facts?:
+    | {
+        value: string;
+        label?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   valuesList?:
     | {
         title: string;
@@ -1440,6 +1447,13 @@ export interface AboutSelect<T extends boolean = true> {
   vision?: T;
   values?: T;
   missionImage?: T;
+  facts?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        id?: T;
+      };
   valuesList?:
     | T
     | {

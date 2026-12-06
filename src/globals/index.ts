@@ -151,6 +151,7 @@ export const About: GlobalConfig = {
     { name: 'image', label: 'Bosh bino rasmi (sahifa boshida)', type: 'upload', relationTo: 'media' },
     { type: 'row', fields: [area('mission', 'Missiya'), area('vision', 'Vizyon'), area('values', 'Qadriyatlar (shior)')] },
     { name: 'missionImage', label: 'Missiya yonidagi rasm', type: 'upload', relationTo: 'media' },
+    stats('facts', 'Raqamlar (qizil blok)'),
     {
       name: 'valuesList',
       label: 'Qadriyatlar (kartalar)',
