@@ -87,8 +87,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
 
   return (
     <>
-      {/* Bo'limlar tartibi misol saytdagidek: hero → qabul → raqamlar → yangiliklar → nega biz →
-          hamkorlar → fikrlar (rektor) → savollar → ariza */}
+      {/* Bo'limlar tartibi misol saytdagidek: hero → qabul → biz haqimizda → raqamlar → rektor → yo'nalishlar →
+          hamkorlar → yangiliklar → savollar → ariza */}
       <section className="wrap pt-6">
         <HeroSlider slides={slides} />
       </section>
@@ -210,48 +210,51 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         </section>
       )}
 
-      {/* Yangiliklar: sarlavha, qisqa izoh va "Barcha yangiliklar" tugmasi;
-          chapda asosiy yangilik, o'ngda keyingi uchtasi */}
-      {mainNews && (
+      {/* Rektor murojaati (misoldagi "asoschi so'zi" kabi): qora qo'shtirnoq, qizil gradientli
+          iqtibos harfma-harf yoziladi, ostida davomi, muallif va o'ngda katta portret */}
+      {(site.rectorQuote || rector) && (
         <section className="wrap section">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
-            <div className="flex max-w-[680px] flex-col gap-3">
-              <h2 className="h2">{t('home.newsTitle')}</h2>
-              <p className="m-0 text-lg leading-[1.65] text-muted lap:text-xl">
-                {t('home.newsLead')}
-              </p>
+          <div className="grid items-stretch gap-8 lap:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lap:gap-12">
+            <div data-reveal className="flex flex-col justify-center">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 77 60"
+                className="mb-6 h-[30px] w-[38px] text-ink tab:h-[60px] tab:w-[77px]"
+                fill="currentColor"
+              >
+                <path d="M0 60V36.5C0 17.6 9.4 5.4 28.2 0l3.6 7.2C21.4 11.2 16.3 18 15.6 27.6H32V60H0Zm45 0V36.5C45 17.6 54.4 5.4 73.2 0l3.6 7.2C66.4 11.2 61.3 18 60.6 27.6H77V60H45Z" />
+              </svg>
+              {quoteHead && (
+                <blockquote className="m-0 mb-5 text-[22px] leading-[1.28] font-semibold tracking-[-0.01em] tab:text-[26px] lap:text-[32px]">
+                  <Typewriter
+                    text={quoteHead}
+                    typedClassName="bg-[linear-gradient(90deg,#e11d3d_0.07%,#7e1022_78.51%)] bg-clip-text text-transparent"
+                  />
+                </blockquote>
+              )}
+              {quoteRest && (
+                <p className="m-0 mb-8 text-lg leading-[1.65] font-medium text-body lap:text-xl">
+                  {quoteRest}
+                </p>
+              )}
+              {rector && (
+                <div className="border-l-[3px] border-accent pl-4">
+                  <div className="text-xl leading-[1.2] font-bold text-ink">{rector.name}</div>
+                  <div className="mt-1 text-[17px] font-medium text-ink">
+                    {t('home.rectorRole')}
+                  </div>
+                </div>
+              )}
             </div>
-            <Link href="/yangiliklar" className="btn btn-outline btn-sm gap-2">
-              {t('news.allNews')} <ArrowRight size={16} />
-            </Link>
-          </div>
-          <div className="flex flex-wrap gap-6">
-            <Link
-              href={`/yangiliklar/${mainNews.slug}`}
-              data-reveal
-              className="group flex flex-[2_1_400px] flex-col gap-4"
-            >
+            <div data-reveal className="mx-auto w-full max-w-[400px] lap:max-w-none">
               <CmsImage
-                media={mainNews.cover}
-                size="hero"
-                label={t('common.photo')}
-                className="aspect-video rounded-3xl"
-                sizes="(max-width: 1100px) 100vw, 60vw"
+                media={rector?.photo}
+                dark
+                label={rector?.name ?? ''}
+                className="aspect-[4/5] rounded-[28px] bg-[#2a211c] lap:aspect-auto lap:h-full lap:min-h-[480px]"
+                sizes="(max-width: 1100px) 400px, 560px"
               />
-              <div className="text-sm font-bold text-accent">
-                {mainNews.date} · {mainNews.categoryLabel}
-              </div>
-              <div className="text-[22px] leading-[1.3] font-bold transition-colors group-hover:text-accent tab:text-2xl">
-                {mainNews.title}
-              </div>
-            </Link>
-            {otherNews.length > 0 && (
-              <div className="flex flex-[1_1_260px] flex-col gap-4">
-                {otherNews.map((n) => (
-                  <NewsRow key={n.slug} n={n} />
-                ))}
-              </div>
-            )}
+            </div>
           </div>
         </section>
       )}
@@ -336,51 +339,49 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           <LinksCarousel title={t('home.usefulLinks')} items={usefulLinks} className="mt-14" />
         )}
       </section>
-      {/* Rektor murojaati (misoldagi "asoschi so'zi" kabi): qora qo'shtirnoq, qizil gradientli
-          iqtibos harfma-harf yoziladi, ostida davomi, muallif va o'ngda katta portret */}
-      {(site.rectorQuote || rector) && (
+
+      {/* Yangiliklar: sarlavha, qisqa izoh va "Barcha yangiliklar" tugmasi;
+          chapda asosiy yangilik, o'ngda keyingi uchtasi */}
+      {mainNews && (
         <section className="wrap section">
-          <div className="grid items-stretch gap-8 lap:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lap:gap-12">
-            <div data-reveal className="flex flex-col justify-center">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 77 60"
-                className="mb-6 h-[30px] w-[38px] text-ink tab:h-[60px] tab:w-[77px]"
-                fill="currentColor"
-              >
-                <path d="M0 60V36.5C0 17.6 9.4 5.4 28.2 0l3.6 7.2C21.4 11.2 16.3 18 15.6 27.6H32V60H0Zm45 0V36.5C45 17.6 54.4 5.4 73.2 0l3.6 7.2C66.4 11.2 61.3 18 60.6 27.6H77V60H45Z" />
-              </svg>
-              {quoteHead && (
-                <blockquote className="m-0 mb-5 text-[22px] leading-[1.28] font-semibold tracking-[-0.01em] tab:text-[26px] lap:text-[32px]">
-                  <Typewriter
-                    text={quoteHead}
-                    typedClassName="bg-[linear-gradient(90deg,#e11d3d_0.07%,#7e1022_78.51%)] bg-clip-text text-transparent"
-                  />
-                </blockquote>
-              )}
-              {quoteRest && (
-                <p className="m-0 mb-8 text-lg leading-[1.65] font-medium text-body lap:text-xl">
-                  {quoteRest}
-                </p>
-              )}
-              {rector && (
-                <div className="border-l-[3px] border-accent pl-4">
-                  <div className="text-xl leading-[1.2] font-bold text-ink">{rector.name}</div>
-                  <div className="mt-1 text-[17px] font-medium text-ink">
-                    {t('home.rectorRole')}
-                  </div>
-                </div>
-              )}
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
+            <div className="flex max-w-[680px] flex-col gap-3">
+              <h2 className="h2">{t('home.newsTitle')}</h2>
+              <p className="m-0 text-lg leading-[1.65] text-muted lap:text-xl">
+                {t('home.newsLead')}
+              </p>
             </div>
-            <div data-reveal className="mx-auto w-full max-w-[400px] lap:max-w-none">
+            <Link href="/yangiliklar" className="btn btn-outline btn-sm gap-2">
+              {t('news.allNews')} <ArrowRight size={16} />
+            </Link>
+          </div>
+          <div className="flex flex-wrap gap-6">
+            <Link
+              href={`/yangiliklar/${mainNews.slug}`}
+              data-reveal
+              className="group flex flex-[2_1_400px] flex-col gap-4"
+            >
               <CmsImage
-                media={rector?.photo}
-                dark
-                label={rector?.name ?? ''}
-                className="aspect-[4/5] rounded-[28px] bg-[#2a211c] lap:aspect-auto lap:h-full lap:min-h-[480px]"
-                sizes="(max-width: 1100px) 400px, 560px"
+                media={mainNews.cover}
+                size="hero"
+                label={t('common.photo')}
+                className="aspect-video rounded-3xl"
+                sizes="(max-width: 1100px) 100vw, 60vw"
               />
-            </div>
+              <div className="text-sm font-bold text-accent">
+                {mainNews.date} · {mainNews.categoryLabel}
+              </div>
+              <div className="text-[22px] leading-[1.3] font-bold transition-colors group-hover:text-accent tab:text-2xl">
+                {mainNews.title}
+              </div>
+            </Link>
+            {otherNews.length > 0 && (
+              <div className="flex flex-[1_1_260px] flex-col gap-4">
+                {otherNews.map((n) => (
+                  <NewsRow key={n.slug} n={n} />
+                ))}
+              </div>
+            )}
           </div>
         </section>
       )}
