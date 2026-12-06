@@ -124,11 +124,11 @@
     }
   },
   "leaders": [
-    { "name": "Prof. Dr. Xusanov Djuma", "position": "Rektor, fizika-matematika fanlari doktori, professor", "receptionHours": "Seshanba – Payshanba, 09:00–11:00 va 14:00–16:00", "isRector": true },
-    { "name": "Dr. Umarov Ilxomjon Akbarovich", "position": "Yoshlar masalalari va ma’naviy-ma’rifiy ishlar bo‘yicha birinchi prorektor, PhD, dotsent", "receptionHours": "Seshanba – Payshanba, 09:00–11:00 va 14:00–16:00" },
-    { "name": "Prof. Salieva Nargiza Ergashevna", "position": "Ilmiy ishlar va innovatsiyalar bo‘yicha prorektor, PhD, dotsent", "receptionHours": "Seshanba – Payshanba, 09:00–11:00 va 14:00–16:00" },
-    { "name": "Dr. Basavalingappa Rajappa", "position": "Moliya-iqtisod ishlari bo‘yicha prorektor, PhD", "receptionHours": "Payshanba, 11:00–14:00" },
-    { "name": "Muminjonova Umida Xaydarovna", "position": "Xotin-qizlar masalalari bo‘yicha rektor maslahatchisi", "receptionHours": "Har kuni, 14:00–17:00" }
+    { "name": "Prof. Dr. Xusanov Djuma", "photo": "/media/leaders/xusanov-djuma.jpg", "position": "Rektor, fizika-matematika fanlari doktori, professor", "receptionHours": "Seshanba – Payshanba, 09:00–11:00 va 14:00–16:00", "isRector": true },
+    { "name": "Dr. Umarov Ilxomjon Akbarovich", "photo": "/media/leaders/umarov-ilxomjon.jpg", "position": "Yoshlar masalalari va ma’naviy-ma’rifiy ishlar bo‘yicha birinchi prorektor, PhD, dotsent", "receptionHours": "Seshanba – Payshanba, 09:00–11:00 va 14:00–16:00" },
+    { "name": "Prof. Salieva Nargiza Ergashevna", "photo": "/media/leaders/salieva-nargiza.jpg", "position": "Ilmiy ishlar va innovatsiyalar bo‘yicha prorektor, PhD, dotsent", "receptionHours": "Seshanba – Payshanba, 09:00–11:00 va 14:00–16:00" },
+    { "name": "Dr. Basavalingappa Rajappa", "photo": "/media/leaders/basavalingappa-rajappa.jpg", "position": "Moliya-iqtisod ishlari bo‘yicha prorektor, PhD", "receptionHours": "Payshanba, 11:00–14:00" },
+    { "name": "Muminjonova Umida Xaydarovna", "photo": "/media/leaders/muminjonova-umida.jpg", "position": "Xotin-qizlar masalalari bo‘yicha rektor maslahatchisi", "receptionHours": "Har kuni, 14:00–17:00" }
   ],
   "about": {
     "intro": "Jizzax Sambhram universiteti — O‘zbekiston Respublikasi Vazirlar Mahkamasining 2021-yil 29-iyundagi 401-son qarori bilan tashkil etilgan nodavlat oliy ta’lim muassasasi. Universitet Hindistonning Bengaluru shahridagi Sambhram Group of Institutions bilan institutsional aloqaga ega bo‘lib, axborot texnologiyalari va biznes boshqaruvi yo‘nalishlarida bakalavr va magistrlar tayyorlaydi.",

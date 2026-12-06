@@ -185,10 +185,11 @@ const run = async () => {
   }
   log("yo'nalishlar yangilandi")
 
-  // 4) Rahbariyat (portretlar olinmaydi: manbadagi rasmlar AI-generatsiya qilinganga o'xshaydi)
+  // 4) Rahbariyat (portretlarni foydalanuvchi berdi: seed-data/sambhram/leaders__*.jpg)
   await payload.delete({ collection: 'leaders', where: { id: { exists: true } }, ...op })
-  for (const [i, l] of content.leaders.entries()) {
-    await payload.create({ collection: 'leaders', data: { ...l, isRector: !!(l as { isRector?: boolean }).isRector, order: i }, ...op })
+  for (const [i, { photo, ...l }] of content.leaders.entries()) {
+    const photoId = (await upload(photo, l.name)) ?? undefined
+    await payload.create({ collection: 'leaders', data: { ...l, photo: photoId, isRector: !!(l as { isRector?: boolean }).isRector, order: i }, ...op })
   }
   log(`rahbariyat: ${content.leaders.length} ta`)
 
