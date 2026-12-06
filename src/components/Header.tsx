@@ -199,16 +199,16 @@ export function Header({ phone, hemisUrl, socials }: Props) {
           <Brand />
           <nav
             aria-label={t('header.mainMenu')}
-            // Header hero bilan bir xil kenglikda (.wrap, 1280px). Bo'sh joy elementlar orasida teng
-            // taqsimlanadi; ruscha yorliqlar uzun, shuning uchun ular 14px
-            className={`flex max-w-[900px] flex-1 justify-evenly font-semibold whitespace-nowrap ${locale === 'ru' ? 'gap-x-2 text-sm' : 'gap-x-3 text-[15px] min-[1440px]:text-base'}`}
+            // Misol saytdagidek: 16px, o'rtacha qalinlik (500), bandlar orasida teng qat'iy oraliq,
+            // menyu logotip va tugma o'rtasida joylashadi; ruscha yorliqlar uzun — 14px
+            className={`flex min-w-0 flex-1 items-center justify-center font-medium whitespace-nowrap text-ink ${locale === 'ru' ? 'gap-x-3 text-sm' : 'gap-x-4 text-base'}`}
           >
             {NAV.map((n) => (
               <Link
                 key={n.key}
                 href={n.href}
                 aria-current={isActive(n.href) ? 'page' : undefined}
-                className={`nav-line flex min-h-11 items-center transition-colors hover:text-accent ${isActive(n.href) ? 'font-bold text-accent' : ''}`}
+                className={`nav-line flex min-h-11 items-center transition-colors hover:text-accent ${isActive(n.href) ? 'text-accent' : ''}`}
               >
                 {t(`nav.${n.key}`)}
               </Link>
@@ -216,7 +216,7 @@ export function Header({ phone, hemisUrl, socials }: Props) {
           </nav>
           <Link
             href="/qabul#ariza"
-            className={`sweep sweep-dark inline-flex h-12 flex-none items-center justify-center rounded-[14px] border-[1.5px] border-accent font-bold whitespace-nowrap text-accent transition-colors hover:bg-accent hover:text-white ${locale === 'ru' ? 'px-4 text-sm' : 'px-5 text-[15px] min-[1440px]:px-6'}`}
+            className={`sweep sweep-dark inline-flex h-[46px] flex-none items-center justify-center rounded-[14px] border border-accent font-bold whitespace-nowrap text-accent transition-colors hover:bg-accent hover:text-white ${locale === 'ru' ? 'px-4 text-sm' : 'px-[19px] text-[15px]'}`}
           >
             {t('nav.apply')}
           </Link>

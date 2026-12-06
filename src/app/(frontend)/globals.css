@@ -187,7 +187,7 @@ html[data-a11y='contrast'] .phd {
   }
 
   .btn {
-    @apply inline-flex h-[52px] items-center justify-center gap-2.5 rounded-full px-[26px] font-bold whitespace-nowrap transition-opacity;
+    @apply inline-flex h-[52px] items-center justify-center gap-2.5 rounded-[14px] px-[26px] font-bold whitespace-nowrap transition-opacity;
   }
   .btn-sm {
     @apply h-11 px-5 text-sm;
