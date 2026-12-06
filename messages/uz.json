@@ -99,7 +99,11 @@
     "aboutYearLabel": "yildan beri talabalarni o‘qitamiz",
     "aboutPrograms": "5 ta",
     "aboutProgramsLabel": "ta’lim dasturi: bakalavriat va magistratura",
-    "programsLeadStrong": "Sambhram University’da ta’lim ingliz tilida, xalqaro o‘quv rejalari asosida olib boriladi."
+    "programsLeadStrong": "Sambhram University’da ta’lim ingliz tilida, xalqaro o‘quv rejalari asosida olib boriladi.",
+    "faqEyebrow": "FAQ",
+    "faqLead": "Asosiy savollarga qisqa javoblar. Qolganini qabul bo‘limi batafsil aytib beradi.",
+    "faqAskTitle": "Savolingizni topmadingizmi?",
+    "faqAskText": "Qo‘ng‘iroq qiling yoki ariza qoldiring: yo‘nalishlar, qabul va grantlar haqida gapirib beramiz."
   },
   "titles": {
     "about": [

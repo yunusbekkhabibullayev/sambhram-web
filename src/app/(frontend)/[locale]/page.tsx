@@ -4,14 +4,16 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { NewsRow } from '@/components/cards'
 import { type CarouselImage, ImageCarousel } from '@/components/client/ImageCarousel'
 import { type LinkItem, LinksCarousel } from '@/components/client/LinksCarousel'
+import { FaqAccordion } from '@/components/client/FaqAccordion'
 import { Typewriter } from '@/components/client/Typewriter'
 import { HeroSlider } from '@/components/HeroSlider'
 import { ApplySection } from '@/components/ApplySection'
-import { ArrowRight, ChevronRight } from '@/components/icons'
+import { ArrowRight, PhoneIcon } from '@/components/icons'
 import { CmsImage } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal, list, mediaAlt, mediaUrl } from '@/lib/cms'
+import { telHref } from '@/lib/format'
 import { toNewsItem } from '@/lib/mappers'
 import { alternates } from '@/lib/seo'
 
@@ -81,12 +83,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   const cut = quote.search(/[.!?](\s|$)/)
   const quoteHead = cut > 0 ? quote.slice(0, cut + 1) : quote
   const quoteRest = cut > 0 ? quote.slice(cut + 1).trim() : ''
-
-  const explore = [
-    { title: t('home.exploreScience'), text: t('home.exploreScienceText'), href: '/ilm-fan' },
-    { title: t('home.exploreIntl'), text: t('home.exploreIntlText'), href: '/xalqaro' },
-    { title: t('home.exploreLife'), text: t('home.exploreLifeText'), href: '/talabalar-hayoti' },
-  ]
 
   return (
     <>
@@ -314,27 +310,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         </div>
       </section>
 
-      {/* Universitetda hayot */}
-      <section className="wrap section">
-        <h2 className="h2 mb-6">{t('home.lifeTitle')}</h2>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-4">
-          {explore.map((e) => (
-            <Link
-              key={e.href}
-              href={e.href}
-              data-reveal
-              className="phd group flex min-h-[220px] flex-col justify-end gap-2 rounded-3xl p-7 text-white transition-transform duration-300 hover:-translate-y-1 motion-reduce:transform-none tab:min-h-[300px]"
-            >
-              <span className="text-2xl font-bold">{e.title}</span>
-              <span className="text-[15px] leading-normal text-white/85">{e.text}</span>
-              <span className="mt-2 flex items-center gap-1.5 text-sm font-bold [&>svg]:transition-transform group-hover:[&>svg]:translate-x-1">
-                {t('common.more')} <ArrowRight size={16} />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
       {/* Hamkorlar va foydali havolalar */}
       <section className="wrap section">
         {partners.docs.length > 0 && (
@@ -408,27 +383,49 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         </section>
       )}
 
-      {/* Ko'p beriladigan savollar */}
+      {/* Ko'p beriladigan savollar (misoldagidek): chapda sarlavha va qizil "savol qoldiring" bloki,
+          o'ngda raqamlangan savol-javoblar */}
       {faq.docs.length > 0 && (
         <section id="faq" className="wrap section scroll-mt-6">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <h2 className="h2">{t('admission.faq')}</h2>
-            <Link href="/qabul#faq" className="btn btn-outline btn-sm">
-              {t('common.all')}
-            </Link>
-          </div>
-          <div className="flex flex-col gap-3">
-            {faq.docs.map((f) => (
-              <details key={f.id} className="group rounded-[20px] card">
-                <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 text-base font-bold tab:text-lg [&::-webkit-details-marker]:hidden">
-                  {f.question}
-                  <ChevronRight className="flex-none rotate-90 text-accent transition-transform group-open:-rotate-90" />
-                </summary>
-                <p className="m-0 px-6 pb-5 text-base leading-[1.6] whitespace-pre-line text-body">
-                  {f.answer}
+          <div className="grid items-start gap-10 lap:grid-cols-[5fr_7fr] lap:gap-16">
+            <div className="flex flex-col lap:sticky lap:top-6">
+              <span className="mb-3 text-xs font-bold tracking-[.12em] text-accent uppercase">
+                {t('home.faqEyebrow')}
+              </span>
+              <h2 className="h2 mb-3">{t('admission.faq')}</h2>
+              <p className="m-0 text-base leading-[1.5] font-medium text-muted tab:text-lg">
+                {t('home.faqLead')}
+              </p>
+              <div className="relative isolate mt-7 overflow-hidden rounded-3xl bg-[radial-gradient(120%_90%_at_100%_0,rgba(255,255,255,.14)_0,transparent_55%),linear-gradient(160deg,#c8102e_0,#8d0b20_60%,#5c0b18_100%)] p-7 text-white">
+                <h3 className="m-0 mb-2 text-[22px] leading-[1.3] font-bold">
+                  {t('home.faqAskTitle')}
+                </h3>
+                <p className="m-0 mb-5 text-base leading-[1.5] font-medium text-white/85">
+                  {t('home.faqAskText')}
                 </p>
-              </details>
-            ))}
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                  <a href="#ariza" className="btn btn-white btn-sm">
+                    {t('home.applyNow')}
+                  </a>
+                  {site.phone && (
+                    <a
+                      href={telHref(site.phone)}
+                      className="inline-flex min-h-11 items-center gap-2 font-extrabold text-white transition-colors hover:text-white/75"
+                    >
+                      <PhoneIcon size={18} />
+                      {site.phone}
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+            <FaqAccordion
+              items={faq.docs.map((f) => ({
+                id: f.id,
+                question: f.question,
+                answer: f.answer ?? '',
+              }))}
+            />
           </div>
         </section>
       )}

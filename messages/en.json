@@ -99,7 +99,11 @@
     "aboutYearLabel": "the year we began teaching students",
     "aboutPrograms": "5",
     "aboutProgramsLabel": "degree programmes: bachelor’s and master’s",
-    "programsLeadStrong": "At Sambhram University, teaching is in English and follows international curricula."
+    "programsLeadStrong": "At Sambhram University, teaching is in English and follows international curricula.",
+    "faqEyebrow": "FAQ",
+    "faqLead": "Short answers to the main questions. The admissions office will tell you the rest in detail.",
+    "faqAskTitle": "Didn’t find your question?",
+    "faqAskText": "Call us or leave an application: we will tell you about programmes, admission and grants."
   },
   "titles": {
     "about": [
