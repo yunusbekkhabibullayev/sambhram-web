@@ -2,16 +2,19 @@ import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 
-import { NewsRow } from '@/components/cards'
+import { ApplySection } from '@/components/ApplySection'
 import { CopyLink } from '@/components/client/CopyLink'
+import { NewsGallery, type GalleryImage } from '@/components/client/NewsGallery'
+import { ArrowRight, ClockIcon, FacebookIcon, TelegramIcon } from '@/components/icons'
 import { RichText } from '@/components/RichText'
-import { CmsImage, Crumbs } from '@/components/ui'
+import { Crumbs } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
-import { findBySlug, list, mediaUrl } from '@/lib/cms'
+import { findBySlug, list, mediaAlt, mediaUrl } from '@/lib/cms'
 import { formatDate } from '@/lib/format'
-import { toNewsItem } from '@/lib/mappers'
-import { alternates } from '@/lib/seo'
+import { readMinutes } from '@/lib/readTime'
+import { alternates, serverURL } from '@/lib/seo'
+import type { Media } from '@/payload-types'
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> }
 
@@ -33,6 +36,47 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
+const shareBtn =
+  'flex size-11 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:border-accent hover:bg-accent hover:text-white'
+
+/** Telegram, Facebook va havolani nusxalash tugmalari. */
+function ShareButtons({
+  url,
+  title,
+  labels,
+}: {
+  url: string
+  title: string
+  labels: { telegram: string; facebook: string }
+}) {
+  const u = encodeURIComponent(url)
+  return (
+    <>
+      <a
+        href={`https://t.me/share/url?url=${u}&text=${encodeURIComponent(title)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={labels.telegram}
+        title={labels.telegram}
+        className={shareBtn}
+      >
+        <TelegramIcon size={17} />
+      </a>
+      <a
+        href={`https://www.facebook.com/sharer/sharer.php?u=${u}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={labels.facebook}
+        title={labels.facebook}
+        className={shareBtn}
+      >
+        <FacebookIcon size={17} />
+      </a>
+      <CopyLink round className={shareBtn} />
+    </>
+  )
+}
+
 export default async function ArticlePage({ params }: Props) {
   const { locale, slug } = await params
   setRequestLocale(locale)
@@ -51,70 +95,125 @@ export default async function ArticlePage({ params }: Props) {
     limit: 4,
   })
   const tag = n.isNotice ? t('news.noticeTag') : t(`news.categories.${n.category}`)
+  const readTime = t('news.readTime', { n: readMinutes(n.content) })
+  const url = `${serverURL}/${locale}/yangiliklar/${slug}`
+  const share = { telegram: 'Telegram', facebook: 'Facebook' }
+
+  // Asosiy rasm va galereya bitta ro'yxatda: kichik rasm bosilsa katta rasm almashadi
+  const images: GalleryImage[] = [n.cover, ...(n.gallery ?? []).map((g) => g.image)]
+    .filter((m): m is number | Media => !!mediaUrl(m))
+    .map((m) => ({
+      src: mediaUrl(m, 'hero')!,
+      thumb: mediaUrl(m, 'card')!,
+      alt: mediaAlt(m) || n.title,
+    }))
+    .filter((img, i, all) => all.findIndex((x) => x.src === img.src) === i)
 
   return (
-    <section className="wrap pt-6 pb-16 tab:pb-24">
-      <Crumbs
-        items={[
-          { label: t('common.home'), href: '/' },
-          { label: t('nav.news'), href: '/yangiliklar' },
-          { label: n.title },
-        ]}
-      />
-      <div className="mt-6 flex flex-wrap gap-12">
-        <article className="flex min-w-0 flex-[1_1_560px] flex-col gap-6">
-          <div className="flex flex-wrap items-center gap-3 text-[13px] font-bold">
-            <span className="rounded-full bg-soft px-3 py-1.5">{tag}</span>
-            <time dateTime={n.publishedAt ?? undefined} className="text-accent">
-              {formatDate(n.publishedAt, locale)}
-            </time>
-          </div>
-          <h1 className="h1 m-0 max-w-[860px] text-[30px] tab:text-[40px] lap:text-[44px]">
-            {n.title}
-          </h1>
-          {n.excerpt && <p className="lead m-0">{n.excerpt}</p>}
-          {mediaUrl(n.cover) && (
-            <CmsImage
-              media={n.cover}
-              size="hero"
-              className="aspect-[16/9] rounded-[24px]"
-              sizes="(max-width: 1100px) 100vw, 800px"
-              priority
-            />
-          )}
-          <div className="prose-uz">
-            <RichText data={n.content} />
-          </div>
-          {!!n.gallery?.length && (
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-3">
-              {n.gallery.map((g, i) => (
-                <CmsImage
-                  key={i}
-                  media={g.image}
-                  className="aspect-[4/3] rounded-[18px]"
-                  sizes="33vw"
-                />
-              ))}
+    <>
+      <section className="wrap pt-6 pb-4">
+        <Crumbs
+          items={[
+            { label: t('common.home'), href: '/' },
+            { label: t('nav.news'), href: '/yangiliklar' },
+            { label: n.title },
+          ]}
+        />
+        <div className="mt-8 grid gap-10 lap:grid-cols-[44px_minmax(0,1fr)_340px] lap:gap-12">
+          {/* Chap tomonda yopishqoq ulashish ustuni (faqat katta ekranda) */}
+          <div className="hidden lap:block">
+            <div className="sticky top-6 flex flex-col items-center gap-3">
+              <span className="mb-2 rotate-180 text-[11px] font-bold tracking-[.14em] text-muted uppercase [writing-mode:vertical-rl]">
+                {t('news.shareTitle')}
+              </span>
+              <ShareButtons url={url} title={n.title} labels={share} />
             </div>
-          )}
-          <div className="flex flex-wrap items-center gap-3 border-t border-line pt-6">
-            <span className="text-sm font-bold">{t('news.share')}</span>
-            <CopyLink />
           </div>
-        </article>
 
-        {latest.docs.length > 0 && (
-          <aside className="flex flex-[1_1_280px] flex-col gap-5 self-start lap:sticky lap:top-6 lap:max-w-[360px]">
-            <h2 className="m-0 text-lg font-extrabold">{t('news.latest')}</h2>
-            {latest.docs.map((x) => (
-              <NewsRow key={x.id} n={toNewsItem(x, locale, t)} />
-            ))}
-            <Link href="/yangiliklar" className="btn btn-outline btn-md self-start">
-              {t('news.allNews')}
-            </Link>
-          </aside>
-        )}
-      </div>
-    </section>
+          <article className="flex min-w-0 flex-col gap-8">
+            <header className="flex flex-col gap-5">
+              {n.isNotice ? (
+                <span className="self-start rounded-full bg-accent/10 px-3 py-1.5 text-xs font-bold tracking-[.06em] text-accent uppercase">
+                  {tag}
+                </span>
+              ) : (
+                <Link
+                  href={`/yangiliklar?turkum=${n.category}`}
+                  className="self-start rounded-full bg-accent/10 px-3 py-1.5 text-xs font-bold tracking-[.06em] text-accent uppercase transition-colors hover:bg-accent hover:text-white"
+                >
+                  {tag}
+                </Link>
+              )}
+              <h1 className="m-0 text-[30px] leading-[1.15] font-extrabold tracking-tight tab:text-[42px] lap:text-[48px]">
+                {n.title}
+              </h1>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] text-muted">
+                <time dateTime={n.publishedAt ?? undefined}>
+                  {formatDate(n.publishedAt, locale)}
+                </time>
+                <span aria-hidden="true" className="size-1 rounded-full bg-muted/60" />
+                <span className="flex items-center gap-1.5">
+                  <ClockIcon size={16} />
+                  {readTime}
+                </span>
+              </div>
+            </header>
+
+            <NewsGallery images={images} />
+
+            <div className="prose-uz">
+              <RichText data={n.content} />
+            </div>
+
+            <footer className="flex flex-wrap items-center gap-3 border-t border-line pt-6">
+              <span className="mr-1 text-[15px] font-bold">{t('news.shareTitle')}</span>
+              <ShareButtons url={url} title={n.title} labels={share} />
+            </footer>
+          </article>
+
+          {latest.docs.length > 0 && (
+            <aside className="self-start lap:sticky lap:top-6">
+              <div className="rounded-3xl border border-line bg-white p-6 shadow-[0_18px_40px_-28px_rgb(10_10_11/0.35)]">
+                <h2 className="m-0 mb-2 flex items-center gap-2.5 text-lg font-extrabold">
+                  <span
+                    aria-hidden="true"
+                    className="size-2.5 rounded-full bg-accent ring-4 ring-accent/15"
+                  />
+                  {t('news.latest')}
+                </h2>
+                <ul className="m-0 list-none p-0">
+                  {latest.docs.map((x) => (
+                    <li key={x.id} className="border-b border-line last:border-0">
+                      <Link
+                        href={`/yangiliklar/${x.slug}`}
+                        className="group flex flex-col gap-1.5 py-4"
+                      >
+                        <span className="text-xs font-bold text-accent">
+                          {formatDate(x.publishedAt, locale)}
+                        </span>
+                        <span className="line-clamp-3 text-[15px] leading-[1.4] font-bold transition-colors group-hover:text-accent">
+                          {x.title}
+                        </span>
+                        <span className="text-xs text-muted">
+                          {t(`news.categories.${x.category}`)}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/yangiliklar"
+                  className="mt-2 inline-flex items-center gap-1.5 text-sm font-bold text-accent [&>svg]:transition-transform hover:[&>svg]:translate-x-1"
+                >
+                  {t('news.allNews')} <ArrowRight size={16} />
+                </Link>
+              </div>
+            </aside>
+          )}
+        </div>
+      </section>
+
+      <ApplySection locale={locale} />
+    </>
   )
 }

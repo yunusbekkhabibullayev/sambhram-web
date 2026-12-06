@@ -92,7 +92,8 @@
     "slides": "Slides",
     "slide": "Slide {n}",
     "prevSlide": "Previous slide",
-    "nextSlide": "Next slide"
+    "nextSlide": "Next slide",
+    "newsLead": "What is happening at the university: events, student achievements, research and international news."
   },
   "titles": {
     "about": [
@@ -217,7 +218,12 @@
     "allNews": "All news",
     "share": "Share:",
     "copy": "Copy link",
-    "copied": "✓ Copied"
+    "copied": "✓ Copied",
+    "readTime": "{n} min read",
+    "shareTitle": "Share",
+    "photo": "Photo {n}",
+    "prevPhoto": "Previous photo",
+    "nextPhoto": "Next photo"
   },
   "about": {
     "mission": "MISSION",

@@ -92,7 +92,8 @@
     "slides": "Slaydlar",
     "slide": "{n}-slayd",
     "prevSlide": "Oldingi slayd",
-    "nextSlide": "Keyingi slayd"
+    "nextSlide": "Keyingi slayd",
+    "newsLead": "Universitetda nimalar bo‘lyapti: tadbirlar, talabalar yutuqlari, ilmiy va xalqaro yangiliklar."
   },
   "titles": {
     "about": [
@@ -217,7 +218,12 @@
     "allNews": "Barcha yangiliklar",
     "share": "Ulashish:",
     "copy": "Havolani nusxalash",
-    "copied": "✓ Nusxalandi"
+    "copied": "✓ Nusxalandi",
+    "readTime": "{n} daqiqalik o‘qish",
+    "shareTitle": "Ulashish",
+    "photo": "{n}-rasm",
+    "prevPhoto": "Oldingi rasm",
+    "nextPhoto": "Keyingi rasm"
   },
   "about": {
     "mission": "MISSIYA",

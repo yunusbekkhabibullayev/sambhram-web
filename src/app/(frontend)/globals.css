@@ -251,21 +251,27 @@ html[data-a11y='contrast'] .phd {
   }
 
   .prose-uz p {
-    @apply m-0 text-[17px] leading-[1.8] text-body;
+    @apply m-0 text-[17px] leading-[1.8] text-body tab:text-lg;
   }
   .prose-uz > * + * {
     @apply mt-5;
   }
   .prose-uz h2,
   .prose-uz h3 {
-    @apply font-bold;
+    @apply mt-9 font-bold text-ink;
+  }
+  .prose-uz h2 {
+    @apply text-[26px] leading-[1.25];
+  }
+  .prose-uz h3 {
+    @apply text-[22px] leading-[1.3] tab:text-2xl;
   }
   .prose-uz a {
     @apply text-accent underline;
   }
   .prose-uz ul,
   .prose-uz ol {
-    @apply pl-6 text-[17px] leading-[1.8] text-body;
+    @apply pl-6 text-[17px] leading-[1.8] text-body tab:text-lg;
   }
   .prose-uz ul {
     @apply list-disc;
@@ -290,6 +296,15 @@ html[data-a11y='contrast'] .phd {
 .js-reveal .reveal.is-revealed {
   opacity: 1;
   transform: none;
+}
+
+@keyframes gallery-fade {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes btn-sweep {

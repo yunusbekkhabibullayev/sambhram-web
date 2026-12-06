@@ -3,8 +3,9 @@ import type { Locale } from '@/i18n/locales'
 import type { News, Program } from '@/payload-types'
 
 import { formatDate } from './format'
+import { readMinutes } from './readTime'
 
-type T = (key: string) => string
+type T = (key: string, values?: Record<string, string | number>) => string
 
 export const toNewsItem = (n: News, locale: Locale, t: T): NewsItem => ({
   slug: n.slug ?? String(n.id),
@@ -14,6 +15,7 @@ export const toNewsItem = (n: News, locale: Locale, t: T): NewsItem => ({
   date: formatDate(n.publishedAt, locale),
   excerpt: n.excerpt,
   cover: n.cover,
+  readTime: t('news.readTime', { n: readMinutes(n.content) }),
 })
 
 export const toProgramItem = (p: Program, t: T): ProgramItem => ({

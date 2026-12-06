@@ -1,7 +1,7 @@
 import { Link } from '@/i18n/navigation'
 import type { Media } from '@/payload-types'
 
-import { ArrowRight, DocIcon } from './icons'
+import { ArrowRight, ClockIcon, DocIcon } from './icons'
 import { CmsImage, SmartLink } from './ui'
 
 export type NewsItem = {
@@ -12,28 +12,58 @@ export type NewsItem = {
   date: string
   excerpt?: string | null
   cover?: number | Media | null
+  readTime?: string
 }
 
+/** Yangilik kartasi: rasm ustida turkum, sarlavha (3 qator), sana va o'qish vaqti. */
 export const NewsCard = ({ n }: { n: NewsItem }) => (
-  <Link href={`/yangiliklar/${n.slug}`} data-reveal className="group flex flex-col gap-3">
+  <Link
+    href={`/yangiliklar/${n.slug}`}
+    data-reveal
+    className="group flex flex-col overflow-hidden rounded-3xl card bg-white"
+  >
     <div className="relative">
-      <CmsImage media={n.cover} className="aspect-[16/10] rounded-[20px]" sizes="(max-width: 720px) 100vw, 33vw" />
-      <span className="absolute top-3.5 left-3.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold">{n.categoryLabel}</span>
+      <CmsImage
+        media={n.cover}
+        className="aspect-[16/10]"
+        sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 420px"
+      />
+      <span className="absolute top-4 left-4 rounded-full bg-white px-3 py-1.5 text-[11px] font-bold tracking-[.06em] text-accent uppercase shadow-sm">
+        {n.categoryLabel}
+      </span>
     </div>
-    <div className="text-[13px] font-bold text-accent">{n.date}</div>
-    <div className="text-lg leading-[1.35] font-bold transition-colors group-hover:text-accent">{n.title}</div>
-    {n.excerpt && <div className="text-sm leading-normal text-muted">{n.excerpt}</div>}
+    <div className="flex flex-1 flex-col gap-4 p-5 tab:p-6">
+      <h3 className="m-0 line-clamp-3 text-lg leading-[1.35] font-bold transition-colors group-hover:text-accent tab:text-xl">
+        {n.title}
+      </h3>
+      <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted">
+        <span>{n.date}</span>
+        {n.readTime && (
+          <span className="flex items-center gap-1.5">
+            <ClockIcon size={14} />
+            {n.readTime}
+          </span>
+        )}
+      </div>
+    </div>
   </Link>
 )
 
 export const NewsRow = ({ n }: { n: NewsItem }) => (
   <Link href={`/yangiliklar/${n.slug}`} data-reveal className="group flex items-start gap-3.5">
-    <CmsImage media={n.cover} size="thumb" className="h-[78px] w-[104px] flex-none rounded-[14px]" sizes="120px" />
+    <CmsImage
+      media={n.cover}
+      size="thumb"
+      className="h-[78px] w-[104px] flex-none rounded-[14px]"
+      sizes="120px"
+    />
     <div>
       <div className="text-xs font-bold text-accent">
         {n.date} · {n.categoryLabel}
       </div>
-      <div className="mt-1 text-[15px] leading-[1.35] font-semibold transition-colors group-hover:text-accent">{n.title}</div>
+      <div className="mt-1 text-[15px] leading-[1.35] font-semibold transition-colors group-hover:text-accent">
+        {n.title}
+      </div>
     </div>
   </Link>
 )
@@ -47,10 +77,23 @@ export type ProgramItem = {
   summary?: string | null
 }
 
-export const ProgramCard = ({ p, yearsLabel, moreLabel }: { p: ProgramItem; yearsLabel: string; moreLabel: string }) => (
-  <Link href={`/talim/${p.slug}`} className="flex min-h-[260px] flex-col gap-5 rounded-3xl card p-6 tab:p-8">
+export const ProgramCard = ({
+  p,
+  yearsLabel,
+  moreLabel,
+}: {
+  p: ProgramItem
+  yearsLabel: string
+  moreLabel: string
+}) => (
+  <Link
+    href={`/talim/${p.slug}`}
+    className="flex min-h-[260px] flex-col gap-5 rounded-3xl card p-6 tab:p-8"
+  >
     <div className="flex items-center justify-between gap-3">
-      <span className="rounded-full bg-soft px-3.5 py-2 text-xs font-bold tracking-[.05em] uppercase">{p.levelLabel}</span>
+      <span className="rounded-full bg-soft px-3.5 py-2 text-xs font-bold tracking-[.05em] uppercase">
+        {p.levelLabel}
+      </span>
       <span className="text-sm font-bold text-accent">{p.degree}</span>
     </div>
     <div className="text-[22px] leading-[1.3] font-bold tab:text-2xl">{p.title}</div>
@@ -67,7 +110,17 @@ export const ProgramCard = ({ p, yearsLabel, moreLabel }: { p: ProgramItem; year
   </Link>
 )
 
-export const DocRow = ({ title, meta, href, action }: { title: string; meta?: string; href?: string | null; action: string }) => {
+export const DocRow = ({
+  title,
+  meta,
+  href,
+  action,
+}: {
+  title: string
+  meta?: string
+  href?: string | null
+  action: string
+}) => {
   const inner = (
     <>
       <div className="flex min-w-0 items-center gap-3.5">
@@ -88,11 +141,23 @@ export const DocRow = ({ title, meta, href, action }: { title: string; meta?: st
       {inner}
     </a>
   ) : (
-    <div data-reveal className={cls}>{inner}</div>
+    <div data-reveal className={cls}>
+      {inner}
+    </div>
   )
 }
 
-export const EventRow = ({ title, kind, date, href }: { title: string; kind?: string | null; date: { day: string; month: string } | null; href?: string | null }) => {
+export const EventRow = ({
+  title,
+  kind,
+  date,
+  href,
+}: {
+  title: string
+  kind?: string | null
+  date: { day: string; month: string } | null
+  href?: string | null
+}) => {
   const inner = (
     <>
       <div className="flex w-16 flex-none flex-col items-center rounded-2xl bg-soft py-2.5">
@@ -111,6 +176,8 @@ export const EventRow = ({ title, kind, date, href }: { title: string; kind?: st
       {inner}
     </SmartLink>
   ) : (
-    <div data-reveal className={cls}>{inner}</div>
+    <div data-reveal className={cls}>
+      {inner}
+    </div>
   )
 }
