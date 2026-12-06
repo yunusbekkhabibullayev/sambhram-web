@@ -138,7 +138,11 @@ export function Header({ phone, hemisUrl, socials }: Props) {
                       }}
                       className="min-h-11 cursor-pointer rounded-xl px-3 text-left text-sm font-semibold hover:bg-soft"
                     >
-                      {m === 'large' ? t('header.a11yLarge') : m === 'contrast' ? t('header.a11yContrast') : t('header.a11yReset')}
+                      {m === 'large'
+                        ? t('header.a11yLarge')
+                        : m === 'contrast'
+                          ? t('header.a11yContrast')
+                          : t('header.a11yReset')}
                     </button>
                   ))}
                 </div>
@@ -159,7 +163,10 @@ export function Header({ phone, hemisUrl, socials }: Props) {
           <div className="flex items-center gap-6">
             <SocialLinks socials={socials} size={34} showAll />
             {phone && (
-              <a href={telHref(phone)} className="text-lg font-semibold whitespace-nowrap transition-colors hover:text-accent">
+              <a
+                href={telHref(phone)}
+                className="text-lg font-semibold whitespace-nowrap transition-colors hover:text-accent"
+              >
                 {phone}
               </a>
             )}
@@ -195,13 +202,15 @@ export function Header({ phone, hemisUrl, socials }: Props) {
 
       {/* Asosiy sarlavha — desktop */}
       <header className="hidden nav:block">
-        <div className={`wrap flex min-h-[92px] items-center justify-between gap-5 py-3 ${locale === 'ru' ? '' : 'min-[1440px]:gap-8'}`}>
+        <div
+          className={`wrap flex min-h-[92px] items-center justify-between gap-5 py-3 ${locale === 'ru' ? '' : 'min-[1440px]:gap-8'}`}
+        >
           <Brand />
           <nav
             aria-label={t('header.mainMenu')}
-            // Misol saytdagidek: 16px, o'rtacha qalinlik (500), bandlar orasida teng qat'iy oraliq,
+            // 17px, yarim qalin (600), bandlar orasida teng qat'iy oraliq,
             // menyu logotip va tugma o'rtasida joylashadi; ruscha yorliqlar uzun — 14px
-            className={`flex min-w-0 flex-1 items-center justify-center font-medium whitespace-nowrap text-ink ${locale === 'ru' ? 'gap-x-3 text-sm' : 'gap-x-4 text-base'}`}
+            className={`flex min-w-0 flex-1 items-center justify-center font-semibold whitespace-nowrap text-ink ${locale === 'ru' ? 'gap-x-3 text-sm' : 'gap-x-5 text-[17px]'}`}
           >
             {NAV.map((n) => (
               <Link
@@ -244,8 +253,16 @@ export function Header({ phone, hemisUrl, socials }: Props) {
           </div>
         </div>
         {menuOpen && (
-          <nav id="mobile-menu" aria-label={t('header.mobileMenu')} className="flex flex-col gap-1 border-t border-line2 px-4 pt-2 pb-6 tab:px-8">
-            <form role="search" action={searchAction} className="my-2 flex h-12 items-center gap-2.5 rounded-full bg-soft px-[18px]">
+          <nav
+            id="mobile-menu"
+            aria-label={t('header.mobileMenu')}
+            className="flex flex-col gap-1 border-t border-line2 px-4 pt-2 pb-6 tab:px-8"
+          >
+            <form
+              role="search"
+              action={searchAction}
+              className="my-2 flex h-12 items-center gap-2.5 rounded-full bg-soft px-[18px]"
+            >
               <SearchIcon className="text-subtle" />
               <input
                 type="search"
@@ -280,14 +297,28 @@ export function Header({ phone, hemisUrl, socials }: Props) {
               )}
             </div>
             {hemisUrl && (
-              <a href={hemisUrl} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center text-sm font-semibold text-muted">
+              <a
+                href={hemisUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-11 items-center text-sm font-semibold text-muted"
+              >
                 {t('header.cabinet')}
               </a>
             )}
             <div className="flex flex-wrap gap-2 text-sm font-semibold text-muted">
               {A11Y_MODES.map((m) => (
-                <button key={m || 'reset'} type="button" onClick={() => setA11y(m)} className="min-h-11 cursor-pointer rounded-full border border-line px-3">
-                  {m === 'large' ? t('header.a11yLarge') : m === 'contrast' ? t('header.a11yContrast') : t('header.a11yReset')}
+                <button
+                  key={m || 'reset'}
+                  type="button"
+                  onClick={() => setA11y(m)}
+                  className="min-h-11 cursor-pointer rounded-full border border-line px-3"
+                >
+                  {m === 'large'
+                    ? t('header.a11yLarge')
+                    : m === 'contrast'
+                      ? t('header.a11yContrast')
+                      : t('header.a11yReset')}
                 </button>
               ))}
             </div>
