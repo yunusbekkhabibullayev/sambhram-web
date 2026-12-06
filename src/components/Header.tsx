@@ -91,8 +91,9 @@ export function Header({ phone, hemisUrl, socials }: Props) {
   return (
     <div className="bg-white">
       {/* Yuqori panel — desktop */}
-      <div className="hidden nav:block">
-        <div className="wrap flex min-h-[52px] max-w-[1376px] items-center justify-between gap-4 border-b border-line2 text-sm font-medium">
+      {/* Chiziq kontent kengligida (hero bilan bir xil), padding'ga chiqmaydi */}
+      <div className="wrap hidden nav:block">
+        <div className="flex min-h-[52px] items-center justify-between gap-4 border-b border-line2 text-sm font-medium">
           <div className="flex items-center gap-5">
             <button
               type="button"
@@ -194,12 +195,13 @@ export function Header({ phone, hemisUrl, socials }: Props) {
 
       {/* Asosiy sarlavha — desktop */}
       <header className="hidden nav:block">
-        <div className="wrap flex min-h-[92px] max-w-[1376px] items-center justify-between gap-6 py-3 min-[1440px]:gap-8">
+        <div className={`wrap flex min-h-[92px] items-center justify-between gap-5 py-3 ${locale === 'ru' ? '' : 'min-[1440px]:gap-8'}`}>
           <Brand />
           <nav
             aria-label={t('header.mainMenu')}
-            // Bo'sh joy elementlar orasida teng taqsimlanadi; ruscha yorliqlar uzun, shuning uchun doim 15px
-            className={`flex max-w-[900px] flex-1 justify-evenly gap-x-3 font-medium whitespace-nowrap ${locale === 'ru' ? 'text-[15px]' : 'text-[15px] min-[1440px]:text-base'}`}
+            // Header hero bilan bir xil kenglikda (.wrap, 1280px). Bo'sh joy elementlar orasida teng
+            // taqsimlanadi; ruscha yorliqlar uzun, shuning uchun ular 14px
+            className={`flex max-w-[900px] flex-1 justify-evenly gap-x-3 font-medium whitespace-nowrap ${locale === 'ru' ? 'text-sm' : 'text-[15px] min-[1440px]:text-base'}`}
           >
             {NAV.map((n) => (
               <Link
@@ -214,7 +216,7 @@ export function Header({ phone, hemisUrl, socials }: Props) {
           </nav>
           <Link
             href="/qabul#ariza"
-            className="inline-flex h-12 flex-none items-center justify-center rounded-[14px] border-[1.5px] border-accent px-5 text-[15px] min-[1440px]:px-6 font-bold whitespace-nowrap text-accent transition-colors hover:bg-accent hover:text-white"
+            className={`inline-flex h-12 flex-none items-center justify-center rounded-[14px] border-[1.5px] border-accent font-bold whitespace-nowrap text-accent transition-colors hover:bg-accent hover:text-white ${locale === 'ru' ? 'px-4 text-sm' : 'px-5 text-[15px] min-[1440px]:px-6'}`}
           >
             {t('nav.apply')}
           </Link>
@@ -307,7 +309,7 @@ function Brand({ compact = false }: { compact?: boolean }) {
         alt=""
         priority
         unoptimized
-        className={compact ? 'h-10 w-auto tab:h-11' : 'h-[54px] w-auto'}
+        className={compact ? 'h-10 w-auto tab:h-11' : 'h-[50px] w-auto'}
       />
     </Link>
   )
