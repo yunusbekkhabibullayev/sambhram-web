@@ -3,7 +3,7 @@ import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal } from '@/lib/cms'
-import { telHref } from '@/lib/format'
+import { ContactValue } from './ui'
 
 import { SocialLinks } from './SocialLinks'
 
@@ -28,16 +28,8 @@ export async function Footer({ locale }: { locale: Locale }) {
                 <span className="text-xs font-semibold">{t('header.brandSub')}</span>
               </span>
             </div>
-            {site.phone && (
-              <a href={telHref(site.phone)} className="flex min-h-11 items-center text-2xl font-bold">
-                {site.phone}
-              </a>
-            )}
-            {site.email && (
-              <a href={`mailto:${site.email}`} className="flex min-h-11 items-center text-[15px]">
-                {site.email}
-              </a>
-            )}
+            <ContactValue kind="tel" value={site.phone} className="flex min-h-11 items-center text-2xl font-bold" />
+            <ContactValue kind="mail" value={site.email} className="flex min-h-11 items-center text-[15px]" />
             {site.address && <address className="text-sm leading-normal text-white/90 not-italic">{site.address}</address>}
             <SocialLinks socials={site.socials} light className="mt-1" />
           </div>

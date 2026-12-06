@@ -20,4 +20,12 @@ export const dayMonth = (iso: string | null | undefined, locale: Locale): { day:
   return { day, month }
 }
 
-export const telHref = (phone: string | null | undefined) => (phone ? `tel:${phone.replace(/[^\d+]/g, '')}` : undefined)
+/** Kamida 7 raqam bo'lsa tel: havola, aks holda (masalan "[Telefon]" placeholder) undefined. */
+export const telHref = (phone: string | null | undefined) => {
+  const v = phone?.replace(/[^\d+]/g, '') ?? ''
+  return v.replace(/\D/g, '').length >= 7 ? `tel:${v}` : undefined
+}
+
+/** To'g'ri email bo'lsa mailto: havola, aks holda undefined. */
+export const mailHref = (email: string | null | undefined) =>
+  email && /^[^\s@[\]]+@[^\s@[\]]+\.[^\s@[\]]+$/.test(email.trim()) ? `mailto:${email.trim()}` : undefined

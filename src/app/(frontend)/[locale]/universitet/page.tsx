@@ -6,13 +6,18 @@ import { CmsImage, PageHero } from '@/components/ui'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal, list, mediaUrl } from '@/lib/cms'
 import { formatDate } from '@/lib/format'
+import { alternates } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   const [t, a] = await Promise.all([getTranslations({ locale }), getGlobal('about', locale)])
-  return { title: t.raw('titles.about').join(''), description: a.intro || undefined }
+  return {
+    alternates: alternates(locale, '/universitet'),
+    title: t.raw('titles.about').join(''),
+    description: a.intro || undefined,
+  }
 }
 
 export default async function AboutPage({ params }: Props) {
@@ -32,17 +37,35 @@ export default async function AboutPage({ params }: Props) {
 
   return (
     <>
-      <PageHero crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.about') }]} parts={t.raw('titles.about')} lead={a.intro} />
+      <PageHero
+        crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.about') }]}
+        parts={t.raw('titles.about')}
+        lead={a.intro}
+      />
 
       <section className="wrap pt-6">
-        <CmsImage media={a.image} size="hero" label={t('common.photo')} className="aspect-[16/9] rounded-[28px] tab:aspect-[21/9]" sizes="1280px" priority />
+        <CmsImage
+          media={a.image}
+          size="hero"
+          label={t('common.photo')}
+          className="aspect-[16/9] rounded-[28px] tab:aspect-[21/9]"
+          sizes="1280px"
+          priority
+        />
       </section>
 
       {mvv.length > 0 && (
         <section className="wrap section grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-4">
           {mvv.map((x, i) => (
-            <div key={x.k} className={`flex flex-col gap-3 rounded-3xl p-7 tab:p-8 ${i === 0 ? 'bg-accent text-white' : 'bg-soft'}`}>
-              <span className={`text-xs font-bold tracking-[.08em] ${i === 0 ? 'text-white/80' : 'text-accent'}`}>{x.k}</span>
+            <div
+              key={x.k}
+              className={`flex flex-col gap-3 rounded-3xl p-7 tab:p-8 ${i === 0 ? 'bg-accent text-white' : 'bg-soft'}`}
+            >
+              <span
+                className={`text-xs font-bold tracking-[.08em] ${i === 0 ? 'text-white/80' : 'text-accent'}`}
+              >
+                {x.k}
+              </span>
               <p className="m-0 text-[17px] leading-[1.55] font-semibold">{x.v}</p>
             </div>
           ))}
@@ -54,9 +77,17 @@ export default async function AboutPage({ params }: Props) {
           <h2 className="h2 mb-6">{t('about.history')}</h2>
           <ol className="m-0 list-none border-l-2 border-line p-0">
             {a.history.map((h, i) => (
-              <li key={h.id ?? i} className="relative flex flex-wrap gap-x-6 gap-y-1 pb-7 pl-7 last:pb-0">
-                <span className="absolute top-1.5 -left-[7px] size-3 rounded-full bg-accent" aria-hidden="true" />
-                <span className="w-24 flex-none text-lg font-extrabold text-accent">{h.year || '[...]'}</span>
+              <li
+                key={h.id ?? i}
+                className="relative flex flex-wrap gap-x-6 gap-y-1 pb-7 pl-7 last:pb-0"
+              >
+                <span
+                  className="absolute top-1.5 -left-[7px] size-3 rounded-full bg-accent"
+                  aria-hidden="true"
+                />
+                <span className="w-24 flex-none text-lg font-extrabold text-accent">
+                  {h.year || '[...]'}
+                </span>
                 <span className="flex-[1_1_300px] text-[15px] leading-[1.6]">{h.text}</span>
               </li>
             ))}
@@ -70,7 +101,12 @@ export default async function AboutPage({ params }: Props) {
           <div className="grid grid-cols-[repeat(auto-fill,minmax(min(240px,100%),1fr))] gap-6">
             {leaders.docs.map((l) => (
               <div key={l.id} className="flex flex-col gap-3">
-                <CmsImage media={l.photo} label={t('common.photo')} className="aspect-[4/5] rounded-[20px]" sizes="(max-width: 720px) 100vw, 25vw" />
+                <CmsImage
+                  media={l.photo}
+                  label={t('common.photo')}
+                  className="aspect-[4/5] rounded-[20px]"
+                  sizes="(max-width: 720px) 100vw, 25vw"
+                />
                 <div className="text-lg font-bold">{l.name}</div>
                 <div className="text-sm text-muted">{l.position}</div>
                 {l.receptionHours && (
@@ -98,7 +134,10 @@ export default async function AboutPage({ params }: Props) {
                   <h3 className="m-0 mb-4 text-lg font-extrabold">{g.title}</h3>
                   <ul className="m-0 flex list-none flex-col gap-3 p-0">
                     {g.items!.map((x, i) => (
-                      <li key={x.id ?? i} className="border-b border-line pb-3 text-[15px] font-semibold last:border-0 last:pb-0">
+                      <li
+                        key={x.id ?? i}
+                        className="border-b border-line pb-3 text-[15px] font-semibold last:border-0 last:pb-0"
+                      >
                         {x.name}
                       </li>
                     ))}
@@ -117,7 +156,11 @@ export default async function AboutPage({ params }: Props) {
               <DocRow
                 key={d.id}
                 title={d.title}
-                meta={d.publishedAt ? t('openData.uploaded', { date: formatDate(d.publishedAt, locale) }) : undefined}
+                meta={
+                  d.publishedAt
+                    ? t('openData.uploaded', { date: formatDate(d.publishedAt, locale) })
+                    : undefined
+                }
                 href={mediaUrl(d.file)}
                 action={t('about.downloadPdf')}
               />

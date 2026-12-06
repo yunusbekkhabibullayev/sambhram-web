@@ -8,13 +8,18 @@ import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal, list } from '@/lib/cms'
 import { telHref } from '@/lib/format'
+import { alternates } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   const [t, a] = await Promise.all([getTranslations({ locale }), getGlobal('admission', locale)])
-  return { title: a.title || t('nav.admission'), description: a.lead || undefined }
+  return {
+    alternates: alternates(locale, '/qabul'),
+    title: a.title || t('nav.admission'),
+    description: a.lead || undefined,
+  }
 }
 
 export default async function AdmissionPage({ params }: Props) {
@@ -27,15 +32,24 @@ export default async function AdmissionPage({ params }: Props) {
     list('programs', locale, { sort: 'order', depth: 0 }),
     list('faq', locale, { sort: 'order' }),
   ])
-  const options: ProgramOption[] = programs.docs.map((p) => ({ id: p.id, label: `${p.title} (${p.degree})`, level: p.level }))
+  const options: ProgramOption[] = programs.docs.map((p) => ({
+    id: p.id,
+    label: `${p.title} (${p.degree})`,
+    level: p.level,
+  }))
 
   return (
     <>
       <section className="wrap pt-6">
         <div className="box flex flex-col gap-5 rounded-[28px] bg-accent text-white">
-          <Crumbs light items={[{ label: t('common.home'), href: '/' }, { label: t('nav.admission') }]} />
+          <Crumbs
+            light
+            items={[{ label: t('common.home'), href: '/' }, { label: t('nav.admission') }]}
+          />
           <h1 className="h1 max-w-[820px]">{a.title || t('nav.admission')}</h1>
-          {a.lead && <p className="m-0 max-w-[680px] text-[17px] leading-[1.6] text-white/90">{a.lead}</p>}
+          {a.lead && (
+            <p className="m-0 max-w-[680px] text-[17px] leading-[1.6] text-white/90">{a.lead}</p>
+          )}
           <div className="flex flex-wrap gap-3">
             <a href="#ariza" className="btn btn-white">
               {t('admission.submit')}
@@ -53,7 +67,9 @@ export default async function AdmissionPage({ params }: Props) {
           <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-4 p-0">
             {a.steps.map((s, i) => (
               <li key={s.id ?? i} className="flex flex-col gap-3 rounded-3xl bg-soft p-6 tab:p-7">
-                <span className="text-[40px] leading-none font-extrabold text-accent">{String(i + 1).padStart(2, '0')}</span>
+                <span className="text-[40px] leading-none font-extrabold text-accent">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
                 <span className="text-lg font-bold">{s.title}</span>
                 {s.text && <span className="text-[15px] leading-[1.55] text-muted">{s.text}</span>}
               </li>
@@ -68,9 +84,14 @@ export default async function AdmissionPage({ params }: Props) {
             <h2 className="h2s mb-4">{t('admission.dates')}</h2>
             <dl className="m-0">
               {a.dates.map((d, i) => (
-                <div key={d.id ?? i} className="flex justify-between gap-4 border-b border-line py-4 last:border-0">
+                <div
+                  key={d.id ?? i}
+                  className="flex justify-between gap-4 border-b border-line py-4 last:border-0"
+                >
                   <dt className="text-[15px] font-semibold">{d.label}</dt>
-                  <dd className="m-0 flex-none text-[15px] font-bold text-accent">{d.date || t('common.tbd')}</dd>
+                  <dd className="m-0 flex-none text-[15px] font-bold text-accent">
+                    {d.date || t('common.tbd')}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -82,7 +103,10 @@ export default async function AdmissionPage({ params }: Props) {
             <ul className="m-0 flex list-none flex-col gap-3 p-0">
               {a.documents.map((d, i) => (
                 <li key={d.id ?? i} className="flex gap-3 text-[15px] leading-[1.5]">
-                  <span className="mt-2 size-1.5 flex-none rounded-full bg-accent" aria-hidden="true" />
+                  <span
+                    className="mt-2 size-1.5 flex-none rounded-full bg-accent"
+                    aria-hidden="true"
+                  />
                   {d.text}
                 </li>
               ))}
@@ -93,7 +117,9 @@ export default async function AdmissionPage({ params }: Props) {
 
       {a.grantNote && (
         <section className="wrap">
-          <p className="m-0 rounded-[20px] bg-sun px-6 py-5 text-[15px] leading-[1.6] font-semibold text-sun-ink">{a.grantNote}</p>
+          <p className="m-0 rounded-[20px] bg-sun px-6 py-5 text-[15px] leading-[1.6] font-semibold text-sun-ink">
+            {a.grantNote}
+          </p>
         </section>
       )}
 
@@ -111,7 +137,11 @@ export default async function AdmissionPage({ params }: Props) {
               </p>
             )}
           </div>
-          {a.isOpen === false ? <p className="m-0 flex-[2_1_400px] text-[15px] text-muted">{t('common.tbd')}</p> : <AdmissionForm programs={options} />}
+          {a.isOpen === false ? (
+            <p className="m-0 flex-[2_1_400px] text-[15px] text-muted">{t('common.tbd')}</p>
+          ) : (
+            <AdmissionForm programs={options} />
+          )}
         </div>
       </section>
 
@@ -125,7 +155,9 @@ export default async function AdmissionPage({ params }: Props) {
                   {f.question}
                   <ChevronRight className="flex-none rotate-90 text-accent transition-transform group-open:-rotate-90" />
                 </summary>
-                <p className="m-0 px-6 pb-5 text-[15px] leading-[1.6] whitespace-pre-line text-muted">{f.answer}</p>
+                <p className="m-0 px-6 pb-5 text-[15px] leading-[1.6] whitespace-pre-line text-muted">
+                  {f.answer}
+                </p>
               </details>
             ))}
           </div>

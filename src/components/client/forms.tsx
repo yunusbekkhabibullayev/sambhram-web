@@ -25,7 +25,19 @@ const FieldError = ({ id, msg }: { id: string; msg?: string }) =>
     </span>
   ) : null
 
-function Success({ title, text, again, onAgain, className }: { title: string; text: string; again: string; onAgain: () => void; className: string }) {
+function Success({
+  title,
+  text,
+  again,
+  onAgain,
+  className,
+}: {
+  title: string
+  text: string
+  again: string
+  onAgain: () => void
+  className: string
+}) {
   return (
     <div role="status" className={`flex flex-col items-start justify-center gap-3.5 ${className}`}>
       <span className="flex size-14 items-center justify-center rounded-full bg-accent text-white">
@@ -33,7 +45,11 @@ function Success({ title, text, again, onAgain, className }: { title: string; te
       </span>
       <div className="text-2xl font-extrabold">{title}</div>
       <div className="max-w-[480px] text-[15px] leading-[1.6] text-muted">{text}</div>
-      <button type="button" onClick={onAgain} className="btn btn-outline btn-md cursor-pointer bg-white">
+      <button
+        type="button"
+        onClick={onAgain}
+        className="btn btn-outline btn-md cursor-pointer bg-white"
+      >
         {again}
       </button>
     </div>
@@ -44,7 +60,10 @@ const FormError = ({ state }: { state: FormState }) => {
   const t = useTranslations('errors')
   if (!state.error || state.error === 'invalid') return null
   return (
-    <p role="alert" className="col-span-full m-0 rounded-xl bg-soft px-4 py-3 text-sm font-semibold text-accent">
+    <p
+      role="alert"
+      className="col-span-full m-0 rounded-xl bg-soft px-4 py-3 text-sm font-semibold text-accent"
+    >
       {state.error === 'rate' ? t('rate') : t('generic')}
     </p>
   )
@@ -57,7 +76,13 @@ export function AdmissionForm({ programs }: { programs: ProgramOption[] }) {
   return <AdmissionFormInner key={key} programs={programs} onReset={() => setKey((k) => k + 1)} />
 }
 
-function AdmissionFormInner({ programs, onReset }: { programs: ProgramOption[]; onReset: () => void }) {
+function AdmissionFormInner({
+  programs,
+  onReset,
+}: {
+  programs: ProgramOption[]
+  onReset: () => void
+}) {
   const t = useTranslations()
   const locale = useLocale()
   const [state, action, pending] = useActionState(submitApplication, initial)
@@ -82,18 +107,42 @@ function AdmissionFormInner({ programs, onReset }: { programs: ProgramOption[]; 
   const options = programs.filter((p) => p.level === level)
 
   return (
-    <form action={action} noValidate className="relative grid flex-[2_1_400px] grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-4">
+    <form
+      action={action}
+      noValidate
+      className="relative grid flex-[2_1_400px] grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-4"
+    >
       <Honeypot />
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="level" value={level} />
       <label className="field">
         {t('admission.fullName')}
-        <input className="input" name="fullName" defaultValue={v.fullName} autoComplete="name" required placeholder={t('admission.fullNamePh')} aria-invalid={!!fe.fullName} aria-describedby="e-fullName" />
+        <input
+          className="input"
+          name="fullName"
+          defaultValue={v.fullName}
+          autoComplete="name"
+          required
+          placeholder={t('admission.fullNamePh')}
+          aria-invalid={!!fe.fullName}
+          aria-describedby="e-fullName"
+        />
         <FieldError id="e-fullName" msg={err('fullName')} />
       </label>
       <label className="field">
         {t('admission.phone')}
-        <input className="input" name="phone" defaultValue={v.phone} type="tel" inputMode="tel" autoComplete="tel" required placeholder="+998" aria-invalid={!!fe.phone} aria-describedby="e-phone" />
+        <input
+          className="input"
+          name="phone"
+          defaultValue={v.phone}
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          required
+          placeholder="+998"
+          aria-invalid={!!fe.phone}
+          aria-describedby="e-phone"
+        />
         <FieldError id="e-phone" msg={err('phone')} />
       </label>
       <div className="field">
@@ -114,7 +163,20 @@ function AdmissionFormInner({ programs, onReset }: { programs: ProgramOption[]; 
       </div>
       <label className="field">
         {t('admission.program')}
-        <select key={level} className="input" name="program" value={program && options.some((o) => String(o.id) === program) ? program : String(options[0]?.id ?? '')} onChange={(e) => setProgram(e.target.value)} required aria-invalid={!!fe.program} aria-describedby="e-program">
+        <select
+          key={level}
+          className="input"
+          name="program"
+          value={
+            program && options.some((o) => String(o.id) === program)
+              ? program
+              : String(options[0]?.id ?? '')
+          }
+          onChange={(e) => setProgram(e.target.value)}
+          required
+          aria-invalid={!!fe.program}
+          aria-describedby="e-program"
+        >
           {options.map((p) => (
             <option key={p.id} value={p.id}>
               {p.label}
@@ -124,26 +186,49 @@ function AdmissionFormInner({ programs, onReset }: { programs: ProgramOption[]; 
         <FieldError id="e-program" msg={err('program')} />
       </label>
       <label className="col-span-full flex min-h-11 cursor-pointer items-center gap-2.5 text-[13px] font-medium">
-        <input type="checkbox" name="consent" defaultChecked={v.consent === 'on'} required className="size-5 flex-none accent-accent" aria-invalid={!!fe.consent} aria-describedby="e-consent" />
+        <input
+          type="checkbox"
+          name="consent"
+          defaultChecked={v.consent === 'on'}
+          required
+          className="size-5 flex-none accent-accent"
+          aria-invalid={!!fe.consent}
+          aria-describedby="e-consent"
+        />
         {t('admission.consent')}
       </label>
       <FieldError id="e-consent" msg={err('consent')} />
       <FormError state={state} />
-      <button type="submit" disabled={pending} className="btn btn-accent col-span-full h-14 cursor-pointer text-base disabled:opacity-60">
+      <button
+        type="submit"
+        disabled={pending}
+        className="btn btn-accent col-span-full h-14 cursor-pointer text-base disabled:opacity-60"
+      >
         {pending ? t('admission.sending') : t('admission.submit')}
       </button>
     </form>
   )
 }
 
-export type Department = { value: 'admission' | 'rector' | 'registrar' | 'accounting'; label: string }
+export type Department = {
+  value: 'admission' | 'rector' | 'registrar' | 'accounting'
+  label: string
+}
 
 export function ContactForm({ departments }: { departments: Department[] }) {
   const [key, setKey] = useState(0)
-  return <ContactFormInner key={key} departments={departments} onReset={() => setKey((k) => k + 1)} />
+  return (
+    <ContactFormInner key={key} departments={departments} onReset={() => setKey((k) => k + 1)} />
+  )
 }
 
-function ContactFormInner({ departments, onReset }: { departments: Department[]; onReset: () => void }) {
+function ContactFormInner({
+  departments,
+  onReset,
+}: {
+  departments: Department[]
+  onReset: () => void
+}) {
   const t = useTranslations()
   const locale = useLocale()
   const [state, action, pending] = useActionState(submitMessage, initial)
@@ -154,7 +239,15 @@ function ContactFormInner({ departments, onReset }: { departments: Department[];
   const box = 'flex-[1_1_320px] rounded-[28px] border-[1.5px] border-line px-5 py-7 tab:p-10'
 
   if (state.ok) {
-    return <Success className={`min-h-[480px] ${box}`} title={t('contact.successTitle')} text={t('contact.successText')} again={t('contact.again')} onAgain={onReset} />
+    return (
+      <Success
+        className={`min-h-[480px] ${box}`}
+        title={t('contact.successTitle')}
+        text={t('contact.successText')}
+        again={t('contact.again')}
+        onAgain={onReset}
+      />
+    )
   }
 
   const field = (name: string, label: string, children: ReactNode) => (
@@ -170,26 +263,68 @@ function ContactFormInner({ departments, onReset }: { departments: Department[];
       <h2 className="m-0 mb-1 text-[26px] font-bold tab:text-[28px]">{t('contact.formTitle')}</h2>
       <Honeypot />
       <input type="hidden" name="locale" value={locale} />
-      {field('name', t('contact.name'), (
-        <input className="input" name="name" defaultValue={v.name} autoComplete="name" required aria-invalid={!!fe.name} aria-describedby="e-name" />
-      ))}
-      {field('contact', t('contact.contact'), (
-        <input className="input" name="contact" defaultValue={v.contact} autoComplete="tel" required aria-invalid={!!fe.contact} aria-describedby="e-contact" />
-      ))}
-      {field('department', t('contact.to'), (
-        <select className="input" name="department" value={dept} onChange={(e) => setDept(e.target.value)} required>
+      {field(
+        'name',
+        t('contact.name'),
+        <input
+          className="input"
+          name="name"
+          defaultValue={v.name}
+          autoComplete="name"
+          required
+          aria-invalid={!!fe.name}
+          aria-describedby="e-name"
+        />,
+      )}
+      {field(
+        'contact',
+        t('contact.contact'),
+        <input
+          className="input"
+          name="contact"
+          defaultValue={v.contact}
+          autoComplete="tel"
+          required
+          aria-invalid={!!fe.contact}
+          aria-describedby="e-contact"
+        />,
+      )}
+      {field(
+        'department',
+        t('contact.to'),
+        <select
+          className="input"
+          name="department"
+          value={dept}
+          onChange={(e) => setDept(e.target.value)}
+          required
+        >
           {departments.map((d) => (
             <option key={d.value} value={d.value}>
               {d.label}
             </option>
           ))}
-        </select>
-      ))}
-      {field('body', t('contact.message'), (
-        <textarea className="input h-auto resize-y px-4 py-3.5" name="body" defaultValue={v.body} rows={4} required aria-invalid={!!fe.body} aria-describedby="e-body" />
-      ))}
+        </select>,
+      )}
+      {field(
+        'body',
+        t('contact.message'),
+        <textarea
+          className="input h-auto resize-y px-4 py-3.5"
+          name="body"
+          defaultValue={v.body}
+          rows={4}
+          required
+          aria-invalid={!!fe.body}
+          aria-describedby="e-body"
+        />,
+      )}
       <FormError state={state} />
-      <button type="submit" disabled={pending} className="btn btn-accent h-14 cursor-pointer text-base disabled:opacity-60">
+      <button
+        type="submit"
+        disabled={pending}
+        className="btn btn-accent h-14 cursor-pointer text-base disabled:opacity-60"
+      >
         {pending ? t('admission.sending') : t('contact.submit')}
       </button>
     </form>

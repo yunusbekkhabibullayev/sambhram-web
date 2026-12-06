@@ -10,6 +10,7 @@ import { Header } from '@/components/Header'
 import type { Locale } from '@/i18n/locales'
 import { routing } from '@/i18n/routing'
 import { getGlobal } from '@/lib/cms'
+import { serverURL } from '@/lib/seo'
 
 import '../globals.css'
 
@@ -27,7 +28,6 @@ export function generateStaticParams() {
   return []
 }
 
-const serverURL = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params

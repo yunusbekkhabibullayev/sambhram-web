@@ -7,25 +7,37 @@ import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal, list } from '@/lib/cms'
 import { toProgramItem } from '@/lib/mappers'
+import { alternates } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale })
-  return { title: t.raw('titles.programs').join(''), description: t('programs.lead') }
+  return {
+    alternates: alternates(locale, '/talim'),
+    title: t.raw('titles.programs').join(''),
+    description: t('programs.lead'),
+  }
 }
 
 export default async function ProgramsPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations({ locale })
-  const [programs, admission] = await Promise.all([list('programs', locale, { sort: 'order' }), getGlobal('admission', locale)])
+  const [programs, admission] = await Promise.all([
+    list('programs', locale, { sort: 'order' }),
+    getGlobal('admission', locale),
+  ])
   const items = programs.docs.map((p) => ({ ...toProgramItem(p, t), level: p.level }))
 
   return (
     <>
-      <PageHero crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.programs') }]} parts={t.raw('titles.programs')} lead={t('programs.lead')} />
+      <PageHero
+        crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.programs') }]}
+        parts={t.raw('titles.programs')}
+        lead={t('programs.lead')}
+      />
 
       <section className="wrap pt-10">
         <ProgramsGrid items={items} />

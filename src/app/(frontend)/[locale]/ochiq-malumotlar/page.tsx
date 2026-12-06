@@ -8,6 +8,7 @@ import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { cmsHref, getGlobal, list, mediaUrl } from '@/lib/cms'
 import { formatDate } from '@/lib/format'
+import { alternates } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }>; searchParams: Promise<{ bolim?: string }> }
 type Cat = (typeof DOCUMENT_CATEGORIES)[number]['value']
@@ -16,7 +17,11 @@ const CATS = DOCUMENT_CATEGORIES.map((c) => c.value) as Cat[]
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   const [t, g] = await Promise.all([getTranslations({ locale }), getGlobal('open-data', locale)])
-  return { title: t.raw('titles.openData').join(''), description: g.intro || undefined }
+  return {
+    alternates: alternates(locale, '/ochiq-malumotlar'),
+    title: t.raw('titles.openData').join(''),
+    description: g.intro || undefined,
+  }
 }
 
 export default async function OpenDataPage({ params, searchParams }: Props) {
@@ -24,18 +29,33 @@ export default async function OpenDataPage({ params, searchParams }: Props) {
   setRequestLocale(locale)
   const { bolim } = await searchParams
   const cat: Cat = CATS.includes(bolim as Cat) ? (bolim as Cat) : CATS[0]
-  const [t, g, docs] = await Promise.all([getTranslations({ locale }), getGlobal('open-data', locale), list('documents', locale, { sort: 'order', limit: 500 })])
-  const counts = Object.fromEntries(CATS.map((c) => [c, docs.docs.filter((d) => d.category === c).length]))
+  const [t, g, docs] = await Promise.all([
+    getTranslations({ locale }),
+    getGlobal('open-data', locale),
+    list('documents', locale, { sort: 'order', limit: 500 }),
+  ])
+  const counts = Object.fromEntries(
+    CATS.map((c) => [c, docs.docs.filter((d) => d.category === c).length]),
+  )
   const current = docs.docs.filter((d) => d.category === cat)
   const survey = cmsHref(g.surveyUrl, locale)
 
   return (
     <>
-      <PageHero crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.openData') }]} parts={t.raw('titles.openData')} lead={g.intro} />
+      <PageHero
+        crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.openData') }]}
+        parts={t.raw('titles.openData')}
+        lead={g.intro}
+      />
 
       <section className="wrap section flex flex-wrap items-start gap-8">
-        <nav aria-label={t('openData.sections')} className="flex flex-[1_1_260px] flex-col gap-1 lap:sticky lap:top-6 lap:max-w-[300px]">
-          <h2 className="m-0 mb-3 text-sm font-bold tracking-[.06em] text-muted uppercase">{t('openData.sections')}</h2>
+        <nav
+          aria-label={t('openData.sections')}
+          className="flex flex-[1_1_260px] flex-col gap-1 lap:sticky lap:top-6 lap:max-w-[300px]"
+        >
+          <h2 className="m-0 mb-3 text-sm font-bold tracking-[.06em] text-muted uppercase">
+            {t('openData.sections')}
+          </h2>
           {CATS.map((c) => (
             <Link
               key={c}
@@ -45,20 +65,28 @@ export default async function OpenDataPage({ params, searchParams }: Props) {
               className={`flex min-h-11 items-center justify-between gap-3 rounded-[14px] px-4 py-3 text-[15px] font-semibold ${c === cat ? 'bg-accent text-white' : 'hover:bg-soft'}`}
             >
               {t(`openData.categories.${c}`)}
-              <span className={`text-[13px] ${c === cat ? 'text-white/80' : 'text-subtle'}`}>{counts[c]}</span>
+              <span className={`text-[13px] ${c === cat ? 'text-white/80' : 'text-subtle'}`}>
+                {counts[c]}
+              </span>
             </Link>
           ))}
         </nav>
         <div className="min-w-0 flex-[3_1_480px]">
           <h2 className="h2s mb-2">{t(`openData.categories.${cat}`)}</h2>
           {current.length === 0 ? (
-            <p className="m-0 rounded-[20px] bg-soft p-8 text-[15px] text-muted">{t('openData.empty')}</p>
+            <p className="m-0 rounded-[20px] bg-soft p-8 text-[15px] text-muted">
+              {t('openData.empty')}
+            </p>
           ) : (
             current.map((d) => (
               <DocRow
                 key={d.id}
                 title={d.title}
-                meta={d.publishedAt ? t('openData.uploaded', { date: formatDate(d.publishedAt, locale) }) : undefined}
+                meta={
+                  d.publishedAt
+                    ? t('openData.uploaded', { date: formatDate(d.publishedAt, locale) })
+                    : undefined
+                }
                 href={mediaUrl(d.file)}
                 action={t('openData.download')}
               />

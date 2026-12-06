@@ -1,7 +1,7 @@
 'use client'
 
 import { useLocale, useTranslations } from 'next-intl'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 import { Link, usePathname } from '@/i18n/navigation'
 import { localeLabels, locales } from '@/i18n/locales'
@@ -43,10 +43,13 @@ export function Header({ phone, hemisUrl, socials }: Props) {
   const [searchOpen, setSearchOpen] = useState(false)
   const [a11yOpen, setA11yOpen] = useState(false)
 
-  useEffect(() => {
+  // Sahifa almashganda menyu va qidiruvni yopamiz (render paytida, effect'siz).
+  const [prevPath, setPrevPath] = useState(pathname)
+  if (prevPath !== pathname) {
+    setPrevPath(pathname)
     setMenuOpen(false)
     setSearchOpen(false)
-  }, [pathname])
+  }
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + '/')
   const searchAction = `/${locale}/qidiruv`

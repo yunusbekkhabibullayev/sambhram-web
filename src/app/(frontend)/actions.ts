@@ -15,7 +15,9 @@ export type FormState = {
 }
 
 const echo = (raw: Record<string, FormDataEntryValue>, keys: string[]) =>
-  Object.fromEntries(keys.map((k) => [k, typeof raw[k] === 'string' ? (raw[k] as string).slice(0, 4000) : '']))
+  Object.fromEntries(
+    keys.map((k) => [k, typeof raw[k] === 'string' ? (raw[k] as string).slice(0, 4000) : '']),
+  )
 const APP_KEYS = ['fullName', 'phone', 'level', 'program', 'consent']
 const MSG_KEYS = ['name', 'contact', 'department', 'body']
 
@@ -53,8 +55,16 @@ export async function submitApplication(_prev: FormState, formData: FormData): P
 
   try {
     const payload = await getPayloadClient()
-    const program = await payload.findByID({ collection: 'programs', id: parsed.data.program, depth: 0 }).catch(() => null)
-    if (!program || program.level !== parsed.data.level) return { ok: false, error: 'invalid', fieldErrors: { program: 'required' }, values: echo(raw, APP_KEYS) }
+    const program = await payload
+      .findByID({ collection: 'programs', id: parsed.data.program, depth: 0 })
+      .catch(() => null)
+    if (!program || program.level !== parsed.data.level)
+      return {
+        ok: false,
+        error: 'invalid',
+        fieldErrors: { program: 'required' },
+        values: echo(raw, APP_KEYS),
+      }
 
     await payload.create({
       collection: 'applications',
@@ -104,7 +114,15 @@ export async function submitMessage(_prev: FormState, formData: FormData): Promi
     await payload.create({
       collection: 'messages',
       overrideAccess: true,
-      data: { name, contact, department, body, status: 'new', locale: asLocale(raw.locale), ipHash: hashIp(ip) },
+      data: {
+        name,
+        contact,
+        department,
+        body,
+        status: 'new',
+        locale: asLocale(raw.locale),
+        ipHash: hashIp(ip),
+      },
     })
     return { ok: true }
   } catch (err) {
