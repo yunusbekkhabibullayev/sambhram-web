@@ -97,7 +97,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                   <div>
                     <Link
                       href="/talim"
-                      className="inline-flex h-14 w-full items-center justify-center rounded-[14px] bg-white px-10 text-base font-bold whitespace-nowrap text-ink transition-colors hover:bg-white/90 tab:w-auto lap:h-[68px]"
+                      className="inline-flex h-14 w-full items-center justify-center rounded-2xl bg-white px-10 text-[17px] font-extrabold whitespace-nowrap text-ink shadow-[0_8px_24px_-12px_rgba(0,0,0,.45)] transition-colors hover:bg-white/90 tab:w-auto lap:h-[68px] lap:px-12 lap:text-lg"
                     >
                       {t('home.heroCta')}
                     </Link>

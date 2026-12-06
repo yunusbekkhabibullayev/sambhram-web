@@ -3,11 +3,11 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { NewsRow, ProgramCard } from '@/components/cards'
 import { HeroSlider } from '@/components/HeroSlider'
-import { ArrowRight, ArrowUpRight, GridPlusIcon } from '@/components/icons'
-import { CmsImage, SmartLink } from '@/components/ui'
+import { ArrowRight, ArrowUpRight } from '@/components/icons'
+import { CmsImage } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
-import { cmsHref, getGlobal, list, mediaAlt, mediaUrl } from '@/lib/cms'
+import { getGlobal, list, mediaAlt, mediaUrl } from '@/lib/cms'
 import { toNewsItem, toProgramItem } from '@/lib/mappers'
 import { alternates } from '@/lib/seo'
 
@@ -63,45 +63,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       <section className="wrap pt-6">
         <HeroSlider slides={slides} />
       </section>
-
-      {/* Interaktiv xizmatlar */}
-      {!!site.services?.length && (
-        <section className="wrap section">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-            <h2 className="h2s">{t('home.services')}</h2>
-            <p className="m-0 max-w-[520px] text-[15px] text-muted">{t('home.servicesLead')}</p>
-          </div>
-          <div className="grid grid-cols-2 gap-3 tab:grid-cols-[repeat(auto-fill,minmax(220px,1fr))] tab:gap-4">
-            {site.services.map((s) => {
-              const href = cmsHref(s.url, locale)
-              const body = (
-                <>
-                  <span className="flex size-11 flex-none items-center justify-center rounded-xl bg-soft text-accent">
-                    <GridPlusIcon size={20} />
-                  </span>
-                  <span>
-                    <span className="block text-[15px] font-bold">{s.title}</span>
-                    {s.description && (
-                      <span className="mt-0.5 block text-xs text-subtle">{s.description}</span>
-                    )}
-                  </span>
-                </>
-              )
-              const cls =
-                'flex min-h-[76px] flex-col items-start gap-3.5 rounded-[20px] card p-[18px] tab:flex-row tab:items-center tab:p-[22px]'
-              return href ? (
-                <SmartLink key={s.id} href={href} className={cls}>
-                  {body}
-                </SmartLink>
-              ) : (
-                <div key={s.id} className={cls}>
-                  {body}
-                </div>
-              )
-            })}
-          </div>
-        </section>
-      )}
 
       {/* Qabul banneri */}
       {admission.isOpen && (
