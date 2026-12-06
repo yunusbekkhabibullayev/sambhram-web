@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import Image from 'next/image'
 
 import { NewsRow, ProgramCard } from '@/components/cards'
 import { HeroSlider } from '@/components/HeroSlider'
@@ -9,7 +8,6 @@ import { CmsImage } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal, list, mediaAlt, mediaUrl } from '@/lib/cms'
-import campusPhoto from '@/assets/campus.jpg'
 import { toNewsItem, toProgramItem } from '@/lib/mappers'
 import { alternates } from '@/lib/seo'
 
@@ -100,66 +98,42 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         </section>
       )}
 
-      {/* Raqamlar: katta karta + rasmli karta, ostida uchta karta */}
+      {/* Raqamlar: katta karta + ikkinchi karta, ostida uchta karta.
+          Hamma kartada raqam, chiziqcha va izoh tepadan bir xil joyda turadi */}
       {stats.length > 0 && (
         <section className="wrap section">
           <h2 className="h2 mb-6">{t('home.stats')}</h2>
           <div className="grid grid-cols-2 gap-3 tab:gap-5 lap:grid-cols-6">
             {stats.map((s, i) => {
-              const bar = <span aria-hidden="true" className={`block h-[3px] w-14 rounded-full tab:w-[70px] ${i === 1 ? 'bg-white' : 'bg-accent'}`} />
-              if (i === 0)
-                return (
-                  <div
-                    key={s.id}
-                    data-reveal
-                    className="relative col-span-2 flex min-h-[200px] flex-col justify-end gap-3.5 overflow-hidden rounded-3xl bg-[linear-gradient(120deg,#f3f4f7_0%,#eef0f4_55%,color-mix(in_srgb,var(--accent)_9%,#f3f4f7)_100%)] p-6 tab:min-h-[250px] tab:gap-4 tab:p-8 lap:col-span-4"
-                  >
-                    <div data-countup className="text-[48px] leading-none font-extrabold tracking-tight text-accent tab:text-[72px]">
-                      {s.value}
-                    </div>
-                    {bar}
-                    <div className="max-w-[460px] text-[15px] leading-normal text-muted tab:text-base">{s.label}</div>
-                  </div>
-                )
-              if (i === 1)
-                return (
-                  <div
-                    key={s.id}
-                    data-reveal
-                    className="phd group relative col-span-2 flex min-h-[200px] flex-col justify-end gap-3.5 overflow-hidden rounded-3xl p-6 text-white tab:min-h-[250px] tab:gap-4 tab:p-8"
-                  >
-                    <Image
-                        src={campusPhoto}
-                        alt=""
-                        placeholder="blur"
-                        fill
-                        sizes="(max-width: 1100px) 100vw, 420px"
-                        className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
-                      />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.05)_0%,color-mix(in_srgb,var(--accent)_55%,transparent)_55%,color-mix(in_srgb,var(--accent)_92%,#000)_100%)]"
-                    />
-                    <div data-countup className="relative text-[48px] leading-none font-extrabold tracking-tight tab:text-[60px]">
-                      {s.value}
-                    </div>
-                    <span className="relative">{bar}</span>
-                    <div className="relative text-[15px] leading-normal font-medium text-white/90 tab:text-base">{s.label}</div>
-                  </div>
-                )
+              const big = i === 0
+              const top = i < 2
               // Telefonda to'liq kenglik; planshetda ikki ustun, toq oxirgisi to'liq qator
               const last = i === stats.length - 1 && stats.length % 2 === 1
+              const span = big
+                ? 'col-span-2 lap:col-span-4'
+                : top || last
+                  ? 'col-span-2 lap:col-span-2'
+                  : 'col-span-2 tab:col-span-1 lap:col-span-2'
               return (
                 <div
                   key={s.id}
                   data-reveal
-                  className={`flex min-h-[160px] flex-col justify-end gap-3 rounded-3xl bg-soft p-5 tab:min-h-[200px] tab:gap-4 tab:p-8 lap:col-span-2 ${last ? 'col-span-2' : 'col-span-2 tab:col-span-1'}`}
+                  className={`flex flex-col gap-3 rounded-3xl p-6 tab:gap-4 tab:p-8 ${span} ${
+                    big
+                      ? 'bg-[linear-gradient(120deg,#f3f4f7_0%,#eef0f4_55%,color-mix(in_srgb,var(--accent)_9%,#f3f4f7)_100%)] tab:min-h-[250px] tab:pt-12'
+                      : top
+                        ? 'bg-soft tab:min-h-[250px] tab:pt-12'
+                        : 'bg-soft tab:min-h-[200px] tab:pt-10'
+                  }`}
                 >
-                  <div data-countup className="text-[38px] leading-none font-extrabold tracking-tight text-accent tab:text-[52px]">
+                  <div
+                    data-countup
+                    className={`leading-none font-extrabold tracking-tight text-accent ${big ? 'text-[48px] tab:text-[72px]' : top ? 'text-[40px] tab:text-[72px]' : 'text-[38px] tab:text-[52px]'}`}
+                  >
                     {s.value}
                   </div>
-                  {bar}
-                  <div className="text-[15px] leading-normal text-muted tab:text-base">{s.label}</div>
+                  <span aria-hidden="true" className="block h-[3px] w-14 rounded-full bg-accent tab:w-[70px]" />
+                  <div className={`text-[15px] leading-normal text-muted tab:text-base ${big ? 'max-w-[460px]' : ''}`}>{s.label}</div>
                 </div>
               )
             })}
