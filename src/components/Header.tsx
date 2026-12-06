@@ -157,7 +157,7 @@ export function Header({ phone, hemisUrl, socials }: Props) {
             )}
           </div>
           <div className="flex items-center gap-6">
-            <SocialLinks socials={socials} size={34} />
+            <SocialLinks socials={socials} size={34} showAll />
             {phone && (
               <a href={telHref(phone)} className="text-lg font-semibold whitespace-nowrap transition-colors hover:text-accent">
                 {phone}
@@ -291,7 +291,7 @@ export function Header({ phone, hemisUrl, socials }: Props) {
                 </button>
               ))}
             </div>
-            <SocialLinks socials={socials} size={44} className="mt-2" />
+            <SocialLinks socials={socials} size={44} showAll className="mt-2" />
           </nav>
         )}
       </header>
