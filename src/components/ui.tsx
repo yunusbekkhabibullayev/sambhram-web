@@ -104,7 +104,17 @@ export const Badge = ({ children, tone = 'sun' }: { children: ReactNode; tone?: 
 )
 
 /** Ichki sahifa sarlavhasi rasm ustida (misol saytdagidek): rasm bo'lmasa to'q fon. */
-export const PageBanner = ({ crumbs, parts, media }: { crumbs: Crumb[]; parts: [string, string]; media?: number | Media | null }) => (
+export const PageBanner = ({
+  crumbs,
+  parts,
+  media,
+  lead,
+}: {
+  crumbs: Crumb[]
+  parts: [string, string]
+  media?: number | Media | null
+  lead?: string | null
+}) => (
   <section className="wrap pt-6" data-no-reveal>
     <div className="phd relative flex min-h-[260px] flex-col justify-end overflow-hidden rounded-[28px] text-white tab:min-h-[360px] lap:min-h-[440px]">
       {mediaUrl(media, 'hero') && (
@@ -119,6 +129,9 @@ export const PageBanner = ({ crumbs, parts, media }: { crumbs: Crumb[]; parts: [
       <div className="relative flex flex-col gap-3 p-6 tab:p-10 lap:px-12 lap:pb-12">
         <Crumbs light items={crumbs} />
         <h1 className="h1 text-white">{parts.join('')}</h1>
+        {lead && (
+          <p className="m-0 max-w-[760px] text-lg leading-[1.6] text-white/85 lap:text-xl">{lead}</p>
+        )}
       </div>
     </div>
   </section>

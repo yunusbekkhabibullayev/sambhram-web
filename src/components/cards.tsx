@@ -174,11 +174,11 @@ export const EventRow = ({
     <>
       <div className="flex w-16 flex-none flex-col items-center rounded-2xl bg-soft py-2.5">
         <span className="text-2xl leading-none font-extrabold text-accent">{date?.day ?? '—'}</span>
-        <span className="text-xs font-semibold text-muted">{date?.month ?? ''}</span>
+        <span className="text-[13px] font-semibold text-muted">{date?.month ?? ''}</span>
       </div>
       <div>
-        {kind && <div className="text-xs font-bold text-accent uppercase">{kind}</div>}
-        <div className="mt-1 text-base font-bold">{title}</div>
+        {kind && <div className="text-[13px] font-bold text-accent uppercase">{kind}</div>}
+        <div className="mt-1 text-lg font-bold lap:text-xl">{title}</div>
       </div>
     </>
   )

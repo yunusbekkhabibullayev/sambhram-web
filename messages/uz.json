@@ -292,6 +292,9 @@
     "head": "Bo'lim boshlig'i:"
   },
   "life": {
+    "sportTitle": "Sport va talabalar tadbirlari",
+    "sportLead": "Musobaqalar, turnirlar va bayramlardan so'nggi xabarlar.",
+    "allSport": "Barcha sport yangiliklari",
     "clubs": "Klub va to'garaklar",
     "campus": "Kampus",
     "events": "Yaqin tadbirlar",
