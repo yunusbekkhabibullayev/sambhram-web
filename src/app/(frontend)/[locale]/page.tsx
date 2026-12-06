@@ -88,7 +88,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   return (
     <>
       {/* Bo'limlar tartibi misol saytdagidek: hero → qabul → biz haqimizda → raqamlar → rektor → yo'nalishlar →
-          yangiliklar → hamkorlar → savollar → ariza */}
+          yangiliklar → hamkorlar → savollar → ariza → foydali havolalar */}
       <section className="wrap pt-6">
         <HeroSlider slides={slides} />
       </section>
@@ -360,9 +360,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         </section>
       )}
 
-      {/* Hamkorlar va foydali havolalar */}
-      <section className="wrap section">
-        {partners.docs.length > 0 && (
+      {/* Hamkorlar: ikki qatorli cheksiz lenta */}
+      {partners.docs.length > 0 && (
+        <section className="wrap section">
           <>
             <span className="mb-3 block text-xs font-bold tracking-[.12em] text-accent uppercase">
               {t('home.partnersEyebrow')}
@@ -380,11 +380,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               />
             </div>
           </>
-        )}
-        {usefulLinks.length > 0 && (
-          <LinksCarousel title={t('home.usefulLinks')} items={usefulLinks} className="mt-14" />
-        )}
-      </section>
+        </section>
+      )}
 
       {/* Ko'p beriladigan savollar (misoldagidek): chapda sarlavha va qizil "savol qoldiring" bloki,
           o'ngda raqamlangan savol-javoblar */}
@@ -434,6 +431,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       )}
 
       <ApplySection locale={locale} />
+
+      {/* Foydali havolalar (karsu.uz kabi): ariza bo'limidan keyin */}
+      {usefulLinks.length > 0 && (
+        <section className="wrap section">
+          <LinksCarousel title={t('home.usefulLinks')} items={usefulLinks} />
+        </section>
+      )}
     </>
   )
 }
