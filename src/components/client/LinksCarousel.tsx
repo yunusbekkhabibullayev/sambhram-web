@@ -5,6 +5,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { ChevronLeft, ChevronRight, GlobeIcon } from '@/components/icons'
 
+import { useAutoplay } from './useAutoplay'
+
 export type LinkItem = { label: string; url: string; logo?: string }
 
 /**
@@ -47,11 +49,18 @@ export function LinksCarousel({
     el.scrollTo({ left: pages > 1 ? (max * p) / (pages - 1) : 0, behavior: 'smooth' })
   }
 
+  // Har 4 soniyada keyingi sahifa, oxirgisidan keyin boshiga qaytadi
+  const autoplay = useAutoplay(() => goTo(page >= pages - 1 ? 0 : page + 1), {
+    delay: 4000,
+    enabled: pages > 1,
+    resetKey: page,
+  })
+
   const arrow =
     'flex size-11 cursor-pointer items-center justify-center rounded-xl border border-line bg-white text-ink transition-colors hover:border-accent hover:text-accent disabled:cursor-default disabled:opacity-40 disabled:hover:border-line disabled:hover:text-ink'
 
   return (
-    <div className={className}>
+    <div className={className} {...autoplay}>
       <div className="mb-8 flex items-center justify-between gap-4">
         <h3 className="m-0 text-2xl font-bold tab:text-[28px]">{title}</h3>
         {pages > 1 && (

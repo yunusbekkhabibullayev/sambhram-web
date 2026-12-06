@@ -4,6 +4,8 @@ import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useRef, useState, type CSSProperties } from 'react'
 
+import { useAutoplay } from './client/useAutoplay'
+
 import { Link } from '@/i18n/navigation'
 
 import { ChevronLeft, ChevronRight } from './icons'
@@ -29,12 +31,20 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
   const t = useTranslations()
   const [i, setI] = useState(0)
   const touchX = useRef<number | null>(null)
-  if (!slides.length) return null
   const many = slides.length > 1
   const go = (n: number) => setI((n + slides.length) % slides.length)
+  // Har 6 soniyada keyingi slayd (sichqoncha ustida yoki fokusda to'xtaydi)
+  const autoplay = useAutoplay(() => go(i + 1), { delay: 6000, enabled: many, resetKey: i })
+  if (!slides.length) return null
 
   return (
-    <div className="relative" data-no-reveal aria-roledescription="carousel" aria-label={t('home.slides')}>
+    <div
+      className="relative"
+      data-no-reveal
+      aria-roledescription="carousel"
+      aria-label={t('home.slides')}
+      {...autoplay}
+    >
       <div
         className="overflow-hidden rounded-3xl"
         onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
@@ -84,14 +94,27 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                   aria-live={active ? 'polite' : undefined}
                 >
                   <div className="flex flex-col gap-4 lap:gap-5">
-                    {s.tag && <span style={rise(0)} className={`${anim} text-[13px] font-semibold tracking-[.06em] text-white/75 uppercase`}>{s.tag}</span>}
-                    <Title style={rise(1)} className={`${anim} m-0 text-[32px] leading-[1.15] font-bold tab:text-[38px] lap:text-[46px] lap:leading-[1.2]`}>
+                    {s.tag && (
+                      <span
+                        style={rise(0)}
+                        className={`${anim} text-[13px] font-semibold tracking-[.06em] text-white/75 uppercase`}
+                      >
+                        {s.tag}
+                      </span>
+                    )}
+                    <Title
+                      style={rise(1)}
+                      className={`${anim} m-0 text-[32px] leading-[1.15] font-bold tab:text-[38px] lap:text-[46px] lap:leading-[1.2]`}
+                    >
                       {s.a}
                       <span className="text-accent-bright">{s.b}</span>
                       {s.c}
                     </Title>
                     {s.text && (
-                      <p style={rise(2)} className={`${anim} m-0 text-[15px] leading-[1.45] font-medium text-white/75 tab:text-[17px] lap:text-[20px] lap:leading-[1.4]`}>
+                      <p
+                        style={rise(2)}
+                        className={`${anim} m-0 text-[15px] leading-[1.45] font-medium text-white/75 tab:text-[17px] lap:text-[20px] lap:leading-[1.4]`}
+                      >
                         {s.text}
                       </p>
                     )}
@@ -124,7 +147,15 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
 /** hero-rise kechikishi: har bir qator 120ms keyin, slayd siljishidan so'ng boshlanadi */
 const rise = (n: number) => ({ '--d': `${250 + n * 120}ms` }) as CSSProperties
 
-function Arrow({ dir, label, onClick }: { dir: 'prev' | 'next'; label: string; onClick: () => void }) {
+function Arrow({
+  dir,
+  label,
+  onClick,
+}: {
+  dir: 'prev' | 'next'
+  label: string
+  onClick: () => void
+}) {
   const side = dir === 'prev' ? 'min-[1500px]:-left-[72px]' : 'min-[1500px]:-right-[72px]'
   return (
     <button
