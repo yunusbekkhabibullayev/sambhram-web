@@ -241,7 +241,10 @@
     "backToLeadership": "Rahbariyatga qaytish",
     "inNumbers": "Sambhram raqamlarda",
     "ctaTitle": "Sambhram University’da o‘qishni xohlaysizmi?",
-    "ctaText": "Yo‘nalishlar bilan tanishing va hujjatlaringizni onlayn topshiring. Qabul bo‘limi barcha savollaringizga javob beradi."
+    "ctaText": "Yo‘nalishlar bilan tanishing va hujjatlaringizni onlayn topshiring. Qabul bo‘limi barcha savollaringizga javob beradi.",
+    "stepsLead": "Sambhram University’ga qabul jarayoni",
+    "applyTitle": "Ariza qoldiring",
+    "applyLead": "Formani to‘ldirib, aloqa ma’lumotlaringizni qoldiring. Qabul bo‘limi siz bilan bog‘lanadi, savollaringizga javob beradi va yo‘nalish tanlashga yordam beradi."
   },
   "science": {
     "centers": "Ilmiy markazlar va laboratoriyalar",

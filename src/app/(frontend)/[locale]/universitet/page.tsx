@@ -2,20 +2,18 @@ import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import Image from 'next/image'
 
+import logo from '@/assets/sambhram-logo.png'
 import { DocRow } from '@/components/cards'
-import { ArrowRight } from '@/components/icons'
+import { AdmissionForm, type ProgramOption } from '@/components/client/forms'
+import { ArrowRight, PhoneIcon } from '@/components/icons'
 import { CmsImage, PageBanner } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal, list, mediaUrl } from '@/lib/cms'
-import { formatDate } from '@/lib/format'
+import { formatDate, telHref } from '@/lib/format'
 import { alternates } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
-
-/** 3D ikonkalar (Microsoft Fluent Emoji, MIT): raqamlar va qadriyatlar tartibida. */
-const FACT_ICONS = ['/icons/3d/graduation-cap.png', '/icons/3d/teacher.png', '/icons/3d/classical-building.png', '/icons/3d/books.png', '/icons/3d/globe.png']
-const VALUE_ICONS = ['/icons/3d/gem.png', '/icons/3d/light-bulb.png', '/icons/3d/rocket.png']
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
@@ -30,12 +28,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function AboutPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
-  const [t, a, leaders, docs] = await Promise.all([
+  const [t, a, leaders, docs, admission, site, programs] = await Promise.all([
     getTranslations({ locale }),
     getGlobal('about', locale),
     list('leaders', locale, { sort: 'order' }),
     list('documents', locale, { where: { showOnAbout: { equals: true } }, sort: 'order' }),
+    getGlobal('admission', locale),
+    getGlobal('site', locale),
+    list('programs', locale, { sort: 'order', depth: 0 }),
   ])
+  const options: ProgramOption[] = programs.docs.map((p) => ({
+    id: p.id,
+    label: `${p.title} (${p.degree})`,
+    level: p.level,
+  }))
   const paragraphs = (a.intro ?? '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean)
   const values = a.valuesList ?? []
 
@@ -60,7 +66,7 @@ export default async function AboutPage({ params }: Props) {
           />
           <div className="flex flex-col gap-4">
             <h2 className="h2">{t('about.ourMission')}</h2>
-            <p className="m-0 text-base leading-[1.7] text-body tab:text-lg">{a.mission}</p>
+            <p className="m-0 text-base leading-[1.7] text-body tab:text-[17px]">{a.mission}</p>
           </div>
         </section>
       )}
@@ -101,22 +107,22 @@ export default async function AboutPage({ params }: Props) {
         </section>
       )}
 
-      {/* Qizil blok: universitet raqamlarda (misoldagi "ekotizim" bloki kabi), har kartada 3D ikonka */}
+      {/* Qizil blok: universitet raqamlarda (misoldagi "Thompson in numbers" kabi): logo, raqam, izoh */}
       {!!a.facts?.length && (
         <section className="wrap section">
-          <div className="rounded-[28px] bg-[linear-gradient(120deg,color-mix(in_srgb,var(--accent)_80%,#000)_0%,var(--accent)_55%,color-mix(in_srgb,var(--accent)_75%,#ff3b5c)_100%)] p-5 tab:p-8">
-            <h2 className="m-0 mb-5 text-xl font-bold text-white tab:text-2xl">{t('about.inNumbers')}</h2>
-            <div className="grid grid-cols-2 gap-3 tab:grid-cols-3 lap:grid-cols-5 tab:gap-4">
+          <div className="rounded-[28px] bg-[linear-gradient(120deg,color-mix(in_srgb,var(--accent)_80%,#000)_0%,var(--accent)_55%,color-mix(in_srgb,var(--accent)_75%,#ff3b5c)_100%)] p-5 tab:p-8 lap:p-12">
+            <h2 className="m-0 mb-6 text-2xl font-bold text-white tab:mb-8 tab:text-[32px]">{t('about.inNumbers')}</h2>
+            <div className="grid grid-cols-1 gap-4 tab:grid-cols-3 lap:grid-cols-5 tab:gap-5">
               {a.facts.map((f, i) => (
                 <div
                   key={f.id ?? i}
-                  className={`flex flex-col items-center justify-center gap-2 rounded-[20px] bg-white px-4 py-6 text-center tab:py-8 ${i === a.facts!.length - 1 && a.facts!.length % 2 === 1 ? 'col-span-2 tab:col-span-1' : ''}`}
+                  className="flex flex-col items-center justify-center gap-3 rounded-3xl bg-[#fafafa] px-5 py-8 text-center tab:py-10"
                 >
-                  <Image src={FACT_ICONS[i % FACT_ICONS.length]} alt="" width={72} height={72} className="mb-1 size-14 tab:size-[72px]" />
-                  <span data-countup className="text-[36px] leading-none font-extrabold text-accent tab:text-[44px]">
+                  <Image src={logo} alt="" unoptimized className="mb-2 h-auto w-full max-w-[170px]" />
+                  <span data-countup className="text-[48px] leading-none font-extrabold text-accent tab:text-[56px]">
                     {f.value}
                   </span>
-                  <span className="text-[13px] leading-snug font-medium text-muted tab:text-sm">{f.label}</span>
+                  <span className="text-base leading-snug text-body tab:text-lg">{f.label}</span>
                 </div>
               ))}
             </div>
@@ -133,11 +139,10 @@ export default async function AboutPage({ params }: Props) {
           </div>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-4">
             {values.map((v, i) => (
-              <div key={v.id ?? i} data-reveal className="relative flex flex-col gap-3 rounded-3xl bg-soft p-6 tab:p-8">
+              <div key={v.id ?? i} data-reveal className="relative flex flex-col gap-3 rounded-3xl bg-soft p-6 pt-16 tab:p-8 tab:pt-20">
                 <span aria-hidden="true" className="absolute top-5 right-6 text-[40px] leading-none font-extrabold text-accent/15 tab:text-[48px]">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <Image src={VALUE_ICONS[i % VALUE_ICONS.length]} alt="" width={64} height={64} className="size-14 tab:size-16" />
                 <h3 className="m-0 text-xl font-bold">{v.title}</h3>
                 {v.text && <p className="m-0 text-[15px] leading-[1.6] text-muted">{v.text}</p>}
               </div>
@@ -170,34 +175,6 @@ export default async function AboutPage({ params }: Props) {
         </section>
       )}
 
-      {(!!a.faculties?.length || !!a.departments?.length) && (
-        <section className="wrap section">
-          <h2 className="h2 mb-6">{t('about.structure')}</h2>
-          <div className="flex flex-wrap items-start gap-4">
-            {[
-              { title: t('about.faculties'), items: a.faculties },
-              { title: t('about.departments'), items: a.departments },
-            ]
-              .filter((g) => g.items?.length)
-              .map((g) => (
-                <div key={g.title} className="flex-[1_1_320px] rounded-3xl bg-soft p-6 tab:p-8">
-                  <h3 className="m-0 mb-4 text-lg font-extrabold">{g.title}</h3>
-                  <ul className="m-0 flex list-none flex-col gap-3 p-0">
-                    {g.items!.map((x, i) => (
-                      <li
-                        key={x.id ?? i}
-                        className="border-b border-line pb-3 text-[15px] font-semibold last:border-0 last:pb-0"
-                      >
-                        {x.name}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-          </div>
-        </section>
-      )}
-
       {docs.docs.length > 0 && (
         <section className="wrap section">
           <h2 className="h2 mb-4">{t('about.documents')}</h2>
@@ -218,6 +195,52 @@ export default async function AboutPage({ params }: Props) {
           </div>
         </section>
       )}
+      {/* Qabul bosqichlari: kulrang blokda vertikal chiziq, qizil nuqta, sarlavha va izoh */}
+      {!!admission.steps?.length && (
+        <section className="wrap section">
+          <div className="rounded-[28px] bg-soft p-6 tab:p-10 lap:p-12">
+            <h2 className="h2 mb-4">{t('admission.steps')}</h2>
+            <p className="m-0 mb-8 text-base leading-[1.6] text-body tab:text-lg">{t('about.stepsLead')}</p>
+            <ol className="m-0 flex list-none flex-col p-0">
+              {admission.steps.map((s, i) => (
+                <li key={s.id ?? i} className="grid grid-cols-[20px_1fr] gap-x-5">
+                  <span aria-hidden="true" className="relative flex justify-center">
+                    <span className="relative z-10 mt-1 size-4 rounded-full bg-accent" />
+                    {i < admission.steps!.length - 1 && <span className="absolute top-6 bottom-1 w-px bg-ink/40" />}
+                  </span>
+                  <div className="flex flex-col gap-2 pb-7">
+                    <span className="text-base leading-snug font-bold text-ink tab:text-lg">{s.title}</span>
+                    {s.text && <span className="text-base leading-[1.6] text-body tab:text-lg">{s.text}</span>}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
+
+      {/* Ariza qoldirish: chapda izoh va telefon, o'ngda forma */}
+      {admission.isOpen !== false && (
+        <section id="ariza" className="wrap section scroll-mt-6">
+          <h2 className="h2 mb-6">{t('about.applyTitle')}</h2>
+          <div className="flex flex-wrap gap-10 rounded-[28px] border-[1.5px] border-line px-5 py-7 tab:p-12">
+            <div className="flex flex-[1_1_260px] flex-col gap-6">
+              <p className="m-0 max-w-[440px] text-lg leading-[1.6] text-ink tab:text-[22px]">{t('about.applyLead')}</p>
+              {site.phone && (
+                <a
+                  href={telHref(site.phone)}
+                  className="flex max-w-[300px] items-center gap-3 border-t border-line pt-6 text-[22px] font-extrabold text-accent tab:text-[26px]"
+                >
+                  <PhoneIcon size={20} className="flex-none text-ink" />
+                  {site.phone}
+                </a>
+              )}
+            </div>
+            <AdmissionForm programs={options} />
+          </div>
+        </section>
+      )}
+
       {/* Qabulga chaqiruv */}
       <section className="wrap section">
         <div className="box flex flex-wrap items-center justify-between gap-6 rounded-[28px] bg-soft">
