@@ -15,25 +15,25 @@ export type NewsItem = {
 }
 
 export const NewsCard = ({ n }: { n: NewsItem }) => (
-  <Link href={`/yangiliklar/${n.slug}`} className="flex flex-col gap-3">
+  <Link href={`/yangiliklar/${n.slug}`} data-reveal className="group flex flex-col gap-3">
     <div className="relative">
       <CmsImage media={n.cover} className="aspect-[16/10] rounded-[20px]" sizes="(max-width: 720px) 100vw, 33vw" />
       <span className="absolute top-3.5 left-3.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold">{n.categoryLabel}</span>
     </div>
     <div className="text-[13px] font-bold text-accent">{n.date}</div>
-    <div className="text-lg leading-[1.35] font-bold">{n.title}</div>
+    <div className="text-lg leading-[1.35] font-bold transition-colors group-hover:text-accent">{n.title}</div>
     {n.excerpt && <div className="text-sm leading-normal text-muted">{n.excerpt}</div>}
   </Link>
 )
 
 export const NewsRow = ({ n }: { n: NewsItem }) => (
-  <Link href={`/yangiliklar/${n.slug}`} className="flex items-start gap-3.5">
+  <Link href={`/yangiliklar/${n.slug}`} data-reveal className="group flex items-start gap-3.5">
     <CmsImage media={n.cover} size="thumb" className="h-[78px] w-[104px] flex-none rounded-[14px]" sizes="120px" />
     <div>
       <div className="text-xs font-bold text-accent">
         {n.date} · {n.categoryLabel}
       </div>
-      <div className="mt-1 text-[15px] leading-[1.35] font-semibold">{n.title}</div>
+      <div className="mt-1 text-[15px] leading-[1.35] font-semibold transition-colors group-hover:text-accent">{n.title}</div>
     </div>
   </Link>
 )
@@ -84,11 +84,11 @@ export const DocRow = ({ title, meta, href, action }: { title: string; meta?: st
   )
   const cls = 'flex items-center justify-between gap-4 border-b border-line px-1 py-[18px]'
   return href ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+    <a href={href} target="_blank" rel="noopener noreferrer" data-reveal className={cls}>
       {inner}
     </a>
   ) : (
-    <div className={cls}>{inner}</div>
+    <div data-reveal className={cls}>{inner}</div>
   )
 }
 
@@ -107,10 +107,10 @@ export const EventRow = ({ title, kind, date, href }: { title: string; kind?: st
   )
   const cls = 'flex items-center gap-4 border-b border-line py-4'
   return href ? (
-    <SmartLink href={href} className={cls}>
+    <SmartLink href={href} data-reveal className={cls}>
       {inner}
     </SmartLink>
   ) : (
-    <div className={cls}>{inner}</div>
+    <div data-reveal className={cls}>{inner}</div>
   )
 }

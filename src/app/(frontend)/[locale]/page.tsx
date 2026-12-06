@@ -109,7 +109,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   key={s.id}
                   className="col-span-2 flex flex-col justify-between gap-4 rounded-3xl card p-[18px] tab:min-h-[220px] tab:p-8"
                 >
-                  <div className="text-[44px] leading-none font-extrabold text-accent tab:text-[64px]">
+                  <div data-countup className="text-[44px] leading-none font-extrabold text-accent tab:text-[64px]">
                     {s.value}
                   </div>
                   <div className="max-w-[360px] text-base text-muted">{s.label}</div>
@@ -117,9 +117,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               ) : i === 1 ? (
                 <div
                   key={s.id}
+                  data-reveal
                   className="phd flex flex-col justify-end rounded-3xl p-[18px] text-white tab:min-h-[220px] tab:p-8"
                 >
-                  <div className="text-[30px] font-extrabold tab:text-[44px]">{s.value}</div>
+                  <div data-countup className="text-[30px] font-extrabold tab:text-[44px]">{s.value}</div>
                   <div className="text-[15px]">{s.label}</div>
                 </div>
               ) : (
@@ -127,7 +128,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   key={s.id}
                   className="flex flex-col justify-end rounded-3xl card p-[18px] tab:min-h-[160px] tab:p-8"
                 >
-                  <div className="text-[30px] font-extrabold text-accent tab:text-[44px]">
+                  <div data-countup className="text-[30px] font-extrabold text-accent tab:text-[44px]">
                     {s.value}
                   </div>
                   <div className="text-[15px] text-muted">{s.label}</div>
@@ -150,7 +151,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           {mainNews && (
             <Link
               href={`/yangiliklar/${mainNews.slug}`}
-              className="flex flex-[2_1_400px] flex-col gap-4"
+              data-reveal
+              className="group flex flex-[2_1_400px] flex-col gap-4"
             >
               <CmsImage
                 media={mainNews.cover}
@@ -162,7 +164,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               <div className="text-[13px] font-bold text-accent">
                 {mainNews.date} · {mainNews.categoryLabel}
               </div>
-              <div className="text-[22px] leading-[1.3] font-bold tab:text-2xl">
+              <div className="text-[22px] leading-[1.3] font-bold transition-colors group-hover:text-accent tab:text-2xl">
                 {mainNews.title}
               </div>
             </Link>
@@ -213,11 +215,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             <Link
               key={e.href}
               href={e.href}
-              className="phd flex min-h-[220px] flex-col justify-end gap-2 rounded-3xl p-7 text-white tab:min-h-[300px]"
+              data-reveal
+              className="phd group flex min-h-[220px] flex-col justify-end gap-2 rounded-3xl p-7 text-white transition-transform duration-300 hover:-translate-y-1 motion-reduce:transform-none tab:min-h-[300px]"
             >
               <span className="text-2xl font-bold">{e.title}</span>
               <span className="text-[15px] leading-normal text-white/85">{e.text}</span>
-              <span className="mt-2 flex items-center gap-1.5 text-sm font-bold">
+              <span className="mt-2 flex items-center gap-1.5 text-sm font-bold [&>svg]:transition-transform group-hover:[&>svg]:translate-x-1">
                 {t('common.more')} <ArrowRight size={16} />
               </span>
             </Link>
@@ -268,6 +271,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               {partners.docs.map((p) => (
                 <div
                   key={p.id}
+                  data-reveal
                   className="relative flex h-[110px] items-center justify-center overflow-hidden rounded-[20px] ph px-3 text-center text-[13px] font-semibold text-subtle"
                 >
                   {mediaUrl(p.logo) ? (

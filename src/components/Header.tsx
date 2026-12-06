@@ -208,7 +208,7 @@ export function Header({ phone, hemisUrl, socials }: Props) {
                 key={n.key}
                 href={n.href}
                 aria-current={isActive(n.href) ? 'page' : undefined}
-                className={`relative flex min-h-11 items-center transition-colors hover:text-accent ${isActive(n.href) ? 'font-bold text-accent after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:rounded-full after:bg-accent' : ''}`}
+                className={`nav-line flex min-h-11 items-center transition-colors hover:text-accent ${isActive(n.href) ? 'font-bold text-accent' : ''}`}
               >
                 {t(`nav.${n.key}`)}
               </Link>
@@ -216,7 +216,7 @@ export function Header({ phone, hemisUrl, socials }: Props) {
           </nav>
           <Link
             href="/qabul#ariza"
-            className={`inline-flex h-12 flex-none items-center justify-center rounded-[14px] border-[1.5px] border-accent font-bold whitespace-nowrap text-accent transition-colors hover:bg-accent hover:text-white ${locale === 'ru' ? 'px-4 text-sm' : 'px-5 text-[15px] min-[1440px]:px-6'}`}
+            className={`sweep sweep-dark inline-flex h-12 flex-none items-center justify-center rounded-[14px] border-[1.5px] border-accent font-bold whitespace-nowrap text-accent transition-colors hover:bg-accent hover:text-white ${locale === 'ru' ? 'px-4 text-sm' : 'px-5 text-[15px] min-[1440px]:px-6'}`}
           >
             {t('nav.apply')}
           </Link>

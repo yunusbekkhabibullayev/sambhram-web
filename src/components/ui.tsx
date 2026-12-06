@@ -48,7 +48,7 @@ export const CmsImage = ({
   const url = mediaUrl(media, size)
   if (url) {
     return (
-      <div className={`relative overflow-hidden ${className}`}>
+      <div className={`cms-img relative overflow-hidden ${className}`}>
         <Image src={url} alt={mediaAlt(media)} fill sizes={sizes} priority={priority} className="object-cover" />
       </div>
     )
@@ -109,7 +109,7 @@ export const PageHero = ({ crumbs, parts, lead, children }: { crumbs: Crumb[]; p
 
 export const StatCard =({ value, label, className = '' }: { value: string; label?: string | null; className?: string }) => (
   <div className={`flex flex-col justify-end rounded-3xl card p-[18px] tab:p-7 ${className}`}>
-    <div className="text-[30px] font-extrabold text-accent tab:text-[40px] lap:text-[44px]">{value}</div>
+    <div data-countup className="text-[30px] font-extrabold text-accent tab:text-[40px] lap:text-[44px]">{value}</div>
     {label && <div className="text-[15px] text-muted">{label}</div>}
   </div>
 )

@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import { useRef, useState } from 'react'
+import { useRef, useState, type CSSProperties } from 'react'
 
 import { Link } from '@/i18n/navigation'
 
@@ -34,7 +34,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
   const go = (n: number) => setI((n + slides.length) % slides.length)
 
   return (
-    <div className="relative" aria-roledescription="carousel" aria-label={t('home.slides')}>
+    <div className="relative" data-no-reveal aria-roledescription="carousel" aria-label={t('home.slides')}>
       <div
         className="overflow-hidden rounded-3xl"
         onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
@@ -52,6 +52,8 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
           {slides.map((s, n) => {
             const active = n === i
             const Title = active ? 'h1' : 'p'
+            // Faol slayd matni ketma-ket pastdan ko'tariladi (slayd almashganda qayta)
+            const anim = active ? 'hero-rise' : ''
             return (
               <div
                 key={n}
@@ -69,7 +71,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                     fill
                     priority={n === 0}
                     sizes="(max-width: 1280px) 100vw, 1280px"
-                    className="object-cover"
+                    className={`object-cover ${active ? 'hero-push' : ''}`}
                   />
                 )}
                 {/* Telefonda pastdan, planshet/kompyuterda chapdan qoplama — matn har qanday rasmda o'qiladi */}
@@ -82,22 +84,22 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                   aria-live={active ? 'polite' : undefined}
                 >
                   <div className="flex flex-col gap-4 lap:gap-5">
-                    {s.tag && <span className="text-[13px] font-semibold tracking-[.06em] text-white/75 uppercase">{s.tag}</span>}
-                    <Title className="m-0 text-[32px] leading-[1.15] font-bold tab:text-[38px] lap:text-[46px] lap:leading-[1.2]">
+                    {s.tag && <span style={rise(0)} className={`${anim} text-[13px] font-semibold tracking-[.06em] text-white/75 uppercase`}>{s.tag}</span>}
+                    <Title style={rise(1)} className={`${anim} m-0 text-[32px] leading-[1.15] font-bold tab:text-[38px] lap:text-[46px] lap:leading-[1.2]`}>
                       {s.a}
                       <span className="text-accent-bright">{s.b}</span>
                       {s.c}
                     </Title>
                     {s.text && (
-                      <p className="m-0 text-[15px] leading-[1.45] font-medium text-white/75 tab:text-[17px] lap:text-[20px] lap:leading-[1.4]">
+                      <p style={rise(2)} className={`${anim} m-0 text-[15px] leading-[1.45] font-medium text-white/75 tab:text-[17px] lap:text-[20px] lap:leading-[1.4]`}>
                         {s.text}
                       </p>
                     )}
                   </div>
-                  <div>
+                  <div style={rise(3)} className={anim}>
                     <Link
                       href="/talim"
-                      className="inline-flex h-14 w-full items-center justify-center rounded-2xl bg-white px-10 text-[17px] font-extrabold whitespace-nowrap text-ink shadow-[0_8px_24px_-12px_rgba(0,0,0,.45)] transition-colors hover:bg-white/90 tab:w-auto lap:h-[68px] lap:px-12 lap:text-lg"
+                      className="sweep sweep-dark inline-flex h-14 w-full items-center justify-center rounded-2xl bg-white px-10 text-[17px] font-extrabold whitespace-nowrap text-ink shadow-[0_8px_24px_-12px_rgba(0,0,0,.45)] transition-colors hover:bg-white/90 tab:w-auto lap:h-[68px] lap:px-12 lap:text-lg"
                     >
                       {t('home.heroCta')}
                     </Link>
@@ -118,6 +120,9 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
     </div>
   )
 }
+
+/** hero-rise kechikishi: har bir qator 120ms keyin, slayd siljishidan so'ng boshlanadi */
+const rise = (n: number) => ({ '--d': `${250 + n * 120}ms` }) as CSSProperties
 
 function Arrow({ dir, label, onClick }: { dir: 'prev' | 'next'; label: string; onClick: () => void }) {
   const side = dir === 'prev' ? 'min-[1500px]:-left-[72px]' : 'min-[1500px]:-right-[72px]'

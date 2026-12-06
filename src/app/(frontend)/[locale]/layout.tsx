@@ -7,6 +7,7 @@ import type { CSSProperties, ReactNode } from 'react'
 
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
+import { Reveal } from '@/components/client/Reveal'
 import type { Locale } from '@/i18n/locales'
 import { routing } from '@/i18n/routing'
 import { getGlobal } from '@/lib/cms'
@@ -62,6 +63,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <NextIntlClientProvider>
           <Header phone={site.phone} hemisUrl={site.hemisUrl} socials={site.socials} />
           <main id="main">{children}</main>
+          <Reveal />
           <Footer locale={locale as Locale} />
         </NextIntlClientProvider>
       </body>

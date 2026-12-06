@@ -27,6 +27,7 @@
 }
 
 :root {
+  --ease-out-soft: cubic-bezier(0.16, 0.84, 0.44, 1);
   --accent: #b3132b;
   --accent-light: color-mix(in srgb, var(--accent) 28%, white);
   /* Qorong'i rasm ustidagi ajratilgan so'z uchun yorqinroq qizil */
@@ -78,26 +79,88 @@ html[data-a11y='contrast'] .phd {
     box-shadow:
       0 1px 2px rgb(10 10 11 / 0.04),
       0 12px 32px -24px rgb(10 10 11 / 0.35);
-  }
-  a.card {
     transition:
-      box-shadow 0.2s,
-      border-color 0.2s,
-      transform 0.2s;
+      box-shadow 0.3s var(--ease-out-soft),
+      border-color 0.3s var(--ease-out-soft),
+      transform 0.3s var(--ease-out-soft);
   }
-  a.card:hover {
+  /* Hover: karta ko'tariladi, soyasi kuchayadi (akkordeonlar bundan mustasno) */
+  .card:not(details, :has(input, textarea, select)):hover,
+  a.card:focus-visible {
     opacity: 1;
-    border-color: color-mix(in srgb, var(--accent) 30%, var(--color-line));
+    border-color: color-mix(in srgb, var(--accent) 28%, var(--color-line));
     box-shadow:
       0 1px 2px rgb(10 10 11 / 0.04),
-      0 18px 36px -22px rgb(10 10 11 / 0.4);
-    transform: translateY(-2px);
+      0 22px 40px -24px rgb(10 10 11 / 0.45);
+    transform: translateY(-4px);
   }
-  @media (prefers-reduced-motion: reduce) {
-    a.card:hover {
-      transform: none;
-    }
+
+  /* Tugma hover'ida ustidan qiya yaltiroq chiziq o'tadi */
+  .btn,
+  .sweep {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    --sweep-color: rgb(255 255 255 / 0.38);
   }
+  .btn-white,
+  .btn-line,
+  .btn-outline,
+  .sweep-dark {
+    --sweep-color: color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+  .btn::after,
+  .sweep::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    bottom: -50%;
+    left: 0;
+    width: 34%;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, var(--sweep-color), transparent);
+    transform: translateX(-200%) rotate(27deg);
+  }
+  .btn:hover::after,
+  .btn:focus-visible::after,
+  .sweep:hover::after,
+  .sweep:focus-visible::after {
+    animation: btn-sweep 0.75s ease-out;
+  }
+
+  /* Rasm hover'ida sekin kattalashadi (CmsImage ichidagi rasm) */
+  .cms-img img {
+    transition: transform 0.7s var(--ease-out-soft);
+  }
+  a:hover .cms-img img,
+  a:focus-visible .cms-img img,
+  .card:hover .cms-img img {
+    transform: scale(1.06);
+  }
+
+  /* Menyu bandi: hover'da ostidagi chiziq chapdan o'sib chiqadi */
+  .nav-line {
+    position: relative;
+  }
+  .nav-line::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 4px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease-out-soft);
+  }
+  .nav-line:hover::after,
+  .nav-line:focus-visible::after,
+  .nav-line[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+
   .wrap {
     @apply mx-auto w-full max-w-[1280px] px-4 tab:px-8;
   }
@@ -199,5 +262,83 @@ html[data-a11y='contrast'] .phd {
   }
   .prose-uz ol {
     @apply list-decimal;
+  }
+}
+
+/* ===== Animatsiyalar ===== */
+
+/* Scroll paytida paydo bo'lish (Reveal komponenti boshqaradi) */
+.js-reveal .reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.7s var(--ease-out-soft),
+    transform 0.7s var(--ease-out-soft);
+  transition-delay: calc(var(--reveal-step, 0) * 90ms);
+  will-change: opacity, transform;
+}
+.js-reveal .reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes btn-sweep {
+  from {
+    transform: translateX(-200%) rotate(27deg);
+  }
+  to {
+    transform: translateX(420%) rotate(27deg);
+  }
+}
+
+/* Hero: faol slayd rasmi sekin o'z joyiga keladi, matn ketma-ket ko'tariladi */
+@keyframes hero-push {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-push {
+  animation: hero-push 8s ease-out both;
+}
+.hero-rise {
+  animation: hero-rise 0.8s var(--ease-out-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .card:not(details, :has(input, textarea, select)):hover,
+  a.card:focus-visible,
+  a:hover .cms-img img,
+  a:focus-visible .cms-img img,
+  .card:hover .cms-img img {
+    transform: none;
+  }
+  .btn::after,
+  .sweep::after,
+  .hero-push,
+  .hero-rise {
+    animation: none !important;
+  }
+  .nav-line::after,
+  .cms-img img {
+    transition: none;
   }
 }
