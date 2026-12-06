@@ -92,9 +92,9 @@ export default async function AboutPage({ params }: Props) {
               <li
                 key={h.id ?? i}
                 data-reveal
-                className="grid grid-cols-[72px_24px_1fr] gap-x-3 tab:grid-cols-[120px_32px_1fr] tab:gap-x-6"
+                className="grid grid-cols-[58px_18px_minmax(0,1fr)] gap-x-2.5 tab:grid-cols-[120px_32px_minmax(0,1fr)] tab:gap-x-6"
               >
-                <span className="text-[22px] leading-[1.2] font-extrabold text-ink tab:text-[28px]">
+                <span className="text-[19px] leading-[1.3] font-extrabold text-ink tab:text-[28px] tab:leading-[1.2]">
                   {h.year || '[...]'}
                 </span>
                 <span aria-hidden="true" className="relative flex justify-center">
@@ -103,7 +103,7 @@ export default async function AboutPage({ params }: Props) {
                     <span className="draw-y absolute top-4 bottom-0 w-0.5 bg-accent/40" />
                   )}
                 </span>
-                <p className="m-0 pb-9 text-lg leading-[1.6] text-body tab:pt-0.5 lap:text-xl">
+                <p className="m-0 pb-6 text-lg leading-[1.6] break-words text-body tab:pt-0.5 tab:pb-9 lap:text-xl">
                   {h.text}
                 </p>
               </li>
@@ -119,26 +119,26 @@ export default async function AboutPage({ params }: Props) {
             <h2 className="m-0 mb-6 text-2xl font-bold text-white tab:mb-8 tab:text-[32px]">
               {t('about.inNumbers')}
             </h2>
-            <div className="grid grid-cols-1 gap-4 tab:grid-cols-3 lap:grid-cols-5 tab:gap-5">
+            <div className="grid grid-cols-2 gap-3 tab:grid-cols-3 tab:gap-5 lap:grid-cols-5">
               {a.facts.map((f, i) => (
                 <div
                   key={f.id ?? i}
                   data-reveal
-                  className="flex flex-col items-center justify-center gap-3 rounded-3xl bg-[#fafafa] transition-transform duration-300 hover:-translate-y-1.5 motion-reduce:transition-none px-5 py-8 text-center tab:py-10 lap:px-3"
+                  className="flex flex-col items-center justify-center gap-3 rounded-3xl bg-[#fafafa] transition-transform duration-300 hover:-translate-y-1.5 motion-reduce:transition-none px-3 py-6 text-center last:odd:col-span-2 tab:px-5 tab:py-10 tab:last:odd:col-span-1 lap:px-3"
                 >
                   <Image
                     src={logo}
                     alt=""
                     unoptimized
-                    className="mb-2 h-auto w-full max-w-[170px]"
+                    className="mb-1 h-auto w-full max-w-[110px] tab:mb-2 tab:max-w-[170px]"
                   />
                   <span
                     data-countup
-                    className="text-[48px] leading-none font-extrabold whitespace-nowrap text-accent tab:text-[52px] lap:text-[40px] min-[1280px]:text-[44px]"
+                    className="text-[34px] leading-none font-extrabold whitespace-nowrap text-accent tab:text-[52px] lap:text-[40px] min-[1280px]:text-[44px]"
                   >
                     {f.value}
                   </span>
-                  <span className="text-[17px] leading-snug text-body tab:text-xl">{f.label}</span>
+                  <span className="text-base leading-snug text-body tab:text-xl">{f.label}</span>
                 </div>
               ))}
             </div>

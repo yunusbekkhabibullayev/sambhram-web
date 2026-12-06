@@ -268,12 +268,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             <b className="font-bold">{t('home.programsLeadStrong')}</b> {t('home.programsLead')}
           </p>
         </div>
-        <div className="grid gap-4 tab:grid-cols-2 lap:grid-cols-5 lap:gap-5">
+        <div className="grid grid-cols-2 gap-3 tab:gap-4 lap:grid-cols-5 lap:gap-5">
           {programs.docs.map((p) => (
-            <div key={p.id} data-reveal className="h-full">
+            // Telefonda ham 2 ustun (ro'yxat cho'zilmaydi); toq sonli oxirgisi to'liq kenglikda
+            <div
+              key={p.id}
+              data-reveal
+              className="h-full last:odd:col-span-2 lap:last:odd:col-span-1"
+            >
               <Link
                 href={`/talim/${p.slug}`}
-                className="group relative isolate flex h-full min-h-[200px] flex-col justify-between overflow-hidden rounded-3xl bg-soft px-5 pt-[62px] pb-6 text-ink transition-[transform,box-shadow,color] duration-300 lap:min-h-[308px] lap:px-6 [@media(hover:hover)]:hover:-translate-y-1.5 [@media(hover:hover)]:hover:shadow-[0_24px_48px_-24px_rgb(10_10_11/0.45)] focus-visible:text-white hover:text-white motion-reduce:transform-none"
+                className="group relative isolate flex h-full min-h-[180px] flex-col justify-between overflow-hidden rounded-3xl bg-soft px-4 pt-14 pb-5 tab:min-h-[200px] tab:px-5 tab:pt-[62px] tab:pb-6 text-ink transition-[transform,box-shadow,color] duration-300 lap:min-h-[308px] lap:px-6 [@media(hover:hover)]:hover:-translate-y-1.5 [@media(hover:hover)]:hover:shadow-[0_24px_48px_-24px_rgb(10_10_11/0.45)] focus-visible:text-white hover:text-white motion-reduce:transform-none"
               >
                 {mediaUrl(p.cover) && (
                   <span
@@ -293,14 +298,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     className="absolute inset-0 -z-10 bg-accent opacity-0 transition-opacity duration-400 group-hover:opacity-100"
                   />
                 )}
-                <span className="absolute top-5 left-5 rounded-full border border-line bg-white/70 px-3 py-1 text-xs font-bold tracking-[.04em] text-accent transition-colors group-hover:border-white group-hover:bg-white/15 group-hover:text-white lap:top-6 lap:left-6">
+                <span className="absolute top-4 left-4 rounded-full border border-line bg-white/70 px-3 py-1 text-xs font-bold tracking-[.04em] text-accent transition-colors group-hover:border-white group-hover:bg-white/15 group-hover:text-white tab:top-5 tab:left-5 lap:top-6 lap:left-6">
                   {p.degree}
                 </span>
-                <h3 className="m-0 text-lg leading-[1.3] font-bold transition-transform duration-500 lap:text-[22px] [@media(hover:hover)]:group-hover:-translate-y-1">
+                <h3 className="m-0 text-base leading-[1.3] font-bold transition-transform tab:text-lg duration-500 lap:text-[22px] [@media(hover:hover)]:group-hover:-translate-y-1">
                   {p.title}
                 </h3>
-                <div className="mt-6 flex flex-col text-[22px] leading-[1.3] font-bold text-subtle transition-[transform,color] duration-500 group-hover:text-white [@media(hover:hover)]:group-hover:-translate-y-1.5">
-                  <b className="mb-3 bg-[linear-gradient(281deg,#8d0b20_11.88%,#e11d3d_84.86%)] bg-clip-text text-[54px] leading-none font-black text-transparent group-hover:bg-none group-hover:text-white lap:mb-4 lap:text-[70px]">
+                <div className="mt-4 flex flex-col text-base leading-[1.3] font-bold text-subtle tab:mt-6 tab:text-[22px] transition-[transform,color] duration-500 group-hover:text-white [@media(hover:hover)]:group-hover:-translate-y-1.5">
+                  <b className="mb-3 bg-[linear-gradient(281deg,#8d0b20_11.88%,#e11d3d_84.86%)] bg-clip-text text-[54px] leading-none font-black text-transparent group-hover:bg-none group-hover:text-white max-tab:text-[44px] lap:mb-4 lap:text-[70px]">
                     {p.years}
                   </b>
                   <span>

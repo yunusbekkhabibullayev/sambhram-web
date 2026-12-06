@@ -150,7 +150,7 @@ export default async function LifePage({ params }: Props) {
               {t('life.allSport')} <ArrowRight size={18} />
             </Link>
           </div>
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-x-6 gap-y-10">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-x-6 gap-y-3 tab:gap-y-10">
             {sport.docs.map((n) => (
               <NewsCard key={n.id} n={toNewsItem(n, locale, t)} />
             ))}

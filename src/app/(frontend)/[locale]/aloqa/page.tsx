@@ -71,12 +71,12 @@ export default async function ContactPage({ params }: Props) {
                 <span className="flex size-10 flex-none items-center justify-center rounded-full bg-accent text-white">
                   <PhoneIcon size={18} />
                 </span>
-                <div className="flex min-w-0 flex-col gap-1 text-lg">
+                <div className="flex min-w-0 flex-col text-lg">
                   <h2 className="m-0 mb-1 text-lg font-bold">{o.name}</h2>
                   {o.phone && (
                     <a
                       href={telHref(o.phone)}
-                      className="self-start font-medium transition-colors hover:text-accent"
+                      className="inline-flex min-h-11 items-center self-start font-medium transition-colors hover:text-accent"
                     >
                       {o.phone}
                     </a>
@@ -84,7 +84,7 @@ export default async function ContactPage({ params }: Props) {
                   {o.email && (
                     <a
                       href={mailHref(o.email)}
-                      className="flex items-center gap-2 self-start font-medium break-all transition-colors hover:text-accent"
+                      className="flex min-h-11 items-center gap-2 self-start font-medium break-all transition-colors hover:text-accent"
                     >
                       <MailIcon size={16} className="flex-none text-subtle" />
                       {o.email}

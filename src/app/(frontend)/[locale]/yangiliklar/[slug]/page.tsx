@@ -203,7 +203,7 @@ export default async function ArticlePage({ params }: Props) {
                 </ul>
                 <Link
                   href="/yangiliklar"
-                  className="mt-2 inline-flex items-center gap-1.5 text-sm font-bold text-accent [&>svg]:transition-transform hover:[&>svg]:translate-x-1"
+                  className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-base font-bold text-accent [&>svg]:transition-transform hover:[&>svg]:translate-x-1"
                 >
                   {t('news.allNews')} <ArrowRight size={16} />
                 </Link>

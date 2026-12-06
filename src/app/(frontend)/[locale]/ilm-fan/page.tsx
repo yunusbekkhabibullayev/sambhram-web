@@ -139,7 +139,7 @@ export default async function SciencePage({ params }: Props) {
               {t('science.allNews')} <ArrowRight size={18} />
             </Link>
           </div>
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-x-6 gap-y-10">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-x-6 gap-y-3 tab:gap-y-10">
             {news.docs.map((n) => (
               <NewsCard key={n.id} n={toNewsItem(n, locale, t)} />
             ))}

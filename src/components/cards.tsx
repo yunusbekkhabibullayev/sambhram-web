@@ -16,24 +16,31 @@ export type NewsItem = {
 }
 
 /** Yangilik kartasi: rasm ustida turkum, sarlavha (3 qator), sana va o'qish vaqti. */
+/**
+ * Yangilik kartasi. Telefonda ixcham qator (chapda kvadrat rasm, o'ngda turkum, sarlavha, sana) —
+ * ro'yxat uzun cho'zilmaydi; planshet va kompyuterda rasm tepada, turkum belgisi rasm ustida.
+ */
 export const NewsCard = ({ n }: { n: NewsItem }) => (
   <Link
     href={`/yangiliklar/${n.slug}`}
     data-reveal
-    className="group flex flex-col overflow-hidden rounded-3xl card bg-white"
+    className="group flex gap-4 overflow-hidden rounded-2xl card bg-white p-3 tab:flex-col tab:gap-0 tab:rounded-3xl tab:p-0"
   >
-    <div className="relative">
+    <div className="relative w-[112px] flex-none tab:w-auto">
       <CmsImage
         media={n.cover}
-        className="aspect-[16/10]"
-        sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 420px"
+        className="aspect-square rounded-xl tab:aspect-[16/10] tab:rounded-none"
+        sizes="(max-width: 720px) 120px, (max-width: 1100px) 50vw, 420px"
       />
-      <span className="absolute top-4 left-4 rounded-full bg-white px-3 py-1.5 text-[11px] font-bold tracking-[.06em] text-accent uppercase shadow-sm">
+      <span className="absolute top-4 left-4 hidden rounded-full bg-white px-3 py-1.5 text-[11px] font-bold tracking-[.06em] text-accent uppercase shadow-sm tab:inline-block">
         {n.categoryLabel}
       </span>
     </div>
-    <div className="flex flex-1 flex-col gap-4 p-5 tab:p-6">
-      <h3 className="m-0 line-clamp-3 text-lg leading-[1.35] font-bold transition-colors group-hover:text-accent tab:text-xl">
+    <div className="flex min-w-0 flex-1 flex-col gap-1.5 py-0.5 tab:gap-4 tab:p-6">
+      <span className="text-xs font-bold tracking-[.06em] text-accent uppercase tab:hidden">
+        {n.categoryLabel}
+      </span>
+      <h3 className="m-0 line-clamp-3 text-base leading-[1.35] font-bold transition-colors group-hover:text-accent tab:text-xl">
         {n.title}
       </h3>
       <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted">

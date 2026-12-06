@@ -85,7 +85,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
             {t('news.empty')}
           </p>
         ) : (
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-x-6 gap-y-10">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-x-6 gap-y-3 tab:gap-y-10">
             {news.docs.map((n) => (
               <NewsCard key={n.id} n={toNewsItem(n, locale, t)} />
             ))}

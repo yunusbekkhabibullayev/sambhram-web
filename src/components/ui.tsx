@@ -7,7 +7,15 @@ import { isExternal, mediaAlt, mediaUrl } from '@/lib/media'
 import type { Media } from '@/payload-types'
 
 /** Sarlavha: ikkinchi qismi asosiy rangda. */
-export const AccentTitle = ({ parts, className = 'h1', light = false }: { parts: [string, string]; className?: string; light?: boolean }) => (
+export const AccentTitle = ({
+  parts,
+  className = 'h1',
+  light = false,
+}: {
+  parts: [string, string]
+  className?: string
+  light?: boolean
+}) => (
   <h1 className={className}>
     {parts[0]}
     <span className={light ? 'text-accent-light' : 'text-accent'}>{parts[1]}</span>
@@ -21,7 +29,14 @@ export const Crumbs = ({ items, light = false }: { items: Crumb[]; light?: boole
     {items.map((c, i) => (
       <span key={i}>
         {i > 0 && ' / '}
-        {c.href ? <Link href={c.href}>{c.label}</Link> : <span aria-current="page">{c.label}</span>}
+        {c.href ? (
+          // Barmoq bilan bosish uchun balandroq maydon (joylashuv o'zgarmaydi)
+          <Link href={c.href} className="-my-3 inline-block py-3">
+            {c.label}
+          </Link>
+        ) : (
+          <span aria-current="page">{c.label}</span>
+        )}
       </span>
     ))}
   </nav>
@@ -51,7 +66,9 @@ export const CmsImage = ({
   const url = mediaUrl(media, size)
   if (url) {
     return (
-      <div className={`cms-img overflow-hidden ${/\b(absolute|fixed)\b/.test(className) ? '' : 'relative'} ${className}`}>
+      <div
+        className={`cms-img overflow-hidden ${/\b(absolute|fixed)\b/.test(className) ? '' : 'relative'} ${className}`}
+      >
         <Image
           src={url}
           alt={mediaAlt(media)}
@@ -74,12 +91,26 @@ export const CmsImage = ({
 }
 
 /** Ichki havola uchun next-intl Link, tashqi uchun yangi oynada ochiladigan <a>. */
-export const SmartLink = ({ href, className, children, ...rest }: { href: string; className?: string; children: ReactNode; 'aria-label'?: string }) =>
+export const SmartLink = ({
+  href,
+  className,
+  children,
+  ...rest
+}: {
+  href: string
+  className?: string
+  children: ReactNode
+  'aria-label'?: string
+}) =>
   isExternal(href) ? (
     <a href={href} className={className} target="_blank" rel="noopener noreferrer" {...rest}>
       {children}
     </a>
-  ) : href.startsWith('/uz') || href.startsWith('/en') || href.startsWith('/ru') || href.startsWith('tel:') || href.startsWith('mailto:') ? (
+  ) : href.startsWith('/uz') ||
+    href.startsWith('/en') ||
+    href.startsWith('/ru') ||
+    href.startsWith('tel:') ||
+    href.startsWith('mailto:') ? (
     <a href={href} className={className} {...rest}>
       {children}
     </a>
@@ -89,7 +120,13 @@ export const SmartLink = ({ href, className, children, ...rest }: { href: string
     </Link>
   )
 
-export const Badge = ({ children, tone = 'sun' }: { children: ReactNode; tone?: 'sun' | 'glass' | 'white' }) => (
+export const Badge = ({
+  children,
+  tone = 'sun',
+}: {
+  children: ReactNode
+  tone?: 'sun' | 'glass' | 'white'
+}) => (
   <span
     className={
       tone === 'sun'
@@ -119,7 +156,13 @@ export const PageBanner = ({
     <div className="phd relative flex min-h-[260px] flex-col justify-end overflow-hidden rounded-[28px] text-white tab:min-h-[360px] lap:min-h-[440px]">
       {mediaUrl(media, 'hero') && (
         <>
-          <CmsImage media={media} size="hero" className="absolute inset-0" sizes="1280px" priority />
+          <CmsImage
+            media={media}
+            size="hero"
+            className="absolute inset-0"
+            sizes="1280px"
+            priority
+          />
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-[linear-gradient(0deg,rgba(10,6,8,.78)_0%,rgba(10,6,8,.35)_45%,rgba(10,6,8,0)_75%)]"
@@ -130,7 +173,9 @@ export const PageBanner = ({
         <Crumbs light items={crumbs} />
         <h1 className="h1 text-white">{parts.join('')}</h1>
         {lead && (
-          <p className="m-0 max-w-[760px] text-lg leading-[1.6] text-white/85 lap:text-xl">{lead}</p>
+          <p className="m-0 max-w-[760px] text-lg leading-[1.6] text-white/85 lap:text-xl">
+            {lead}
+          </p>
         )}
       </div>
     </div>
@@ -138,7 +183,17 @@ export const PageBanner = ({
 )
 
 /** Ichki sahifalarning kulrang sarlavha bloki. */
-export const PageHero = ({ crumbs, parts, lead, children }: { crumbs: Crumb[]; parts: [string, string]; lead?: string | null; children?: ReactNode }) => (
+export const PageHero = ({
+  crumbs,
+  parts,
+  lead,
+  children,
+}: {
+  crumbs: Crumb[]
+  parts: [string, string]
+  lead?: string | null
+  children?: ReactNode
+}) => (
   <section className="wrap pt-6">
     <div className="box flex flex-wrap items-end justify-between gap-6 rounded-[28px] bg-soft">
       <div className="flex max-w-[760px] flex-col gap-4">
@@ -151,15 +206,38 @@ export const PageHero = ({ crumbs, parts, lead, children }: { crumbs: Crumb[]; p
   </section>
 )
 
-export const StatCard =({ value, label, className = '' }: { value: string; label?: string | null; className?: string }) => (
+export const StatCard = ({
+  value,
+  label,
+  className = '',
+}: {
+  value: string
+  label?: string | null
+  className?: string
+}) => (
   <div className={`flex flex-col justify-end rounded-3xl card p-[18px] tab:p-7 ${className}`}>
-    <div data-countup className="text-[30px] font-extrabold text-accent tab:text-[40px] lap:text-[44px]">{value}</div>
+    <div
+      data-countup
+      className="text-[30px] font-extrabold text-accent tab:text-[40px] lap:text-[44px]"
+    >
+      {value}
+    </div>
     {label && <div className="text-[15px] text-muted">{label}</div>}
   </div>
 )
 
 /** Telefon yoki email: to'g'ri bo'lsa havola, placeholder bo'lsa oddiy matn. */
-export const ContactValue = ({ value, kind, className = '', fallback }: { value?: string | null; kind: 'tel' | 'mail'; className?: string; fallback?: string }) => {
+export const ContactValue = ({
+  value,
+  kind,
+  className = '',
+  fallback,
+}: {
+  value?: string | null
+  kind: 'tel' | 'mail'
+  className?: string
+  fallback?: string
+}) => {
   if (!value) return fallback ? <span>{fallback}</span> : null
   const href = kind === 'tel' ? telHref(value) : mailHref(value)
   return href ? (

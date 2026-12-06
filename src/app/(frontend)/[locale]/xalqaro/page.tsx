@@ -83,27 +83,29 @@ export default async function InternationalPage({ params }: Props) {
                     <CmsImage
                       media={p.logo}
                       size="thumb"
-                      className="h-14 w-28 [&_img]:object-contain"
+                      className="row-span-4 h-14 w-14 self-start tab:row-auto tab:w-28 [&_img]:object-contain"
                       sizes="120px"
                     />
                   ) : (
                     <span
                       aria-hidden="true"
-                      className="flex size-14 items-center justify-center rounded-2xl bg-accent/10 text-lg font-extrabold text-accent transition-colors group-hover:bg-accent group-hover:text-white"
+                      className="row-span-4 flex size-14 items-center justify-center self-start rounded-2xl bg-accent/10 text-lg font-extrabold text-accent transition-colors group-hover:bg-accent group-hover:text-white"
                     >
                       {monogram(p.name)}
                     </span>
                   )}
-                  <h3 className="m-0 mt-2 text-lg leading-snug font-bold lap:text-xl">{p.name}</h3>
+                  <h3 className="col-start-2 m-0 text-lg leading-snug font-bold tab:mt-2 lap:text-xl">
+                    {p.name}
+                  </h3>
                   {p.country && (
-                    <span className="flex items-center gap-1.5 text-base font-medium text-muted">
+                    <span className="col-start-2 flex items-center gap-1.5 text-base font-medium text-muted">
                       <PinIcon size={16} className="flex-none text-accent" />
                       {p.country}
                     </span>
                   )}
-                  {p.kind && <span className="text-base text-body">{p.kind}</span>}
+                  {p.kind && <span className="col-start-2 text-base text-body">{p.kind}</span>}
                   {p.url && (
-                    <span className="mt-auto flex items-center gap-1.5 pt-3 text-[15px] font-bold text-accent">
+                    <span className="col-start-2 mt-auto flex items-center gap-1.5 pt-1.5 text-[15px] font-bold text-accent tab:pt-3">
                       {isPdf ? <DocIcon size={16} /> : null}
                       {isPdf ? t('international.mou') : t('international.website')}
                       <ArrowUpRight
@@ -115,7 +117,7 @@ export default async function InternationalPage({ params }: Props) {
                 </>
               )
               const cls =
-                'group flex flex-col gap-1.5 rounded-3xl border border-line bg-white p-6 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-[0_18px_40px_-24px_rgba(179,19,43,.45)] motion-reduce:transition-none'
+                'group grid grid-cols-[56px_minmax(0,1fr)] content-start gap-x-4 gap-y-1 rounded-3xl border border-line bg-white p-5 tab:flex tab:flex-col tab:gap-1.5 tab:p-6 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-[0_18px_40px_-24px_rgba(179,19,43,.45)] motion-reduce:transition-none'
               return p.url ? (
                 <SmartLink key={p.id} href={p.url} data-reveal className={cls}>
                   {inner}
@@ -185,7 +187,7 @@ export default async function InternationalPage({ params }: Props) {
               {t('international.allNews')} <ArrowRight size={18} />
             </Link>
           </div>
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-x-6 gap-y-10">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-x-6 gap-y-3 tab:gap-y-10">
             {news.docs.map((n) => (
               <NewsCard key={n.id} n={toNewsItem(n, locale, t)} />
             ))}
