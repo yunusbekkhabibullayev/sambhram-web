@@ -3,12 +3,12 @@
 import { z } from 'zod'
 
 import { locales, type Locale } from '@/i18n/locales'
-import { getPayloadClient } from '@/lib/cms'
+import { demoMode, getPayloadClient } from '@/lib/cms'
 import { clientIp, hashIp, rateLimited } from '@/lib/rateLimit'
 
 export type FormState = {
   ok: boolean
-  error?: 'rate' | 'generic' | 'invalid'
+  error?: 'rate' | 'generic' | 'invalid' | 'demo'
   fieldErrors?: Record<string, 'required' | 'phone' | 'consent'>
   /** Xato bo'lsa kiritilgan qiymatlar qaytadi — React 19 formani tozalab yuboradi. */
   values?: Record<string, string>
@@ -52,6 +52,7 @@ export async function submitApplication(_prev: FormState, formData: FormData): P
 
   const ip = await clientIp()
   if (rateLimited(`app:${ip}`)) return { ok: false, error: 'rate', values: echo(raw, APP_KEYS) }
+  if (demoMode) return { ok: false, error: 'demo', values: echo(raw, APP_KEYS) }
 
   try {
     const payload = await getPayloadClient()
@@ -107,6 +108,7 @@ export async function submitMessage(_prev: FormState, formData: FormData): Promi
 
   const ip = await clientIp()
   if (rateLimited(`msg:${ip}`)) return { ok: false, error: 'rate', values: echo(raw, MSG_KEYS) }
+  if (demoMode) return { ok: false, error: 'demo', values: echo(raw, MSG_KEYS) }
 
   try {
     const payload = await getPayloadClient()

@@ -64,7 +64,7 @@ const FormError = ({ state }: { state: FormState }) => {
       role="alert"
       className="col-span-full m-0 rounded-xl bg-soft px-4 py-3 text-sm font-semibold text-accent"
     >
-      {state.error === 'rate' ? t('rate') : t('generic')}
+      {state.error === 'rate' ? t('rate') : state.error === 'demo' ? t('demo') : t('generic')}
     </p>
   )
 }

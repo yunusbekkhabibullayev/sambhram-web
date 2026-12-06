@@ -8,6 +8,9 @@ import type { Locale } from '@/i18n/locales'
 import { list } from '@/lib/cms'
 import { alternates } from '@/lib/seo'
 
+// Natija URL parametrlariga (?turkum, ?sahifa, ?q) bog'liq — har so'rovda yaratiladi
+export const dynamic = 'force-dynamic'
+
 type Props = { params: Promise<{ locale: Locale }>; searchParams: Promise<{ q?: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

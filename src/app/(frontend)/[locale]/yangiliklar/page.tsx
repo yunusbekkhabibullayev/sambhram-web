@@ -15,6 +15,9 @@ type Props = {
   searchParams: Promise<{ turkum?: string; sahifa?: string }>
 }
 
+// Natija URL parametrlariga (?turkum, ?sahifa, ?q) bog'liq — har so'rovda yaratiladi
+export const dynamic = 'force-dynamic'
+
 const PER_PAGE = 9
 const CATS = NEWS_CATEGORIES.map((c) => c.value) as string[]
 

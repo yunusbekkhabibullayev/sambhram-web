@@ -208,7 +208,8 @@
     "phone": "Please enter a valid phone number",
     "consent": "Please give your consent",
     "rate": "Too many attempts. Please try again later.",
-    "generic": "Something went wrong. Please try again."
+    "generic": "Something went wrong. Please try again.",
+    "demo": "This is a demo version: applications and messages are not accepted yet. Please contact us by phone."
   },
   "news": {
     "searchPlaceholder": "Search news",

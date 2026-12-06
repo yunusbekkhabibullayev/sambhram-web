@@ -11,10 +11,16 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  // Bazasiz demo rejimida kontent shu fayldan o'qiladi (src/lib/snapshot.ts)
+  outputFileTracingIncludes: { '/**': ['./src/data/snapshot.json'] },
   images: {
     localPatterns: [
       {
         pathname: '/api/media/file/**',
+      },
+      // Demo rejimidagi rasmlar (public/media, npm run snapshot)
+      {
+        pathname: '/media/**',
       },
       // 3D ikonkalar (public/icons)
       {

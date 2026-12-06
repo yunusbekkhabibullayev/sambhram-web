@@ -208,7 +208,8 @@
     "phone": "Telefon raqamni to'g'ri kiriting",
     "consent": "Rozilik belgisini qo'ying",
     "rate": "Juda ko'p urinish. Birozdan so'ng qayta urinib ko'ring.",
-    "generic": "Xatolik yuz berdi. Qayta urinib ko'ring."
+    "generic": "Xatolik yuz berdi. Qayta urinib ko'ring.",
+    "demo": "Bu demo versiya: ariza va xabarlar hozircha qabul qilinmaydi. Iltimos, telefon orqali bog'laning."
   },
   "news": {
     "searchPlaceholder": "Yangiliklardan qidirish",

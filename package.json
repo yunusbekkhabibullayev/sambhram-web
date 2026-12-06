@@ -19,7 +19,8 @@
     "seed": "tsx --env-file=.env src/seed/index.ts",
     "db:up": "docker compose up -d",
     "db:down": "docker compose down",
-    "seed:real": "tsx --env-file=.env src/seed/real.ts"
+    "seed:real": "tsx --env-file=.env src/seed/real.ts",
+    "snapshot": "tsx --env-file=.env src/seed/snapshot.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.2",
