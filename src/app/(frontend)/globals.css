@@ -36,6 +36,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
 }
 
@@ -159,6 +160,28 @@ html[data-a11y='contrast'] .phd {
   .nav-line:focus-visible::after,
   .nav-line[aria-current='page']::after {
     transform: scaleX(1);
+  }
+
+  /* Mobil ilovadek bosilish: element bosilganda biroz kichrayadi */
+  .press {
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .press:active {
+    transform: scale(0.97);
+  }
+  /* Telefonda gorizontal suriladigan qator (scrollbar ko'rinmaydi, kartalar chetga yopishadi) */
+  .hscroll {
+    @apply -mx-4 flex gap-3 overflow-x-auto px-4;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: none;
+  }
+  .hscroll::-webkit-scrollbar {
+    display: none;
+  }
+  .hscroll > * {
+    flex: none;
+    scroll-snap-align: start;
   }
 
   .wrap {
@@ -411,7 +434,11 @@ html[data-a11y='contrast'] .phd {
     animation: none !important;
   }
   .nav-line::after,
-  .cms-img img {
+  .cms-img img,
+  .press {
     transition: none;
+  }
+  .press:active {
+    transform: none;
   }
 }

@@ -154,3 +154,42 @@ export const GridPlusIcon = (p: P) => (
     <path d="M9 12h6M12 9v6" />
   </Svg>
 )
+
+/* Mobil pastki menyu va tezkor havolalar ikonalari */
+export const HomeIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+  </Svg>
+)
+export const BookIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z" />
+  </Svg>
+)
+export const NewsIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M5 4h11v16H6a1 1 0 0 1-1-1zM16 8h3v11a1 1 0 0 1-2 0M8 8h5M8 12h5M8 16h3" />
+  </Svg>
+)
+export const ClipboardIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M9 4h6v3H9zM6 6h12v15H6zM9 13l2 2 4-4" />
+  </Svg>
+)
+export const CapIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M12 4 2 9l10 5 10-5-10-5zM6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" />
+  </Svg>
+)
+export const WalletIcon = (p: P) => (
+  <Svg {...p}>
+    <rect x="3" y="6" width="18" height="13" rx="2" />
+    <path d="M3 10h18M7 15h3" />
+  </Svg>
+)
+export const CalendarIcon = (p: P) => (
+  <Svg {...p}>
+    <rect x="4" y="5" width="16" height="16" rx="2" />
+    <path d="M8 3v4M16 3v4M4 10h16" />
+  </Svg>
+)

@@ -56,8 +56,12 @@ export const NewsCard = ({ n }: { n: NewsItem }) => (
   </Link>
 )
 
-export const NewsRow = ({ n }: { n: NewsItem }) => (
-  <Link href={`/yangiliklar/${n.slug}`} data-reveal className="group flex items-start gap-3.5">
+export const NewsRow = ({ n, className = '' }: { n: NewsItem; className?: string }) => (
+  <Link
+    href={`/yangiliklar/${n.slug}`}
+    data-reveal
+    className={`group flex items-start gap-3.5 ${className}`}
+  >
     <CmsImage
       media={n.cover}
       size="thumb"

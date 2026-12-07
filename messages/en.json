@@ -47,7 +47,8 @@
     "mobileMenu": "Mobile menu",
     "menuOpen": "Open menu",
     "menuClose": "Close menu",
-    "language": "Language"
+    "language": "Language",
+    "menuTab": "Menu"
   },
   "footer": {
     "university": "UNIVERSITY",
@@ -105,7 +106,9 @@
     "faqEyebrow": "FAQ",
     "faqLead": "Short answers to the main questions. The admissions office will tell you the rest in detail.",
     "faqAskTitle": "Didn’t find your question?",
-    "faqAskText": "Call us or leave an application: we will tell you about programmes, admission and grants."
+    "faqAskText": "Call us or leave an application: we will tell you about programmes, admission and grants.",
+    "quickLinks": "Quick links",
+    "programsShort": "Programmes"
   },
   "titles": {
     "about": [

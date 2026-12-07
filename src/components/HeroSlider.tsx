@@ -46,7 +46,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
       {...autoplay}
     >
       <div
-        className="overflow-hidden rounded-3xl"
+        className="overflow-hidden rounded-3xl max-tab:rounded-[28px]"
         onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
         onTouchEnd={(e) => {
           if (touchX.current === null || !many) return
@@ -72,7 +72,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                 aria-label={t('home.slide', { n: n + 1 })}
                 aria-hidden={!active}
                 inert={!active}
-                className="phd relative flex h-[560px] w-full flex-none overflow-hidden rounded-3xl bg-night text-white tab:h-[480px] lap:h-[560px]"
+                className="phd relative flex h-[480px] w-full flex-none overflow-hidden rounded-3xl bg-night text-white max-tab:rounded-[28px] tab:h-[480px] lap:h-[560px]"
               >
                 {s.image && (
                   <Image
@@ -97,7 +97,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                     {s.tag && (
                       <span
                         style={rise(0)}
-                        className={`${anim} text-[13px] font-semibold tracking-[.06em] text-white/75 uppercase`}
+                        className={`${anim} text-[13px] font-semibold tracking-[.06em] text-white/75 uppercase max-tab:self-start max-tab:rounded-full max-tab:bg-white/15 max-tab:px-3 max-tab:py-2 max-tab:text-xs max-tab:font-bold max-tab:tracking-normal max-tab:text-white max-tab:normal-case max-tab:backdrop-blur-md`}
                       >
                         {s.tag}
                       </span>
@@ -119,10 +119,23 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                       </p>
                     )}
                   </div>
-                  <div style={rise(3)} className={anim}>
+                  <div style={rise(3)} className={`${anim} flex gap-2.5`}>
+                    {/* Telefonda ikki tugma yonma-yon: ariza va yo'nalishlar */}
+                    <Link
+                      href="/qabul#ariza"
+                      className="press inline-flex h-[52px] flex-1 items-center justify-center rounded-2xl bg-white px-3 text-[15px] font-bold text-accent tab:hidden"
+                    >
+                      {t('home.applyNow')}
+                    </Link>
                     <Link
                       href="/talim"
-                      className="sweep sweep-dark inline-flex h-14 w-full items-center justify-center rounded-2xl bg-white px-10 text-[17px] font-extrabold whitespace-nowrap text-ink shadow-[0_8px_24px_-12px_rgba(0,0,0,.45)] transition-colors hover:bg-white/90 tab:w-auto lap:h-[68px] lap:px-12 lap:text-lg"
+                      className="press inline-flex h-[52px] flex-1 items-center justify-center rounded-2xl bg-white/15 px-3 text-[15px] font-bold text-white backdrop-blur-md tab:hidden"
+                    >
+                      {t('home.programsShort')}
+                    </Link>
+                    <Link
+                      href="/talim"
+                      className="sweep sweep-dark inline-flex h-14 w-full max-tab:hidden items-center justify-center rounded-2xl bg-white px-10 text-[17px] font-extrabold whitespace-nowrap text-ink shadow-[0_8px_24px_-12px_rgba(0,0,0,.45)] transition-colors hover:bg-white/90 tab:w-auto lap:h-[68px] lap:px-12 lap:text-lg"
                     >
                       {t('home.heroCta')}
                     </Link>
@@ -135,7 +148,26 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
       </div>
 
       {many && (
-        <div className="mt-5 flex justify-center gap-4 tab:justify-end min-[1500px]:pointer-events-none min-[1500px]:absolute min-[1500px]:inset-0 min-[1500px]:mt-0">
+        // Telefonda strelkalar o'rniga nuqtalar (barmoq bilan suriladi)
+        <div className="mt-1 flex justify-center tab:hidden">
+          {slides.map((_, n) => (
+            <button
+              key={n}
+              type="button"
+              onClick={() => go(n)}
+              aria-label={t('home.slide', { n: n + 1 })}
+              aria-current={n === i ? 'true' : undefined}
+              className="flex h-11 cursor-pointer items-center px-[3px]"
+            >
+              <span
+                className={`block h-1.5 rounded-full transition-[width,background-color] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${n === i ? 'w-[22px] bg-accent' : 'w-1.5 bg-[#c9c9cf]'}`}
+              />
+            </button>
+          ))}
+        </div>
+      )}
+      {many && (
+        <div className="mt-5 flex justify-center gap-4 max-tab:hidden tab:justify-end min-[1500px]:pointer-events-none min-[1500px]:absolute min-[1500px]:inset-0 min-[1500px]:mt-0">
           <Arrow dir="prev" label={t('home.prevSlide')} onClick={() => go(i - 1)} />
           <Arrow dir="next" label={t('home.nextSlide')} onClick={() => go(i + 1)} />
         </div>

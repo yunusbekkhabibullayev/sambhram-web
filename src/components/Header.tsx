@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import logo from '@/assets/sambhram-logo.png'
 
@@ -10,7 +10,18 @@ import { Link, usePathname } from '@/i18n/navigation'
 import { localeLabels, locales } from '@/i18n/locales'
 import { telHref } from '@/lib/format'
 
-import { CloseIcon, EyeIcon, MenuIcon, SearchIcon, UserIcon, ChevronRight } from './icons'
+import {
+  BookIcon,
+  ChevronRight,
+  ClipboardIcon,
+  CloseIcon,
+  EyeIcon,
+  HomeIcon,
+  MenuIcon,
+  NewsIcon,
+  SearchIcon,
+  UserIcon,
+} from './icons'
 import { SocialLinks, type Socials } from './SocialLinks'
 
 /** Desktop asosiy menyu (misoldagi tartib: Qabul yangiliklardan oldin). "Ochiq ma'lumotlar" yuqori panelda turadi. */
@@ -38,6 +49,14 @@ const MOBILE_NAV = [
   { key: 'contact', href: '/aloqa' },
 ] as const
 
+/** Telefondagi pastki menyu (ilovadagidek); oxirgi band menyuni ochadi. */
+const TABS = [
+  { key: 'home', href: '/', Icon: HomeIcon },
+  { key: 'programs', href: '/talim', Icon: BookIcon },
+  { key: 'news', href: '/yangiliklar', Icon: NewsIcon },
+  { key: 'admissionShort', href: '/qabul', Icon: ClipboardIcon },
+] as const
+
 const Divider = () => <span aria-hidden="true" className="h-5 w-px bg-line" />
 
 type Props = { phone?: string | null; hemisUrl?: string | null; socials?: Socials }
@@ -62,6 +81,7 @@ export function Header({ phone, hemisUrl, socials }: Props) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [a11yOpen, setA11yOpen] = useState(false)
+  const [langOpen, setLangOpen] = useState(false)
 
   // Sahifa almashganda menyu va qidiruvni yopamiz (render paytida, effect'siz).
   const [prevPath, setPrevPath] = useState(pathname)
@@ -69,9 +89,26 @@ export function Header({ phone, hemisUrl, socials }: Props) {
     setPrevPath(pathname)
     setMenuOpen(false)
     setSearchOpen(false)
+    setLangOpen(false)
   }
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(href + '/')
+  // Telefonda menyu pastdan chiqadigan oyna: ochiqligida sahifa aylanmaydi, Esc yopadi
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    const prev = document.body.style.overflow
+    if (window.matchMedia('(max-width: 720px)').matches) document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [menuOpen])
+
+  const isActive = (href: string) =>
+    href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(href + '/')
   const searchAction = `/${locale}/qidiruv`
 
   const langSwitch = (cls: string) =>
@@ -89,7 +126,8 @@ export function Header({ phone, hemisUrl, socials }: Props) {
     ))
 
   return (
-    <div className="bg-white">
+    // Telefonda sarlavha yuqorida qotib turadi (ilovadagidek)
+    <div className="bg-white max-tab:sticky max-tab:top-0 max-tab:z-40 max-tab:bg-transparent">
       {/* Yuqori panel — desktop */}
       {/* Chiziq kontent kengligida (hero bilan bir xil), padding'ga chiqmaydi */}
       <div className="wrap hidden nav:block">
@@ -233,11 +271,15 @@ export function Header({ phone, hemisUrl, socials }: Props) {
       </header>
 
       {/* Mobil va planshet sarlavhasi */}
-      <header className="border-b border-line2 nav:hidden">
+      {/* Telefonda: logotip, til va qidiruv; menyu pastki paneldan ochiladi */}
+      <header className="border-b border-line2 nav:hidden max-tab:bg-white/90 max-tab:backdrop-blur-md">
         <div className="flex min-h-[68px] items-center justify-between gap-3 px-4 py-2.5 tab:px-8">
           <Brand compact />
           <div className="flex items-center gap-2">
-            <Link href="/qabul#ariza" className="btn btn-accent h-11 px-4 text-[13px]">
+            <Link
+              href="/qabul#ariza"
+              className="btn btn-accent h-11 px-4 text-[13px] max-tab:hidden"
+            >
               {t('nav.applyShort')}
             </Link>
             <button
@@ -246,18 +288,94 @@ export function Header({ phone, hemisUrl, socials }: Props) {
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? t('header.menuClose') : t('header.menuOpen')}
-              className="flex size-11 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-line"
+              className="flex size-11 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-line max-tab:hidden"
             >
               {menuOpen ? <CloseIcon size={20} /> : <MenuIcon size={20} />}
             </button>
+            <div className="relative tab:hidden">
+              <button
+                type="button"
+                onClick={() => {
+                  setLangOpen((v) => !v)
+                  setSearchOpen(false)
+                }}
+                aria-expanded={langOpen}
+                aria-label={t('header.language')}
+                className="press flex h-11 min-w-11 cursor-pointer items-center justify-center rounded-full bg-soft px-3.5 text-[13px] font-bold uppercase"
+              >
+                {locale}
+              </button>
+              {langOpen && (
+                <div
+                  role="group"
+                  aria-label={t('header.language')}
+                  className="absolute top-full right-0 z-10 mt-2 flex w-40 flex-col rounded-2xl border border-line bg-white p-1.5 shadow-lg"
+                >
+                  {langSwitch('flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold')}
+                </div>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setSearchOpen((v) => !v)
+                setLangOpen(false)
+              }}
+              aria-expanded={searchOpen}
+              aria-label={searchOpen ? t('header.closeSearch') : t('header.search')}
+              className="press flex size-11 cursor-pointer items-center justify-center rounded-full bg-soft tab:hidden"
+            >
+              {searchOpen ? <CloseIcon size={20} /> : <SearchIcon size={20} />}
+            </button>
           </div>
         </div>
-        {menuOpen && (
+        {searchOpen && (
+          <form role="search" action={searchAction} className="flex gap-2 px-4 pb-3 tab:hidden">
+            <input
+              type="search"
+              name="q"
+              autoFocus
+              aria-label={t('header.searchLabel')}
+              placeholder={t('header.searchPlaceholder')}
+              className="h-12 min-w-0 flex-1 rounded-full bg-soft px-[18px] text-base font-medium outline-none"
+            />
+            <button type="submit" className="press btn btn-accent h-12 px-5 text-sm">
+              {t('header.searchButton')}
+            </button>
+          </form>
+        )}
+      </header>
+
+      {/* Menyu: planshetda sarlavha ostida, telefonda pastdan chiqadigan oyna */}
+      {menuOpen && (
+        <>
+          <button
+            type="button"
+            tabIndex={-1}
+            aria-hidden="true"
+            onClick={() => setMenuOpen(false)}
+            className="fixed inset-0 z-50 cursor-default bg-black/40 transition-opacity duration-300 tab:hidden starting:opacity-0"
+          />
           <nav
             id="mobile-menu"
             aria-label={t('header.mobileMenu')}
-            className="flex flex-col gap-1 border-t border-line2 px-4 pt-2 pb-6 tab:px-8"
+            className="flex flex-col gap-1 border-y border-line2 px-4 pt-2 pb-6 tab:px-8 nav:hidden max-tab:fixed max-tab:inset-x-0 max-tab:bottom-0 max-tab:z-50 max-tab:max-h-[88dvh] max-tab:overflow-y-auto max-tab:rounded-t-[28px] max-tab:border-0 max-tab:bg-white max-tab:pb-[calc(24px+env(safe-area-inset-bottom))] max-tab:transition-transform max-tab:duration-500 max-tab:ease-[cubic-bezier(0.32,0.72,0,1)] max-tab:starting:translate-y-full motion-reduce:transition-none"
           >
+            <div className="sticky top-0 -mx-4 flex items-center justify-between bg-white px-4 pt-1 pb-1 tab:hidden">
+              <span
+                aria-hidden="true"
+                className="absolute top-0 left-1/2 h-1 w-10 -translate-x-1/2 rounded-full bg-line"
+              />
+              <span className="pt-3 text-lg font-extrabold">{t('header.menuTab')}</span>
+              <button
+                type="button"
+                onClick={() => setMenuOpen(false)}
+                aria-label={t('header.menuClose')}
+                className="press mt-2 flex size-11 cursor-pointer items-center justify-center rounded-full bg-soft"
+              >
+                <CloseIcon size={20} />
+              </button>
+            </div>
             <form
               role="search"
               action={searchAction}
@@ -324,8 +442,39 @@ export function Header({ phone, hemisUrl, socials }: Props) {
             </div>
             <SocialLinks socials={socials} size={44} showAll className="mt-2" />
           </nav>
-        )}
-      </header>
+        </>
+      )}
+
+      {/* Telefonda pastki menyu (ilovadagidek) */}
+      <nav
+        aria-label={t('header.mainMenu')}
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line2 bg-white/95 px-2 pt-1.5 pb-[calc(6px+env(safe-area-inset-bottom))] backdrop-blur-md tab:hidden"
+      >
+        {TABS.map(({ key, href, Icon }) => {
+          const active = isActive(href)
+          return (
+            <Link
+              key={key}
+              href={href}
+              aria-current={active ? 'page' : undefined}
+              className={`press flex min-h-[52px] flex-col items-center justify-center gap-1 text-[11px] font-bold ${active ? 'text-accent' : 'text-subtle'}`}
+            >
+              <Icon size={24} />
+              {key === 'home' ? t('common.home') : t(`nav.${key}`)}
+            </Link>
+          )
+        })}
+        <button
+          type="button"
+          onClick={() => setMenuOpen((v) => !v)}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          className={`press flex min-h-[52px] cursor-pointer flex-col items-center justify-center gap-1 text-[11px] font-bold ${menuOpen ? 'text-accent' : 'text-subtle'}`}
+        >
+          <MenuIcon size={24} />
+          {t('header.menuTab')}
+        </button>
+      </nav>
     </div>
   )
 }
