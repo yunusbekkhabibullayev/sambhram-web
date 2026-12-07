@@ -46,7 +46,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
       {...autoplay}
     >
       <div
-        className="overflow-hidden rounded-3xl max-tab:rounded-[28px]"
+        className="overflow-hidden rounded-3xl max-tab:rounded-none"
         onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
         onTouchEnd={(e) => {
           if (touchX.current === null || !many) return
@@ -72,48 +72,54 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                 aria-label={t('home.slide', { n: n + 1 })}
                 aria-hidden={!active}
                 inert={!active}
-                className="phd relative flex h-[480px] w-full flex-none overflow-hidden rounded-3xl bg-night text-white max-tab:rounded-[28px] tab:h-[480px] lap:h-[560px]"
+                className="phd relative flex w-full flex-none overflow-hidden rounded-3xl bg-night text-white max-tab:flex-col max-tab:rounded-none max-tab:bg-white max-tab:bg-none max-tab:text-ink tab:h-[480px] lap:h-[560px]"
               >
-                {s.image && (
-                  <Image
-                    src={s.image}
-                    alt={s.alt ?? ''}
-                    fill
-                    priority={n === 0}
-                    sizes="(max-width: 1280px) 100vw, 1280px"
-                    className={`object-cover ${active ? 'hero-push' : ''}`}
+                {/* Rasm: planshet/kompyuterda butun slayd, telefonda yuqoridagi 380px (matn rasm ostida) */}
+                <div className="absolute inset-0 overflow-hidden bg-night max-tab:relative max-tab:h-[380px] max-tab:flex-none">
+                  {s.image && (
+                    <Image
+                      src={s.image}
+                      alt={s.alt ?? ''}
+                      fill
+                      priority={n === 0}
+                      sizes="(max-width: 1280px) 100vw, 1280px"
+                      className={`object-cover ${active ? 'hero-push' : ''}`}
+                    />
+                  )}
+                  {/* Telefonda faqat pastki qismi qoraytiriladi (sarlavha uchun), planshet/kompyuterda chapdan */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,6,8,0)_45%,rgba(10,6,8,.82)_100%)] tab:bg-[linear-gradient(90deg,rgba(10,6,8,.78)_0%,rgba(10,6,8,.66)_26%,rgba(10,6,8,.3)_52%,rgba(10,6,8,.06)_78%,rgba(10,6,8,0)_94%)]"
                   />
-                )}
-                {/* Telefonda pastdan, planshet/kompyuterda chapdan qoplama — matn har qanday rasmda o'qiladi */}
+                </div>
                 <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-[linear-gradient(0deg,rgba(10,6,8,.88)_0%,rgba(10,6,8,.6)_38%,rgba(10,6,8,.1)_70%,rgba(10,6,8,0)_100%)] tab:bg-[linear-gradient(90deg,rgba(10,6,8,.78)_0%,rgba(10,6,8,.66)_26%,rgba(10,6,8,.3)_52%,rgba(10,6,8,.06)_78%,rgba(10,6,8,0)_94%)]"
-                />
-                <div
-                  className="relative flex w-full flex-col justify-end gap-6 p-5 pb-6 tab:max-w-[56%] tab:justify-between tab:px-10 tab:py-10 lap:max-w-[50%] lap:px-20 lap:py-[60px]"
+                  className="relative flex w-full flex-col justify-end gap-6 p-5 pb-6 max-tab:static max-tab:gap-4 max-tab:px-4 max-tab:pt-[18px] max-tab:pb-2 tab:max-w-[56%] tab:justify-between tab:px-10 tab:py-10 lap:max-w-[50%] lap:px-20 lap:py-[60px]"
                   aria-live={active ? 'polite' : undefined}
                 >
                   <div className="flex flex-col gap-4 lap:gap-5">
                     {s.tag && (
                       <span
                         style={rise(0)}
-                        className={`${anim} text-[13px] font-semibold tracking-[.06em] text-white/75 uppercase max-tab:self-start max-tab:rounded-full max-tab:bg-white/15 max-tab:px-3 max-tab:py-2 max-tab:text-xs max-tab:font-bold max-tab:tracking-normal max-tab:text-white max-tab:normal-case max-tab:backdrop-blur-md`}
+                        className={`${anim} text-[13px] font-semibold tracking-[.06em] text-white/75 uppercase max-tab:absolute max-tab:top-4 max-tab:left-4 max-tab:rounded-full max-tab:bg-white/15 max-tab:px-3 max-tab:py-2 max-tab:text-xs max-tab:font-bold max-tab:tracking-normal max-tab:text-white max-tab:normal-case max-tab:backdrop-blur-md`}
                       >
                         {s.tag}
                       </span>
                     )}
-                    <Title
-                      style={rise(1)}
-                      className={`${anim} m-0 text-[32px] leading-[1.15] font-bold tab:text-[38px] lap:text-[46px] lap:leading-[1.2]`}
-                    >
-                      {s.a}
-                      <span className="text-accent-bright">{s.b}</span>
-                      {s.c}
-                    </Title>
+                    {/* Telefonda sarlavha rasmning pastki qismida turadi */}
+                    <div className="max-tab:absolute max-tab:inset-x-4 max-tab:top-0 max-tab:flex max-tab:h-[360px] max-tab:items-end tab:contents">
+                      <Title
+                        style={rise(1)}
+                        className={`${anim} m-0 text-[32px] leading-[1.15] font-bold max-tab:leading-[1.1] max-tab:font-extrabold max-tab:tracking-[-0.02em] max-tab:text-white tab:text-[38px] lap:text-[46px] lap:leading-[1.2]`}
+                      >
+                        {s.a}
+                        <span className="text-accent-bright">{s.b}</span>
+                        {s.c}
+                      </Title>
+                    </div>
                     {s.text && (
                       <p
                         style={rise(2)}
-                        className={`${anim} m-0 text-[17px] leading-[1.45] font-medium text-white/85 tab:text-lg lap:text-[22px] lap:leading-[1.4]`}
+                        className={`${anim} m-0 text-[17px] leading-[1.45] font-medium text-white/85 max-tab:text-[15px] max-tab:leading-[1.55] max-tab:text-muted tab:text-lg lap:text-[22px] lap:leading-[1.4]`}
                       >
                         {s.text}
                       </p>
@@ -123,13 +129,13 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                     {/* Telefonda ikki tugma yonma-yon: ariza va yo'nalishlar */}
                     <Link
                       href="/qabul#ariza"
-                      className="press inline-flex h-[52px] flex-1 items-center justify-center rounded-2xl bg-white px-3 text-[15px] font-bold text-accent tab:hidden"
+                      className="press inline-flex h-[52px] flex-1 items-center justify-center rounded-2xl bg-accent px-3 text-[15px] font-bold text-white tab:hidden"
                     >
                       {t('home.applyNow')}
                     </Link>
                     <Link
                       href="/talim"
-                      className="press inline-flex h-[52px] flex-1 items-center justify-center rounded-2xl bg-white/15 px-3 text-[15px] font-bold text-white backdrop-blur-md tab:hidden"
+                      className="press inline-flex h-[52px] flex-1 items-center justify-center rounded-2xl bg-soft px-3 text-[15px] font-bold text-ink tab:hidden"
                     >
                       {t('home.programsShort')}
                     </Link>
@@ -149,7 +155,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
 
       {many && (
         // Telefonda strelkalar o'rniga nuqtalar (barmoq bilan suriladi)
-        <div className="mt-1 flex justify-center tab:hidden">
+        <div className="flex justify-center bg-white pb-2 tab:hidden">
           {slides.map((_, n) => (
             <button
               key={n}

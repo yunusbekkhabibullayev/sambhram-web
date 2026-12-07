@@ -10,14 +10,7 @@ import { PartnersMarquee } from '@/components/client/PartnersMarquee'
 import { Typewriter } from '@/components/client/Typewriter'
 import { HeroSlider } from '@/components/HeroSlider'
 import { ApplySection } from '@/components/ApplySection'
-import {
-  ArrowRight,
-  CalendarIcon,
-  CapIcon,
-  PhoneIcon,
-  UserIcon,
-  WalletIcon,
-} from '@/components/icons'
+import { ArrowRight, PhoneIcon } from '@/components/icons'
 import { NEWS_CATEGORIES } from '@/collections/content'
 import { CmsImage } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
@@ -96,54 +89,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   const cut = quote.search(/[.!?](\s|$)/)
   const quoteHead = cut > 0 ? quote.slice(0, cut + 1) : quote
   const quoteRest = cut > 0 ? quote.slice(cut + 1).trim() : ''
-  // Telefondagi tezkor havolalar: faqat manzili bor bandlar ko'rsatiladi
-  const quickLinks = [
-    { label: t('nav.admissionShort'), href: '/qabul', Icon: CapIcon, external: false },
-    { label: t('footer.tuition'), href: '/talim#narxlar', Icon: WalletIcon, external: false },
-    { label: t('footer.schedule'), href: site.scheduleUrl, Icon: CalendarIcon, external: true },
-    { label: 'HEMIS', href: site.hemisUrl, Icon: UserIcon, external: true },
-  ].filter((q): q is typeof q & { href: string } => !!q.href)
 
   return (
     // Bo'limlar tartibi misol saytdagidek: hero → qabul → biz haqimizda → raqamlar → rektor → yo'nalishlar →
     // yangiliklar → hamkorlar → savollar → ariza → foydali havolalar.
     // Telefonda (≤720px) ilovadek ko'rinish: kulrang fon, oq kartalar, tezkor havolalar; tartib order bilan:
-    // hero → tezkor havolalar → raqamlar → yo'nalishlar → yangiliklar → rektor → savollar → aloqa →
+    // hero → raqamlar → yo'nalishlar → yangiliklar → rektor → savollar → aloqa →
     // hamkorlar → ariza → foydali havolalar ("Biz haqimizda" va qabul banneri telefonda ko'rsatilmaydi)
     <div className="flex flex-col max-tab:bg-[#f4f4f6] max-tab:pb-10">
-      <section className="wrap pt-6 max-tab:order-1 max-tab:pt-3">
+      <section className="wrap pt-6 max-tab:order-1 max-tab:px-0 max-tab:pt-0">
         <HeroSlider slides={slides} />
       </section>
-
-      {quickLinks.length > 0 && (
-        <nav
-          aria-label={t('home.quickLinks')}
-          className="wrap grid gap-2.5 pt-2 tab:hidden max-tab:order-2"
-          style={{ gridTemplateColumns: `repeat(${quickLinks.length}, minmax(0, 1fr))` }}
-        >
-          {quickLinks.map(({ label, href, Icon, external }) => {
-            const cls =
-              'press flex flex-col items-center gap-2 rounded-[20px] bg-white px-1 pt-3.5 pb-3 text-center text-xs leading-[1.2] font-bold text-ink'
-            const inner = (
-              <>
-                <span className="flex size-11 items-center justify-center rounded-[14px] bg-accent/10 text-accent">
-                  <Icon size={22} />
-                </span>
-                {label}
-              </>
-            )
-            return external ? (
-              <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={cls}>
-                {inner}
-              </a>
-            ) : (
-              <Link key={label} href={href} className={cls}>
-                {inner}
-              </Link>
-            )
-          })}
-        </nav>
-      )}
 
       {/* Qabul banneri (telefonda ko'rsatilmaydi) */}
       {admission.isOpen && (
@@ -217,8 +173,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       {stats.length > 0 && (
         <section className="wrap section max-tab:order-4 max-tab:pt-8">
           <h2 className={`h2 mb-6 max-tab:mb-3.5 ${h2m}`}>{t('home.stats')}</h2>
-          {/* Telefonda raqamlar gorizontal suriladigan kartalar */}
-          <div className="grid grid-cols-2 gap-3 tab:gap-5 lap:grid-cols-6 max-tab:-mx-4 max-tab:flex max-tab:snap-x max-tab:snap-mandatory max-tab:scroll-px-4 max-tab:overflow-x-auto max-tab:px-4 max-tab:[scrollbar-width:none]">
+          {/* Telefonda har bir raqam alohida karta: chapda raqam, o'ngda izoh */}
+          <div className="grid grid-cols-2 gap-3 tab:gap-5 lap:grid-cols-6 max-tab:flex max-tab:flex-col max-tab:gap-2.5">
             {stats.map((s, i) => {
               const big = i === 0
               const top = i < 2
@@ -233,7 +189,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 <div
                   key={s.id}
                   data-reveal
-                  className={`flex flex-col gap-3 rounded-3xl p-6 tab:gap-4 tab:p-8 max-tab:w-[148px] max-tab:flex-none max-tab:snap-start max-tab:gap-2 max-tab:rounded-[22px] max-tab:bg-white max-tab:bg-none max-tab:px-4 max-tab:py-[18px] ${span} ${
+                  className={`flex flex-col gap-3 rounded-3xl p-6 tab:gap-4 tab:p-8 max-tab:flex-row max-tab:items-center max-tab:gap-4 max-tab:rounded-[20px] max-tab:bg-white max-tab:bg-none max-tab:px-[18px] max-tab:py-4 ${span} ${
                     big
                       ? 'bg-[linear-gradient(120deg,#f3f4f7_0%,#eef0f4_55%,color-mix(in_srgb,var(--accent)_9%,#f3f4f7)_100%)] tab:min-h-[250px] tab:pt-12'
                       : top
@@ -243,7 +199,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 >
                   <div
                     data-countup
-                    className={`leading-none font-extrabold tracking-tight text-accent max-tab:text-[32px] ${big ? 'text-[48px] tab:text-[72px]' : top ? 'text-[40px] tab:text-[72px]' : 'text-[38px] tab:text-[52px]'}`}
+                    className={`leading-none font-extrabold tracking-tight text-accent max-tab:min-w-[104px] max-tab:flex-none max-tab:text-[30px] max-tab:whitespace-nowrap ${big ? 'text-[48px] tab:text-[72px]' : top ? 'text-[40px] tab:text-[72px]' : 'text-[38px] tab:text-[52px]'}`}
                   >
                     {s.value}
                   </div>
@@ -252,7 +208,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     className="block h-[3px] w-14 rounded-full bg-accent max-tab:hidden tab:w-[70px]"
                   />
                   <div
-                    className={`text-[17px] leading-normal text-body max-tab:text-[13px] max-tab:leading-[1.35] max-tab:font-medium max-tab:text-muted tab:text-lg lap:text-xl ${big ? 'max-w-[460px]' : ''}`}
+                    className={`text-[17px] leading-normal text-body max-tab:text-sm max-tab:leading-[1.4] max-tab:font-medium max-tab:text-muted tab:text-lg lap:text-xl ${big ? 'max-w-[460px]' : ''}`}
                   >
                     {s.label}
                   </div>
