@@ -359,7 +359,7 @@ export function Header({ phone, hemisUrl, socials }: Props) {
           <nav
             id="mobile-menu"
             aria-label={t('header.mobileMenu')}
-            className="flex flex-col gap-1 border-y border-line2 px-4 pt-2 pb-6 tab:px-8 nav:hidden max-tab:fixed max-tab:inset-x-0 max-tab:bottom-0 max-tab:z-50 max-tab:max-h-[88dvh] max-tab:overflow-y-auto max-tab:rounded-t-[28px] max-tab:border-0 max-tab:bg-white max-tab:pb-[calc(24px+env(safe-area-inset-bottom))] max-tab:transition-transform max-tab:duration-500 max-tab:ease-[cubic-bezier(0.32,0.72,0,1)] max-tab:starting:translate-y-full motion-reduce:transition-none"
+            className="flex flex-col gap-1 border-y border-line2 px-4 pt-2 pb-6 tab:px-8 nav:hidden max-tab:fixed max-tab:inset-x-0 max-tab:bottom-0 max-tab:z-50 max-tab:max-h-[88dvh] max-tab:overflow-y-auto max-tab:[&>*]:shrink-0 max-tab:rounded-t-[28px] max-tab:border-0 max-tab:bg-white max-tab:pb-[calc(24px+env(safe-area-inset-bottom))] max-tab:transition-transform max-tab:duration-500 max-tab:ease-[cubic-bezier(0.32,0.72,0,1)] max-tab:starting:translate-y-full motion-reduce:transition-none"
           >
             <div className="sticky top-0 -mx-4 flex items-center justify-between bg-white px-4 pt-1 pb-1 tab:hidden">
               <span

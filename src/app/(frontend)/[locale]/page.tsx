@@ -108,8 +108,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
     // Bo'limlar tartibi misol saytdagidek: hero → qabul → biz haqimizda → raqamlar → rektor → yo'nalishlar →
     // yangiliklar → hamkorlar → savollar → ariza → foydali havolalar.
     // Telefonda (≤720px) ilovadek ko'rinish: kulrang fon, oq kartalar, tezkor havolalar; tartib order bilan:
-    // hero → tezkor havolalar → qabul → raqamlar → yo'nalishlar → yangiliklar → rektor → savollar → aloqa →
-    // hamkorlar → ariza → foydali havolalar ("Biz haqimizda" telefonda ko'rsatilmaydi)
+    // hero → tezkor havolalar → raqamlar → yo'nalishlar → yangiliklar → rektor → savollar → aloqa →
+    // hamkorlar → ariza → foydali havolalar ("Biz haqimizda" va qabul banneri telefonda ko'rsatilmaydi)
     <div className="flex flex-col max-tab:bg-[#f4f4f6] max-tab:pb-10">
       <section className="wrap pt-6 max-tab:order-1 max-tab:pt-3">
         <HeroSlider slides={slides} />
@@ -145,10 +145,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         </nav>
       )}
 
-      {/* Qabul banneri */}
+      {/* Qabul banneri (telefonda ko'rsatilmaydi) */}
       {admission.isOpen && (
-        <section className="wrap section max-tab:order-3 max-tab:pt-8">
-          <div className="box flex flex-wrap items-center justify-between gap-7 rounded-[28px] bg-accent text-white max-tab:gap-5 max-tab:rounded-3xl max-tab:bg-[linear-gradient(135deg,#8f0f22_0%,var(--accent)_60%,#d23a52_100%)] max-tab:p-5">
+        <section className="wrap section max-tab:hidden">
+          <div className="box flex flex-wrap items-center justify-between gap-7 rounded-[28px] bg-accent text-white">
             <div className="flex flex-[1_1_340px] flex-col gap-3.5">
               <span className="self-start rounded-full bg-sun px-3 py-1.5 text-xs font-bold text-sun-ink">
                 {t('home.admissionOpen')}
