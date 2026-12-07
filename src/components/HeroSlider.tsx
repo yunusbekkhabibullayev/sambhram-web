@@ -72,10 +72,10 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                 aria-label={t('home.slide', { n: n + 1 })}
                 aria-hidden={!active}
                 inert={!active}
-                className="phd relative flex w-full flex-none overflow-hidden rounded-3xl bg-night text-white max-tab:flex-col max-tab:rounded-none max-tab:bg-white max-tab:bg-none max-tab:text-ink tab:h-[480px] lap:h-[560px]"
+                className="phd relative flex w-full flex-none overflow-hidden rounded-3xl bg-night text-white max-tab:flex-col max-tab:rounded-none max-tab:bg-white max-tab:bg-none max-tab:text-ink tab:h-[560px] lap:h-[560px]"
               >
-                {/* Rasm: planshet/kompyuterda butun slayd, telefonda yuqoridagi 380px (matn rasm ostida) */}
-                <div className="absolute inset-0 overflow-hidden bg-night max-tab:relative max-tab:h-[380px] max-tab:flex-none">
+                {/* Rasm: planshet/kompyuterda butun slayd, telefonda yuqoridagi 460px (matn rasm ostida) */}
+                <div className="absolute inset-0 overflow-hidden bg-night max-tab:relative max-tab:h-[460px] max-tab:flex-none">
                   {s.image && (
                     <Image
                       src={s.image}
@@ -106,7 +106,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                       </span>
                     )}
                     {/* Telefonda sarlavha rasmning pastki qismida turadi */}
-                    <div className="max-tab:absolute max-tab:inset-x-4 max-tab:top-0 max-tab:flex max-tab:h-[360px] max-tab:items-end tab:contents">
+                    <div className="max-tab:absolute max-tab:inset-x-4 max-tab:top-0 max-tab:flex max-tab:h-[440px] max-tab:items-end tab:contents">
                       <Title
                         style={rise(1)}
                         className={`${anim} m-0 text-[32px] leading-[1.15] font-bold max-tab:leading-[1.1] max-tab:font-extrabold max-tab:tracking-[-0.02em] max-tab:text-white tab:text-[38px] lap:text-[46px] lap:leading-[1.2]`}
