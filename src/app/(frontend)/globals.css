@@ -502,7 +502,7 @@ html[data-a11y~='contrast'] .phd {
 @keyframes splash-pop {
   from {
     opacity: 0;
-    transform: scale(0.6);
+    transform: scale(0.95);
   }
   to {
     opacity: 1;
@@ -524,7 +524,13 @@ html[data-a11y~='contrast'] .phd {
     transform: translateX(-80px);
   }
   to {
-    transform: translateX(200px);
+    transform: translateX(220px);
+  }
+}
+/* Harakatni kamaytirish yoqilganda: faqat sekin paydo bo'lish */
+@keyframes splash-fade {
+  from {
+    opacity: 0;
   }
 }
 /* JavaScript ishlamasa ham ekran 6 soniyadan keyin yo'qoladi */

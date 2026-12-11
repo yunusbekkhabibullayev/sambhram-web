@@ -71,7 +71,7 @@ export function NewsHero({
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(40,4,10,0)_38%,rgba(40,4,10,.55)_62%,rgba(40,4,10,.92)_100%)]" />
             {/* Matn pastki qatordan (tugma va nuqtalar) doim 24px yuqorida tugaydi */}
             <div className="absolute inset-x-5 bottom-[100px] flex flex-col items-start gap-3 text-white">
-              <span className="rounded-md bg-black/35 px-3 py-1.5 text-[13px] font-bold backdrop-blur-md">
+              <span className="rounded-[4px] border border-white/35 bg-white/[.14] backdrop-blur-[8px] px-3 py-1.5 text-[13px] font-bold tabular-nums">
                 {s.date}
               </span>
               <h2 className="m-0 line-clamp-3 text-[22px] leading-[1.25] font-extrabold tracking-[-0.01em] text-pretty">
@@ -84,7 +84,7 @@ export function NewsHero({
       {n > 1 && (
         <span
           aria-hidden="true"
-          className="absolute top-4 right-4 rounded-full bg-black/35 px-2.5 py-[5px] text-xs font-bold text-white tabular-nums backdrop-blur-md"
+          className="absolute top-4 right-4 rounded-[4px] border border-white/35 bg-white/[.14] backdrop-blur-[8px] px-2.5 py-[5px] text-xs font-bold text-white tabular-nums"
         >
           {String(Math.min(cur, n - 1) + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
         </span>
