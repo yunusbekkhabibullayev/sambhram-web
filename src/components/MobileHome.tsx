@@ -112,58 +112,84 @@ export function MobileHome({
         }))}
       />
 
-      {/* Universitet yangiliklari */}
+      {/* Universitet yangiliklari: eng so'nggisi katta kartada, qolganlari ixcham qatorlarda */}
       {listNews.length > 0 && (
-        <section className="flex flex-col gap-[18px] px-4 pt-9 pb-2">
-          <div className="flex flex-col gap-2.5">
-            <Eyebrow
-              icon={
-                <svg {...ICON}>
-                  <path d="M5 4h11v16H6a1 1 0 0 1-1-1zM16 8h3v11a1 1 0 0 1-2 0M8 8h5M8 12h5" />
-                </svg>
-              }
-            >
-              {t('home.mNewsEyebrow')}
-            </Eyebrow>
-            <div className="flex items-end justify-between gap-3">
-              <h2 className="m-0 text-[22px] leading-[1.2] font-extrabold tracking-[-0.01em]">
+        <section className="flex flex-col gap-5 px-4 pt-9 pb-2">
+          <div className="flex items-end justify-between gap-3">
+            <div className="flex flex-col gap-2">
+              <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+                {t('nav.news')}
+              </span>
+              <h2 className="m-0 max-w-[12ch] text-[26px] leading-[1.1] font-extrabold tracking-[-0.02em]">
                 {t('home.mNewsTitle')}
               </h2>
-              <Link
-                href="/yangiliklar"
-                className="flex min-h-11 flex-none items-end gap-1 pb-0.5 text-sm font-bold text-accent"
-              >
-                {t('news.allNews')}
-                <ArrowRight size={15} />
-              </Link>
             </div>
-            <p className="m-0 text-sm leading-normal text-[#6B7280]">{t('home.mNewsLead')}</p>
-          </div>
-          {listNews.map((n) => (
             <Link
-              key={n.slug}
-              href={`/yangiliklar/${n.slug}`}
-              className="press relative block h-[250px] overflow-hidden rounded-2xl bg-[#3A0A12] shadow-[0_6px_18px_rgba(17,24,39,.08)]"
+              href="/yangiliklar"
+              className="press flex h-11 flex-none items-center gap-1.5 rounded-[10px] border border-[#EEF0F3] bg-white px-3.5 text-[13px] font-bold text-accent"
             >
-              <CmsImage media={n.cover} dark className="absolute inset-0" sizes="100vw" />
-              <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(40,4,10,0)_35%,rgba(40,4,10,.9)_100%)]" />
-              <span className="absolute top-3 left-3 rounded-full bg-white px-2.5 py-[5px] text-xs font-bold text-[#111827]">
-                {n.date}
-              </span>
-              <span className="absolute top-3 right-3 rounded-md bg-[#F59E0B] px-2.5 py-[5px] text-[11px] font-extrabold tracking-[.04em] text-white uppercase">
-                {n.categoryLabel}
-              </span>
-              <span className="absolute inset-x-4 bottom-4 flex flex-col gap-2 text-white">
-                <span className="line-clamp-3 text-base leading-[1.35] font-extrabold">
-                  {n.title}
-                </span>
-                <span className="flex items-center gap-1.5 text-xs font-bold text-[#FFC2CC]">
-                  {t('common.more')}
-                  <ArrowRight size={14} />
-                </span>
-              </span>
+              {t('common.all')}
+              <ArrowRight size={15} />
             </Link>
-          ))}
+          </div>
+          <div className="flex flex-col gap-3">
+            {listNews.map((n, i) =>
+              i === 0 ? (
+                <Link
+                  key={n.slug}
+                  href={`/yangiliklar/${n.slug}`}
+                  className="press block overflow-hidden rounded-[18px] border border-[#EEF0F3] bg-white"
+                >
+                  <span className="relative block h-[220px] bg-[#3A0A12]">
+                    <CmsImage media={n.cover} dark className="absolute inset-0" sizes="100vw" />
+                    <span className="rounded-[4px] border border-white/35 bg-white/[.14] backdrop-blur-[8px] absolute top-3 left-3 px-2.5 py-[5px] text-xs font-bold text-white tabular-nums">
+                      {n.date}
+                    </span>
+                  </span>
+                  <span className="flex flex-col gap-2 px-4 pt-4 pb-[18px]">
+                    <span className="text-[11px] font-extrabold tracking-[.08em] text-accent uppercase">
+                      {n.categoryLabel}
+                    </span>
+                    <span className="line-clamp-3 text-lg leading-[1.3] font-extrabold tracking-[-0.01em]">
+                      {n.title}
+                    </span>
+                    <span className="mt-0.5 flex items-center gap-1.5 text-[13px] font-bold text-accent">
+                      {t('common.more')}
+                      <ArrowRight size={15} />
+                    </span>
+                  </span>
+                </Link>
+              ) : (
+                <Link
+                  key={n.slug}
+                  href={`/yangiliklar/${n.slug}`}
+                  className="press flex items-center gap-3.5 rounded-[14px] border border-[#EEF0F3] bg-white p-3"
+                >
+                  <span className="relative size-[88px] flex-none overflow-hidden rounded-[10px] bg-[#3A0A12]">
+                    <CmsImage
+                      media={n.cover}
+                      size="thumb"
+                      dark
+                      className="absolute inset-0"
+                      sizes="88px"
+                    />
+                  </span>
+                  <span className="flex min-w-0 flex-col gap-1.5">
+                    <span className="flex min-w-0 items-center gap-2">
+                      <span className="truncate text-[11px] font-extrabold tracking-[.08em] text-accent uppercase">
+                        {n.categoryLabel}
+                      </span>
+                      <span className="size-[3px] flex-none rounded-full bg-[#D1D5DB]" />
+                      <span className="flex-none text-xs font-semibold text-[#6B7280] tabular-nums">
+                        {n.date}
+                      </span>
+                    </span>
+                    <span className="line-clamp-2 text-sm leading-[1.35] font-bold">{n.title}</span>
+                  </span>
+                </Link>
+              ),
+            )}
+          </div>
         </section>
       )}
 
