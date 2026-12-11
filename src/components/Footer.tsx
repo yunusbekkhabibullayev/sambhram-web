@@ -19,7 +19,7 @@ export async function Footer({ locale }: { locale: Locale }) {
   return (
     <footer className="mx-auto max-w-[1280px] px-4 pt-12 pb-4 text-white max-tab:px-0 max-tab:pt-8 max-tab:pb-0 tab:px-8 tab:pt-[72px] tab:pb-6">
       {/* Telefonda footer butun kenglikda, burchaksiz; telefon va planshetda pastda pastki menyu uchun joy */}
-      <div className="box rounded-[28px] bg-accent max-tab:rounded-none max-lap:pb-[calc(96px+env(safe-area-inset-bottom))]!">
+      <div className="box rounded-[28px] bg-accent max-tab:rounded-none max-lap:pb-[calc(24px+env(safe-area-inset-bottom))]!">
         <div className="flex flex-wrap justify-between gap-10">
           <div className="flex flex-[1_1_280px] flex-col gap-3.5">
             <Link href="/" className="self-start rounded-2xl bg-white px-4 py-3" aria-label={`SAMBHRAM ${t('header.brandSub')}`}>
