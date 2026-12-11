@@ -11,6 +11,7 @@ import { localeLabels, locales } from '@/i18n/locales'
 import { telHref } from '@/lib/format'
 
 import {
+  ApplyIcon,
   BookIcon,
   BuildingIcon,
   ChevronRight,
@@ -20,13 +21,13 @@ import {
   EyeIcon,
   FlaskIcon,
   GlobeIcon,
-  HomeIcon,
   MenuIcon,
   NewsIcon,
   PeopleIcon,
   PhoneIcon,
   PinIcon,
   SearchIcon,
+  TabIcon,
   UserIcon,
 } from './icons'
 import { SocialLinks, type Socials } from './SocialLinks'
@@ -96,12 +97,10 @@ const DRAWER_GROUPS = [
 /** Tillar o'z nomi bilan */
 const LANG_NAMES = { uz: 'O‘zbekcha', en: 'English', ru: 'Русский' } as const
 
-/** Telefondagi pastki menyu (ilovadagidek); oxirgi band menyuni ochadi. */
-const TABS = [
-  { key: 'home', href: '/', Icon: HomeIcon },
-  { key: 'programs', href: '/talim', Icon: BookIcon },
-  { key: 'news', href: '/yangiliklar', Icon: NewsIcon },
-  { key: 'admissionShort', href: '/qabul', Icon: ClipboardIcon },
+/** Telefondagi pastki menyu: chapda ikki band, o'rtada "Qabul", o'ngda yangiliklar va menyu */
+const TABS_LEFT = [
+  { key: 'home', href: '/', icon: 'home' },
+  { key: 'programs', href: '/talim', icon: 'study' },
 ] as const
 
 const Divider = () => <span aria-hidden="true" className="h-5 w-px bg-line" />
@@ -604,33 +603,51 @@ export function Header({ phone, hemisUrl, socials }: Props) {
         </>
       )}
 
-      {/* Telefon va planshetda pastki menyu (ilovadagidek) */}
+      {/* Telefon va planshetda pastki menyu: o'rtada ko'tarilgan qizil "Qabul" tugmasi */}
       <nav
         aria-label={t('header.mainMenu')}
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line2 bg-white/95 px-2 pt-1.5 pb-[calc(6px+env(safe-area-inset-bottom))] backdrop-blur-md lap:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 items-end rounded-t-3xl bg-white px-1.5 pt-1.5 pb-[calc(8px+env(safe-area-inset-bottom))] shadow-[0_-6px_24px_rgba(20,20,22,.08)] lap:hidden"
       >
-        {TABS.map(({ key, href, Icon }) => {
+        {TABS_LEFT.map(({ key, href, icon }) => {
           const active = isActive(href)
           return (
             <Link
               key={key}
               href={href}
               aria-current={active ? 'page' : undefined}
-              className={`press flex min-h-[52px] flex-col items-center justify-center gap-1 text-[11px] font-bold ${active ? 'text-accent' : 'text-subtle'}`}
+              className={`press flex min-h-14 flex-col items-center justify-end gap-[5px] text-xs transition-colors ${active ? 'font-extrabold text-accent' : 'font-semibold text-subtle'}`}
             >
-              <Icon size={24} />
+              <TabIcon name={icon} active={active} />
               {key === 'home' ? t('common.home') : t(`nav.${key}`)}
             </Link>
           )
         })}
+        <Link
+          href="/qabul"
+          aria-current={isActive('/qabul') ? 'page' : undefined}
+          className="press -mt-[34px] flex flex-col items-center gap-[5px] text-xs font-extrabold text-accent"
+        >
+          <span className="flex size-16 items-center justify-center rounded-full border-[5px] border-white bg-accent text-white shadow-[0_8px_18px_rgba(179,19,43,.35)]">
+            <ApplyIcon size={26} />
+          </span>
+          {t('nav.admissionShort')}
+        </Link>
+        <Link
+          href="/yangiliklar"
+          aria-current={isActive('/yangiliklar') ? 'page' : undefined}
+          className={`press flex min-h-14 flex-col items-center justify-end gap-[5px] text-xs transition-colors ${isActive('/yangiliklar') ? 'font-extrabold text-accent' : 'font-semibold text-subtle'}`}
+        >
+          <TabIcon name="news" active={isActive('/yangiliklar')} />
+          {t('nav.news')}
+        </Link>
         <button
           type="button"
           onClick={() => setMenuOpen((v) => !v)}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
-          className={`press flex min-h-[52px] cursor-pointer flex-col items-center justify-center gap-1 text-[11px] font-bold ${menuOpen ? 'text-accent' : 'text-subtle'}`}
+          className={`press flex min-h-14 flex-col items-center justify-end gap-[5px] text-xs transition-colors cursor-pointer ${menuOpen ? 'font-extrabold text-accent' : 'font-semibold text-subtle'}`}
         >
-          <MenuIcon size={24} />
+          <TabIcon name="menu" active={menuOpen} />
           {t('header.menuTab')}
         </button>
       </nav>

@@ -187,3 +187,64 @@ export const ClipboardIcon = (p: P) => (
     <path d="M9 4h6v3H9zM6 6h12v15H6zM9 13l2 2 4-4" />
   </Svg>
 )
+
+/* Pastki menyu belgilari: yumaloq, 1.8 chiziq. Faol bo'limda shakl to'liq bo'yaladi, ichki chiziqlar oq */
+const TAB_ICONS = {
+  home: {
+    shape:
+      'M4 10.6 11.1 4.7a1.4 1.4 0 0 1 1.8 0L20 10.6V19a1.5 1.5 0 0 1-1.5 1.5H15v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5H5.5A1.5 1.5 0 0 1 4 19z',
+  },
+  study: {
+    shape: 'M2.8 9.1 11.4 5a1.4 1.4 0 0 1 1.2 0l8.6 4.1-8.6 4.1a1.4 1.4 0 0 1-1.2 0z',
+    extra: 'M6.5 11.3v4.2c0 1.6 2.5 3 5.5 3s5.5-1.4 5.5-3v-4.2M21.2 9.1v5',
+  },
+  news: {
+    shape: 'M5.5 4h10A1.5 1.5 0 0 1 17 5.5V20H6.5A2.5 2.5 0 0 1 4 17.5v-12A1.5 1.5 0 0 1 5.5 4z',
+    extra: 'M17 9h2a1 1 0 0 1 1 1v8a2 2 0 0 1-4 0',
+    inner: 'M7.5 8.5h6M7.5 12h6M7.5 15.5h3.5',
+  },
+  menu: {
+    shape:
+      'M5.5 4h3A1.5 1.5 0 0 1 10 5.5v3A1.5 1.5 0 0 1 8.5 10h-3A1.5 1.5 0 0 1 4 8.5v-3A1.5 1.5 0 0 1 5.5 4zM15.5 4h3A1.5 1.5 0 0 1 20 5.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 14 8.5v-3A1.5 1.5 0 0 1 15.5 4zM5.5 14h3a1.5 1.5 0 0 1 1.5 1.5v3A1.5 1.5 0 0 1 8.5 20h-3A1.5 1.5 0 0 1 4 18.5v-3A1.5 1.5 0 0 1 5.5 14zM15.5 14h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3a1.5 1.5 0 0 1-1.5-1.5v-3a1.5 1.5 0 0 1 1.5-1.5z',
+  },
+} as const satisfies Record<string, { shape: string; extra?: string; inner?: string }>
+
+export type TabIconName = keyof typeof TAB_ICONS
+
+export const TabIcon = ({
+  name,
+  active = false,
+  size = 26,
+}: {
+  name: TabIconName
+  active?: boolean
+  size?: number
+}) => {
+  const ic: { shape: string; extra?: string; inner?: string } = TAB_ICONS[name]
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d={ic.shape} fill={active ? 'currentColor' : 'none'} />
+      {ic.extra && <path d={ic.extra} />}
+      {ic.inner && <path d={ic.inner} stroke={active ? '#fff' : 'currentColor'} />}
+    </svg>
+  )
+}
+
+/** Pastki menyu o'rtasidagi "Qabul" tugmasi: hujjat va "+" */
+export const ApplyIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M14 3.5H7.5A1.5 1.5 0 0 0 6 5v14a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 18 19V7.5z" />
+    <path d="M14 3.5v4h4M12 11v6M9 14h6" />
+  </Svg>
+)
