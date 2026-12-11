@@ -7,6 +7,7 @@ import type { CSSProperties, ReactNode } from 'react'
 
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
+import { Splash } from '@/components/client/Splash'
 import { Reveal } from '@/components/client/Reveal'
 import type { Locale } from '@/i18n/locales'
 import { routing } from '@/i18n/routing'
@@ -57,6 +58,7 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'common' })
+  const th = await getTranslations({ locale, namespace: 'header' })
   const [site, programs] = await Promise.all([
     getGlobal('site', locale as Locale),
     list('programs', locale as Locale, { sort: 'order', depth: 0 }),
@@ -76,6 +78,7 @@ export default async function LocaleLayout({
           {t('skip')}
         </a>
         <NextIntlClientProvider>
+          <Splash city={th('brandCity')} name={th('brandName')} />
           <Header
             phone={site.phone}
             email={site.email}

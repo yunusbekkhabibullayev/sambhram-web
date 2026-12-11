@@ -482,3 +482,55 @@ html[data-a11y~='contrast'] .phd {
     transform: none;
   }
 }
+
+/* Telefondagi hero: faol nuqta 6 soniyada to'ladi */
+@keyframes hero-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Yuklanish ekrani (telefon va planshet) */
+@keyframes splash-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes splash-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes splash-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes splash-slide {
+  from {
+    transform: translateX(-80px);
+  }
+  to {
+    transform: translateX(200px);
+  }
+}
+/* JavaScript ishlamasa ham ekran 6 soniyadan keyin yo'qoladi */
+@keyframes splash-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
