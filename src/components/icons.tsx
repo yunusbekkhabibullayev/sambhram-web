@@ -155,6 +155,17 @@ export const GridPlusIcon = (p: P) => (
   </Svg>
 )
 
+export const BuildingIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M3 10 12 4l9 6M5 10v9M19 10v9M9 10v9M15 10v9M3 21h18" />
+  </Svg>
+)
+export const FlaskIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M9 3h6M10 3v6L5 19a1 1 0 0 0 1 2h12a1 1 0 0 0 1-2l-5-10V3M7.5 14h9" />
+  </Svg>
+)
+
 /* Mobil pastki menyu ikonalari */
 export const HomeIcon = (p: P) => (
   <Svg {...p}>

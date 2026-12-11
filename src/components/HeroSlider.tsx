@@ -100,7 +100,8 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                     {s.tag && (
                       <span
                         style={rise(0)}
-                        className={`${anim} text-[13px] font-semibold tracking-[.06em] text-white/75 uppercase max-tab:absolute max-tab:top-4 max-tab:left-4 max-tab:rounded-full max-tab:bg-white/15 max-tab:px-3 max-tab:py-2 max-tab:text-xs max-tab:font-bold max-tab:tracking-normal max-tab:text-white max-tab:normal-case max-tab:backdrop-blur-md`}
+                        // Telefonda rasm ustidagi belgi ko'rsatilmaydi
+                        className={`${anim} text-[13px] font-semibold tracking-[.06em] text-white/75 uppercase max-tab:hidden`}
                       >
                         {s.tag}
                       </span>

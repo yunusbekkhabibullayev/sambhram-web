@@ -12,13 +12,20 @@ import { telHref } from '@/lib/format'
 
 import {
   BookIcon,
+  BuildingIcon,
   ChevronRight,
   ClipboardIcon,
   CloseIcon,
+  DocIcon,
   EyeIcon,
+  FlaskIcon,
+  GlobeIcon,
   HomeIcon,
   MenuIcon,
   NewsIcon,
+  PeopleIcon,
+  PhoneIcon,
+  PinIcon,
   SearchIcon,
   UserIcon,
 } from './icons'
@@ -36,7 +43,7 @@ const NAV = [
   { key: 'contact', href: '/aloqa' },
 ] as const
 
-/** Mobil menyu: barcha bo'limlar. */
+/** 1101–1339px dagi ochiladigan menyu: barcha bo'limlar. */
 const MOBILE_NAV = [
   { key: 'about', href: '/universitet' },
   { key: 'programs', href: '/talim' },
@@ -48,6 +55,46 @@ const MOBILE_NAV = [
   { key: 'news', href: '/yangiliklar' },
   { key: 'contact', href: '/aloqa' },
 ] as const
+
+/** Belgi rangi: och fon va rangli chiziq */
+const TONES = {
+  red: 'bg-[#fbeaed] text-accent',
+  ink: 'bg-[#f0f0f3] text-ink',
+  blue: 'bg-[#e8f0fb] text-[#1f5fbf]',
+  teal: 'bg-[#e3f4f1] text-[#0e7c6b]',
+  amber: 'bg-[#fcf0e4] text-[#a8520c]',
+} as const
+
+/** Telefon va planshetdagi yon menyu: bo'limlar guruhlarda */
+const DRAWER_GROUPS = [
+  {
+    title: 'footer.applicants',
+    items: [
+      { key: 'programs', href: '/talim', Icon: BookIcon, tone: 'red' },
+      { key: 'admission', href: '/qabul', Icon: ClipboardIcon, tone: 'red' },
+      { key: 'openData', href: '/ochiq-malumotlar', Icon: DocIcon, tone: 'red' },
+    ],
+  },
+  {
+    title: 'footer.university',
+    items: [
+      { key: 'about', href: '/universitet', Icon: BuildingIcon, tone: 'ink' },
+      { key: 'science', href: '/ilm-fan', Icon: FlaskIcon, tone: 'blue' },
+      { key: 'international', href: '/xalqaro', Icon: GlobeIcon, tone: 'teal' },
+      { key: 'life', href: '/talabalar-hayoti', Icon: PeopleIcon, tone: 'amber' },
+    ],
+  },
+  {
+    title: 'header.groupInfo',
+    items: [
+      { key: 'news', href: '/yangiliklar', Icon: NewsIcon, tone: 'ink' },
+      { key: 'contact', href: '/aloqa', Icon: PinIcon, tone: 'ink' },
+    ],
+  },
+] as const
+
+/** Tillar o'z nomi bilan */
+const LANG_NAMES = { uz: 'O‘zbekcha', en: 'English', ru: 'Русский' } as const
 
 /** Telefondagi pastki menyu (ilovadagidek); oxirgi band menyuni ochadi. */
 const TABS = [
@@ -92,7 +139,7 @@ export function Header({ phone, hemisUrl, socials }: Props) {
     setLangOpen(false)
   }
 
-  // Telefon va planshetda menyu pastdan chiqadigan oyna: ochiqligida sahifa aylanmaydi, Esc yopadi
+  // Telefon va planshetda menyu chapdan chiqadigan yon panel: ochiqligida sahifa aylanmaydi, Esc yopadi
   useEffect(() => {
     if (!menuOpen) return
     const onKey = (e: KeyboardEvent) => {
@@ -286,7 +333,7 @@ export function Header({ phone, hemisUrl, socials }: Props) {
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
               aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
+              aria-controls="compact-menu"
               aria-label={menuOpen ? t('header.menuClose') : t('header.menuOpen')}
               className="flex size-11 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-line max-lap:hidden"
             >
@@ -346,7 +393,41 @@ export function Header({ phone, hemisUrl, socials }: Props) {
         )}
       </header>
 
-      {/* Menyu: telefon va planshetda pastdan chiqadigan oyna, 1101–1339px da sarlavha ostida */}
+      {/* 1101–1339px: menyu sarlavha ostida ochiladi */}
+      {menuOpen && (
+        <nav
+          id="compact-menu"
+          aria-label={t('header.mobileMenu')}
+          className="hidden flex-col gap-1 border-y border-line2 px-8 pt-2 pb-6 lap:flex nav:hidden"
+        >
+          {MOBILE_NAV.map((n) => (
+            <Link
+              key={n.key}
+              href={n.href}
+              aria-current={isActive(n.href) ? 'page' : undefined}
+              className={`flex min-h-[52px] items-center justify-between border-b border-[#F0F1F4] text-[17px] ${isActive(n.href) ? 'font-extrabold text-accent' : 'font-bold'}`}
+            >
+              {t(`nav.${n.key}`)}
+              <ChevronRight size={16} className="text-subtle" />
+            </Link>
+          ))}
+          <Link href="/qabul#ariza" className="btn btn-outline mt-4">
+            {t('nav.apply')}
+          </Link>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm font-semibold">
+            <div className="flex gap-1" role="group" aria-label={t('header.language')}>
+              {langSwitch('flex min-h-11 min-w-11 items-center justify-center')}
+            </div>
+            {phone && (
+              <a href={telHref(phone)} className="flex min-h-11 items-center font-bold">
+                {phone}
+              </a>
+            )}
+          </div>
+        </nav>
+      )}
+
+      {/* Telefon va planshetda: chap tomondan chiqadigan yon menyu */}
       {menuOpen && (
         <>
           <button
@@ -354,93 +435,171 @@ export function Header({ phone, hemisUrl, socials }: Props) {
             tabIndex={-1}
             aria-hidden="true"
             onClick={() => setMenuOpen(false)}
-            className="fixed inset-0 z-50 cursor-default bg-black/40 transition-opacity duration-300 lap:hidden starting:opacity-0"
+            className="fixed inset-0 z-50 cursor-default bg-black/50 transition-opacity duration-300 lap:hidden starting:opacity-0"
           />
           <nav
             id="mobile-menu"
             aria-label={t('header.mobileMenu')}
-            className="flex flex-col gap-1 border-y border-line2 px-4 pt-2 pb-6 tab:px-8 nav:hidden max-lap:fixed max-lap:inset-x-0 tab:max-lap:mx-auto tab:max-lap:max-w-[640px] max-lap:bottom-0 max-lap:z-50 max-lap:max-h-[88dvh] max-lap:overflow-y-auto max-lap:[&>*]:shrink-0 max-lap:rounded-t-[28px] max-lap:border-0 max-lap:bg-white max-lap:pb-[calc(24px+env(safe-area-inset-bottom))] max-lap:transition-transform max-lap:duration-500 max-lap:ease-[cubic-bezier(0.32,0.72,0,1)] max-lap:starting:translate-y-full motion-reduce:transition-none"
+            className="fixed inset-y-0 left-0 z-50 flex w-[min(336px,88vw)] flex-col overflow-hidden rounded-r-[28px] bg-[#f4f4f6] shadow-[12px_0_40px_rgba(0,0,0,.18)] transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] tab:w-[380px] lap:hidden starting:-translate-x-full motion-reduce:transition-none"
           >
-            <div className="sticky top-0 -mx-4 flex items-center justify-between bg-white px-4 pt-1 pb-1 tab:-mx-8 tab:px-8 lap:hidden">
-              <span
-                aria-hidden="true"
-                className="absolute top-0 left-1/2 h-1 w-10 -translate-x-1/2 rounded-full bg-line"
-              />
-              <span className="pt-3 text-lg font-extrabold">{t('header.menuTab')}</span>
+            {/* Sarlavha: logotip va yopish */}
+            <div className="flex flex-none items-center justify-between gap-3 pt-[calc(16px+env(safe-area-inset-top))] pr-3 pb-3 pl-4">
+              <Brand compact />
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
                 aria-label={t('header.menuClose')}
-                className="press mt-2 flex size-11 cursor-pointer items-center justify-center rounded-full bg-soft"
+                className="press flex size-11 flex-none cursor-pointer items-center justify-center rounded-full bg-white"
               >
-                <CloseIcon size={20} />
+                <CloseIcon size={18} />
               </button>
             </div>
-            <form
-              role="search"
-              action={searchAction}
-              className="my-2 flex h-12 items-center gap-2.5 rounded-full bg-soft px-[18px]"
-            >
-              <SearchIcon className="text-subtle" />
-              <input
-                type="search"
-                name="q"
-                aria-label={t('header.searchLabel')}
-                placeholder={t('header.search')}
-                className="min-w-0 flex-1 bg-transparent text-[15px] font-medium outline-none"
-              />
-            </form>
-            {MOBILE_NAV.map((n) => (
-              <Link
-                key={n.key}
-                href={n.href}
-                aria-current={isActive(n.href) ? 'page' : undefined}
-                className={`flex min-h-[52px] items-center justify-between border-b border-[#F0F1F4] text-[17px] ${isActive(n.href) ? 'font-extrabold text-accent' : 'font-bold'}`}
+
+            {/* Suriladigan qism */}
+            <div className="flex min-h-0 flex-1 flex-col gap-[18px] overflow-y-auto overscroll-contain px-4 pt-1 pb-5 [&>*]:flex-none">
+              <form
+                role="search"
+                action={searchAction}
+                className="flex h-12 items-center gap-2.5 rounded-2xl bg-white px-4"
               >
-                {t(`nav.${n.key}`)}
-                <ChevronRight size={16} className="text-subtle" />
-              </Link>
-            ))}
-            <Link href="/qabul#ariza" className="btn btn-outline mt-4">
-              {t('nav.apply')}
-            </Link>
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm font-semibold">
-              <div className="flex gap-1" role="group" aria-label={t('header.language')}>
-                {langSwitch('flex min-h-11 min-w-11 items-center justify-center')}
-              </div>
-              {phone && (
-                <a href={telHref(phone)} className="flex min-h-11 items-center font-bold">
-                  {phone}
-                </a>
-              )}
-            </div>
-            {hemisUrl && (
-              <a
-                href={hemisUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex min-h-11 items-center text-sm font-semibold text-muted"
-              >
-                {t('header.cabinet')}
-              </a>
-            )}
-            <div className="flex flex-wrap gap-2 text-sm font-semibold text-muted">
-              {A11Y_MODES.map((m) => (
-                <button
-                  key={m || 'reset'}
-                  type="button"
-                  onClick={() => setA11y(m)}
-                  className="min-h-11 cursor-pointer rounded-full border border-line px-3"
-                >
-                  {m === 'large'
-                    ? t('header.a11yLarge')
-                    : m === 'contrast'
-                      ? t('header.a11yContrast')
-                      : t('header.a11yReset')}
-                </button>
+                <SearchIcon className="text-subtle" />
+                <input
+                  type="search"
+                  name="q"
+                  aria-label={t('header.searchLabel')}
+                  placeholder={t('header.searchLabel')}
+                  className="min-w-0 flex-1 bg-transparent text-base font-medium outline-none"
+                />
+              </form>
+
+              {DRAWER_GROUPS.map((g) => (
+                <div key={g.title} className="flex flex-col gap-2">
+                  <span className="px-1.5 text-xs font-extrabold tracking-[.08em] text-muted uppercase">
+                    {t(g.title)}
+                  </span>
+                  <div className="overflow-hidden rounded-[20px] bg-white">
+                    {g.items.map(({ key, href, Icon, tone }, i) => {
+                      const active = isActive(href)
+                      return (
+                        <Link
+                          key={key}
+                          href={href}
+                          aria-current={active ? 'page' : undefined}
+                          className={`flex min-h-[54px] items-center gap-3 pr-3 pl-2.5 transition-colors active:bg-soft ${i ? 'border-t border-[#eeeef1]' : ''} ${active ? 'bg-[#fbeaed] text-accent' : ''}`}
+                        >
+                          <span
+                            className={`flex size-9 flex-none items-center justify-center rounded-[11px] ${TONES[tone]}`}
+                          >
+                            <Icon size={20} />
+                          </span>
+                          <span className="flex-1 text-base font-bold">{t(`nav.${key}`)}</span>
+                          <ChevronRight size={18} className="text-[#a0a0a8]" />
+                        </Link>
+                      )
+                    })}
+                  </div>
+                </div>
               ))}
+
+              {/* Aloqa, kabinet va maxsus imkoniyatlar */}
+              <div className="overflow-hidden rounded-[20px] bg-white">
+                {phone && (
+                  <a
+                    href={telHref(phone)}
+                    className="flex min-h-[54px] items-center gap-3 pr-3 pl-2.5 transition-colors active:bg-soft"
+                  >
+                    <span
+                      className={`flex size-9 flex-none items-center justify-center rounded-[11px] ${TONES.red}`}
+                    >
+                      <PhoneIcon size={18} />
+                    </span>
+                    <span className="flex-1 text-base font-bold">{phone}</span>
+                  </a>
+                )}
+                {hemisUrl && (
+                  <a
+                    href={hemisUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-[54px] items-center gap-3 pr-3 pl-2.5 transition-colors active:bg-soft border-t border-[#eeeef1]"
+                  >
+                    <span
+                      className={`flex size-9 flex-none items-center justify-center rounded-[11px] ${TONES.ink}`}
+                    >
+                      <UserIcon size={20} />
+                    </span>
+                    <span className="flex-1 text-base font-bold">{t('header.cabinet')}</span>
+                    <ChevronRight size={18} className="text-[#a0a0a8]" />
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setA11yOpen((v) => !v)}
+                  aria-expanded={a11yOpen}
+                  className="flex min-h-[54px] items-center gap-3 pr-3 pl-2.5 transition-colors active:bg-soft w-full cursor-pointer border-t border-[#eeeef1] text-left"
+                >
+                  <span
+                    className={`flex size-9 flex-none items-center justify-center rounded-[11px] ${TONES.ink}`}
+                  >
+                    <EyeIcon size={20} />
+                  </span>
+                  <span className="flex-1 text-base font-bold">{t('header.a11y')}</span>
+                  <ChevronRight
+                    size={18}
+                    className={`text-[#a0a0a8] transition-transform duration-200 ${a11yOpen ? 'rotate-90' : ''}`}
+                  />
+                </button>
+                {a11yOpen && (
+                  <div className="flex flex-wrap gap-2 px-3 pb-3">
+                    {A11Y_MODES.map((m) => (
+                      <button
+                        key={m || 'reset'}
+                        type="button"
+                        onClick={() => setA11y(m)}
+                        className="min-h-11 cursor-pointer rounded-full bg-soft px-3.5 text-sm font-semibold"
+                      >
+                        {m === 'large'
+                          ? t('header.a11yLarge')
+                          : m === 'contrast'
+                            ? t('header.a11yContrast')
+                            : t('header.a11yReset')}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <SocialLinks socials={socials} size={44} showAll />
             </div>
-            <SocialLinks socials={socials} size={44} showAll className="mt-2" />
+
+            {/* Pastda qotib turadi: til va hujjat topshirish */}
+            <div className="flex flex-none flex-col gap-2.5 border-t border-[#e6e6ea] px-4 pt-3 pb-[calc(20px+env(safe-area-inset-bottom))]">
+              <div
+                role="group"
+                aria-label={t('header.language')}
+                className="grid grid-cols-3 rounded-2xl bg-[#e8e8ec] p-1"
+              >
+                {locales.map((l) => (
+                  <Link
+                    key={l}
+                    href={pathname}
+                    locale={l}
+                    hrefLang={l}
+                    aria-current={l === locale ? 'true' : undefined}
+                    className={`flex h-11 items-center justify-center rounded-xl text-sm font-bold ${l === locale ? 'bg-white shadow-[0_1px_3px_rgba(0,0,0,.1)]' : ''}`}
+                  >
+                    {LANG_NAMES[l]}
+                  </Link>
+                ))}
+              </div>
+              <Link
+                href="/qabul#ariza"
+                className="press flex h-[54px] items-center justify-center gap-2.5 rounded-2xl bg-accent text-[17px] font-extrabold text-white"
+              >
+                {t('nav.apply')}
+                <ChevronRight size={20} />
+              </Link>
+            </div>
           </nav>
         </>
       )}
