@@ -173,8 +173,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       {stats.length > 0 && (
         <section className="wrap section max-tab:order-4 max-tab:pt-8">
           <h2 className={`h2 mb-6 max-tab:mb-3.5 ${h2m}`}>{t('home.stats')}</h2>
-          {/* Telefonda har bir raqam alohida karta: chapda raqam, o'ngda izoh */}
-          <div className="grid grid-cols-2 gap-3 tab:gap-5 lap:grid-cols-6 max-tab:flex max-tab:flex-col max-tab:gap-2.5">
+          {/* Telefonda har bir raqam alohida karta (hammasi bir xil balandlikda): chapda raqam, o'ngda izoh */}
+          <div className="grid grid-cols-2 gap-3 tab:gap-5 lap:grid-cols-6 max-tab:auto-rows-fr max-tab:grid-cols-1 max-tab:gap-2.5">
             {stats.map((s, i) => {
               const big = i === 0
               const top = i < 2
@@ -190,7 +190,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 <div
                   key={s.id}
                   data-reveal
-                  className={`flex flex-col gap-3 rounded-3xl p-6 tab:gap-4 tab:p-8 max-tab:flex-row max-tab:items-center max-tab:gap-4 max-tab:rounded-[20px] max-tab:bg-white max-tab:bg-none max-tab:px-[18px] max-tab:py-4 ${span} ${
+                  className={`flex flex-col gap-3 rounded-3xl p-6 tab:gap-4 tab:p-8 max-tab:col-span-1 max-tab:flex-row max-tab:items-center max-tab:gap-4 max-tab:rounded-[20px] max-tab:bg-white max-tab:bg-none max-tab:px-[18px] max-tab:py-4 ${span} ${
                     big
                       ? 'bg-[linear-gradient(120deg,#f3f4f7_0%,#eef0f4_55%,color-mix(in_srgb,var(--accent)_9%,#f3f4f7)_100%)] tab:min-h-[250px] tab:pt-12'
                       : top
@@ -245,12 +245,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   media={rector.photo}
                   size="thumb"
                   dark
-                  className="size-[52px] flex-none rounded-full [&_img]:object-top"
-                  sizes="52px"
+                  className="size-16 flex-none rounded-full [&_img]:object-top"
+                  sizes="64px"
                 />
                 <span className="flex flex-col gap-0.5">
-                  <span className="text-[15px] font-extrabold">{rector.name}</span>
-                  <span className="text-[13px] font-medium text-subtle">
+                  <span className="text-lg leading-tight font-extrabold">{rector.name}</span>
+                  <span className="text-[15px] font-medium text-subtle">
                     {t('home.rectorRole')}
                   </span>
                 </span>
@@ -411,7 +411,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           <nav
             data-reveal
             aria-label={t('news.filterLabel')}
-            className="-mx-4 mb-3.5 flex snap-x gap-2 overflow-x-auto px-4 [scrollbar-width:none] tab:hidden"
+            className="-mx-4 mb-3.5 flex snap-x scroll-px-4 gap-2 overflow-x-auto px-4 [scrollbar-width:none] tab:hidden"
           >
             {NEWS_CATEGORIES.map((c) => (
               <Link

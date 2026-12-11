@@ -133,9 +133,10 @@ function countUp(scope: HTMLElement, instant: boolean) {
     const m = text.match(/^(\D*)([\d\s ]+)(.*)$/)
     if (!m || instant) continue
     const target = Number(m[2].replace(/\D/g, ''))
-    if (!target || target < 10) continue
+    if (!target) continue
     const fmt = (n: number) => m[1] + (target >= 1000 ? n.toLocaleString('ru-RU').replace(/,/g, ' ') : String(n)) + m[3]
-    const duration = 1400
+    // Kichik sonlar (3, 5, 14) ham sanaladi, lekin qisqaroq
+    const duration = target < 10 ? 700 : target < 100 ? 1000 : 1400
     const start = performance.now()
     el.style.fontVariantNumeric = 'tabular-nums'
     const tick = (now: number) => {

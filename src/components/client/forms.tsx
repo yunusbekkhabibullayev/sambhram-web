@@ -187,7 +187,7 @@ function AdmissionFormInner({
         <button
           type="submit"
           disabled={pending}
-          className="btn btn-accent h-[60px] cursor-pointer rounded-[14px] px-8 text-base disabled:opacity-60"
+          className="btn btn-accent h-[60px] cursor-pointer rounded-[14px] px-8 text-lg disabled:opacity-60 max-tab:w-full"
         >
           {pending ? t('admission.sending') : t('admission.submit')}
         </button>
@@ -312,7 +312,7 @@ function ContactFormInner({
       <button
         type="submit"
         disabled={pending}
-        className="btn btn-accent h-14 cursor-pointer text-base disabled:opacity-60"
+        className="btn btn-accent h-14 cursor-pointer text-lg disabled:opacity-60"
       >
         {pending ? t('admission.sending') : t('contact.submit')}
       </button>

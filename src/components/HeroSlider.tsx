@@ -125,23 +125,11 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                       </p>
                     )}
                   </div>
-                  <div style={rise(3)} className={`${anim} flex gap-2.5`}>
-                    {/* Telefonda ikki tugma yonma-yon: ariza va yo'nalishlar */}
-                    <Link
-                      href="/qabul#ariza"
-                      className="press inline-flex h-[52px] flex-1 items-center justify-center rounded-2xl bg-accent px-3 text-[15px] font-bold text-white tab:hidden"
-                    >
-                      {t('home.applyNow')}
-                    </Link>
+                  {/* Telefonda tugmalar yo'q: matn va slayd nuqtalari yetarli */}
+                  <div style={rise(3)} className={`${anim} flex gap-2.5 max-tab:hidden`}>
                     <Link
                       href="/talim"
-                      className="press inline-flex h-[52px] flex-1 items-center justify-center rounded-2xl bg-soft px-3 text-[15px] font-bold text-ink tab:hidden"
-                    >
-                      {t('home.programsShort')}
-                    </Link>
-                    <Link
-                      href="/talim"
-                      className="sweep sweep-dark inline-flex h-14 w-full max-tab:hidden items-center justify-center rounded-2xl bg-white px-10 text-[17px] font-extrabold whitespace-nowrap text-ink shadow-[0_8px_24px_-12px_rgba(0,0,0,.45)] transition-colors hover:bg-white/90 tab:w-auto lap:h-[68px] lap:px-12 lap:text-lg"
+                      className="sweep sweep-dark inline-flex h-14 w-full items-center justify-center rounded-2xl bg-white px-10 text-[17px] font-extrabold whitespace-nowrap text-ink shadow-[0_8px_24px_-12px_rgba(0,0,0,.45)] transition-colors hover:bg-white/90 tab:w-auto lap:h-[68px] lap:px-12 lap:text-lg"
                     >
                       {t('home.heroCta')}
                     </Link>

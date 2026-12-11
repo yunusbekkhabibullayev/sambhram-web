@@ -33,7 +33,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                 onClick={() => setOpen(isOpen ? null : i)}
                 className="group flex w-full cursor-pointer items-center gap-4 py-[22px] text-left text-[17px] leading-[1.35] font-bold text-ink tab:py-[26px] lap:text-xl"
               >
-                <span className="w-10 flex-none text-xl leading-none font-extrabold text-accent tabular-nums tab:w-14 tab:text-2xl">
+                <span className="w-11 flex-none text-[26px] leading-none font-extrabold text-accent tabular-nums tab:w-14 tab:text-[28px]">
                   {i + 1}
                 </span>
                 <span

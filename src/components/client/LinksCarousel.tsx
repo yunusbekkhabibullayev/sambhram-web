@@ -29,8 +29,11 @@ export function LinksCarousel({
 
   const measure = useCallback(() => {
     const el = track.current
-    if (!el) return
-    const total = Math.max(1, Math.round(el.scrollWidth / el.clientWidth))
+    // Kenglik 0 bo'lsa (yashirin oyna, hali chizilmagan) sahifalar soni cheksiz chiqib,
+    // butun sahifa qulardi — shunday holatda o'lchamaymiz
+    if (!el || el.clientWidth <= 0) return
+    const ratio = Math.round(el.scrollWidth / el.clientWidth)
+    const total = Number.isFinite(ratio) ? Math.min(50, Math.max(1, ratio)) : 1
     setPages(total)
     const max = el.scrollWidth - el.clientWidth
     setPage(max <= 0 ? 0 : Math.round((el.scrollLeft / max) * (total - 1)))
