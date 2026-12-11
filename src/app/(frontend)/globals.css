@@ -77,18 +77,18 @@ a:hover {
 }
 
 /* Maxsus imkoniyatlar rejimlari (Header'dagi tugma boshqaradi) */
-html[data-a11y='large'] body {
+html[data-a11y~='large'] body {
   zoom: 1.15;
 }
-html[data-a11y='contrast'] {
+html[data-a11y~='contrast'] {
   --color-muted: #000;
   --color-subtle: #1a1a1a;
   --color-body: #000;
   --color-line: #000;
   --color-soft: #fff;
 }
-html[data-a11y='contrast'] .ph,
-html[data-a11y='contrast'] .phd {
+html[data-a11y~='contrast'] .ph,
+html[data-a11y~='contrast'] .phd {
   outline: 2px solid #000;
 }
 

@@ -50,7 +50,10 @@
     "menuClose": "Close menu",
     "language": "Language",
     "menuTab": "Menu",
-    "groupInfo": "Information"
+    "groupInfo": "Information",
+    "brandCity": "Jizzakh",
+    "brandName": "Sambhram University",
+    "contactInfo": "Contact information"
   },
   "footer": {
     "university": "UNIVERSITY",

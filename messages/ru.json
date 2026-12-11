@@ -50,7 +50,10 @@
     "menuClose": "Закрыть меню",
     "language": "Язык",
     "menuTab": "Меню",
-    "groupInfo": "Информация"
+    "groupInfo": "Информация",
+    "brandCity": "Джизак",
+    "brandName": "Университет Самбхрам",
+    "contactInfo": "Контактная информация"
   },
   "footer": {
     "university": "УНИВЕРСИТЕТ",

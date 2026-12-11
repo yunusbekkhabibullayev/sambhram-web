@@ -10,7 +10,7 @@ import { Header } from '@/components/Header'
 import { Reveal } from '@/components/client/Reveal'
 import type { Locale } from '@/i18n/locales'
 import { routing } from '@/i18n/routing'
-import { getGlobal } from '@/lib/cms'
+import { getGlobal, list } from '@/lib/cms'
 import { serverURL } from '@/lib/seo'
 
 import '../globals.css'
@@ -29,8 +29,11 @@ export function generateStaticParams() {
   return []
 }
 
-
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'meta' })
   return {
@@ -43,12 +46,21 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 const a11yScript = `try{var a=localStorage.getItem('a11y');if(a)document.documentElement.dataset.a11y=a}catch(e){}`
 
-export default async function LocaleLayout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: ReactNode
+  params: Promise<{ locale: string }>
+}) {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'common' })
-  const site = await getGlobal('site', locale as Locale)
+  const [site, programs] = await Promise.all([
+    getGlobal('site', locale as Locale),
+    list('programs', locale as Locale, { sort: 'order', depth: 0 }),
+  ])
   const accent = site.accent || '#B3132B'
 
   return (
@@ -57,11 +69,25 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <script dangerouslySetInnerHTML={{ __html: a11yScript }} />
       </head>
       <body style={{ '--accent': accent } as CSSProperties}>
-        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-3 focus:font-bold">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-3 focus:font-bold"
+        >
           {t('skip')}
         </a>
         <NextIntlClientProvider>
-          <Header phone={site.phone} hemisUrl={site.hemisUrl} socials={site.socials} />
+          <Header
+            phone={site.phone}
+            email={site.email}
+            address={site.address}
+            hemisUrl={site.hemisUrl}
+            socials={site.socials}
+            programs={programs.docs.map((p) => ({
+              slug: p.slug ?? String(p.id),
+              title: p.title,
+              degree: p.degree,
+            }))}
+          />
           <main id="main">{children}</main>
           <Reveal />
           <Footer locale={locale as Locale} />

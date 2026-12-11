@@ -124,6 +124,26 @@ export const CloseIcon = (p: P) => (
     <path d="M6 6l12 12M18 6L6 18" />
   </Svg>
 )
+export const InfoIcon = (p: P) => (
+  <Svg strokeWidth={2.3} {...p}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M12 16v-4M12 8h.01" />
+  </Svg>
+)
+/** Maxsus imkoniyatlar: doira ichida odam */
+export const A11yIcon = (p: P) => (
+  <Svg strokeWidth={1.8} {...p}>
+    <circle cx="12" cy="12" r="9.5" />
+    <circle cx="12" cy="7.2" r="1.3" />
+    <path d="M7.5 10l4.5 1 4.5-1M12 11v3.5l-2 3.5M12 14.5l2 3.5" />
+  </Svg>
+)
+export const ContrastIcon = (p: P) => (
+  <Svg {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+  </Svg>
+)
 export const MenuIcon = (p: P) => (
   <Svg {...p}>
     <path d="M4 7h16M4 12h16M4 17h16" />
