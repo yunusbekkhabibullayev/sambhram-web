@@ -4,8 +4,8 @@ import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 
-import emblem from '@/assets/sambhram-emblem.png'
 import logo from '@/assets/sambhram-logo.png'
+import roundLogo from '@/assets/sambhram-round.png'
 
 import { Link, usePathname } from '@/i18n/navigation'
 import { localeLabels, locales } from '@/i18n/locales'
@@ -107,6 +107,9 @@ const setA11y = (mode: string) => {
 
 export function Header({ phone, email, address, hemisUrl, socials, programs = [] }: Props) {
   const t = useTranslations()
+  // Universitet nomi ikki qatorda: birinchi so'z va qolgani
+  const [brandFirst, ...brandRestWords] = t('header.brandName').split(' ')
+  const brandRest = brandRestWords.join(' ')
   const locale = useLocale()
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -450,16 +453,27 @@ export function Header({ phone, email, address, hemisUrl, socials, programs = []
         </div>
 
         <header className="flex h-[72px] items-center gap-2 py-2.5 pr-2 pl-3.5 tab:px-8">
-          <span className="flex-1">
-            {/* Universitetning asl logotipi oq kartochkada (qizil fonda harflari ko'rinishi uchun) */}
-            <Link
-              href="/"
-              aria-label={`SAMBHRAM ${t('header.brandSub')}`}
-              className="inline-flex h-[52px] items-center rounded-xl bg-white px-3 py-1.5 shadow-[0_2px_6px_rgba(0,0,0,.25)]"
-            >
-              <Image src={logo} alt="" priority unoptimized className="h-10 w-auto" />
-            </Link>
-          </span>
+          {/* Dumaloq logotip oq doirada, yonida "JIZZAX" va ikki qatorda universitet nomi */}
+          <Link href="/" className="flex min-w-0 flex-1 items-center gap-3">
+            <span className="size-[54px] flex-none rounded-full bg-white p-0.5 shadow-[0_2px_8px_rgba(0,0,0,.28)]">
+              <Image
+                src={roundLogo}
+                alt=""
+                priority
+                unoptimized
+                className="size-full rounded-full object-cover"
+              />
+            </span>
+            <span className="flex min-w-0 flex-col gap-0.5 uppercase">
+              <span className="text-xs leading-[14px] font-semibold tracking-[.06em] text-[#FFC9D1]">
+                {t('header.brandCity')}
+              </span>
+              <span className="text-base leading-[19px] font-extrabold tracking-[-0.01em]">
+                {brandFirst} <br />
+                {brandRest}
+              </span>
+            </span>
+          </Link>
           <button
             type="button"
             onClick={() => {
@@ -650,14 +664,17 @@ export function Header({ phone, email, address, hemisUrl, socials, programs = []
             className="fixed inset-y-0 left-0 z-50 w-[315px] max-w-[88vw] overflow-y-auto overscroll-contain bg-white px-5 pb-[calc(28px+env(safe-area-inset-bottom))] shadow-[12px_0_32px_rgba(20,4,8,.22)] [scrollbar-width:none] transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] lap:hidden starting:-translate-x-full motion-reduce:transition-none"
           >
             <div className="flex h-[76px] items-center gap-2.5 pt-[env(safe-area-inset-top)]">
-              <span className="flex size-10 flex-none items-center justify-center rounded-full border border-[#EEF0F3]">
-                <Image src={emblem} alt="" unoptimized className="h-[34px] w-auto" />
-              </span>
-              <Link
-                href="/"
-                className="flex-1 text-sm leading-tight font-bold text-[#8F0F22] uppercase"
-              >
-                {t('header.brandName')}
+              <Link href="/" className="flex min-w-0 flex-1 items-center gap-3">
+                <Image
+                  src={roundLogo}
+                  alt=""
+                  unoptimized
+                  className="size-11 flex-none rounded-full object-cover shadow-[0_1px_4px_rgba(17,24,39,.18)]"
+                />
+                <span className="text-sm leading-tight font-bold text-[#8F0F22] uppercase">
+                  {brandFirst} <br />
+                  {brandRest}
+                </span>
               </Link>
               <button
                 type="button"
