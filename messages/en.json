@@ -111,7 +111,20 @@
     "faqEyebrow": "FAQ",
     "faqLead": "Short answers to the main questions. The admissions office will tell you the rest in detail.",
     "faqAskTitle": "Didn’t find your question?",
-    "faqAskText": "Call us or leave an application: we will tell you about programmes, admission and grants."
+    "faqAskText": "Call us or leave an application: we will tell you about programmes, admission and grants.",
+    "mNewsEyebrow": "Latest news",
+    "mNewsTitle": "University news",
+    "mNewsLead": "University life, research, sports and international cooperation",
+    "mStatsEyebrow": "Official statistics",
+    "mStatsLead": "Training IT and business professionals in Jizzakh since 2021",
+    "mRectorEyebrow": "Rector's address",
+    "mPartnersEyebrow": "International cooperation",
+    "mPartnerTag": "International partner",
+    "mMou": "View memorandum",
+    "mFaqEyebrow": "For applicants",
+    "mYears": "Years of study",
+    "mDegree": "Degree",
+    "mTuition": "Tuition"
   },
   "titles": {
     "about": [

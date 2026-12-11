@@ -1,0 +1,507 @@
+import type { ReactNode } from 'react'
+
+import { NewsHero } from '@/components/client/NewsHero'
+import { Stepper } from '@/components/client/Stepper'
+import type { NewsItem } from '@/components/cards'
+import { CmsImage } from '@/components/ui'
+import { Link } from '@/i18n/navigation'
+import type { Media } from '@/payload-types'
+
+import { ArrowRight, ArrowUpRight, ChevronRight, GlobeIcon, PhoneIcon } from './icons'
+
+type T = ((key: string) => string) & { raw: (key: string) => string }
+
+export type MobileHomeProps = {
+  t: T
+  news: NewsItem[]
+  stats: { id?: string | null; value: string; label?: string | null }[]
+  statsImage?: number | Media | null
+  programs: {
+    slug: string
+    title: string
+    degree?: string | null
+    level?: string | null
+    years?: number | null
+    price?: string | null
+  }[]
+  rector?: { name: string; photo?: number | Media | null } | null
+  quote: string
+  partners: { id: string | number; name: string; country?: string | null; url?: string | null }[]
+  faq: { id: string | number; question: string; answer: string }[]
+  phone?: string | null
+  links: { label: string; url: string }[]
+}
+
+/** Kichik yorliq: ikonka va matn, pushti fonda (karsu.uz dagi "Dolzarb xabarlar" kabi) */
+function Eyebrow({
+  icon,
+  children,
+  dark = false,
+}: {
+  icon: ReactNode
+  children: ReactNode
+  dark?: boolean
+}) {
+  return (
+    <span
+      className={`flex h-[26px] items-center gap-1.5 rounded-full border px-3 text-xs font-semibold ${dark ? 'self-center border-white/25 bg-white/15 text-white' : 'self-start border-[#F6CDD4] bg-[#FDF0F2] text-accent'}`}
+    >
+      {icon}
+      {children}
+    </span>
+  )
+}
+
+const ICON = {
+  width: 13,
+  height: 13,
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 2.2,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  'aria-hidden': true,
+} as const
+
+const CARD = 'rounded-[18px] bg-white shadow-[0_6px_18px_rgba(17,24,39,.06)]'
+
+/** Telefondagi bosh sahifa (≤720px), karsu.uz tartibida. Planshet va kompyuterda ko'rsatilmaydi. */
+export function MobileHome({
+  t,
+  news,
+  stats,
+  statsImage,
+  programs,
+  rector,
+  quote,
+  partners,
+  faq,
+  phone,
+  links,
+}: MobileHomeProps) {
+  const heroNews = news.slice(0, 4)
+  const listNews = news.length > 4 ? news.slice(4, 7) : news.slice(0, 3)
+  const prev = t('home.prevSlide')
+  const next = t('home.nextSlide')
+  const quoteHead = (() => {
+    const cut = quote.search(/[.!?](\s|$)/)
+    return cut > 0 ? quote.slice(0, cut + 1) : quote
+  })()
+
+  return (
+    <div className="flex flex-col bg-[#F8FAFC] text-[#111827] tab:hidden">
+      <NewsHero
+        label={t('home.slides')}
+        slideLabel={t.raw('home.slide')}
+        more={t('common.more')}
+        slides={heroNews.map((n, k) => ({
+          href: `/yangiliklar/${n.slug}`,
+          title: n.title,
+          date: n.date,
+          image: (
+            <CmsImage
+              media={n.cover}
+              size="hero"
+              dark
+              priority={k === 0}
+              className="h-full"
+              sizes="100vw"
+            />
+          ),
+        }))}
+      />
+
+      {/* Universitet yangiliklari */}
+      {listNews.length > 0 && (
+        <section className="flex flex-col gap-[18px] px-4 pt-9 pb-2">
+          <div className="flex flex-col gap-2.5">
+            <Eyebrow
+              icon={
+                <svg {...ICON}>
+                  <path d="M5 4h11v16H6a1 1 0 0 1-1-1zM16 8h3v11a1 1 0 0 1-2 0M8 8h5M8 12h5" />
+                </svg>
+              }
+            >
+              {t('home.mNewsEyebrow')}
+            </Eyebrow>
+            <div className="flex items-end justify-between gap-3">
+              <h2 className="m-0 text-[22px] leading-[1.2] font-extrabold tracking-[-0.01em]">
+                {t('home.mNewsTitle')}
+              </h2>
+              <Link
+                href="/yangiliklar"
+                className="flex min-h-11 flex-none items-end gap-1 pb-0.5 text-sm font-bold text-accent"
+              >
+                {t('news.allNews')}
+                <ArrowRight size={15} />
+              </Link>
+            </div>
+            <p className="m-0 text-sm leading-normal text-[#6B7280]">{t('home.mNewsLead')}</p>
+          </div>
+          {listNews.map((n) => (
+            <Link
+              key={n.slug}
+              href={`/yangiliklar/${n.slug}`}
+              className="press relative block h-[250px] overflow-hidden rounded-2xl bg-[#3A0A12] shadow-[0_6px_18px_rgba(17,24,39,.08)]"
+            >
+              <CmsImage media={n.cover} dark className="absolute inset-0" sizes="100vw" />
+              <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(40,4,10,0)_35%,rgba(40,4,10,.9)_100%)]" />
+              <span className="absolute top-3 left-3 rounded-full bg-white px-2.5 py-[5px] text-xs font-bold text-[#111827]">
+                {n.date}
+              </span>
+              <span className="absolute top-3 right-3 rounded-md bg-[#F59E0B] px-2.5 py-[5px] text-[11px] font-extrabold tracking-[.04em] text-white uppercase">
+                {n.categoryLabel}
+              </span>
+              <span className="absolute inset-x-4 bottom-4 flex flex-col gap-2 text-white">
+                <span className="line-clamp-3 text-base leading-[1.35] font-extrabold">
+                  {n.title}
+                </span>
+                <span className="flex items-center gap-1.5 text-xs font-bold text-[#FFC2CC]">
+                  {t('common.more')}
+                  <ArrowRight size={14} />
+                </span>
+              </span>
+            </Link>
+          ))}
+        </section>
+      )}
+
+      {/* Universitet raqamlarda: to'q qizil bo'lim, orqada rasm */}
+      {stats.length > 0 && (
+        <section className="relative mt-9 overflow-hidden bg-[#5C0814] px-4 py-10 text-white">
+          {statsImage && (
+            <CmsImage
+              media={statsImage}
+              size="hero"
+              className="absolute inset-0 opacity-[.18]"
+              sizes="100vw"
+            />
+          )}
+          <div className="relative flex flex-col gap-[22px]">
+            <div className="flex flex-col items-center gap-3 text-center">
+              <Eyebrow
+                dark
+                icon={
+                  <svg {...ICON}>
+                    <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+                  </svg>
+                }
+              >
+                {t('home.mStatsEyebrow')}
+              </Eyebrow>
+              <h2 className="m-0 text-[26px] leading-[1.15] font-black tracking-[-0.01em]">
+                {t('home.stats')}
+              </h2>
+              <p className="m-0 text-sm leading-[1.55] text-white/80">{t('home.mStatsLead')}</p>
+            </div>
+            <div className="grid grid-cols-2 gap-2.5">
+              {stats.map((s, i) => (
+                <div
+                  key={s.id ?? i}
+                  className={`flex flex-col gap-1.5 rounded-2xl border border-white/15 bg-white/[.08] px-4 py-[18px] ${i === stats.length - 1 && stats.length % 2 === 1 ? 'col-span-2' : ''}`}
+                >
+                  <span
+                    data-countup
+                    className="text-[30px] leading-none font-black tracking-[-0.02em] whitespace-nowrap tabular-nums"
+                  >
+                    {s.value}
+                  </span>
+                  <span className="text-xs leading-[1.45] text-white/75">{s.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Ta'lim yo'nalishlari (karsu.uz dagi "Fakultetlar" kabi): "1 / 5" va o'qlar */}
+      {programs.length > 0 && (
+        <section className="flex flex-col gap-3.5 px-4 pt-9 pb-2">
+          <div className="flex items-center justify-between gap-2.5">
+            <h2 className="m-0 rounded-[10px] bg-white px-3 py-1.5 text-[17px] font-extrabold tracking-[.03em] text-[#8F0F22] uppercase shadow-[inset_0_-3px_0_var(--accent)]">
+              {t('home.programsTitle')}
+            </h2>
+            <Link
+              href="/talim"
+              className="flex min-h-11 flex-none items-center gap-0.5 text-[13px] font-bold text-accent"
+            >
+              {t('common.all')}
+              <ChevronRight size={15} />
+            </Link>
+          </div>
+          <Stepper
+            className={`${CARD} p-3.5`}
+            prevLabel={prev}
+            nextLabel={next}
+            items={programs.map((p, k) => {
+              const level = p.level === 'master' ? t('common.master') : t('common.bachelor')
+              return (
+                <div key={p.slug} className="flex flex-col gap-3">
+                  <Link
+                    href={`/talim/${p.slug}`}
+                    className="flex items-center gap-3 rounded-xl bg-accent px-4 py-3.5 text-white"
+                  >
+                    <span className="text-[13px] font-extrabold text-white/70 tabular-nums">
+                      {String(k + 1).padStart(2, '0')}
+                    </span>
+                    <span className="flex-1 text-sm leading-[1.3] font-bold">{p.title}</span>
+                    <ChevronRight size={16} />
+                  </Link>
+                  <div className="flex flex-col gap-3.5 rounded-[14px] border border-[#EEF0F3] border-t-[3px] border-t-accent p-4">
+                    <span className="flex flex-col gap-1">
+                      <span className="text-[11px] font-extrabold tracking-[.08em] text-accent uppercase">
+                        {p.degree ? `${p.degree} · ${level}` : level}
+                      </span>
+                      <span className="text-lg leading-[1.3] font-extrabold">{p.title}</span>
+                    </span>
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <div className="rounded-xl border border-[#EEF0F3] px-2 py-3 text-center">
+                        <div className="text-2xl font-black text-accent">{p.years ?? '—'}</div>
+                        <div className="mt-1 text-[11px] font-extrabold tracking-[.06em] text-[#6B7280] uppercase">
+                          {t('home.mYears')}
+                        </div>
+                      </div>
+                      <div className="rounded-xl border border-[#EEF0F3] px-2 py-3 text-center">
+                        <div className="text-[15px] leading-[1.6] font-black text-accent">
+                          {level}
+                        </div>
+                        <div className="mt-1 text-[11px] font-extrabold tracking-[.06em] text-[#6B7280] uppercase">
+                          {t('home.mDegree')}
+                        </div>
+                      </div>
+                    </div>
+                    {p.price && (
+                      <div className="flex items-center justify-between gap-2.5 rounded-xl bg-[#F8FAFC] px-3.5 py-3">
+                        <span className="text-xs font-extrabold tracking-[.06em] text-[#6B7280] uppercase">
+                          {t('home.mTuition')}
+                        </span>
+                        <span className="text-[15px] font-extrabold">{p.price}</span>
+                      </div>
+                    )}
+                    <Link
+                      href={`/talim/${p.slug}`}
+                      className="press flex h-[46px] items-center justify-center gap-2 rounded-[10px] bg-[#111827] text-sm font-bold text-white"
+                    >
+                      {t('common.more')}
+                      <ArrowRight size={16} />
+                    </Link>
+                  </div>
+                </div>
+              )
+            })}
+          />
+        </section>
+      )}
+
+      {/* Rektor murojaati */}
+      {(quoteHead || rector) && (
+        <section className="flex flex-col gap-3.5 px-4 pt-9 pb-2">
+          <Eyebrow
+            icon={
+              <svg {...ICON}>
+                <path d="M4 6h16v10H8l-4 4z" />
+              </svg>
+            }
+          >
+            {t('home.mRectorEyebrow')}
+          </Eyebrow>
+          <figure className={`m-0 overflow-hidden ${CARD}`}>
+            {rector?.photo && (
+              <CmsImage
+                media={rector.photo}
+                dark
+                className="h-60 [&_img]:object-top"
+                sizes="100vw"
+              />
+            )}
+            <div className="flex flex-col gap-3.5 border-t-[3px] border-accent p-5">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 34 26"
+                className="h-[23px] w-[30px] text-accent"
+                fill="currentColor"
+              >
+                <path d="M0 26V15C0 6 5 1 13 0l1 4c-4 1-6 4-6 8h6v14H0zm20 0V15c0-9 5-14 13-15l1 4c-4 1-6 4-6 8h6v14H20z" />
+              </svg>
+              {quoteHead && (
+                <blockquote className="m-0 text-base leading-[1.6] font-semibold text-[#1F2937]">
+                  {quoteHead}
+                </blockquote>
+              )}
+              {rector && (
+                <figcaption className="flex flex-col gap-0.5">
+                  <span className="text-base font-extrabold">{rector.name}</span>
+                  <span className="text-[13px] font-semibold text-[#6B7280]">
+                    {t('home.rectorRole')}
+                  </span>
+                </figcaption>
+              )}
+            </div>
+          </figure>
+        </section>
+      )}
+
+      {/* Hamkorlar: bitta karta, o'qlar va pastda sahifalar chizig'i */}
+      {partners.length > 0 && (
+        <section className="flex flex-col gap-4 px-4 pt-9 pb-2">
+          <Stepper
+            dots
+            prevLabel={prev}
+            nextLabel={next}
+            head={
+              <div className="flex flex-col gap-2.5">
+                <Eyebrow
+                  icon={
+                    <svg {...ICON}>
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+                    </svg>
+                  }
+                >
+                  {t('home.mPartnersEyebrow')}
+                </Eyebrow>
+                <h2 className="m-0 text-[28px] leading-[1.12] font-black tracking-[-0.02em]">
+                  {t('home.partnersTitle')}
+                </h2>
+              </div>
+            }
+            items={partners.map((p) => (
+              <div key={p.id} className={`flex flex-col gap-4 p-[18px] ${CARD}`}>
+                {p.country && (
+                  <span className="self-start rounded-md bg-[#F3F4F6] px-2.5 py-[5px] text-xs font-bold text-[#374151]">
+                    {p.country}
+                  </span>
+                )}
+                <span className="flex size-24 items-center justify-center self-center rounded-full border border-[#F6CDD4] bg-[#FDF0F2] text-[34px] font-black text-accent">
+                  {p.name.trim()[0]}
+                </span>
+                <span className="flex flex-col gap-1.5">
+                  <span className="flex items-center gap-1.5 text-[11px] font-extrabold tracking-[.08em] text-accent uppercase">
+                    <span className="size-1.5 bg-accent" />
+                    {t('home.mPartnerTag')}
+                  </span>
+                  <span className="text-lg leading-[1.3] font-extrabold">{p.name}</span>
+                </span>
+                {p.url && (
+                  <a
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-11 items-center justify-between border-t border-[#EEF0F3] text-[13px] font-bold"
+                  >
+                    {t('home.mMou')}
+                    <ArrowUpRight size={16} />
+                  </a>
+                )}
+              </div>
+            ))}
+          />
+        </section>
+      )}
+
+      {/* Ko'p so'raladigan savollar va aloqa */}
+      {faq.length > 0 && (
+        <section id="faq-m" className="flex flex-col gap-4 px-4 pt-9 pb-2">
+          <div className="flex flex-col gap-2.5">
+            <Eyebrow
+              icon={
+                <svg {...ICON}>
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M9.5 9.5a2.5 2.5 0 0 1 4.8 1c0 1.7-2.3 2-2.3 3.5M12 17h.01" />
+                </svg>
+              }
+            >
+              {t('home.mFaqEyebrow')}
+            </Eyebrow>
+            <h2 className="m-0 text-[22px] leading-[1.2] font-extrabold">{t('admission.faq')}</h2>
+          </div>
+          <div className="overflow-hidden rounded-2xl bg-white shadow-[0_6px_18px_rgba(17,24,39,.06)]">
+            {faq.map((f, i) => (
+              <details
+                key={f.id}
+                name="faq-m"
+                className="group border-t border-[#EEF0F3] first:border-t-0"
+              >
+                <summary className="flex min-h-[60px] cursor-pointer list-none items-center gap-3 px-4 py-3.5 text-[15px] leading-[1.4] font-bold [&::-webkit-details-marker]:hidden">
+                  <span className="w-7 flex-none text-xl font-black text-accent tabular-nums">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className="flex-1">{f.question}</span>
+                  <span className="flex size-7 flex-none items-center justify-center rounded-lg bg-[#FDF0F2] text-accent transition-colors duration-200 group-open:bg-accent group-open:text-white">
+                    <svg
+                      aria-hidden="true"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.6"
+                      strokeLinecap="round"
+                    >
+                      <path d="M6 12h12" />
+                      <path d="M12 6v12" className="group-open:hidden" />
+                    </svg>
+                  </span>
+                </summary>
+                <p className="m-0 px-4 pb-4 pl-14 text-sm leading-[1.6] whitespace-pre-line text-[#4B5563]">
+                  {f.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+          <div className="flex flex-col gap-3 rounded-2xl bg-accent p-5 text-white">
+            <span className="text-lg font-extrabold">{t('home.faqAskTitle')}</span>
+            <span className="text-sm leading-normal text-white/85">{t('home.faqAskText')}</span>
+            {phone && (
+              <a
+                href={`tel:${phone.replace(/[^\d+]/g, '')}`}
+                className="press flex h-12 items-center justify-center gap-2 rounded-[10px] bg-white text-[15px] font-extrabold text-accent"
+              >
+                <PhoneIcon size={18} />
+                {phone}
+              </a>
+            )}
+            <Link
+              href="/qabul#ariza"
+              className="press flex h-12 items-center justify-center rounded-[10px] border-[1.6px] border-white/70 text-[15px] font-bold"
+            >
+              {t('home.applyNow')}
+            </Link>
+          </div>
+        </section>
+      )}
+
+      {/* Foydali havolalar */}
+      {links.length > 0 && (
+        <section className="px-4 pt-9 pb-8">
+          <Stepper
+            dots
+            prevLabel={prev}
+            nextLabel={next}
+            head={<h2 className="m-0 text-xl font-bold text-[#222A35]">{t('home.usefulLinks')}</h2>}
+            items={links.map((l) => (
+              <a
+                key={l.url}
+                href={l.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`press flex items-center gap-3.5 p-4 ${CARD}`}
+              >
+                <span className="flex size-14 flex-none items-center justify-center rounded-full bg-[#F3F4F6] text-accent">
+                  <GlobeIcon size={24} />
+                </span>
+                <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
+                  <span className="text-[15px] leading-[1.35] font-bold">{l.label}</span>
+                  <span className="truncate text-[13px] text-[#6B7280]">
+                    {l.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                  </span>
+                </span>
+              </a>
+            ))}
+          />
+        </section>
+      )}
+    </div>
+  )
+}

@@ -111,7 +111,20 @@
     "faqEyebrow": "FAQ",
     "faqLead": "Asosiy savollarga qisqa javoblar. Qolganini qabul bo‘limi batafsil aytib beradi.",
     "faqAskTitle": "Savolingizni topmadingizmi?",
-    "faqAskText": "Qo‘ng‘iroq qiling yoki ariza qoldiring: yo‘nalishlar, qabul va grantlar haqida gapirib beramiz."
+    "faqAskText": "Qo‘ng‘iroq qiling yoki ariza qoldiring: yo‘nalishlar, qabul va grantlar haqida gapirib beramiz.",
+    "mNewsEyebrow": "Dolzarb xabarlar",
+    "mNewsTitle": "Universitet yangiliklari",
+    "mNewsLead": "Universitet hayoti, ilm-fan, sport va xalqaro hamkorlik",
+    "mStatsEyebrow": "Rasmiy statistika",
+    "mStatsLead": "2021-yildan beri Jizzaxda IT va biznes mutaxassislarini tayyorlaymiz",
+    "mRectorEyebrow": "Rektor murojaati",
+    "mPartnersEyebrow": "Xalqaro hamkorlik",
+    "mPartnerTag": "Xalqaro hamkor",
+    "mMou": "Memorandumni ko‘rish",
+    "mFaqEyebrow": "Abituriyentlar uchun",
+    "mYears": "Yil o‘qish",
+    "mDegree": "Daraja",
+    "mTuition": "Kontrakt"
   },
   "titles": {
     "about": [
