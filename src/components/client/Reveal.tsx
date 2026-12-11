@@ -6,7 +6,7 @@ import { useEffect } from 'react'
  * Scroll paytida paydo bo'lish (reveal) va raqamlarni sanash animatsiyasi.
  *
  * Sahifalarga alohida klass yozish shart emas: `main` ichidagi sarlavhalar, kartalar,
- * bloklar, jadvallar, rasmlar va `data-reveal` belgisi qo'yilgan elementlar avtomatik
+ * yumaloq bloklar, ro'yxat bandlari, tugmalar, jadvallar, rasmlar va `data-reveal` belgisi qo'yilgan elementlar avtomatik
  * belgilanadi. Bir ota-ona ichidagi elementlar ketma-ket (90ms oraliq bilan) chiqadi.
  * `data-no-reveal` ichidagi elementlarga (masalan, hero slayder) tegilmaydi.
  *
@@ -23,6 +23,16 @@ const SELECTOR = [
   'main .cms-img',
   'main table',
   'main form',
+  // Kartaga o'xshash bloklar (yumaloq burchakli), ro'yxat bandlari, tugmalar, xarita
+  'main [class*="rounded-3xl"]',
+  'main [class*="rounded-[28px]"]',
+  'main [class*="rounded-[20px]"]',
+  'main [class*="rounded-[22px]"]',
+  'main li',
+  'main h3',
+  'main .btn',
+  'main .chip',
+  'main iframe',
 ].join(',')
 
 const MAX_STEP = 5

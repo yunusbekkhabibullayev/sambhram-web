@@ -53,9 +53,12 @@ export default async function AdmissionPage({ params }: Props) {
         lead={a.lead}
       >
         <div className="flex flex-wrap gap-3">
-          <a href="#ariza" className="btn btn-accent">
-            {t('admission.submit')}
-          </a>
+          {/* Qabul yopiq bo'lsa "Arizani yuborish" ko'rsatilmaydi (matn bilan zid bo'lmasin) */}
+          {a.isOpen && (
+            <a href="#ariza" className="btn btn-accent">
+              {t('admission.submit')}
+            </a>
+          )}
           <Link href="/talim" className="btn btn-line">
             {t('nav.programs')}
           </Link>

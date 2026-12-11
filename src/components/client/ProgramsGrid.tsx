@@ -52,7 +52,7 @@ export function ProgramsGrid({
         <div
           role="group"
           aria-label={t('programs.filterLabel')}
-          className="mb-6 flex flex-wrap gap-2.5"
+          className="mb-6 flex flex-wrap gap-2.5 max-tab:-mx-4 max-tab:flex-nowrap max-tab:overflow-x-auto max-tab:px-4 max-tab:[scrollbar-width:none] max-tab:[&>*]:flex-none"
         >
           {opts.map((o) => (
             <button
@@ -94,8 +94,10 @@ export function ProgramsGrid({
             <tbody>
               {shownRows.map((r) => (
                 <tr key={r.id} className="border-t border-line">
-                  <td className="px-5 py-4 font-semibold">
-                    <Link href={`/talim/${r.slug}`}>{r.title}</Link>
+                  <td className="px-5 py-1.5 font-semibold">
+                    <Link href={`/talim/${r.slug}`} className="inline-flex min-h-11 items-center">
+                      {r.title}
+                    </Link>
                   </td>
                   <td className="px-5 py-4">{r.degree}</td>
                   <td className="px-5 py-4">{r.language}</td>

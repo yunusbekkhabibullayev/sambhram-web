@@ -7,7 +7,7 @@ import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal, list } from '@/lib/cms'
 import { toProgramItem } from '@/lib/mappers'
-import { filled } from '@/lib/format'
+import { filled, localizePrice } from '@/lib/format'
 import { alternates } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
@@ -48,7 +48,7 @@ export default async function ProgramsPage({ params }: Props) {
           title: p.title,
           degree: p.degree,
           language: p.language || t('common.tbd'),
-          price: p.price || t('common.tbd'),
+          price: p.price ? localizePrice(p.price, t('common.pricePerYear')) : t('common.tbd'),
           level: p.level,
         }))}
         tuitionHead={

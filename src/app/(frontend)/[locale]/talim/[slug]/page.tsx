@@ -9,6 +9,7 @@ import { CmsImage, Crumbs } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { findBySlug, list, mediaUrl } from '@/lib/cms'
+import { localizePrice } from '@/lib/format'
 import { alternates } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> }
@@ -39,7 +40,10 @@ export default async function ProgramPage({ params }: Props) {
     { k: t('program.duration'), v: t('program.yearsValue', { n: p.years }) },
     { k: t('program.form'), v: t('program.fullTime') },
     { k: t('program.language'), v: p.language || t('common.tbd') },
-    { k: t('program.tuition'), v: p.price || t('common.tbd') },
+    {
+      k: t('program.tuition'),
+      v: p.price ? localizePrice(p.price, t('common.pricePerYear')) : t('common.tbd'),
+    },
     { k: t('program.quota'), v: p.quota || t('common.tbd') },
   ]
   const levelLabel = p.level === 'master' ? t('common.master') : t('common.bachelor')

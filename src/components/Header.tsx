@@ -92,14 +92,14 @@ export function Header({ phone, hemisUrl, socials }: Props) {
     setLangOpen(false)
   }
 
-  // Telefonda menyu pastdan chiqadigan oyna: ochiqligida sahifa aylanmaydi, Esc yopadi
+  // Telefon va planshetda menyu pastdan chiqadigan oyna: ochiqligida sahifa aylanmaydi, Esc yopadi
   useEffect(() => {
     if (!menuOpen) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMenuOpen(false)
     }
     const prev = document.body.style.overflow
-    if (window.matchMedia('(max-width: 720px)').matches) document.body.style.overflow = 'hidden'
+    if (window.matchMedia('(max-width: 1100px)').matches) document.body.style.overflow = 'hidden'
     window.addEventListener('keydown', onKey)
     return () => {
       document.body.style.overflow = prev
@@ -127,7 +127,7 @@ export function Header({ phone, hemisUrl, socials }: Props) {
 
   return (
     // Telefonda sarlavha yuqorida qotib turadi (ilovadagidek)
-    <div className="bg-white max-tab:sticky max-tab:top-0 max-tab:z-40 max-tab:bg-transparent">
+    <div className="bg-white max-lap:sticky max-lap:top-0 max-lap:z-40 max-lap:bg-transparent">
       {/* Yuqori panel — desktop */}
       {/* Chiziq kontent kengligida (hero bilan bir xil), padding'ga chiqmaydi */}
       <div className="wrap hidden nav:block">
@@ -271,14 +271,14 @@ export function Header({ phone, hemisUrl, socials }: Props) {
       </header>
 
       {/* Mobil va planshet sarlavhasi */}
-      {/* Telefonda: logotip, til va qidiruv; menyu pastki paneldan ochiladi */}
-      <header className="border-b border-line2 nav:hidden max-tab:bg-white/90 max-tab:backdrop-blur-md">
+      {/* Telefon va planshetda: logotip, til va qidiruv; menyu pastki paneldan ochiladi */}
+      <header className="border-b border-line2 nav:hidden max-lap:bg-white/90 max-lap:backdrop-blur-md">
         <div className="flex min-h-[68px] items-center justify-between gap-3 px-4 py-2.5 tab:px-8">
           <Brand compact />
           <div className="flex items-center gap-2">
             <Link
               href="/qabul#ariza"
-              className="btn btn-accent h-11 px-4 text-[13px] max-tab:hidden"
+              className="btn btn-accent h-11 px-4 text-[13px] max-lap:hidden"
             >
               {t('nav.applyShort')}
             </Link>
@@ -288,11 +288,11 @@ export function Header({ phone, hemisUrl, socials }: Props) {
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? t('header.menuClose') : t('header.menuOpen')}
-              className="flex size-11 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-line max-tab:hidden"
+              className="flex size-11 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-line max-lap:hidden"
             >
               {menuOpen ? <CloseIcon size={20} /> : <MenuIcon size={20} />}
             </button>
-            <div className="relative tab:hidden">
+            <div className="relative lap:hidden">
               <button
                 type="button"
                 onClick={() => {
@@ -323,14 +323,14 @@ export function Header({ phone, hemisUrl, socials }: Props) {
               }}
               aria-expanded={searchOpen}
               aria-label={searchOpen ? t('header.closeSearch') : t('header.search')}
-              className="press flex size-11 cursor-pointer items-center justify-center rounded-full bg-soft tab:hidden"
+              className="press flex size-11 cursor-pointer items-center justify-center rounded-full bg-soft lap:hidden"
             >
               {searchOpen ? <CloseIcon size={20} /> : <SearchIcon size={20} />}
             </button>
           </div>
         </div>
         {searchOpen && (
-          <form role="search" action={searchAction} className="flex gap-2 px-4 pb-3 tab:hidden">
+          <form role="search" action={searchAction} className="flex gap-2 px-4 pb-3 lap:hidden">
             <input
               type="search"
               name="q"
@@ -346,7 +346,7 @@ export function Header({ phone, hemisUrl, socials }: Props) {
         )}
       </header>
 
-      {/* Menyu: planshetda sarlavha ostida, telefonda pastdan chiqadigan oyna */}
+      {/* Menyu: telefon va planshetda pastdan chiqadigan oyna, 1101–1339px da sarlavha ostida */}
       {menuOpen && (
         <>
           <button
@@ -354,14 +354,14 @@ export function Header({ phone, hemisUrl, socials }: Props) {
             tabIndex={-1}
             aria-hidden="true"
             onClick={() => setMenuOpen(false)}
-            className="fixed inset-0 z-50 cursor-default bg-black/40 transition-opacity duration-300 tab:hidden starting:opacity-0"
+            className="fixed inset-0 z-50 cursor-default bg-black/40 transition-opacity duration-300 lap:hidden starting:opacity-0"
           />
           <nav
             id="mobile-menu"
             aria-label={t('header.mobileMenu')}
-            className="flex flex-col gap-1 border-y border-line2 px-4 pt-2 pb-6 tab:px-8 nav:hidden max-tab:fixed max-tab:inset-x-0 max-tab:bottom-0 max-tab:z-50 max-tab:max-h-[88dvh] max-tab:overflow-y-auto max-tab:[&>*]:shrink-0 max-tab:rounded-t-[28px] max-tab:border-0 max-tab:bg-white max-tab:pb-[calc(24px+env(safe-area-inset-bottom))] max-tab:transition-transform max-tab:duration-500 max-tab:ease-[cubic-bezier(0.32,0.72,0,1)] max-tab:starting:translate-y-full motion-reduce:transition-none"
+            className="flex flex-col gap-1 border-y border-line2 px-4 pt-2 pb-6 tab:px-8 nav:hidden max-lap:fixed max-lap:inset-x-0 tab:max-lap:mx-auto tab:max-lap:max-w-[640px] max-lap:bottom-0 max-lap:z-50 max-lap:max-h-[88dvh] max-lap:overflow-y-auto max-lap:[&>*]:shrink-0 max-lap:rounded-t-[28px] max-lap:border-0 max-lap:bg-white max-lap:pb-[calc(24px+env(safe-area-inset-bottom))] max-lap:transition-transform max-lap:duration-500 max-lap:ease-[cubic-bezier(0.32,0.72,0,1)] max-lap:starting:translate-y-full motion-reduce:transition-none"
           >
-            <div className="sticky top-0 -mx-4 flex items-center justify-between bg-white px-4 pt-1 pb-1 tab:hidden">
+            <div className="sticky top-0 -mx-4 flex items-center justify-between bg-white px-4 pt-1 pb-1 tab:-mx-8 tab:px-8 lap:hidden">
               <span
                 aria-hidden="true"
                 className="absolute top-0 left-1/2 h-1 w-10 -translate-x-1/2 rounded-full bg-line"
@@ -445,10 +445,10 @@ export function Header({ phone, hemisUrl, socials }: Props) {
         </>
       )}
 
-      {/* Telefonda pastki menyu (ilovadagidek) */}
+      {/* Telefon va planshetda pastki menyu (ilovadagidek) */}
       <nav
         aria-label={t('header.mainMenu')}
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line2 bg-white/95 px-2 pt-1.5 pb-[calc(6px+env(safe-area-inset-bottom))] backdrop-blur-md tab:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line2 bg-white/95 px-2 pt-1.5 pb-[calc(6px+env(safe-area-inset-bottom))] backdrop-blur-md lap:hidden"
       >
         {TABS.map(({ key, href, Icon }) => {
           const active = isActive(href)

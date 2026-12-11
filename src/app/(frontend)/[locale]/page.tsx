@@ -16,7 +16,7 @@ import { CmsImage } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal, list, mediaAlt, mediaUrl } from '@/lib/cms'
-import { telHref } from '@/lib/format'
+import { localizePrice, telHref } from '@/lib/format'
 import { toNewsItem } from '@/lib/mappers'
 import { alternates } from '@/lib/seo'
 
@@ -178,11 +178,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             {stats.map((s, i) => {
               const big = i === 0
               const top = i < 2
-              // Telefonda to'liq kenglik; planshetda ikki ustun, toq oxirgisi to'liq qator
-              const last = i === stats.length - 1 && stats.length % 2 === 1
+              // Planshetda: katta karta to'liq qator, qolganlari ikki ustunda (toq oxirgisi to'liq qator).
+              // Kompyuterda: 6 ustunli to'r, katta karta 4 ustun, qolganlari 2 ustundan
+              const last = i === stats.length - 1 && (stats.length - 1) % 2 === 1
               const span = big
                 ? 'col-span-2 lap:col-span-4'
-                : top || last
+                : last
                   ? 'col-span-2 lap:col-span-2'
                   : 'col-span-2 tab:col-span-1 lap:col-span-2'
               return (
@@ -193,13 +194,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     big
                       ? 'bg-[linear-gradient(120deg,#f3f4f7_0%,#eef0f4_55%,color-mix(in_srgb,var(--accent)_9%,#f3f4f7)_100%)] tab:min-h-[250px] tab:pt-12'
                       : top
-                        ? 'bg-soft tab:min-h-[250px] tab:pt-12'
+                        ? 'bg-soft tab:min-h-[200px] tab:pt-10 lap:min-h-[250px] lap:pt-12'
                         : 'bg-soft tab:min-h-[200px] tab:pt-10'
                   }`}
                 >
                   <div
                     data-countup
-                    className={`leading-none font-extrabold tracking-tight text-accent max-tab:min-w-[104px] max-tab:flex-none max-tab:text-[30px] max-tab:whitespace-nowrap ${big ? 'text-[48px] tab:text-[72px]' : top ? 'text-[40px] tab:text-[72px]' : 'text-[38px] tab:text-[52px]'}`}
+                    className={`leading-none font-extrabold tracking-tight text-accent max-tab:min-w-[104px] max-tab:flex-none max-tab:text-[30px] max-tab:whitespace-nowrap ${big ? 'text-[48px] tab:text-[72px]' : top ? 'text-[40px] tab:text-[52px] lap:text-[72px]' : 'text-[38px] tab:text-[52px]'}`}
                   >
                     {s.value}
                   </div>
@@ -256,7 +257,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               </figcaption>
             )}
           </figure>
-          <div className="grid items-stretch gap-8 max-tab:hidden lap:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lap:gap-12">
+          <div className="grid items-stretch gap-8 max-tab:hidden tab:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lap:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lap:gap-12">
             <div data-reveal className="flex flex-col justify-center">
               <svg
                 aria-hidden="true"
@@ -288,12 +289,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 </div>
               )}
             </div>
-            <div data-reveal className="mx-auto w-full max-w-[400px] lap:max-w-none">
+            <div data-reveal className="mx-auto w-full max-w-[400px] tab:max-w-none">
               <CmsImage
                 media={rector?.photo}
                 dark
                 label={rector?.name ?? ''}
-                className="aspect-[4/5] rounded-[28px] bg-[#2a211c] lap:aspect-auto lap:h-full lap:min-h-[480px]"
+                className="aspect-[4/5] rounded-[28px] bg-[#2a211c] tab:aspect-auto tab:h-full tab:min-h-[420px] lap:min-h-[480px]"
                 sizes="(max-width: 1100px) 400px, 560px"
               />
             </div>
@@ -325,7 +326,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               degree: p.degree,
               level: p.level,
               years: p.years,
-              price: p.price,
+              price: p.price ? localizePrice(p.price, t('common.pricePerYear')) : null,
             }))}
             labels={{
               bachelor: t('common.bachelor'),
@@ -408,6 +409,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           </div>
           {/* Telefonda turkumlar: gorizontal suriladigan tugmalar, yangiliklar sahifasiga olib boradi */}
           <nav
+            data-reveal
             aria-label={t('news.filterLabel')}
             className="-mx-4 mb-3.5 flex snap-x gap-2 overflow-x-auto px-4 [scrollbar-width:none] tab:hidden"
           >

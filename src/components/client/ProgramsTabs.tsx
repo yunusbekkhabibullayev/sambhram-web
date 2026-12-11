@@ -33,7 +33,7 @@ export function ProgramsTabs({
   return (
     <div className="flex flex-col gap-3.5">
       {levels.length > 1 && (
-        <div className="grid grid-cols-2 rounded-2xl bg-[#e8e8ec] p-1">
+        <div data-reveal className="grid grid-cols-2 rounded-2xl bg-[#e8e8ec] p-1">
           {levels.map((l) => (
             <button
               key={l}
@@ -56,7 +56,7 @@ export function ProgramsTabs({
           >
             <span className="flex size-14 flex-none flex-col items-center justify-center rounded-2xl bg-[#f4f4f6] leading-none">
               <span className="text-[22px] font-extrabold text-accent">{p.years}</span>
-              <span className="mt-[3px] text-[11px] font-semibold text-subtle">{labels.years}</span>
+              <span className="mt-[3px] text-xs font-semibold text-subtle">{labels.years}</span>
             </span>
             <span className="flex min-w-0 flex-1 flex-col gap-1">
               <span className="text-xs font-extrabold tracking-[.04em] text-accent uppercase">

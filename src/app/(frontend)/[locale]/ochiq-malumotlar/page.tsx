@@ -14,6 +14,9 @@ type Props = { params: Promise<{ locale: Locale }>; searchParams: Promise<{ boli
 type Cat = (typeof DOCUMENT_CATEGORIES)[number]['value']
 const CATS = DOCUMENT_CATEGORIES.map((c) => c.value) as Cat[]
 
+// Bo'lim URL parametriga (?bolim) bog'liq — har so'rovda yaratiladi (aks holda 500 xato)
+export const dynamic = 'force-dynamic'
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   const [t, g] = await Promise.all([getTranslations({ locale }), getGlobal('open-data', locale)])
@@ -50,6 +53,7 @@ export default async function OpenDataPage({ params, searchParams }: Props) {
 
       <section className="wrap section flex flex-wrap items-start gap-8">
         <nav
+          data-reveal
           aria-label={t('openData.sections')}
           className="flex flex-[1_1_260px] flex-col gap-1 lap:sticky lap:top-6 lap:max-w-[300px]"
         >

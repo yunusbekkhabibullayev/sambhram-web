@@ -57,6 +57,25 @@ a:hover {
   opacity: 0.88;
 }
 
+/* Telefonda barcha sahifalar ilovadek: kulrang fon, bloklar oq kartalar (chegara va soyasiz).
+   Ichma-ich kulrang bloklar (oq karta ichidagisi) o'zgarmaydi. */
+@media (width < 45.0625rem) {
+  body {
+    background: #f4f4f6;
+  }
+  main .bg-soft:not(.bg-soft .bg-soft, .card .bg-soft, .bg-white .bg-soft) {
+    background-color: #fff;
+  }
+  main .card {
+    border-color: transparent;
+    box-shadow: none;
+  }
+  main [class*='rounded-'][class*='border-line']:not(.input, .chip, .btn) {
+    border-color: transparent;
+    background-color: #fff;
+  }
+}
+
 /* Maxsus imkoniyatlar rejimlari (Header'dagi tugma boshqaradi) */
 html[data-a11y='large'] body {
   zoom: 1.15;
@@ -130,6 +149,10 @@ html[data-a11y='contrast'] .phd {
     animation: btn-sweep 0.75s ease-out;
   }
 
+  /* Rasm yuklanguncha o'rnida och kulrang fon turadi (bo'sh oq joy emas) */
+  .cms-img {
+    background-color: #e9ebf0;
+  }
   /* Rasm hover'ida sekin kattalashadi (CmsImage ichidagi rasm) */
   .cms-img img {
     transition: transform 0.7s var(--ease-out-soft);
@@ -168,6 +191,20 @@ html[data-a11y='contrast'] .phd {
   }
   .press:active {
     transform: scale(0.97);
+  }
+  /* Sensorli ekranda tugma, chip va kartalar bosilganda biroz kichrayadi (ilovadagidek) */
+  @media (hover: none) {
+    .btn,
+    .chip {
+      transition-property: opacity, transform, background-color, color;
+      transition-duration: 160ms;
+      transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .btn:active,
+    .chip:active,
+    a.card:active {
+      transform: scale(0.97);
+    }
   }
   /* Telefonda gorizontal suriladigan qator (scrollbar ko'rinmaydi, kartalar chetga yopishadi) */
   .hscroll {
@@ -438,7 +475,10 @@ html[data-a11y='contrast'] .phd {
   .press {
     transition: none;
   }
-  .press:active {
+  .press:active,
+  .btn:active,
+  .chip:active,
+  a.card:active {
     transform: none;
   }
 }

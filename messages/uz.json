@@ -15,7 +15,8 @@
     "backHome": "Bosh sahifaga qaytish",
     "bachelor": "Bakalavriat",
     "master": "Magistratura",
-    "years": "yil"
+    "years": "yil",
+    "pricePerYear": "so‘m / yil"
   },
   "nav": {
     "about": "Universitet",

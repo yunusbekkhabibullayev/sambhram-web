@@ -65,7 +65,10 @@ export default async function NewsListPage({ params, searchParams }: Props) {
       />
 
       <section className="wrap pt-8">
-        <nav aria-label={t('news.filterLabel')} className="flex flex-wrap gap-2.5">
+        <nav
+          aria-label={t('news.filterLabel')}
+          className="flex flex-wrap gap-2.5 max-tab:-mx-4 max-tab:flex-nowrap max-tab:overflow-x-auto max-tab:px-4 max-tab:[scrollbar-width:none] max-tab:[&>*]:flex-none"
+        >
           <Link href={href()} className="chip" aria-current={!cat ? 'page' : undefined}>
             {t('common.all')}
           </Link>

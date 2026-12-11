@@ -15,7 +15,8 @@
     "backHome": "Back to home",
     "bachelor": "Bachelor's",
     "master": "Master's",
-    "years": "years"
+    "years": "years",
+    "pricePerYear": "UZS / year"
   },
   "nav": {
     "about": "University",

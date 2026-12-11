@@ -2,6 +2,15 @@ import type { Locale } from '@/i18n/locales'
 
 const intlLocale: Record<Locale, string> = { uz: 'uz-Latn-UZ', en: 'en-GB', ru: 'ru-RU' }
 
+/**
+ * Kontrakt narxi CMS'da bitta matn ("17 000 000 so‘m / yil") — tilga bog'liq emas.
+ * Shu ko'rinishdagi qiymatning birligi tanlangan tilga o'giriladi, boshqa matn o'zgarmaydi.
+ */
+export const localizePrice = (price: string, unit: string): string => {
+  const m = price.trim().match(/^([\d\s  .,]+)\s*so[‘’'`ʻ]?m\s*\/\s*yil$/i)
+  return m ? `${m[1].trim()} ${unit}` : price
+}
+
 /** 28.11.2026 ko'rinishidagi sana (barcha tillarda bir xil, aniq va qisqa). */
 export const formatDate = (iso: string | null | undefined, locale: Locale): string => {
   if (!iso) return ''
