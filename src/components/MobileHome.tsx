@@ -463,7 +463,7 @@ export function MobileHome({
             </h2>
           </div>
           <div className="flex flex-col gap-2">
-            {faq.map((f, i) => (
+            {faq.map((f) => (
               <details
                 key={f.id}
                 data-reveal
