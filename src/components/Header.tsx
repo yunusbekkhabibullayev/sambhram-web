@@ -56,21 +56,6 @@ const MOBILE_NAV = [
   { key: 'contact', href: '/aloqa' },
 ] as const
 
-/** Telefon va planshetdagi yon menyu: bo'limlar; ba'zilari ichki ro'yxat bilan ochiladi */
-const DRAWER_NAV: { key: string; href: string; sub?: 'about' | 'programs' | 'news' }[] = [
-  { key: 'about', href: '/universitet', sub: 'about' },
-  { key: 'programs', href: '/talim', sub: 'programs' },
-  { key: 'science', href: '/ilm-fan' },
-  { key: 'international', href: '/xalqaro' },
-  { key: 'life', href: '/talabalar-hayoti' },
-  { key: 'admissionShort', href: '/qabul' },
-  { key: 'openData', href: '/ochiq-malumotlar' },
-  { key: 'news', href: '/yangiliklar', sub: 'news' },
-  { key: 'contact', href: '/aloqa' },
-]
-
-const NEWS_TOPICS = ['universitet', 'ilm-fan', 'sport', 'qabul', 'xalqaro'] as const
-
 /** Telefondagi yuqori panel tugmasi (32px) va ochiladigan oyna */
 const TOP_BTN =
   'flex size-8 flex-none cursor-pointer items-center justify-center rounded-lg text-white/90 transition-colors'
@@ -88,7 +73,6 @@ type Props = {
   address?: string | null
   hemisUrl?: string | null
   socials?: Socials
-  programs?: { slug: string; title: string; degree?: string | null }[]
 }
 
 const A11Y_MODES = ['large', 'contrast', ''] as const
@@ -105,7 +89,7 @@ const setA11y = (mode: string) => {
   }
 }
 
-export function Header({ phone, email, address, hemisUrl, socials, programs = [] }: Props) {
+export function Header({ phone, email, address, hemisUrl, socials }: Props) {
   const t = useTranslations()
   // Universitet nomi ikki qatorda: birinchi so'z va qolgani
   const [brandFirst, ...brandRestWords] = t('header.brandName').split(' ')
@@ -118,8 +102,6 @@ export function Header({ phone, email, address, hemisUrl, socials, programs = []
   // Telefondagi yuqori panel oynalari: aloqa, til, maxsus imkoniyatlar
   const [pop, setPop] = useState<'info' | 'lang' | 'a11y' | null>(null)
   const [a11y, setA11yList] = useState<string[]>([])
-  // Yon menyuda ochiq guruh (null — joriy sahifa guruhi)
-  const [openGroup, setOpenGroup] = useState<string | null>(null)
 
   // Sahifa almashganda menyu va qidiruvni yopamiz (render paytida, effect'siz).
   const [prevPath, setPrevPath] = useState(pathname)
@@ -128,7 +110,6 @@ export function Header({ phone, email, address, hemisUrl, socials, programs = []
     setMenuOpen(false)
     setSearchOpen(false)
     setPop(null)
-    setOpenGroup(null)
   }
 
   const togglePop = (p: 'info' | 'lang' | 'a11y') => {
@@ -171,24 +152,6 @@ export function Header({ phone, email, address, hemisUrl, socials, programs = []
   const isActive = (href: string) =>
     href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(href + '/')
   const searchAction = `/${locale}/qidiruv`
-
-  const subItems: Record<'about' | 'programs' | 'news', { href: string; label: string }[]> = {
-    about: [
-      { href: '/universitet', label: t('footer.aboutUs') },
-      { href: '/universitet/rahbariyat', label: t('footer.leadership') },
-    ],
-    programs: programs.map((p) => ({
-      href: `/talim/${p.slug}`,
-      label: p.degree ? `${p.title} (${p.degree})` : p.title,
-    })),
-    news: NEWS_TOPICS.map((c) => ({
-      href: `/yangiliklar?turkum=${c}`,
-      label: t(`news.categories.${c}`),
-    })),
-  }
-  // Menyu ochilganda joriy sahifa guruhi ochiq turadi
-  const activeGroup = DRAWER_NAV.find((n) => n.sub && isActive(n.href))?.key ?? ''
-  const currentGroup = openGroup ?? activeGroup
 
   const langSwitch = (cls: string) =>
     locales.map((l) => (
@@ -707,53 +670,29 @@ export function Header({ phone, email, address, hemisUrl, socials, programs = []
               </button>
             </form>
 
-            <ul className="mt-4">
-              {DRAWER_NAV.map(({ key, href, sub }) => {
-                const items = sub ? subItems[sub] : []
-                const expanded = items.length > 0 && currentGroup === key
-                const rowCls = `flex min-h-11 w-full items-center justify-between gap-2 border-b border-[#F3F4F6] px-1 py-3 text-left text-sm leading-[1.3] font-semibold uppercase transition-colors ${expanded || isActive(href) ? 'text-accent' : 'text-[#8F0F22]'}`
-                const chevron = (
-                  <ChevronRight
-                    size={14}
-                    className={`flex-none text-[#9CA3AF] transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${expanded ? 'rotate-90' : ''}`}
-                  />
-                )
+            {/* Har bir band to'g'ridan-to'g'ri sahifaga olib boradi; joriy sahifa pushti fon va chapdagi qizil chiziq bilan */}
+            <ul className="mt-4 flex flex-col">
+              {MOBILE_NAV.map(({ key, href }) => {
+                const on = isActive(href)
                 return (
-                  <li key={key}>
-                    {items.length ? (
-                      <button
-                        type="button"
-                        onClick={() => setOpenGroup(expanded ? '' : key)}
-                        aria-expanded={expanded}
-                        className={`${rowCls} cursor-pointer`}
-                      >
-                        {t(`nav.${key}`)}
-                        {chevron}
-                      </button>
-                    ) : (
-                      <Link
-                        href={href}
-                        aria-current={isActive(href) ? 'page' : undefined}
-                        className={rowCls}
-                      >
-                        {t(`nav.${key}`)}
-                        {chevron}
-                      </Link>
-                    )}
-                    {expanded && (
-                      <ul className="mt-1 mb-1.5 rounded-md bg-[#F9FAFB] py-[5px] pl-3">
-                        {items.map((it) => (
-                          <li key={it.href}>
-                            <Link
-                              href={it.href}
-                              className={`block py-2 pr-2.5 text-xs leading-4 ${pathname === it.href ? 'font-semibold text-accent' : 'text-[#4B5563]'}`}
-                            >
-                              {it.label}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
+                  <li key={key} className="border-b border-[#F3F4F6] last:border-b-0">
+                    <Link
+                      href={href}
+                      aria-current={on ? 'page' : undefined}
+                      className={`press relative flex min-h-[52px] items-center justify-between gap-2 rounded-[10px] px-3 text-base leading-[1.3] outline-none focus-visible:ring-2 focus-visible:ring-accent/40 ${on ? 'bg-[#FDF0F2] font-extrabold text-accent' : 'font-semibold text-[#111827]'}`}
+                    >
+                      {on && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-y-2.5 left-0 w-[3px] rounded-full bg-accent"
+                        />
+                      )}
+                      {t(`nav.${key}`)}
+                      <ChevronRight
+                        size={16}
+                        className={`flex-none ${on ? 'text-accent' : 'text-[#D1D5DB]'}`}
+                      />
+                    </Link>
                   </li>
                 )
               })}

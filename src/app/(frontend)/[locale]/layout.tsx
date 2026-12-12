@@ -11,7 +11,7 @@ import { Splash } from '@/components/client/Splash'
 import { Reveal } from '@/components/client/Reveal'
 import type { Locale } from '@/i18n/locales'
 import { routing } from '@/i18n/routing'
-import { getGlobal, list } from '@/lib/cms'
+import { getGlobal } from '@/lib/cms'
 import { serverURL } from '@/lib/seo'
 
 import '../globals.css'
@@ -59,10 +59,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'common' })
   const th = await getTranslations({ locale, namespace: 'header' })
-  const [site, programs] = await Promise.all([
-    getGlobal('site', locale as Locale),
-    list('programs', locale as Locale, { sort: 'order', depth: 0 }),
-  ])
+  const site = await getGlobal('site', locale as Locale)
   const accent = site.accent || '#B3132B'
 
   return (
@@ -85,11 +82,6 @@ export default async function LocaleLayout({
             address={site.address}
             hemisUrl={site.hemisUrl}
             socials={site.socials}
-            programs={programs.docs.map((p) => ({
-              slug: p.slug ?? String(p.id),
-              title: p.title,
-              degree: p.degree,
-            }))}
           />
           <main id="main">{children}</main>
           <Reveal />
