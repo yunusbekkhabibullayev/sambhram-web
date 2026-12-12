@@ -115,6 +115,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           id: p.id,
           name: p.name,
           country: p.country,
+          kind: p.kind,
           url: p.url || null,
         }))}
         faq={faq.docs.map((f) => ({ id: f.id, question: f.question, answer: f.answer ?? '' }))}

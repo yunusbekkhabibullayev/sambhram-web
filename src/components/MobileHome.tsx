@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 
 import { NewsHero } from '@/components/client/NewsHero'
+import { PartnersCarousel } from '@/components/client/PartnersCarousel'
 import { Stepper } from '@/components/client/Stepper'
 import type { NewsItem } from '@/components/cards'
 import { CmsImage } from '@/components/ui'
@@ -26,7 +27,13 @@ export type MobileHomeProps = {
   }[]
   rector?: { name: string; photo?: number | Media | null } | null
   quote: string
-  partners: { id: string | number; name: string; country?: string | null; url?: string | null }[]
+  partners: {
+    id: string | number
+    name: string
+    country?: string | null
+    kind?: string | null
+    url?: string | null
+  }[]
   faq: { id: string | number; question: string; answer: string }[]
   phone?: string | null
   links: { label: string; url: string }[]
@@ -67,16 +74,6 @@ const ICON = {
 const CARD = 'rounded-[18px] bg-white shadow-[0_6px_18px_rgba(17,24,39,.06)]'
 
 /** Telefondagi bosh sahifa (≤720px), karsu.uz tartibida. Planshet va kompyuterda ko'rsatilmaydi. */
-// Hamkor belgisi: qavsdagi qisqartma (ISFT, AIT), bosh harfli birinchi so'z (AI2) yoki birinchi harf
-function partnerMark(name: string) {
-  const n = name.trim()
-  const paren = n.match(/\(([A-Z0-9]{2,5})\)\s*$/)
-  if (paren) return paren[1]
-  const first = n.split(/\s+/)[0]
-  if (/^[A-Z0-9]{2,4}$/.test(first)) return first
-  return n[0]?.toUpperCase() ?? ''
-}
-
 export function MobileHome({
   t,
   news,
@@ -388,80 +385,16 @@ export function MobileHome({
         </section>
       )}
 
-      {/* Hamkorlar: ikki ustunli kafel; memorandumi borini bosish PDF'ni ochadi */}
+      {/* Hamkorlar: kartali karusel (suriladi yoki o'qlar bilan), memorandum tugmasi PDF'ni ochadi */}
       {partners.length > 0 && (
-        <section className="flex flex-col gap-5 px-4 pt-10 pb-2">
-          <div className="flex items-end justify-between gap-3">
-            <div className="flex flex-col gap-2">
-              <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
-                {t('home.mPartnersEyebrow')}
-              </span>
-              <h2 className="m-0 max-w-[12ch] text-[26px] leading-[1.1] font-extrabold tracking-[-0.02em]">
-                {t('home.partnersTitle')}
-              </h2>
-            </div>
-            <Link
-              href="/xalqaro"
-              className="press flex h-11 flex-none items-center gap-1.5 rounded-[10px] border border-[#EEF0F3] bg-white px-3.5 text-[13px] font-bold text-accent"
-            >
-              {t('common.all')}
-              <ArrowRight size={15} />
-            </Link>
-          </div>
-          <div className="grid grid-cols-2 gap-2.5">
-            {partners.map((p) => {
-              const mark = partnerMark(p.name)
-              const body = (
-                <>
-                  <span
-                    className={`flex size-12 items-center justify-center rounded-xl border border-[#F6CDD4] bg-[#FDF0F2] font-black tracking-[-0.01em] text-accent ${mark.length > 2 ? 'text-xs' : 'text-base'}`}
-                  >
-                    {mark}
-                  </span>
-                  <span className="line-clamp-2 text-[13px] leading-[1.35] font-extrabold">
-                    {p.name}
-                  </span>
-                  <span className="mt-auto flex items-center justify-between gap-1.5 text-[11px] font-semibold text-[#6B7280]">
-                    <span className="truncate">{p.country?.split(',')[0]}</span>
-                    {p.url && (
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 24 24"
-                        className="size-4 flex-none text-accent"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                        <path d="M14 3v5h5M9 13h6M9 17h4" />
-                      </svg>
-                    )}
-                  </span>
-                </>
-              )
-              const tile =
-                'flex min-h-44 flex-col gap-3 rounded-2xl border border-[#EEF0F3] bg-white px-3.5 py-4'
-              return p.url ? (
-                <a
-                  key={p.id}
-                  href={p.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${p.name} — ${t('home.mMou')}`}
-                  className={`press ${tile}`}
-                >
-                  {body}
-                </a>
-              ) : (
-                <div key={p.id} className={tile}>
-                  {body}
-                </div>
-              )
-            })}
-          </div>
-        </section>
+        <PartnersCarousel
+          items={partners}
+          eyebrow={t('home.mPartnersEyebrow')}
+          title={t('home.partnersTitle')}
+          mouLabel={t('home.mMou')}
+          prevLabel={prev}
+          nextLabel={next}
+        />
       )}
 
       {/* Ko'p so'raladigan savollar va aloqa */}
