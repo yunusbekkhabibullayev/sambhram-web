@@ -40,7 +40,7 @@ export function Stepper({
           </span>
         )}
         {n > 1 && (
-          <div className="flex flex-none gap-2">
+          <div data-reveal className="flex flex-none gap-2">
             <button type="button" onClick={() => go(-1)} aria-label={prevLabel} className={ARROW}>
               <ChevronLeft size={18} />
             </button>
@@ -50,15 +50,18 @@ export function Stepper({
           </div>
         )}
       </div>
-      <div
-        key={i}
-        aria-live="polite"
-        className="transition-[opacity,translate] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none starting:translate-x-3 starting:opacity-0"
-      >
-        {items[i]}
+      {/* Tashqi blok bir marta paydo bo'ladi; ichidagi kartaning o'z almashish animatsiyasi bor */}
+      <div data-reveal>
+        <div
+          key={i}
+          aria-live="polite"
+          className="transition-[opacity,translate] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none starting:translate-x-3 starting:opacity-0"
+        >
+          {items[i]}
+        </div>
       </div>
       {dots && n > 1 && (
-        <div aria-hidden="true" className="mt-1 flex justify-center gap-1.5">
+        <div data-reveal aria-hidden="true" className="mt-1 flex justify-center gap-1.5">
           {items.map((_, k) => (
             <span
               key={k}

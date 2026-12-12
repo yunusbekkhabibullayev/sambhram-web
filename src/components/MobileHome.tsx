@@ -353,14 +353,17 @@ export function MobileHome({
             data-stagger
             className="relative m-0 flex min-h-[560px] flex-col justify-end overflow-hidden bg-[#5C0814] text-white"
           >
+            {/* Fon rasm joyida turadi, siljimaydi */}
             {rector?.photo && (
-              <CmsImage
-                media={rector.photo}
-                size="hero"
-                dark
-                className="absolute inset-0 [&_img]:object-top"
-                sizes="100vw"
-              />
+              <div data-no-reveal className="absolute inset-0">
+                <CmsImage
+                  media={rector.photo}
+                  size="hero"
+                  dark
+                  className="absolute inset-0 [&_img]:object-top"
+                  sizes="100vw"
+                />
+              </div>
             )}
             <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(92,8,20,0)_25%,rgba(92,8,20,.78)_55%,#5C0814_88%)]" />
             <span className="rounded-[4px] border border-white/35 bg-white/[.14] backdrop-blur-[8px] absolute top-5 left-4 px-2.5 py-1.5 text-[11px] font-bold tracking-[.12em] uppercase">
@@ -532,7 +535,7 @@ export function MobileHome({
 
       {/* Foydali havolalar */}
       {links.length > 0 && (
-        <section data-reveal className="px-4 pt-10 pb-8">
+        <section className="px-4 pt-10 pb-8">
           <Stepper
             dots
             prevLabel={prev}

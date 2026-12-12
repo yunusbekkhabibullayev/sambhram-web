@@ -65,13 +65,22 @@ export function NewsHero({
             role="group"
             aria-roledescription="slide"
             aria-label={slideLabel.replace('{n}', String(k + 1))}
+            // Faqat birinchi slayd matni paydo bo'lish animatsiyasi bilan chiqadi; qolganlari
+            // surilib kelganda tayyor turadi (kech paydo bo'lmasin)
+            data-no-reveal={k > 0 || undefined}
             className="relative h-full w-full flex-none snap-start"
           >
-            <div className="absolute inset-0 [&_.cms-img]:h-full">{s.image}</div>
+            {/* Fon rasm joyida turadi, siljimaydi */}
+            <div data-no-reveal className="absolute inset-0 [&_.cms-img]:h-full">
+              {s.image}
+            </div>
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(40,4,10,0)_38%,rgba(40,4,10,.55)_62%,rgba(40,4,10,.92)_100%)]" />
             {/* Matn pastki qatordan (tugma va nuqtalar) doim 24px yuqorida tugaydi */}
             <div className="absolute inset-x-4 bottom-[100px] flex flex-col items-start gap-3 text-white">
-              <span className="rounded-[4px] border border-white/35 bg-white/[.14] backdrop-blur-[8px] px-3 py-1.5 text-[13px] font-bold tabular-nums">
+              <span
+                data-reveal
+                className="rounded-[4px] border border-white/35 bg-white/[.14] backdrop-blur-[8px] px-3 py-1.5 text-[13px] font-bold tabular-nums"
+              >
                 {s.date}
               </span>
               <h2 className="m-0 line-clamp-3 text-[22px] leading-[1.25] font-extrabold tracking-[-0.01em] text-pretty">
@@ -93,13 +102,14 @@ export function NewsHero({
       <div className="absolute inset-x-4 bottom-8 flex h-11 items-center justify-between">
         <Link
           href={slides[Math.min(cur, n - 1)].href}
+          data-reveal
           className="press flex h-11 items-center gap-2.5 border-[1.6px] border-white px-5 text-sm font-bold tracking-[.04em] text-white uppercase"
         >
           {more}
           <ArrowRight size={18} />
         </Link>
         {n > 1 && (
-          <div className="flex items-center">
+          <div data-reveal className="flex items-center">
             {slides.map((_, k) => (
               <button
                 key={k}
