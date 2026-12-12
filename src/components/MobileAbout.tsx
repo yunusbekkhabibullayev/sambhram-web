@@ -466,15 +466,15 @@ export function MobileAbout({
       <section className="px-4 pt-10">
         <div
           data-reveal
-          className="flex flex-col gap-3.5 rounded-[20px] bg-[#111827] px-5 py-[22px] text-white"
+          className="flex flex-col gap-3.5 rounded-[20px] bg-accent px-5 py-[22px] text-white"
         >
           <span className="text-xl leading-[1.25] font-extrabold tracking-[-0.01em]">
             {t('about.ctaTitle')}
           </span>
-          <span className="text-sm leading-[1.55] text-white/75">{t('about.ctaText')}</span>
+          <span className="text-sm leading-[1.55] text-white/85">{t('about.ctaText')}</span>
           <Link
             href="/qabul#ariza"
-            className="press flex h-[50px] items-center justify-center gap-2 rounded-xl bg-accent text-[15px] font-extrabold"
+            className="press flex h-[50px] items-center justify-center gap-2 rounded-xl bg-white text-[15px] font-extrabold text-accent"
           >
             {t('about.applyTitle')}
             <ArrowRight size={15} />
