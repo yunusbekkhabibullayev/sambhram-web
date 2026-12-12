@@ -367,6 +367,10 @@
   },
   "contact": {
     "lead": "Все данные для связи с приёмной комиссией, администрацией и отделами.",
+    "mDepts": "{count, plural, one {# отдел} few {# отдела} many {# отделов} other {# отдела}}",
+    "mDeptsTitle": "Связь с отделами",
+    "mSocialEyebrow": "Социальные сети",
+    "mSocialTitle": "Следите за нами",
     "general": "Университет",
     "workHours": "Часы работы",
     "addressTitle": "Наш адрес",

@@ -367,6 +367,10 @@
   },
   "contact": {
     "lead": "All the details for reaching the admissions office, administration and departments.",
+    "mDepts": "{count, plural, one {# department} other {# departments}}",
+    "mDeptsTitle": "Contact departments",
+    "mSocialEyebrow": "Social media",
+    "mSocialTitle": "Follow us",
     "general": "University",
     "workHours": "Working hours",
     "addressTitle": "Our address",

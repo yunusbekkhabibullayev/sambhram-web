@@ -367,6 +367,10 @@
   },
   "contact": {
     "lead": "Qabul komissiyasi, ma'muriyat va bo'limlar bilan bog'lanish uchun barcha ma'lumotlar.",
+    "mDepts": "{count} ta bo‘lim",
+    "mDeptsTitle": "Bo‘limlar bilan aloqa",
+    "mSocialEyebrow": "Ijtimoiy tarmoqlar",
+    "mSocialTitle": "Bizni kuzating",
     "general": "Universitet",
     "workHours": "Ish vaqti",
     "addressTitle": "Bizning manzilimiz",
