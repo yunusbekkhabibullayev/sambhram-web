@@ -121,6 +121,8 @@
     "mPartnersEyebrow": "Xalqaro hamkorlik",
     "mPartnerTag": "Xalqaro hamkor",
     "mMou": "Memorandumni ko‘rish",
+    "mPartnerOrgs": "{count, plural, other {hamkor tashkilot}}",
+    "mCountries": "{count, plural, other {davlat}}",
     "mFaqEyebrow": "Abituriyentlar uchun",
     "mYears": "Yil o‘qish",
     "mDegree": "Daraja",

@@ -560,3 +560,32 @@ html[data-a11y~='contrast'] .phd {
     transition: none;
   }
 }
+
+/* Telefondagi hamkorlar lentasi: ikki nusxa yonma-yon, yarim kenglikka suriladi va qaytadan boshlanadi */
+@keyframes partners-marq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marq {
+  display: flex;
+  width: max-content;
+  animation: partners-marq 32s linear infinite;
+}
+.marq-rev {
+  animation-duration: 38s;
+  animation-direction: reverse;
+}
+@media (hover: hover) and (pointer: fine) {
+  .marq-wrap:hover .marq {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marq {
+    animation: none;
+  }
+  .marq-wrap {
+    overflow-x: auto;
+  }
+}

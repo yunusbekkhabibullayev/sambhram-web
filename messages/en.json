@@ -121,6 +121,8 @@
     "mPartnersEyebrow": "International cooperation",
     "mPartnerTag": "International partner",
     "mMou": "View memorandum",
+    "mPartnerOrgs": "{count, plural, one {partner organisation} other {partner organisations}}",
+    "mCountries": "{count, plural, one {country} other {countries}}",
     "mFaqEyebrow": "For applicants",
     "mYears": "Years of study",
     "mDegree": "Degree",

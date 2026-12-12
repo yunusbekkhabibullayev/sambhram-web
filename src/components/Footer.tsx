@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
 
 import logo from '@/assets/sambhram-logo.png'
+import roundLogo from '@/assets/sambhram-round.png'
 
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
@@ -15,6 +16,8 @@ const col = 'flex flex-[0_1_200px] flex-col text-[15px] gap-0 lap:gap-2.5 [&_a]:
 export async function Footer({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale })
   const site = await getGlobal('site', locale)
+  const [brandFirst, ...brandRestWords] = t('header.brandName').split(' ')
+  const brandRest = brandRestWords.join(' ')
 
   return (
     <footer className="mx-auto max-w-[1280px] px-4 pt-12 pb-4 text-white max-tab:px-0 max-tab:pt-8 max-tab:pb-0 tab:px-8 tab:pt-[72px] tab:pb-6">
@@ -22,8 +25,21 @@ export async function Footer({ locale }: { locale: Locale }) {
       <div className="box rounded-[28px] bg-accent max-tab:rounded-none max-lap:pb-[calc(24px+env(safe-area-inset-bottom))]!">
         <div className="flex flex-wrap justify-between gap-10">
           <div className="flex flex-[1_1_280px] flex-col gap-3.5">
-            <Link href="/" className="self-start rounded-2xl bg-white px-4 py-3" aria-label={`SAMBHRAM ${t('header.brandSub')}`}>
+            <Link href="/" className="self-start rounded-2xl bg-white px-4 py-3 max-lap:hidden" aria-label={`SAMBHRAM ${t('header.brandSub')}`}>
               <Image src={logo} alt="" unoptimized className="h-12 w-auto" />
+            </Link>
+            {/* Telefon va planshetda sarlavhadagi kabi: dumaloq logotip, "JIZZAX" va ikki qatorda nom */}
+            <Link href="/" className="flex items-center gap-3 self-start lap:hidden">
+              <span className="size-[54px] flex-none rounded-full bg-white p-0.5 shadow-[0_2px_8px_rgba(0,0,0,.28)]">
+                <Image src={roundLogo} alt="" unoptimized className="size-full rounded-full object-cover" />
+              </span>
+              <span className="flex flex-col gap-0.5 uppercase">
+                <span className="text-xs leading-[14px] font-semibold tracking-[.06em] text-[#FFC9D1]">{t('header.brandCity')}</span>
+                <span className="text-base leading-[19px] font-extrabold tracking-[-0.01em]">
+                  {brandFirst} <br />
+                  {brandRest}
+                </span>
+              </span>
             </Link>
             <ContactValue kind="tel" value={site.phone} className="flex min-h-11 items-center text-2xl font-bold" />
             <ContactValue kind="mail" value={site.email} className="flex min-h-11 items-center text-[15px]" />

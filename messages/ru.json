@@ -121,6 +121,8 @@
     "mPartnersEyebrow": "Международное сотрудничество",
     "mPartnerTag": "Международный партнёр",
     "mMou": "Посмотреть меморандум",
+    "mPartnerOrgs": "{count, plural, one {организация-партнёр} few {организации-партнёра} other {организаций-партнёров}}",
+    "mCountries": "{count, plural, one {страна} few {страны} other {стран}}",
     "mFaqEyebrow": "Абитуриентам",
     "mYears": "Лет обучения",
     "mDegree": "Степень",
