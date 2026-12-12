@@ -1,13 +1,13 @@
 'use client'
 
+import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
+import roundLogo from '@/assets/sambhram-round.png'
 import { Link } from '@/i18n/navigation'
 
-import { ArrowRight } from '../icons'
-
-type Level = 'all' | 'bachelor' | 'master'
+import { ArrowRight, ChevronLeft, ChevronRight, ClockIcon, GlobeIcon } from '../icons'
 
 export type MobileProgram = {
   slug: string
@@ -21,62 +21,67 @@ export type MobileProgram = {
   price?: string | null
 }
 
-const EYEBROW = 'text-xs font-bold tracking-[.12em] text-accent uppercase'
 const BOX = 'rounded-[18px] border border-[#EEF0F3] bg-white'
-const PILL =
-  'inline-flex h-[30px] items-center gap-1.5 rounded-full bg-[#F3F4F6] px-2.5 text-xs font-semibold text-[#374151]'
 
-const Clock = () => (
+const Wallet = () => (
   <svg
     aria-hidden="true"
-    width="15"
-    height="15"
+    width="18"
+    height="18"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2.2"
+    strokeWidth="2"
     strokeLinecap="round"
+    strokeLinejoin="round"
   >
-    <circle cx="12" cy="12" r="9" />
-    <path d="M12 7v5l3 2" />
+    <rect x="2" y="6" width="20" height="14" rx="2" />
+    <path d="M2 10h20M16 15h2" />
   </svg>
 )
-const Globe = () => (
-  <svg
-    aria-hidden="true"
-    width="15"
-    height="15"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.2"
-    strokeLinecap="round"
-  >
-    <circle cx="12" cy="12" r="9" />
-    <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
-  </svg>
-)
+
+/** karsu.uz uslubidagi bo'lim sarlavhasi: oq yorliq, ostida qizil chiziq */
+function TabHead({ children }: { children: React.ReactNode }) {
+  return (
+    <div data-reveal className="flex items-end border-b-2 border-accent">
+      <h2 className="m-0 rounded-t-xl bg-white px-3.5 py-2.5 text-[17px] font-black tracking-[.04em] uppercase">
+        {children}
+      </h2>
+    </div>
+  )
+}
+
+/** Ma'lumot qatori: pushti belgi katagi, kichik izoh va qalin qiymat */
+function Info({ icon, cap, value }: { icon: React.ReactNode; cap: string; value: string }) {
+  return (
+    <div className="flex items-center gap-3 rounded-xl border border-[#EEF0F3] bg-white p-3">
+      <span className="flex size-[38px] flex-none items-center justify-center rounded-[10px] bg-[#FDF0F2] text-accent">
+        {icon}
+      </span>
+      <span className="flex min-w-0 flex-col gap-0.5">
+        <span className="text-[11px] font-bold tracking-[.06em] text-[#9CA3AF] uppercase">
+          {cap}
+        </span>
+        <span className="text-[15px] font-extrabold tabular-nums">{value}</span>
+      </span>
+    </div>
+  )
+}
 
 /**
- * Telefondagi "Ta'lim yo'nalishlari" sahifasi (≤720px): banner, yopishib turadigan daraja
- * filtri, yo'nalish kartalari, kontrakt narxlari va ariza kartasi. Filtr kartalarni ham,
- * narxlarni ham birga saralaydi. Planshet va kompyuterda ko'rsatilmaydi.
+ * Telefondagi "Ta'lim yo'nalishlari" sahifasi (≤720px), karsu.uz "Fakultetlar" bo'limi uslubida:
+ * sarlavha kartasi, tartib raqamli yo'nalish tanlovi va tanlangan yo'nalish kartasi,
+ * darajalar bo'yicha kodli ro'yxat, kontrakt narxlari va ariza kartasi.
+ * Planshet va kompyuterda ko'rsatilmaydi.
  */
 export function MobilePrograms({ programs }: { programs: MobileProgram[] }) {
   const t = useTranslations()
-  const [level, setLevel] = useState<Level>('all')
-  const shown = programs.filter((p) => level === 'all' || p.level === level)
+  const [sel, setSel] = useState(0)
+  const pills = useRef<HTMLDivElement>(null)
+  const n = programs.length
   const nb = programs.filter((p) => p.level === 'bachelor').length
-  const nm = programs.length - nb
-  const opts: { key: Level; label: string }[] = [
-    { key: 'all', label: t('common.all') },
-    { key: 'bachelor', label: t('common.bachelor') },
-    { key: 'master', label: t('common.master') },
-  ]
-  const idx = opts.findIndex((o) => o.key === level)
-  const title = t.raw('titles.programs') as string[]
   const unit = t('common.pricePerYear')
-  // "17 000 000 so‘m / yil" → raqam va birlik alohida (raqam yo'g'on, birlik ostida kichik)
+  // "17 000 000 so‘m / yil" → raqam va birlik alohida
   const price = (p?: string | null) => {
     if (!p) return { num: t('common.tbd'), unit: '' }
     const m = p.trim().match(/^([\d\s  .,]+)\s*so[‘’'`ʻ]?m\s*\/\s*yil$/i)
@@ -85,179 +90,255 @@ export function MobilePrograms({ programs }: { programs: MobileProgram[] }) {
   const levelLabel = (l: MobileProgram['level']) =>
     l === 'master' ? t('common.master') : t('common.bachelor')
 
+  // Tanlangan tugma gorizontal ro'yxatda ko'rinib tursin (sahifa vertikal surilmaydi)
+  useEffect(() => {
+    const box = pills.current
+    const el = box?.children[sel] as HTMLElement | undefined
+    if (!box || !el) return
+    const left = el.offsetLeft - box.offsetLeft - 14
+    const right = left + el.offsetWidth + 28
+    if (left < box.scrollLeft || right > box.scrollLeft + box.clientWidth) {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      box.scrollTo({ left: Math.max(0, left), behavior: reduce ? 'auto' : 'smooth' })
+    }
+  }, [sel])
+
+  const cur = programs[sel]
+  const curPrice = cur ? price(cur.price) : null
+
   return (
     <div className="flex flex-col bg-[#F8FAFC] pb-10 text-[#111827] tab:hidden">
-      {/* Banner: sahifada rasm yo'q, shuning uchun to'q qizil gradient va xira katta raqam */}
-      <section className="relative flex flex-col gap-3.5 overflow-hidden bg-[linear-gradient(160deg,#5C0814_0%,#7E0D1F_55%,#B3132B_100%)] px-4 pt-9 pb-7 text-white">
-        <span
-          aria-hidden="true"
-          className="absolute -top-[26px] -right-[18px] text-[200px] leading-none font-black tracking-[-0.05em] text-white/[.06] tabular-nums"
-        >
-          {String(programs.length).padStart(2, '0')}
-        </span>
+      {/* Yo'l qatori: oq kartada */}
+      <div className="px-4 pt-3">
         <nav
           data-reveal
           aria-label={t('common.home')}
-          className="relative flex items-center gap-1.5 text-xs font-semibold text-white/75"
+          className="flex items-center gap-2 rounded-xl border border-[#EEF0F3] bg-white px-3.5 py-3 text-[13px] font-semibold"
         >
-          <Link href="/">{t('common.home')}</Link>
-          <span aria-hidden="true">/</span>
-          <span className="text-white">{t('nav.programs')}</span>
+          <Link href="/" className="text-accent">
+            {t('common.home')}
+          </Link>
+          <span aria-hidden="true" className="text-[#D1D5DB]">
+            ·
+          </span>
+          <span className="text-[#6B7280]">{t('nav.programs')}</span>
         </nav>
-        <h1 className="relative m-0 text-4xl leading-[1.05] font-black tracking-[-0.03em]">
-          {title.map((p, i) => (
-            <span key={i} data-reveal className="block">
-              {p}
-            </span>
-          ))}
-        </h1>
-        <p
-          data-reveal
-          className="relative m-0 text-[15px] leading-[1.6] text-white/[.82] text-pretty"
-        >
-          {t('programs.lead')}
-        </p>
-        <div data-reveal className="relative mt-1 flex gap-2">
-          {[
-            [nb, t('common.bachelor')],
-            [nm, t('common.master')],
-          ].map(([n, l]) => (
-            <span
-              key={l}
-              className="flex items-baseline gap-1.5 rounded-xl border border-white/[.16] bg-white/10 px-3 py-2"
-            >
-              <b className="text-xl font-black tabular-nums">{n}</b>
-              <span className="text-xs text-white/80">{l}</span>
-            </span>
-          ))}
-        </div>
-      </section>
-
-      {/* Daraja filtri: sarlavha ostida yopishib turadi, oq ajratgich tanlanganiga suriladi */}
-      <div className="sticky top-[72px] z-30 border-b border-[#EEF0F3] bg-[#F8FAFC]/[.92] px-4 py-3 backdrop-blur-[10px]">
-        <div
-          data-reveal
-          role="group"
-          aria-label={t('programs.filterLabel')}
-          className="relative grid grid-cols-3 rounded-[14px] bg-[#EEF0F3] p-1"
-        >
-          <span
-            aria-hidden="true"
-            className="absolute inset-y-1 left-1 w-[calc((100%-8px)/3)] rounded-[10px] bg-white shadow-[0_1px_3px_rgba(17,24,39,.12)] transition-transform duration-[250ms] ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none"
-            style={{ transform: `translateX(${idx * 100}%)` }}
-          />
-          {opts.map((o) => (
-            <button
-              key={o.key}
-              type="button"
-              aria-pressed={o.key === level}
-              onClick={() => setLevel(o.key)}
-              className={`press relative h-10 cursor-pointer rounded-[10px] text-[13px] font-bold transition-colors duration-200 ${o.key === level ? 'text-[#111827]' : 'text-[#6B7280]'}`}
-            >
-              {o.label}
-            </button>
-          ))}
-        </div>
       </div>
 
-      {/* Yo'nalishlar: har biri alohida karta. Filtr almashganda kartalar qaytadan chiqadi */}
-      <section data-stagger className="flex flex-col gap-3 px-4 pt-6">
-        {shown.map((p) => {
-          const pr = price(p.price)
-          return (
-            <Link
-              key={`${level}-${p.slug}`}
-              href={`/talim/${p.slug}`}
-              data-reveal
-              className={`press flex flex-col gap-3 p-[18px] ${BOX}`}
-            >
-              <span className="flex items-center justify-between gap-2.5">
-                <span
-                  className={`text-[11px] font-extrabold tracking-[.1em] uppercase ${p.level === 'master' ? 'text-[#7E0D1F]' : 'text-accent'}`}
-                >
-                  {levelLabel(p.level)}
+      {/* Sarlavha kartasi: nom, qisqa matn, darajalar soni */}
+      <section className="px-4 pt-4">
+        <div className={`flex flex-col gap-4 px-4 py-[18px] ${BOX} rounded-[20px]`}>
+          <h1
+            data-reveal
+            className="m-0 text-[28px] leading-[1.1] font-black tracking-[-0.02em] text-balance"
+          >
+            {(t.raw('titles.programs') as string[]).join(' ')}
+          </h1>
+          <p data-reveal className="m-0 text-[15px] leading-[1.6] text-[#4B5563] text-pretty">
+            {t('programs.lead')}
+          </p>
+          <div data-reveal className="flex gap-2">
+            {[
+              [nb, t('common.bachelor')],
+              [n - nb, t('common.master')],
+            ].map(([c, l]) => (
+              <div
+                key={l}
+                className="flex flex-1 flex-col items-center gap-1 rounded-[14px] border border-[#EEF0F3] bg-white px-2 py-3.5"
+              >
+                <span className="text-[28px] leading-none font-black text-accent tabular-nums">
+                  {c}
                 </span>
-                <span className="rounded-lg bg-[#FDF0F2] px-2.5 py-[5px] text-[13px] font-black tracking-[-0.01em] text-accent">
-                  {p.degree}
+                <span className="text-[11px] font-extrabold tracking-[.08em] text-[#6B7280] uppercase">
+                  {l}
                 </span>
-              </span>
-              <span className="flex flex-col gap-1.5">
-                <span className="text-[19px] leading-[1.25] font-extrabold tracking-[-0.01em] text-balance">
-                  {p.title}
-                </span>
-                {p.summary && (
-                  <span className="line-clamp-3 text-sm leading-[1.55] text-[#4B5563]">
-                    {p.summary}
-                  </span>
-                )}
-              </span>
-              <span className="flex flex-wrap gap-1.5">
-                {p.years ? (
-                  <span className={`${PILL} tabular-nums`}>
-                    <Clock />
-                    {p.years} {t('programs.fullTime')}
-                  </span>
-                ) : null}
-                <span className={PILL}>
-                  <Globe />
-                  {p.language}
-                </span>
-              </span>
-              <span className="flex items-center justify-between border-t border-[#EEF0F3] pt-3">
-                <span className="flex flex-col gap-0.5">
-                  <span className="text-[17px] font-black tracking-[-0.01em] tabular-nums">
-                    {pr.num}
-                  </span>
-                  {pr.unit && <span className="text-[11px] text-[#6B7280]">{pr.unit}</span>}
-                </span>
-                <span className="inline-flex h-10 items-center gap-1.5 rounded-[10px] bg-accent px-3.5 text-[13px] font-extrabold text-white">
-                  {t('common.more')}
-                  <ArrowRight size={15} />
-                </span>
-              </span>
-            </Link>
-          )
-        })}
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
-      {/* Kontrakt narxlari: jadval o'rniga ixcham qatorlar */}
-      <section
-        id="narxlar"
-        data-stagger
-        className="flex scroll-mt-[136px] flex-col gap-5 px-4 pt-10"
-      >
-        <div className="flex flex-col gap-2">
-          <span data-reveal className={EYEBROW}>
-            {t('programs.mCount', { count: shown.length })}
-          </span>
-          <h2
+      {/* Yo'nalishlar: tartib raqamli tanlov va tanlangan yo'nalish kartasi */}
+      {cur && curPrice && (
+        <section className="flex flex-col gap-3.5 px-4 pt-8">
+          <TabHead>{t('programs.mList')}</TabHead>
+          <div data-reveal className={`flex flex-col gap-3 p-3.5 ${BOX}`}>
+            <div className="flex items-center justify-between">
+              <span
+                aria-live="polite"
+                className="rounded-full bg-[#F3F4F6] px-3 py-1.5 text-[13px] font-extrabold text-[#374151] tabular-nums"
+              >
+                {sel + 1} / {n}
+              </span>
+              <span className="flex gap-2">
+                <button
+                  type="button"
+                  aria-label={t('programs.mPrev')}
+                  onClick={() => setSel((sel + n - 1) % n)}
+                  className="press flex size-10 cursor-pointer items-center justify-center rounded-[10px] border border-[#E5E7EB] bg-white"
+                >
+                  <ChevronLeft size={16} />
+                </button>
+                <button
+                  type="button"
+                  aria-label={t('programs.mNext')}
+                  onClick={() => setSel((sel + 1) % n)}
+                  className="press flex size-10 cursor-pointer items-center justify-center rounded-[10px] border border-[#E5E7EB] bg-white"
+                >
+                  <ChevronRight size={16} />
+                </button>
+              </span>
+            </div>
+            <div
+              ref={pills}
+              className="-mx-3.5 flex gap-2 overflow-x-auto px-3.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {programs.map((p, i) => {
+                const on = i === sel
+                return (
+                  <button
+                    key={p.slug}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => setSel(i)}
+                    className={`press flex h-14 flex-none cursor-pointer items-center gap-2.5 rounded-[14px] border-[1.5px] pr-3.5 pl-2 transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${on ? 'border-accent bg-accent text-white' : 'border-[#E5E7EB] bg-white text-[#111827]'}`}
+                  >
+                    <span
+                      className={`flex size-[38px] items-center justify-center rounded-[10px] text-[13px] font-extrabold tabular-nums ${on ? 'bg-white/[.18]' : 'bg-[#F3F4F6]'}`}
+                    >
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span className="text-sm font-extrabold whitespace-nowrap">{p.degree}</span>
+                    {on && <ChevronRight size={14} />}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          <div
             data-reveal
-            className="m-0 text-[26px] leading-[1.1] font-extrabold tracking-[-0.02em]"
+            className={`relative flex flex-col gap-4 overflow-hidden px-4 pt-[22px] pb-4 ${BOX} rounded-[20px]`}
           >
-            {t('programs.tuitionTitle')}
-          </h2>
-          <p className="m-0 mt-0.5 text-sm leading-normal text-[#6B7280]">
-            {t('programs.tuitionLead')}
-          </p>
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#7E0D1F,#B3132B_60%,#F6CDD4)]"
+            />
+            <div className="flex items-center gap-3">
+              <span className="size-[52px] flex-none rounded-full bg-white p-0.5 shadow-[0_2px_8px_rgba(17,24,39,.15)]">
+                <Image
+                  src={roundLogo}
+                  alt=""
+                  width={48}
+                  height={48}
+                  className="size-full rounded-full object-cover"
+                />
+              </span>
+              <span className="flex min-w-0 flex-col gap-[3px]">
+                <span className="text-[11px] font-extrabold tracking-[.12em] text-accent uppercase">
+                  {levelLabel(cur.level)} · <span className="normal-case">{cur.degree}</span>
+                </span>
+                <span className="text-[19px] leading-[1.25] font-black tracking-[-0.01em] text-balance">
+                  {cur.title}
+                </span>
+              </span>
+            </div>
+            {cur.summary && (
+              <p className="m-0 text-sm leading-[1.6] text-[#4B5563]">{cur.summary}</p>
+            )}
+            <div className="flex flex-col gap-2">
+              {cur.years ? (
+                <Info
+                  icon={<ClockIcon size={18} />}
+                  cap={t('programs.mDuration')}
+                  value={`${cur.years} ${t('programs.fullTime')}`}
+                />
+              ) : null}
+              <Info
+                icon={<GlobeIcon size={18} />}
+                cap={t('programs.colLanguage')}
+                value={cur.language}
+              />
+              <Info
+                icon={<Wallet />}
+                cap={t('programs.mTuition')}
+                value={curPrice.unit ? `${curPrice.num} ${curPrice.unit}` : curPrice.num}
+              />
+            </div>
+            <Link
+              href={`/talim/${cur.slug}`}
+              className="press flex h-[50px] items-center justify-center gap-2 rounded-xl bg-accent text-[15px] font-extrabold text-white"
+            >
+              {t('common.more')}
+              <ArrowRight size={15} />
+            </Link>
+          </div>
+        </section>
+      )}
+
+      {/* Barcha yo'nalishlar: darajalar bo'yicha, har biri oldida pushti kod belgisi */}
+      <section className="flex flex-col gap-3.5 px-4 pt-8">
+        <TabHead>{t('programs.mAll')}</TabHead>
+        <div data-reveal className={`flex flex-col gap-[18px] p-4 ${BOX}`}>
+          {(['bachelor', 'master'] as const).map((lv, gi) => {
+            const items = programs.filter((p) => p.level === lv)
+            if (!items.length) return null
+            return (
+              <div
+                key={lv}
+                className={`flex flex-col gap-2 ${gi ? 'border-t border-[#F0F1F4] pt-[18px]' : ''}`}
+              >
+                <span className="flex items-center gap-2 text-xs font-extrabold tracking-[.1em] text-[#6B7280] uppercase">
+                  {levelLabel(lv)}
+                  <span className="rounded-full bg-[#F3F4F6] px-2 py-0.5 text-[#374151] tabular-nums">
+                    {items.length}
+                  </span>
+                </span>
+                {items.map((p) => (
+                  <Link
+                    key={p.slug}
+                    href={`/talim/${p.slug}`}
+                    className="press flex items-center gap-2.5 rounded-xl border border-[#EEF0F3] bg-white py-1.5 pr-3 pl-1.5"
+                  >
+                    <span className="min-w-[72px] flex-none rounded-lg bg-[#FDF0F2] px-2 py-1.5 text-center text-xs font-extrabold text-accent">
+                      {p.degree}
+                    </span>
+                    <span className="min-w-0 flex-1 text-sm leading-[1.35] font-semibold">
+                      {p.title}
+                    </span>
+                    <ChevronRight size={16} className="flex-none text-[#D1D5DB]" />
+                  </Link>
+                ))}
+              </div>
+            )
+          })}
         </div>
+      </section>
+
+      {/* Kontrakt narxlari */}
+      <section id="narxlar" className="flex scroll-mt-[96px] flex-col gap-3.5 px-4 pt-8">
+        <TabHead>{t('programs.tuitionTitle')}</TabHead>
         <div data-reveal className={`px-4 py-1 ${BOX}`}>
-          {shown.map((p) => {
+          <p className="m-0 mt-3 mb-1 text-[13px] text-[#6B7280]">{t('programs.tuitionLead')}</p>
+          {programs.map((p) => {
             const pr = price(p.price)
             return (
               <Link
-                key={`${level}-${p.slug}`}
+                key={p.slug}
                 href={`/talim/${p.slug}`}
-                data-reveal
-                className="press flex items-center gap-3 border-t border-[#EEF0F3] py-3.5 first:border-t-0"
+                className="press flex items-center gap-3 border-t border-[#F0F1F4] py-3.5 first-of-type:border-t-0"
               >
                 <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
-                  <span className="text-xs font-black text-accent">{p.degree}</span>
-                  <span className="text-sm leading-[1.3] font-bold">{p.title}</span>
-                  <span className="text-xs text-[#6B7280]">{p.language}</span>
+                  <span className="text-[15px] font-extrabold">{p.degree}</span>
+                  <span className="text-xs text-[#6B7280]">
+                    {p.title} · {p.language}
+                  </span>
                 </span>
-                <span className="flex flex-none flex-col gap-px text-right">
-                  <span className="text-[15px] font-black tabular-nums">{pr.num}</span>
-                  {pr.unit && <span className="text-[11px] text-[#6B7280]">{pr.unit}</span>}
+                <span className="flex flex-none flex-col items-end">
+                  <span className="text-base font-black whitespace-nowrap text-accent tabular-nums">
+                    {pr.num}
+                  </span>
+                  {pr.unit && <span className="text-[11px] text-[#9CA3AF]">{pr.unit}</span>}
                 </span>
               </Link>
             )
@@ -265,8 +346,8 @@ export function MobilePrograms({ programs }: { programs: MobileProgram[] }) {
         </div>
       </section>
 
-      {/* Oxirida: to'q karta va ariza tugmasi */}
-      <section className="px-4 pt-10">
+      {/* Oxirida: qizil ariza kartasi */}
+      <section className="px-4 pt-8">
         <div
           data-reveal
           className="flex flex-col gap-3.5 rounded-[20px] bg-accent px-5 py-[22px] text-white"
