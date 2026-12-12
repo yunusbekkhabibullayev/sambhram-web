@@ -283,6 +283,18 @@
     "ctaText": "Explore our programmes and submit your documents online. The admissions office will answer all your questions.",
     "stepsLead": "How admission to Sambhram University works",
     "applyTitle": "Leave an application",
+    "mNav": {
+      "mission": "Mission",
+      "history": "History",
+      "numbers": "Numbers",
+      "values": "Values",
+      "leadership": "Leadership",
+      "documents": "Documents",
+      "admission": "Admission"
+    },
+    "mNavLabel": "Page sections",
+    "mLeaders": "{count, plural, one {# leader} other {# leaders}}",
+    "mDocs": "{count, plural, one {# document} other {# documents}}",
     "applyLead": "Fill in the form and leave your contact details. The admissions office will contact you, answer your questions and help you choose a programme."
   },
   "science": {

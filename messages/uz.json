@@ -283,6 +283,18 @@
     "ctaText": "Yo‘nalishlar bilan tanishing va hujjatlaringizni onlayn topshiring. Qabul bo‘limi barcha savollaringizga javob beradi.",
     "stepsLead": "Sambhram University’ga qabul jarayoni",
     "applyTitle": "Ariza qoldiring",
+    "mNav": {
+      "mission": "Missiya",
+      "history": "Tarix",
+      "numbers": "Raqamlar",
+      "values": "Qadriyatlar",
+      "leadership": "Rahbariyat",
+      "documents": "Hujjatlar",
+      "admission": "Qabul"
+    },
+    "mNavLabel": "Sahifa bo‘limlari",
+    "mLeaders": "{count} nafar rahbar",
+    "mDocs": "{count} ta hujjat",
     "applyLead": "Formani to‘ldirib, aloqa ma’lumotlaringizni qoldiring. Qabul bo‘limi siz bilan bog‘lanadi, savollaringizga javob beradi va yo‘nalish tanlashga yordam beradi."
   },
   "science": {
