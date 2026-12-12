@@ -165,6 +165,7 @@
     ]
   },
   "programs": {
+    "mCount": "{count, plural, one {# program} other {# programs}}",
     "lead": "Bachelor's and master's programmes based on international curricula. Choose a programme to learn more.",
     "filterLabel": "Filter by level",
     "fullTime": "years · full-time",

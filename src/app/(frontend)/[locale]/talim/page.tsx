@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
+import { MobilePrograms } from '@/components/client/MobilePrograms'
 import { ProgramsGrid } from '@/components/client/ProgramsGrid'
 import { PageHero } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
@@ -34,42 +35,59 @@ export default async function ProgramsPage({ params }: Props) {
 
   return (
     <>
-      <PageHero
-        crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.programs') }]}
-        parts={t.raw('titles.programs')}
-        lead={t('programs.lead')}
-      />
-
-      <ProgramsGrid
-        items={items}
-        rows={programs.docs.map((p) => ({
-          id: p.id,
-          slug: p.slug ?? '',
+      {/* Telefon (≤720px): alohida, ixcham ko'rinish */}
+      <MobilePrograms
+        programs={programs.docs.map((p) => ({
+          slug: p.slug ?? String(p.id),
           title: p.title,
           degree: p.degree,
-          language: p.language || t('common.tbd'),
-          price: p.price ? localizePrice(p.price, t('common.pricePerYear')) : t('common.tbd'),
           level: p.level,
+          years: p.years,
+          summary: p.summary,
+          language: p.language || t('common.tbd'),
+          price: p.price,
         }))}
-        tuitionHead={
-          <>
-            <h2 className="h2 mb-2.5">{t('programs.tuitionTitle')}</h2>
-            <p className="mt-0 mb-6 text-lg text-muted lap:text-xl">{t('programs.tuitionLead')}</p>
-          </>
-        }
-      >
-        {filled(admission.grantNote) && (
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-accent p-7 text-white tab:p-8">
-            <div>
-              <div className="text-[22px] font-extrabold">{t('programs.grantsTitle')}</div>
-              <div className="mt-1.5 text-[15px] text-white/90">{admission.grantNote}</div>
+      />
+      <div className="max-tab:hidden">
+        <PageHero
+          crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.programs') }]}
+          parts={t.raw('titles.programs')}
+          lead={t('programs.lead')}
+        />
+
+        <ProgramsGrid
+          items={items}
+          rows={programs.docs.map((p) => ({
+            id: p.id,
+            slug: p.slug ?? '',
+            title: p.title,
+            degree: p.degree,
+            language: p.language || t('common.tbd'),
+            price: p.price ? localizePrice(p.price, t('common.pricePerYear')) : t('common.tbd'),
+            level: p.level,
+          }))}
+          tuitionHead={
+            <>
+              <h2 className="h2 mb-2.5">{t('programs.tuitionTitle')}</h2>
+              <p className="mt-0 mb-6 text-lg text-muted lap:text-xl">
+                {t('programs.tuitionLead')}
+              </p>
+            </>
+          }
+        >
+          {filled(admission.grantNote) && (
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-accent p-7 text-white tab:p-8">
+              <div>
+                <div className="text-[22px] font-extrabold">{t('programs.grantsTitle')}</div>
+                <div className="mt-1.5 text-[15px] text-white/90">{admission.grantNote}</div>
+              </div>
+              <Link href="/qabul" className="btn btn-white">
+                {t('programs.conditions')}
+              </Link>
             </div>
-            <Link href="/qabul" className="btn btn-white">
-              {t('programs.conditions')}
-            </Link>
-          </div>
-        )}
-      </ProgramsGrid>
+          )}
+        </ProgramsGrid>
+      </div>
     </>
   )
 }

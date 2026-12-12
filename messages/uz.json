@@ -165,6 +165,7 @@
     ]
   },
   "programs": {
+    "mCount": "{count} ta yo‘nalish",
     "lead": "Xalqaro o'quv rejalari asosidagi bakalavriat va magistratura dasturlari. Yo'nalishni tanlang va batafsil ma'lumot oling.",
     "filterLabel": "Daraja bo'yicha saralash",
     "fullTime": "yil · kunduzgi",
