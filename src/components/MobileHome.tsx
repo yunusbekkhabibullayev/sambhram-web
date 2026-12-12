@@ -104,9 +104,12 @@ export function MobileHome({
       {/* Universitet yangiliklari: eng so'nggisi katta kartada, qolganlari ixcham qatorlarda */}
       {listNews.length > 0 && (
         <section data-stagger className="flex flex-col gap-5 px-4 pt-10 pb-2">
-          <div data-reveal className="flex items-end justify-between gap-3">
+          <div className="flex items-end justify-between gap-3">
             <div className="flex flex-col gap-2">
-              <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+              <span
+                data-reveal
+                className="text-xs font-bold tracking-[.12em] text-accent uppercase"
+              >
                 {t('nav.news')}
               </span>
               <h2 className="m-0 max-w-[12ch] text-[26px] leading-[1.1] font-extrabold tracking-[-0.02em]">
@@ -115,6 +118,7 @@ export function MobileHome({
             </div>
             <Link
               href="/yangiliklar"
+              data-reveal
               className="press flex h-11 flex-none items-center gap-1.5 rounded-[10px] border border-[#EEF0F3] bg-white px-3.5 text-[13px] font-bold text-accent"
             >
               {t('common.all')}
@@ -187,8 +191,8 @@ export function MobileHome({
       {/* Universitet raqamlarda: birinchi raqam qizil kartada, qolganlari ro'yxatda */}
       {stats.length > 0 && (
         <section data-stagger className="flex flex-col gap-5 px-4 pt-10 pb-2">
-          <div data-reveal className="flex flex-col gap-2">
-            <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+          <div className="flex flex-col gap-2">
+            <span data-reveal className="text-xs font-bold tracking-[.12em] text-accent uppercase">
               {t('home.mStatsEyebrow')}
             </span>
             <h2 className="m-0 max-w-[12ch] text-[26px] leading-[1.1] font-extrabold tracking-[-0.02em]">
@@ -222,6 +226,7 @@ export function MobileHome({
                 {stats.slice(1).map((s, i) => (
                   <div
                     key={s.id ?? i}
+                    data-reveal
                     className="flex items-start gap-4 border-t border-[#EEF0F3] py-4 first:border-t-0"
                   >
                     <span
@@ -244,9 +249,12 @@ export function MobileHome({
       {/* Ta'lim yo'nalishlari: raqamlangan ro'yxat, bosilgan qator ochiladi (bir vaqtda bittasi) */}
       {programs.length > 0 && (
         <section data-stagger className="flex flex-col gap-5 px-4 pt-10 pb-2">
-          <div data-reveal className="flex items-end justify-between gap-3">
+          <div className="flex items-end justify-between gap-3">
             <div className="flex flex-col gap-2">
-              <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+              <span
+                data-reveal
+                className="text-xs font-bold tracking-[.12em] text-accent uppercase"
+              >
                 {t('nav.programs')}
               </span>
               <h2 className="m-0 max-w-[12ch] text-[26px] leading-[1.1] font-extrabold tracking-[-0.02em]">
@@ -255,6 +263,7 @@ export function MobileHome({
             </div>
             <Link
               href="/talim"
+              data-reveal
               className="press flex h-11 flex-none items-center gap-1.5 rounded-[10px] border border-[#EEF0F3] bg-white px-3.5 text-[13px] font-bold text-accent"
             >
               {t('common.all')}
@@ -270,6 +279,7 @@ export function MobileHome({
               return (
                 <details
                   key={p.slug}
+                  data-reveal
                   name="programs-m"
                   className="acc-m group border-t border-[#EEF0F3] first:border-t-0"
                 >
@@ -391,9 +401,12 @@ export function MobileHome({
       {/* Hamkorlar: ikki qatorli harakatlanuvchi lenta (qarama-qarshi tomonga) */}
       {partners.length > 0 && (
         <section data-stagger className="flex flex-col gap-5 pt-10 pb-2">
-          <div data-reveal className="flex items-end justify-between gap-3 px-4">
+          <div className="flex items-end justify-between gap-3 px-4">
             <div className="flex flex-col gap-2">
-              <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+              <span
+                data-reveal
+                className="text-xs font-bold tracking-[.12em] text-accent uppercase"
+              >
                 {t('home.mPartnersEyebrow')}
               </span>
               <h2 className="m-0 max-w-[12ch] text-[26px] leading-[1.1] font-extrabold tracking-[-0.02em]">
@@ -402,6 +415,7 @@ export function MobileHome({
             </div>
             <Link
               href="/xalqaro"
+              data-reveal
               className="press flex h-11 flex-none items-center gap-1.5 rounded-[10px] border border-[#EEF0F3] bg-white px-3.5 text-[13px] font-bold text-accent"
             >
               {t('common.all')}
@@ -454,8 +468,8 @@ export function MobileHome({
       {/* Ko'p so'raladigan savollar va aloqa */}
       {faq.length > 0 && (
         <section id="faq-m" data-stagger className="flex flex-col gap-5 px-4 pt-10 pb-2">
-          <div data-reveal className="flex flex-col gap-2">
-            <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+          <div className="flex flex-col gap-2">
+            <span data-reveal className="text-xs font-bold tracking-[.12em] text-accent uppercase">
               {t('home.mFaqEyebrow')}
             </span>
             <h2 className="m-0 max-w-[13ch] text-[26px] leading-[1.1] font-extrabold tracking-[-0.02em]">

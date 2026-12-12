@@ -49,6 +49,7 @@ export function SectionNav({
     >
       <div
         ref={bar}
+        data-reveal
         className="flex gap-2 overflow-x-auto px-4 py-3 mask-[linear-gradient(90deg,#000_85%,transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {items.map((i) => {

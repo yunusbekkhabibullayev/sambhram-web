@@ -22,6 +22,9 @@ export function Splash({ city, name }: { city: string; name: string }) {
       const wait = Math.max(0, 700 - (performance.now() - start))
       t1 = window.setTimeout(() => {
         setPhase('out')
+        // Sahifa animatsiyalari (Reveal) shu paytdan boshlanadi
+        document.documentElement.dataset.splashDone = '1'
+        window.dispatchEvent(new Event('splash-out'))
         t2 = window.setTimeout(() => setPhase('gone'), 200)
       }, wait)
     }
@@ -48,6 +51,7 @@ export function Splash({ city, name }: { city: string; name: string }) {
   return (
     <div
       aria-hidden="true"
+      data-splash
       className={`fixed inset-0 z-[100] overflow-hidden bg-[radial-gradient(circle_at_50%_40%,#B3132B_0,#7A0C1C_45%,#3A0610_100%)] text-white transition-opacity duration-200 ease-out lap:hidden animate-[splash-out_.3s_6s_forwards] ${phase === 'out' ? 'pointer-events-none opacity-0' : ''}`}
     >
       {/* Sekin aylanadigan sariq nur */}

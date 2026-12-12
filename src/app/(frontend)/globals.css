@@ -484,6 +484,53 @@ html[data-a11y~='contrast'] .phd {
 }
 
 /* Telefondagi hero: faol nuqta 6 soniyada to'ladi */
+/* Telefon (≤720px): tezroq va yaqinroqdan, navbat 55ms (Reveal ekranga birga kirganlar orasida hisoblaydi) */
+@media (max-width: 720px) {
+  .js-reveal .reveal {
+    transform: translate3d(0, 14px, 0);
+    transition:
+      opacity 0.45s cubic-bezier(0.23, 1, 0.32, 1),
+      transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+    transition-delay: calc(var(--reveal-step, 0) * 55ms);
+  }
+  .js-reveal .reveal .draw-y {
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    transition-delay: calc(var(--reveal-step, 0) * 55ms + 150ms);
+  }
+  .js-reveal .reveal .pop {
+    opacity: 0;
+    transform: scale(0.95);
+    box-shadow: none;
+    transition:
+      opacity 0.35s cubic-bezier(0.23, 1, 0.32, 1),
+      transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+    transition-delay: calc(var(--reveal-step, 0) * 55ms + 100ms);
+  }
+  .js-reveal .reveal.is-revealed .pop {
+    opacity: 1;
+    transform: none;
+    box-shadow: none;
+  }
+}
+/* Telefonda harakatni kamaytirish: siljish yo'q, faqat yengil paydo bo'lish */
+@media (max-width: 720px) and (prefers-reduced-motion: reduce) {
+  .js-reveal .reveal {
+    opacity: 0;
+    transform: none;
+    transition: opacity 0.2s ease;
+    transition-delay: 0s;
+  }
+  .js-reveal .reveal.is-revealed {
+    opacity: 1;
+  }
+  .js-reveal .reveal .draw-y,
+  .js-reveal .reveal .pop {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 @keyframes hero-fill {
   from {
     transform: scaleX(0);

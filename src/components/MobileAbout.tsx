@@ -46,9 +46,13 @@ const BOX = 'rounded-[18px] border border-[#EEF0F3] bg-white'
 
 function Head({ eyebrow, title }: { eyebrow: string; title: string }) {
   return (
-    <div data-reveal className="flex flex-col gap-2">
-      <span className={EYEBROW}>{eyebrow}</span>
-      <h2 className={H2}>{title}</h2>
+    <div className="flex flex-col gap-2">
+      <span data-reveal className={EYEBROW}>
+        {eyebrow}
+      </span>
+      <h2 data-reveal className={H2}>
+        {title}
+      </h2>
     </div>
   )
 }
@@ -84,17 +88,20 @@ export function MobileAbout({
     <div className="flex flex-col bg-[#F8FAFC] pb-10 text-[#111827] tab:hidden">
       {/* Banner: rasm pastga qarab to'q qizilga o'tadi, ustida yo'l va sarlavha */}
       <section className="relative flex h-[340px] flex-col justify-end overflow-hidden bg-[#5C0814] text-white">
-        <CmsImage
-          media={image}
-          size="hero"
-          dark
-          priority
-          className="absolute inset-0"
-          sizes="100vw"
-        />
+        <div data-no-reveal className="absolute inset-0">
+          <CmsImage
+            media={image}
+            size="hero"
+            dark
+            priority
+            className="absolute inset-0"
+            sizes="100vw"
+          />
+        </div>
         <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(92,8,20,.15)_0%,rgba(92,8,20,.55)_45%,#5C0814_100%)]" />
         <div className="relative flex flex-col gap-3 px-4 pb-7">
           <nav
+            data-reveal
             aria-label={t('common.home')}
             className="flex items-center gap-1.5 text-xs font-semibold text-white/75"
           >
@@ -104,7 +111,7 @@ export function MobileAbout({
           </nav>
           <h1 className="m-0 text-4xl leading-[1.05] font-black tracking-[-0.03em]">
             {title.map((p, i) => (
-              <span key={i} className="block">
+              <span key={i} data-reveal className="block">
                 {p}
               </span>
             ))}
@@ -170,16 +177,20 @@ export function MobileAbout({
             {history.map((h, i) => {
               const last = i === history.length - 1
               return (
-                <li key={h.id ?? i} className="grid grid-cols-[52px_16px_minmax(0,1fr)] gap-x-2.5">
+                <li
+                  key={h.id ?? i}
+                  data-reveal
+                  className="grid grid-cols-[52px_16px_minmax(0,1fr)] gap-x-2.5"
+                >
                   <span className="pt-px text-[17px] font-black text-accent tabular-nums">
                     {h.year || '—'}
                   </span>
                   <span aria-hidden="true" className="relative flex justify-center">
                     <span
-                      className={`relative z-10 mt-[5px] size-3 rounded-full border-[2.5px] border-accent ${last ? 'bg-accent' : 'bg-white'}`}
+                      className={`pop relative z-10 mt-[5px] size-3 rounded-full border-[2.5px] border-accent ${last ? 'bg-accent' : 'bg-white'}`}
                     />
                     {!last && (
-                      <span className="absolute top-[17px] -bottom-[5px] w-0.5 bg-[#F6CDD4]" />
+                      <span className="draw-y absolute top-[17px] -bottom-[5px] w-0.5 bg-[#F6CDD4]" />
                     )}
                   </span>
                   <p
@@ -201,11 +212,16 @@ export function MobileAbout({
             data-stagger
             className="flex flex-col gap-[18px] rounded-[20px] bg-[linear-gradient(140deg,#7E0D1F_0%,#B3132B_60%,#C8243D_100%)] px-[18px] pt-6 pb-[18px] text-white"
           >
-            <div data-reveal className="flex flex-col gap-2">
-              <span className="text-xs font-bold tracking-[.12em] text-[#FFC9D1] uppercase">
+            <div className="flex flex-col gap-2">
+              <span
+                data-reveal
+                className="text-xs font-bold tracking-[.12em] text-[#FFC9D1] uppercase"
+              >
                 {t('home.mStatsEyebrow')}
               </span>
-              <h2 className={H2}>{t('about.inNumbers')}</h2>
+              <h2 data-reveal className={H2}>
+                {t('about.inNumbers')}
+              </h2>
             </div>
             <div className="grid grid-cols-2 gap-2">
               {facts.map((f, i) => (
@@ -231,10 +247,18 @@ export function MobileAbout({
       {/* Qadriyatlar: har biri alohida kartada, burchakda xira tartib raqami */}
       {values.length > 0 && (
         <section id="m-qadriyatlar" data-stagger className={SECTION}>
-          <div data-reveal className="flex flex-col gap-2">
-            <span className={EYEBROW}>{t('about.values')}</span>
-            <h2 className={H2}>{t('about.ourValues')}</h2>
-            {valuesLead && <span className="text-sm font-bold text-accent">{valuesLead}</span>}
+          <div className="flex flex-col gap-2">
+            <span data-reveal className={EYEBROW}>
+              {t('about.values')}
+            </span>
+            <h2 data-reveal className={H2}>
+              {t('about.ourValues')}
+            </h2>
+            {valuesLead && (
+              <span data-reveal className="text-sm font-bold text-accent">
+                {valuesLead}
+              </span>
+            )}
           </div>
           <div className="flex flex-col gap-2.5">
             {values.map((v, i) => (
@@ -310,6 +334,7 @@ export function MobileAbout({
               {others.map((l) => (
                 <Link
                   key={l.id}
+                  data-reveal
                   href={`/universitet/rahbariyat/${l.slug}`}
                   className="press flex w-[200px] flex-none snap-start flex-col overflow-hidden rounded-[18px] border border-[#EEF0F3] bg-white"
                 >
@@ -388,6 +413,7 @@ export function MobileAbout({
               return d.href ? (
                 <a
                   key={d.id}
+                  data-reveal
                   href={d.href}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -397,7 +423,7 @@ export function MobileAbout({
                   {body}
                 </a>
               ) : (
-                <div key={d.id} className={row}>
+                <div key={d.id} data-reveal className={row}>
                   {body}
                 </div>
               )
@@ -414,14 +440,14 @@ export function MobileAbout({
             {steps.map((s, i) => {
               const last = i === steps.length - 1
               return (
-                <li key={s.id ?? i} className="flex gap-3.5">
+                <li key={s.id ?? i} data-reveal className="flex gap-3.5">
                   <span className="flex flex-col items-center">
                     <span
-                      className={`flex size-9 flex-none items-center justify-center rounded-full border-2 border-accent text-sm font-black tabular-nums ${i === 0 ? 'bg-accent text-white' : 'bg-white text-accent'}`}
+                      className={`pop flex size-9 flex-none items-center justify-center rounded-full border-2 border-accent text-sm font-black tabular-nums ${i === 0 ? 'bg-accent text-white' : 'bg-white text-accent'}`}
                     >
                       {i + 1}
                     </span>
-                    {!last && <span className="my-1 w-0.5 flex-1 bg-[#F6CDD4]" />}
+                    {!last && <span className="draw-y my-1 w-0.5 flex-1 bg-[#F6CDD4]" />}
                   </span>
                   <span className={`flex flex-col gap-1 pt-1.5 ${last ? '' : 'pb-5'}`}>
                     <span className="text-[15px] font-extrabold">{s.title}</span>
