@@ -36,7 +36,7 @@ export type MobileHomeProps = {
   }[]
   faq: { id: string | number; question: string; answer: string }[]
   phone?: string | null
-  links: { label: string; url: string }[]
+  links: { label: string; url: string; logo?: string }[]
 }
 
 /** Kichik yorliq: ikonka va matn, pushti fonda (karsu.uz dagi "Dolzarb xabarlar" kabi) */
@@ -485,9 +485,16 @@ export function MobileHome({
                 rel="noopener noreferrer"
                 className={`press flex items-center gap-3.5 p-4 ${CARD}`}
               >
-                <span className="flex size-14 flex-none items-center justify-center rounded-full bg-[#F3F4F6] text-accent">
-                  <GlobeIcon size={24} />
-                </span>
+                {l.logo ? (
+                  <span className="flex size-14 flex-none items-center justify-center overflow-hidden rounded-full border border-[#EEF0F3] bg-white p-1.5">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={l.logo} alt="" className="max-h-full max-w-full object-contain" />
+                  </span>
+                ) : (
+                  <span className="flex size-14 flex-none items-center justify-center rounded-full bg-[#F3F4F6] text-accent">
+                    <GlobeIcon size={24} />
+                  </span>
+                )}
                 <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
                   <span className="text-[15px] leading-[1.35] font-bold">{l.label}</span>
                   <span className="truncate text-[13px] text-[#6B7280]">
