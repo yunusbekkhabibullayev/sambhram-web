@@ -271,7 +271,6 @@ export function MobileHome({
                 <details
                   key={p.slug}
                   name="programs-m"
-                  open={k === 0}
                   className="acc-m group border-t border-[#EEF0F3] first:border-t-0"
                 >
                   <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3.5 px-4 py-3.5 [&::-webkit-details-marker]:hidden">
@@ -469,7 +468,6 @@ export function MobileHome({
                 key={f.id}
                 data-reveal
                 name="faq-m"
-                open={i === 0}
                 className="acc-m group rounded-2xl border border-[#EEF0F3] bg-white transition-[border-color,box-shadow] duration-200 open:border-[#F6CDD4] open:shadow-[0_8px_24px_rgba(179,19,43,.08)]"
               >
                 <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 py-3.5 pr-3.5 pl-[18px] [&::-webkit-details-marker]:hidden">
