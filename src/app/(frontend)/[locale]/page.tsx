@@ -107,6 +107,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           level: p.level,
           years: p.years,
           price: p.price ? localizePrice(p.price, t('common.pricePerYear')) : null,
+          summary: p.summary,
         }))}
         rector={rector ? { name: rector.name, photo: rector.photo } : null}
         quote={quote}

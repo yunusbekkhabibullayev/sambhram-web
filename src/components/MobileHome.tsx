@@ -7,7 +7,7 @@ import { CmsImage } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Media } from '@/payload-types'
 
-import { ArrowRight, ArrowUpRight, ChevronRight, GlobeIcon, PhoneIcon } from './icons'
+import { ArrowRight, ArrowUpRight, GlobeIcon, PhoneIcon } from './icons'
 
 type T = ((key: string) => string) & { raw: (key: string) => string }
 
@@ -22,6 +22,7 @@ export type MobileHomeProps = {
     level?: string | null
     years?: number | null
     price?: string | null
+    summary?: string | null
   }[]
   rector?: { name: string; photo?: number | Media | null } | null
   quote: string
@@ -242,82 +243,96 @@ export function MobileHome({
         </section>
       )}
 
-      {/* Ta'lim yo'nalishlari (karsu.uz dagi "Fakultetlar" kabi): "1 / 5" va o'qlar */}
+      {/* Ta'lim yo'nalishlari: raqamlangan ro'yxat, bosilgan qator ochiladi (bir vaqtda bittasi) */}
       {programs.length > 0 && (
-        <section className="flex flex-col gap-3.5 px-4 pt-9 pb-2">
-          <div className="flex items-center justify-between gap-2.5">
-            <h2 className="m-0 rounded-[10px] bg-white px-3 py-1.5 text-[17px] font-extrabold tracking-[.03em] text-[#8F0F22] uppercase shadow-[inset_0_-3px_0_var(--accent)]">
-              {t('home.programsTitle')}
-            </h2>
+        <section className="flex flex-col gap-5 px-4 pt-10 pb-2">
+          <div className="flex items-end justify-between gap-3">
+            <div className="flex flex-col gap-2">
+              <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+                {t('nav.programs')}
+              </span>
+              <h2 className="m-0 max-w-[12ch] text-[26px] leading-[1.1] font-extrabold tracking-[-0.02em]">
+                {t('home.programsTitle')}
+              </h2>
+            </div>
             <Link
               href="/talim"
-              className="flex min-h-11 flex-none items-center gap-0.5 text-[13px] font-bold text-accent"
+              className="press flex h-11 flex-none items-center gap-1.5 rounded-[10px] border border-[#EEF0F3] bg-white px-3.5 text-[13px] font-bold text-accent"
             >
               {t('common.all')}
-              <ChevronRight size={15} />
+              <ArrowRight size={15} />
             </Link>
           </div>
-          <Stepper
-            className={`${CARD} p-3.5`}
-            prevLabel={prev}
-            nextLabel={next}
-            items={programs.map((p, k) => {
+          <div className="overflow-hidden rounded-[18px] border border-[#EEF0F3] bg-white">
+            {programs.map((p, k) => {
               const level = p.level === 'master' ? t('common.master') : t('common.bachelor')
               return (
-                <div key={p.slug} className="flex flex-col gap-3">
-                  <Link
-                    href={`/talim/${p.slug}`}
-                    className="flex items-center gap-3 rounded-xl bg-accent px-4 py-3.5 text-white"
-                  >
-                    <span className="text-[13px] font-extrabold text-white/70 tabular-nums">
+                <details
+                  key={p.slug}
+                  name="programs-m"
+                  open={k === 0}
+                  className="acc-m group border-t border-[#EEF0F3] first:border-t-0"
+                >
+                  <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3.5 px-4 py-3.5 [&::-webkit-details-marker]:hidden">
+                    <span className="w-[26px] flex-none text-[15px] font-black text-accent tabular-nums">
                       {String(k + 1).padStart(2, '0')}
                     </span>
-                    <span className="flex-1 text-sm leading-[1.3] font-bold">{p.title}</span>
-                    <ChevronRight size={16} />
-                  </Link>
-                  <div className="flex flex-col gap-3.5 rounded-[14px] border border-[#EEF0F3] border-t-[3px] border-t-accent p-4">
-                    <span className="flex flex-col gap-1">
-                      <span className="text-[11px] font-extrabold tracking-[.08em] text-accent uppercase">
+                    <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
+                      <span className="text-[11px] font-extrabold tracking-[.06em] text-[#9CA3AF] uppercase">
                         {p.degree ? `${p.degree} · ${level}` : level}
                       </span>
-                      <span className="text-lg leading-[1.3] font-extrabold">{p.title}</span>
+                      <span className="text-[15px] leading-[1.3] font-bold">{p.title}</span>
                     </span>
-                    <div className="grid grid-cols-2 gap-2.5">
-                      <div className="rounded-xl border border-[#EEF0F3] px-2 py-3 text-center">
-                        <div className="text-2xl font-black text-accent">{p.years ?? '—'}</div>
-                        <div className="mt-1 text-[11px] font-extrabold tracking-[.06em] text-[#6B7280] uppercase">
-                          {t('home.mYears')}
-                        </div>
-                      </div>
-                      <div className="rounded-xl border border-[#EEF0F3] px-2 py-3 text-center">
-                        <div className="text-[15px] leading-[1.6] font-black text-accent">
-                          {level}
-                        </div>
-                        <div className="mt-1 text-[11px] font-extrabold tracking-[.06em] text-[#6B7280] uppercase">
-                          {t('home.mDegree')}
-                        </div>
-                      </div>
-                    </div>
-                    {p.price && (
-                      <div className="flex items-center justify-between gap-2.5 rounded-xl bg-[#F8FAFC] px-3.5 py-3">
-                        <span className="text-xs font-extrabold tracking-[.06em] text-[#6B7280] uppercase">
-                          {t('home.mTuition')}
-                        </span>
-                        <span className="text-[15px] font-extrabold">{p.price}</span>
-                      </div>
+                    <span className="flex size-7 flex-none items-center justify-center rounded-lg bg-[#FDF0F2] text-accent transition-colors duration-200 group-open:bg-accent group-open:text-white">
+                      <svg
+                        aria-hidden="true"
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.6"
+                        strokeLinecap="round"
+                        className="transition-transform duration-[250ms] ease-[cubic-bezier(0.23,1,0.32,1)] group-open:rotate-45"
+                      >
+                        <path d="M6 12h12M12 6v12" />
+                      </svg>
+                    </span>
+                  </summary>
+                  <div className="flex flex-col gap-3 pr-4 pb-4 pl-14">
+                    {p.summary && (
+                      <p className="m-0 text-[13px] leading-[1.55] text-[#4B5563]">{p.summary}</p>
                     )}
+                    <div className="flex gap-2">
+                      <span className="flex-1 rounded-[10px] bg-[#F8FAFC] p-2.5 text-center">
+                        <b className="block text-lg text-accent tabular-nums">{p.years ?? '—'}</b>
+                        <span className="text-[10px] font-extrabold tracking-[.06em] text-[#6B7280] uppercase">
+                          {t('home.mYears')}
+                        </span>
+                      </span>
+                      {p.price && (
+                        <span className="flex-[2] rounded-[10px] bg-[#F8FAFC] p-2.5 text-center">
+                          <b className="block text-[13px] leading-[1.7] text-[#111827] tabular-nums">
+                            {p.price}
+                          </b>
+                          <span className="text-[10px] font-extrabold tracking-[.06em] text-[#6B7280] uppercase">
+                            {t('home.mTuition')}
+                          </span>
+                        </span>
+                      )}
+                    </div>
                     <Link
                       href={`/talim/${p.slug}`}
-                      className="press flex h-[46px] items-center justify-center gap-2 rounded-[10px] bg-[#111827] text-sm font-bold text-white"
+                      className="press flex h-11 items-center justify-center gap-2 rounded-[10px] bg-[#111827] text-[13px] font-bold text-white"
                     >
                       {t('common.more')}
-                      <ArrowRight size={16} />
+                      <ArrowRight size={15} />
                     </Link>
                   </div>
-                </div>
+                </details>
               )
             })}
-          />
+          </div>
         </section>
       )}
 
