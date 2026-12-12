@@ -670,32 +670,20 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
               </button>
             </form>
 
-            {/* Har bir band to'g'ridan-to'g'ri sahifaga olib boradi; joriy sahifa pushti fon va chapdagi qizil chiziq bilan */}
-            <ul className="mt-4 flex flex-col">
-              {MOBILE_NAV.map(({ key, href }) => {
-                const on = isActive(href)
-                return (
-                  <li key={key} className="border-b border-[#F3F4F6] last:border-b-0">
-                    <Link
-                      href={href}
-                      aria-current={on ? 'page' : undefined}
-                      className={`press relative flex min-h-[52px] items-center justify-between gap-2 rounded-[10px] px-3 text-base leading-[1.3] outline-none focus-visible:ring-2 focus-visible:ring-accent/40 ${on ? 'bg-[#FDF0F2] font-extrabold text-accent' : 'font-semibold text-[#111827]'}`}
-                    >
-                      {on && (
-                        <span
-                          aria-hidden="true"
-                          className="absolute inset-y-2.5 left-0 w-[3px] rounded-full bg-accent"
-                        />
-                      )}
-                      {t(`nav.${key}`)}
-                      <ChevronRight
-                        size={16}
-                        className={`flex-none ${on ? 'text-accent' : 'text-[#D1D5DB]'}`}
-                      />
-                    </Link>
-                  </li>
-                )
-              })}
+            {/* Har bir band to'g'ridan-to'g'ri o'z sahifasiga olib boradi */}
+            <ul className="mt-4">
+              {MOBILE_NAV.map(({ key, href }) => (
+                <li key={key}>
+                  <Link
+                    href={href}
+                    aria-current={isActive(href) ? 'page' : undefined}
+                    className={`flex min-h-11 w-full items-center justify-between gap-2 border-b border-[#F3F4F6] px-1 py-3 text-left text-sm leading-[1.3] font-semibold uppercase transition-colors ${isActive(href) ? 'text-accent' : 'text-[#8F0F22]'}`}
+                  >
+                    {t(`nav.${key}`)}
+                    <ChevronRight size={14} className="flex-none text-[#9CA3AF]" />
+                  </Link>
+                </li>
+              ))}
             </ul>
 
             {phone && (
