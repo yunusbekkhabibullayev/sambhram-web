@@ -336,47 +336,41 @@ export function MobileHome({
         </section>
       )}
 
-      {/* Rektor murojaati */}
+      {/* Rektor murojaati: butun kenglikdagi rasm, pastga qarab to'q qizilga o'tadi, ustida iqtibos */}
       {(quoteHead || rector) && (
-        <section className="flex flex-col gap-3.5 px-4 pt-9 pb-2">
-          <Eyebrow
-            icon={
-              <svg {...ICON}>
-                <path d="M4 6h16v10H8l-4 4z" />
-              </svg>
-            }
-          >
-            {t('home.mRectorEyebrow')}
-          </Eyebrow>
-          <figure className={`m-0 overflow-hidden ${CARD}`}>
+        <section className="mt-10">
+          <figure className="relative m-0 flex min-h-[560px] flex-col justify-end overflow-hidden bg-[#5C0814] text-white">
             {rector?.photo && (
               <CmsImage
                 media={rector.photo}
+                size="hero"
                 dark
-                className="h-60 [&_img]:object-top"
+                className="absolute inset-0 [&_img]:object-top"
                 sizes="100vw"
               />
             )}
-            <div className="flex flex-col gap-3.5 border-t-[3px] border-accent p-5">
+            <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(92,8,20,0)_25%,rgba(92,8,20,.78)_55%,#5C0814_88%)]" />
+            <span className="rounded-[4px] border border-white/35 bg-white/[.14] backdrop-blur-[8px] absolute top-5 left-4 px-2.5 py-1.5 text-[11px] font-bold tracking-[.12em] uppercase">
+              {t('home.mRectorEyebrow')}
+            </span>
+            <div className="relative flex flex-col gap-3.5 px-5 pt-40 pb-7">
               <svg
                 aria-hidden="true"
                 viewBox="0 0 34 26"
-                className="h-[23px] w-[30px] text-accent"
+                className="h-[23px] w-[30px] text-[#FBBF24]"
                 fill="currentColor"
               >
                 <path d="M0 26V15C0 6 5 1 13 0l1 4c-4 1-6 4-6 8h6v14H0zm20 0V15c0-9 5-14 13-15l1 4c-4 1-6 4-6 8h6v14H20z" />
               </svg>
               {quoteHead && (
-                <blockquote className="m-0 text-base leading-[1.6] font-semibold text-[#1F2937]">
+                <blockquote className="m-0 text-xl leading-[1.4] font-bold tracking-[-0.01em] text-pretty">
                   {quoteHead}
                 </blockquote>
               )}
               {rector && (
-                <figcaption className="flex flex-col gap-0.5">
-                  <span className="text-base font-extrabold">{rector.name}</span>
-                  <span className="text-[13px] font-semibold text-[#6B7280]">
-                    {t('home.rectorRole')}
-                  </span>
+                <figcaption className="flex flex-col gap-0.5 border-t border-white/20 pt-3.5">
+                  <span className="text-[15px] font-extrabold">{rector.name}</span>
+                  <span className="text-[13px] text-white/75">{t('home.rectorRole')}</span>
                 </figcaption>
               )}
             </div>
