@@ -299,12 +299,6 @@
     "applyLead": "Formani to‘ldirib, aloqa ma’lumotlaringizni qoldiring. Qabul bo‘limi siz bilan bog‘lanadi, savollaringizga javob beradi va yo‘nalish tanlashga yordam beradi."
   },
   "science": {
-    "mNav": {
-      "numbers": "Raqamlar",
-      "centers": "Markazlar",
-      "news": "Yangiliklar",
-      "events": "Tadbirlar"
-    },
     "mCenters": "{count} ta markaz",
     "mEvents": "{count} ta tadbir",
     "inNumbers": "Ilm-fan raqamlarda",

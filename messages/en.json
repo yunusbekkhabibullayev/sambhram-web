@@ -299,12 +299,6 @@
     "applyLead": "Fill in the form and leave your contact details. The admissions office will contact you, answer your questions and help you choose a programme."
   },
   "science": {
-    "mNav": {
-      "numbers": "Numbers",
-      "centers": "Centers",
-      "news": "News",
-      "events": "Events"
-    },
     "mCenters": "{count, plural, one {# centre} other {# centres}}",
     "mEvents": "{count, plural, one {# event} other {# events}}",
     "inNumbers": "Research in numbers",

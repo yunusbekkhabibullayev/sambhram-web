@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 
 import type { NewsItem } from '@/components/cards'
-import { SectionNav } from '@/components/client/SectionNav'
 import { CmsImage, SmartLink } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import { mediaUrl } from '@/lib/media'
@@ -49,19 +48,23 @@ export type MobileScienceProps = {
 
 const EYEBROW = 'text-xs font-bold tracking-[.12em] text-accent uppercase'
 const H2 = 'm-0 text-[26px] leading-[1.1] font-extrabold tracking-[-0.02em]'
-const SECTION = 'flex scroll-mt-[136px] flex-col gap-5 px-4 pt-10'
+const SECTION = 'flex flex-col gap-5 px-4 pt-10'
 const BOX = 'rounded-[18px] border border-[#EEF0F3] bg-white'
 
-function Head({ eyebrow, title, lead }: { eyebrow: string; title: string; lead?: string }) {
+function Head({ eyebrow, title, right }: { eyebrow?: string; title: string; right?: ReactNode }) {
   return (
-    <div className="flex flex-col gap-2">
-      <span data-reveal className={EYEBROW}>
-        {eyebrow}
-      </span>
-      <h2 data-reveal className={H2}>
-        {title}
-      </h2>
-      {lead && <p className="m-0 mt-0.5 text-sm leading-normal text-[#6B7280]">{lead}</p>}
+    <div className="flex items-end justify-between gap-3">
+      <div className="flex flex-col gap-2">
+        {eyebrow && (
+          <span data-reveal className={EYEBROW}>
+            {eyebrow}
+          </span>
+        )}
+        <h2 data-reveal className={H2}>
+          {title}
+        </h2>
+      </div>
+      {right}
     </div>
   )
 }
@@ -116,26 +119,31 @@ const ICONS: ReactNode[] = [
   </svg>,
 ]
 
-function EventList({ items }: { items: MobileEvent[] }) {
+/** Chipta ko'rinishidagi tadbirlar: chapda qizil sana bo'lagi (punktir bilan), o'ngda turi va nomi */
+function Tickets({ items }: { items: MobileEvent[] }) {
   return (
-    <div data-reveal className={`px-4 ${BOX}`}>
+    <div className="flex flex-col gap-2.5">
       {items.map((e) => {
         const body = (
           <>
-            <span className="flex w-[60px] flex-none flex-col items-center justify-center rounded-[14px] border-[1.5px] border-[#F6CDD4] bg-[#FDF0F2] py-2 text-accent">
-              <span className="text-2xl leading-none font-black tabular-nums">{e.day ?? '—'}</span>
+            <span className="relative flex w-[84px] flex-none flex-col items-center justify-center gap-0.5 bg-accent py-3.5 text-white">
+              <span className="text-[30px] leading-none font-black tabular-nums">
+                {e.day ?? '—'}
+              </span>
               {e.month && (
-                <span className="mt-[3px] text-[11px] font-extrabold tracking-[.08em] uppercase">
+                <span className="text-xs font-extrabold tracking-[.1em] uppercase">
                   {e.month.replace('.', '')}
                 </span>
               )}
               {e.year && (
-                <span className="mt-0.5 text-[11px] font-semibold text-[#9B2C3E] tabular-nums">
-                  {e.year}
-                </span>
+                <span className="text-xs font-semibold text-white/75 tabular-nums">{e.year}</span>
               )}
+              <span
+                aria-hidden="true"
+                className="absolute inset-y-2 -right-px border-r-2 border-dashed border-white/55"
+              />
             </span>
-            <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+            <span className="flex min-w-0 flex-1 flex-col gap-1.5 p-4">
               {e.kind && (
                 <span className="text-[11px] font-extrabold tracking-[.1em] text-accent uppercase">
                   {e.kind}
@@ -145,7 +153,7 @@ function EventList({ items }: { items: MobileEvent[] }) {
             </span>
           </>
         )
-        const row = 'flex gap-3.5 border-t border-[#EEF0F3] py-4 first:border-t-0'
+        const row = `flex overflow-hidden ${BOX}`
         return e.href ? (
           <SmartLink key={e.id} href={e.href} data-reveal className={`press ${row}`}>
             {body}
@@ -173,101 +181,70 @@ export function MobileScience({
   grants,
 }: MobileScienceProps) {
   const title = t.raw('titles.science') as string[]
-  const events = upcoming.length + past.length
-  const nav = [
-    stats.length > 0 && { id: 'm-raqamlar', label: t('science.mNav.numbers') },
-    centers.length > 0 && { id: 'm-markazlar', label: t('science.mNav.centers') },
-    news.length > 0 && { id: 'm-yangiliklar', label: t('science.mNav.news') },
-    events > 0 && { id: 'm-tadbirlar', label: t('science.mNav.events') },
-  ].filter((x): x is { id: string; label: string } => !!x)
-  const [first, ...rest] = news
+  const cover = news.find((n) => mediaUrl(n.cover))?.cover
 
   return (
     <div className="flex flex-col bg-[#F8FAFC] pb-10 text-[#111827] tab:hidden">
-      {/* Banner: Ta'lim sahifasidagidek qizil gradient, burchakda xira atom belgisi */}
-      <section className="relative flex flex-col gap-3.5 overflow-hidden bg-[linear-gradient(160deg,#5C0814_0%,#7E0D1F_55%,#B3132B_100%)] px-4 pt-9 pb-7 text-white">
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          width="230"
-          height="230"
-          fill="none"
-          stroke="rgba(255,255,255,.07)"
-          strokeWidth="1.2"
-          className="absolute -top-[50px] -right-[60px]"
-        >
-          <ellipse cx="12" cy="12" rx="10" ry="4" />
-          <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" />
-          <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)" />
-          <circle cx="12" cy="12" r="1.6" fill="rgba(255,255,255,.07)" />
-        </svg>
-        <nav
-          data-reveal
-          aria-label={t('common.home')}
-          className="relative flex items-center gap-1.5 text-xs font-semibold text-white/75"
-        >
-          <Link href="/">{t('common.home')}</Link>
-          <span aria-hidden="true">/</span>
-          <span className="text-white">{t('nav.science')}</span>
-        </nav>
-        <h1 className="relative m-0 text-4xl leading-[1.05] font-black tracking-[-0.03em]">
-          {title.map((p, i) => (
-            <span key={i} data-reveal className="block">
-              {p}
-            </span>
-          ))}
-        </h1>
-        {intro && (
-          <p
-            data-reveal
-            className="relative m-0 text-[15px] leading-[1.6] text-white/[.82] text-pretty"
-          >
-            {intro}
-          </p>
+      {/* Banner: ilm-fan yangiligi rasmi, ustida qizil gradient; raqamlar shu yerda shaffof kataklarda */}
+      <section className="relative flex min-h-[560px] flex-col justify-end overflow-hidden bg-[linear-gradient(160deg,#5C0814_0%,#7E0D1F_55%,#B3132B_100%)] text-white">
+        {cover && (
+          <div data-no-reveal className="absolute inset-0">
+            <CmsImage media={cover} dark className="absolute inset-0" sizes="100vw" priority />
+          </div>
         )}
-      </section>
-
-      {nav.length > 1 && <SectionNav items={nav} label={t('about.mNavLabel')} />}
-
-      {/* Raqamlar: qizil gradientli karta, shaffof kataklar (toq sonli bo'lsa oxirgisi ikki ustun) */}
-      {stats.length > 0 && (
-        <section id="m-raqamlar" className="scroll-mt-[136px] px-4 pt-10">
-          <div className="flex flex-col gap-[18px] rounded-[20px] bg-[linear-gradient(140deg,#7E0D1F_0%,#B3132B_60%,#C8243D_100%)] px-[18px] pt-6 pb-[18px] text-white">
-            <div className="flex flex-col gap-2">
-              <span
-                data-reveal
-                className="text-xs font-bold tracking-[.12em] text-[#FFC9D1] uppercase"
-              >
-                {t('home.mStatsEyebrow')}
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(92,8,20,.15)_0%,rgba(126,13,31,.75)_45%,#7E0D1F_72%,#B3132B_100%)]"
+        />
+        <div className="relative flex flex-col gap-3.5 px-4 pb-6">
+          <nav
+            data-reveal
+            aria-label={t('common.home')}
+            className="flex items-center gap-1.5 text-xs font-semibold text-white/70"
+          >
+            <Link href="/">{t('common.home')}</Link>
+            <span aria-hidden="true">/</span>
+            <span className="text-white">{t('nav.science')}</span>
+          </nav>
+          <h1 className="m-0 text-[38px] leading-[1.03] font-black tracking-[-0.035em]">
+            {title.map((p, i) => (
+              <span key={i} data-reveal className="block">
+                {p}
               </span>
-              <h2 data-reveal className={H2}>
-                {t('science.inNumbers')}
-              </h2>
-            </div>
-            <div className="grid grid-cols-2 gap-2">
+            ))}
+          </h1>
+          {intro && (
+            <p data-reveal className="m-0 text-[15px] leading-[1.6] text-white/80 text-pretty">
+              {intro}
+            </p>
+          )}
+          {stats.length > 0 && (
+            <div className="mt-1.5 grid grid-cols-3 gap-2">
               {stats.map((f, i) => (
                 <div
                   key={f.id ?? i}
                   data-reveal
-                  className="flex flex-col gap-1.5 rounded-[14px] border border-white/[.16] bg-white/10 p-4 last:odd:col-span-2 last:odd:flex-row last:odd:items-center last:odd:gap-3.5"
+                  className="flex flex-col gap-1.5 rounded-[14px] border border-white/[.14] bg-white/[.08] px-2.5 py-3 backdrop-blur-[8px]"
                 >
                   <span
                     data-countup
-                    className={`leading-none font-black tracking-[-0.03em] whitespace-nowrap tabular-nums ${i === 0 ? 'text-[34px]' : 'text-[30px]'}`}
+                    className="text-[28px] leading-none font-black tracking-[-0.03em] tabular-nums"
                   >
                     {f.value}
                   </span>
-                  <span className="text-[13px] leading-[1.35] text-white/80">{f.label}</span>
+                  <span className="line-clamp-3 text-[11px] leading-[1.35] text-white/75">
+                    {f.label}
+                  </span>
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-      )}
+          )}
+        </div>
+      </section>
 
-      {/* Markazlar: belgi (yoki rasm), burchakda xira tartib raqami, nom, tavsif, rahbar */}
+      {/* Markazlar: oq karta, qizil belgi va orqasida yengil qizil nur */}
       {centers.length > 0 && (
-        <section id="m-markazlar" className={SECTION}>
+        <section className={SECTION}>
           <Head
             eyebrow={t('science.mCenters', { count: centers.length })}
             title={t('science.centers')}
@@ -277,33 +254,39 @@ export function MobileScience({
               <div
                 key={c.id}
                 data-reveal
-                className={`relative flex flex-col gap-3 overflow-hidden px-[18px] py-5 ${BOX}`}
+                className={`relative flex gap-3.5 overflow-hidden px-[18px] py-5 ${BOX}`}
               >
                 <span
                   aria-hidden="true"
-                  className="absolute top-3.5 right-4 text-[40px] leading-none font-black text-accent/[.12] tabular-nums"
-                >
-                  {String(i + 1).padStart(2, '0')}
-                </span>
+                  className="absolute -top-[30px] -left-[30px] size-[120px] rounded-full bg-[radial-gradient(circle,rgba(179,19,43,.14),transparent_70%)]"
+                />
                 {mediaUrl(c.photo) ? (
                   <CmsImage
                     media={c.photo}
                     label={c.title}
-                    className="h-40 rounded-xl"
-                    sizes="100vw"
+                    className="relative size-[46px] flex-none rounded-xl"
+                    sizes="46px"
                   />
                 ) : (
-                  <span className="flex size-12 items-center justify-center rounded-[14px] bg-[#FDF0F2] text-accent">
+                  <span className="relative flex size-[46px] flex-none items-center justify-center rounded-xl bg-accent text-white shadow-[0_8px_20px_rgba(179,19,43,.25)]">
                     {ICONS[i % ICONS.length]}
                   </span>
                 )}
-                <span className="flex flex-col gap-1.5">
-                  <h3 className="m-0 text-lg font-extrabold tracking-[-0.01em]">{c.title}</h3>
+                <span className="relative flex min-w-0 flex-1 flex-col gap-1.5">
+                  <span className="flex items-baseline justify-between gap-2">
+                    <h3 className="m-0 text-[17px] font-extrabold">{c.title}</h3>
+                    <span
+                      aria-hidden="true"
+                      className="text-xs font-extrabold text-[#D1D5DB] tabular-nums"
+                    >
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                  </span>
                   {c.description && (
-                    <p className="m-0 text-sm leading-[1.6] text-[#4B5563]">{c.description}</p>
+                    <p className="m-0 text-[13px] leading-[1.55] text-[#4B5563]">{c.description}</p>
                   )}
                   {c.head && (
-                    <p className="m-0 text-sm">
+                    <p className="m-0 text-[13px]">
                       <span className="font-bold">{t('science.head')}</span> {c.head}
                     </p>
                   )}
@@ -314,93 +297,71 @@ export function MobileScience({
         </section>
       )}
 
-      {/* Yangiliklar: birinchisi katta kartada, qolganlari ixcham qatorlarda */}
-      {first && (
-        <section id="m-yangiliklar" className={SECTION}>
-          <Head
-            eyebrow={first.categoryLabel}
-            title={t('science.newsTitle')}
-            lead={t('science.newsLead')}
-          />
-          <Link
-            href={`/yangiliklar/${first.slug}`}
-            data-reveal
-            className={`press block overflow-hidden ${BOX}`}
-          >
-            <span className="relative block h-[210px] bg-[#3A0A12]">
-              <CmsImage media={first.cover} dark className="absolute inset-0" sizes="100vw" />
-              <span className="absolute top-3 left-3 rounded-[4px] border border-white/35 bg-white/[.14] px-2.5 py-[5px] text-xs font-bold text-white tabular-nums backdrop-blur-[8px]">
-                {first.date}
-              </span>
-            </span>
-            <span className="flex flex-col gap-2 px-[18px] pt-4 pb-[18px]">
-              <span className="text-[11px] font-extrabold tracking-[.1em] text-accent uppercase">
-                {first.categoryLabel}
-              </span>
-              <span className="text-lg leading-[1.3] font-extrabold tracking-[-0.01em]">
-                {first.title}
-              </span>
-              {first.readTime && <span className="text-xs text-[#6B7280]">{first.readTime}</span>}
-            </span>
-          </Link>
-          {rest.length > 0 && (
-            <div className="-mt-2 flex flex-col gap-2.5">
-              {rest.map((n) => (
+      {/* Yangiliklar: yonga suriladigan kartalar */}
+      {news.length > 0 && (
+        <section className="flex flex-col gap-5 pt-10">
+          <div className="px-4">
+            <Head
+              eyebrow={news[0].categoryLabel}
+              title={t('science.newsTitle')}
+              right={
                 <Link
-                  key={n.slug}
-                  href={`/yangiliklar/${n.slug}`}
+                  href="/yangiliklar?turkum=ilm-fan"
                   data-reveal
-                  className={`press flex items-center gap-3 p-3 ${BOX}`}
+                  aria-label={t('science.allNews')}
+                  className="press flex h-11 flex-none items-center gap-1.5 rounded-[10px] border border-[#EEF0F3] bg-white px-3.5 text-[13px] font-bold text-accent"
                 >
-                  <CmsImage
-                    media={n.cover}
-                    className="h-[72px] w-24 flex-none rounded-xl bg-[#F3F4F6]"
-                    sizes="96px"
-                  />
-                  <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-                    <span className="line-clamp-3 text-sm leading-[1.35] font-bold">{n.title}</span>
-                    <span className="text-xs text-[#6B7280] tabular-nums">
-                      {[n.date, n.readTime].filter(Boolean).join(' · ')}
-                    </span>
-                  </span>
+                  {t('common.all')}
+                  <ArrowRight size={15} />
                 </Link>
-              ))}
-            </div>
-          )}
-          <Link
-            href="/yangiliklar?turkum=ilm-fan"
+              }
+            />
+          </div>
+          <div
             data-reveal
-            className="press flex h-[50px] items-center justify-center gap-2 rounded-xl border-[1.5px] border-[#E5E7EB] bg-white text-sm font-extrabold text-accent"
+            className="flex snap-x snap-mandatory scroll-px-4 gap-2.5 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            {t('science.allNews')}
-            <ArrowRight size={15} />
-          </Link>
+            {news.map((n) => (
+              <Link
+                key={n.slug}
+                href={`/yangiliklar/${n.slug}`}
+                className={`press flex w-[260px] flex-none snap-start flex-col overflow-hidden ${BOX}`}
+              >
+                <span className="relative block h-40 bg-[#3A0A12]">
+                  <CmsImage media={n.cover} dark className="absolute inset-0" sizes="260px" />
+                  <span className="absolute top-2.5 left-2.5 rounded-[4px] bg-[#111827]/60 px-[9px] py-1 text-[11px] font-bold text-white tabular-nums backdrop-blur-[6px]">
+                    {n.date}
+                  </span>
+                </span>
+                <span className="flex flex-col gap-2 p-3.5">
+                  <span className="line-clamp-3 text-[15px] leading-[1.35] font-extrabold">
+                    {n.title}
+                  </span>
+                  {n.readTime && <span className="text-xs text-[#6B7280]">{n.readTime}</span>}
+                </span>
+              </Link>
+            ))}
+          </div>
         </section>
       )}
 
-      {/* Tadbirlar: sana pushti kvadratda (kun, oy, yil), turi va nomi */}
-      {events > 0 && (
-        <section id="m-tadbirlar" className={SECTION}>
-          {upcoming.length > 0 && (
-            <>
-              <Head
-                eyebrow={t('science.mEvents', { count: upcoming.length })}
-                title={t('science.events')}
-              />
-              <EventList items={upcoming} />
-            </>
-          )}
-          {past.length > 0 && (
-            <>
-              <div className={upcoming.length > 0 ? 'pt-5' : ''}>
-                <Head
-                  eyebrow={t('science.mEvents', { count: past.length })}
-                  title={t('science.pastEvents')}
-                />
-              </div>
-              <EventList items={past} />
-            </>
-          )}
+      {/* Tadbirlar: chipta ko'rinishida */}
+      {upcoming.length > 0 && (
+        <section className={SECTION}>
+          <Head
+            eyebrow={t('science.mEvents', { count: upcoming.length })}
+            title={t('science.events')}
+          />
+          <Tickets items={upcoming} />
+        </section>
+      )}
+      {past.length > 0 && (
+        <section className={SECTION}>
+          <Head
+            eyebrow={t('science.mEvents', { count: past.length })}
+            title={t('science.pastEvents')}
+          />
+          <Tickets items={past} />
         </section>
       )}
 
@@ -445,11 +406,7 @@ export function MobileScience({
       {/* Grantlar (CMS'da to'ldirilgan bo'lsa): jadval o'rniga qatorlar */}
       {grants.length > 0 && (
         <section className={SECTION}>
-          <div className="flex flex-col gap-2">
-            <h2 data-reveal className={H2}>
-              {t('science.grants')}
-            </h2>
-          </div>
+          <Head title={t('science.grants')} />
           <div data-reveal className={`px-4 ${BOX}`}>
             {grants.map((g) => (
               <div
