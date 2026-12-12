@@ -85,12 +85,12 @@ function partnerMark(name: string) {
   return n[0]?.toUpperCase() ?? ''
 }
 
-// Lentadagi qisqa nom: juda uzun nomda qavsdagi qisqartma, aks holda qavsli qism olib tashlanadi
+// Lentadagi qisqa nom: qavsli qism olib tashlanadi, juda uzun nom so'z chegarasida "…" bilan kesiladi
 function partnerShort(name: string) {
-  const n = name.trim()
-  const paren = n.match(/\(([^)]+)\)\s*$/)
-  if (paren && n.length > 34) return paren[1]
-  return n.replace(/\s*\([^)]*\)/g, '')
+  const n = name.trim().replace(/\s*\([^)]*\)/g, '')
+  if (n.length <= 40) return n
+  const cut = n.slice(0, 39)
+  return `${cut.slice(0, cut.lastIndexOf(' '))}…`
 }
 
 export function MobileHome({
@@ -107,9 +107,6 @@ export function MobileHome({
 }: MobileHomeProps) {
   const heroNews = news.slice(0, 4)
   const listNews = news.length > 4 ? news.slice(4, 7) : news.slice(0, 3)
-  const partnerCountries = new Set(
-    partners.map((p) => p.country?.split(',')[0].trim()).filter(Boolean),
-  ).size
   const prev = t('home.prevSlide')
   const next = t('home.nextSlide')
   const quoteHead = (() => {
@@ -407,7 +404,7 @@ export function MobileHome({
         </section>
       )}
 
-      {/* Hamkorlar: ikki qatorli harakatlanuvchi lenta (qarama-qarshi tomonga), ostida hisob kartasi */}
+      {/* Hamkorlar: ikki qatorli harakatlanuvchi lenta (qarama-qarshi tomonga) */}
       {partners.length > 0 && (
         <section className="flex flex-col gap-5 pt-10 pb-2">
           <div className="flex items-end justify-between gap-3 px-4">
@@ -427,7 +424,7 @@ export function MobileHome({
               <ArrowRight size={15} />
             </Link>
           </div>
-          <div className="marq-wrap flex flex-col gap-2.5 overflow-hidden mask-[linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+          <div className="marq-wrap flex flex-col gap-3 overflow-hidden mask-[linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
             {[
               partners.slice(0, Math.ceil(partners.length / 2)),
               partners.slice(Math.ceil(partners.length / 2)),
@@ -439,21 +436,21 @@ export function MobileHome({
                     <ul
                       key={copy}
                       aria-hidden={copy === 1 || undefined}
-                      className="m-0 flex list-none gap-2.5 p-0 pr-2.5"
+                      className="m-0 flex list-none gap-3 p-0 pr-3"
                     >
                       {row.map((p) => {
                         const mark = partnerMark(p.name)
                         return (
                           <li
                             key={p.id}
-                            className="flex h-14 flex-none items-center gap-2.5 rounded-[14px] border border-[#EEF0F3] bg-white pr-4 pl-2"
+                            className="flex h-[76px] flex-none items-center gap-3.5 rounded-[18px] border border-[#EEF0F3] bg-white pr-5 pl-2.5"
                           >
                             <span
-                              className={`flex size-10 flex-none items-center justify-center rounded-[10px] bg-[#FDF0F2] font-black text-accent ${mark.length > 2 ? 'text-[13px]' : 'text-base'}`}
+                              className={`flex size-14 flex-none items-center justify-center rounded-[14px] bg-[#FDF0F2] font-black text-accent ${mark.length > 2 ? 'text-base' : 'text-xl'}`}
                             >
                               {mark}
                             </span>
-                            <span className="text-[13px] font-bold whitespace-nowrap">
+                            <span className="text-base font-bold whitespace-nowrap">
                               {partnerShort(p.name)}
                             </span>
                           </li>
@@ -463,19 +460,6 @@ export function MobileHome({
                   ))}
                 </div>
               ))}
-          </div>
-          <div className="mx-4 grid grid-cols-2 overflow-hidden rounded-2xl bg-accent text-white">
-            {[
-              [partners.length, t('home.mPartnerOrgs', { count: partners.length })],
-              [partnerCountries, t('home.mCountries', { count: partnerCountries })],
-            ].map(([num, label], k) => (
-              <div key={k} className={`px-[18px] py-4 ${k ? 'border-l border-white/[.18]' : ''}`}>
-                <span className="block text-[32px] leading-none font-black tracking-[-0.03em] tabular-nums">
-                  {num}
-                </span>
-                <span className="mt-1.5 block text-xs text-white/80">{label}</span>
-              </div>
-            ))}
           </div>
         </section>
       )}
