@@ -1,5 +1,3 @@
-import type { ReactNode } from 'react'
-
 import { NewsHero } from '@/components/client/NewsHero'
 import { Stepper } from '@/components/client/Stepper'
 import type { NewsItem } from '@/components/cards'
@@ -39,40 +37,6 @@ export type MobileHomeProps = {
   phone?: string | null
   links: { label: string; url: string; logo?: string }[]
 }
-
-/** Kichik yorliq: ikonka va matn, pushti fonda (karsu.uz dagi "Dolzarb xabarlar" kabi) */
-function Eyebrow({
-  icon,
-  children,
-  dark = false,
-}: {
-  icon: ReactNode
-  children: ReactNode
-  dark?: boolean
-}) {
-  return (
-    <span
-      className={`flex h-[26px] items-center gap-1.5 rounded-full border px-3 text-xs font-semibold ${dark ? 'self-center border-white/25 bg-white/15 text-white' : 'self-start border-[#F6CDD4] bg-[#FDF0F2] text-accent'}`}
-    >
-      {icon}
-      {children}
-    </span>
-  )
-}
-
-const ICON = {
-  width: 13,
-  height: 13,
-  viewBox: '0 0 24 24',
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 2.2,
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round',
-  'aria-hidden': true,
-} as const
-
-const CARD = 'rounded-[18px] bg-white shadow-[0_6px_18px_rgba(17,24,39,.06)]'
 
 /** Telefondagi bosh sahifa (≤720px), karsu.uz tartibida. Planshet va kompyuterda ko'rsatilmaydi. */
 // Hamkor belgisi: qavsdagi qisqartma (ISFT, AIT), bosh harfli birinchi so'z (AI2) yoki birinchi harf
@@ -139,8 +103,8 @@ export function MobileHome({
 
       {/* Universitet yangiliklari: eng so'nggisi katta kartada, qolganlari ixcham qatorlarda */}
       {listNews.length > 0 && (
-        <section className="flex flex-col gap-5 px-4 pt-9 pb-2">
-          <div className="flex items-end justify-between gap-3">
+        <section data-stagger className="flex flex-col gap-5 px-4 pt-10 pb-2">
+          <div data-reveal className="flex items-end justify-between gap-3">
             <div className="flex flex-col gap-2">
               <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
                 {t('nav.news')}
@@ -162,6 +126,7 @@ export function MobileHome({
               i === 0 ? (
                 <Link
                   key={n.slug}
+                  data-reveal
                   href={`/yangiliklar/${n.slug}`}
                   className="press block overflow-hidden rounded-[18px] border border-[#EEF0F3] bg-white"
                 >
@@ -187,6 +152,7 @@ export function MobileHome({
               ) : (
                 <Link
                   key={n.slug}
+                  data-reveal
                   href={`/yangiliklar/${n.slug}`}
                   className="press flex items-center gap-3.5 rounded-[14px] border border-[#EEF0F3] bg-white p-3"
                 >
@@ -220,8 +186,8 @@ export function MobileHome({
 
       {/* Universitet raqamlarda: birinchi raqam qizil kartada, qolganlari ro'yxatda */}
       {stats.length > 0 && (
-        <section className="flex flex-col gap-[22px] px-4 pt-10 pb-2">
-          <div className="flex flex-col gap-2">
+        <section data-stagger className="flex flex-col gap-5 px-4 pt-10 pb-2">
+          <div data-reveal className="flex flex-col gap-2">
             <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
               {t('home.mStatsEyebrow')}
             </span>
@@ -233,7 +199,10 @@ export function MobileHome({
             </p>
           </div>
           <div className="flex flex-col gap-3">
-            <div className="relative overflow-hidden rounded-[18px] bg-accent px-5 py-[22px] text-white">
+            <div
+              data-reveal
+              className="relative overflow-hidden rounded-[18px] bg-accent px-5 py-[22px] text-white"
+            >
               <span className="absolute -top-10 -right-10 size-40 rounded-full bg-white/[.07]" />
               <span
                 data-countup
@@ -246,7 +215,10 @@ export function MobileHome({
               </span>
             </div>
             {stats.length > 1 && (
-              <div className="rounded-[18px] border border-[#EEF0F3] bg-white px-[18px]">
+              <div
+                data-reveal
+                className="rounded-[18px] border border-[#EEF0F3] bg-white px-[18px]"
+              >
                 {stats.slice(1).map((s, i) => (
                   <div
                     key={s.id ?? i}
@@ -271,8 +243,8 @@ export function MobileHome({
 
       {/* Ta'lim yo'nalishlari: raqamlangan ro'yxat, bosilgan qator ochiladi (bir vaqtda bittasi) */}
       {programs.length > 0 && (
-        <section className="flex flex-col gap-5 px-4 pt-10 pb-2">
-          <div className="flex items-end justify-between gap-3">
+        <section data-stagger className="flex flex-col gap-5 px-4 pt-10 pb-2">
+          <div data-reveal className="flex items-end justify-between gap-3">
             <div className="flex flex-col gap-2">
               <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
                 {t('nav.programs')}
@@ -289,7 +261,10 @@ export function MobileHome({
               <ArrowRight size={15} />
             </Link>
           </div>
-          <div className="overflow-hidden rounded-[18px] border border-[#EEF0F3] bg-white">
+          <div
+            data-reveal
+            className="overflow-hidden rounded-[18px] border border-[#EEF0F3] bg-white"
+          >
             {programs.map((p, k) => {
               const level = p.level === 'master' ? t('common.master') : t('common.bachelor')
               return (
@@ -365,7 +340,10 @@ export function MobileHome({
       {/* Rektor murojaati: butun kenglikdagi rasm, pastga qarab to'q qizilga o'tadi, ustida iqtibos */}
       {(quoteHead || rector) && (
         <section className="mt-10">
-          <figure className="relative m-0 flex min-h-[560px] flex-col justify-end overflow-hidden bg-[#5C0814] text-white">
+          <figure
+            data-stagger
+            className="relative m-0 flex min-h-[560px] flex-col justify-end overflow-hidden bg-[#5C0814] text-white"
+          >
             {rector?.photo && (
               <CmsImage
                 media={rector.photo}
@@ -379,22 +357,29 @@ export function MobileHome({
             <span className="rounded-[4px] border border-white/35 bg-white/[.14] backdrop-blur-[8px] absolute top-5 left-4 px-2.5 py-1.5 text-[11px] font-bold tracking-[.12em] uppercase">
               {t('home.mRectorEyebrow')}
             </span>
-            <div className="relative flex flex-col gap-3.5 px-5 pt-40 pb-7">
+            <div className="relative flex flex-col gap-3.5 px-4 pt-40 pb-7">
               <svg
                 aria-hidden="true"
                 viewBox="0 0 34 26"
+                data-reveal
                 className="h-[23px] w-[30px] text-[#FBBF24]"
                 fill="currentColor"
               >
                 <path d="M0 26V15C0 6 5 1 13 0l1 4c-4 1-6 4-6 8h6v14H0zm20 0V15c0-9 5-14 13-15l1 4c-4 1-6 4-6 8h6v14H20z" />
               </svg>
               {quoteHead && (
-                <blockquote className="m-0 text-xl leading-[1.4] font-bold tracking-[-0.01em] text-pretty">
+                <blockquote
+                  data-reveal
+                  className="m-0 text-xl leading-[1.4] font-bold tracking-[-0.01em] text-pretty"
+                >
                   {quoteHead}
                 </blockquote>
               )}
               {rector && (
-                <figcaption className="flex flex-col gap-0.5 border-t border-white/20 pt-3.5">
+                <figcaption
+                  data-reveal
+                  className="flex flex-col gap-0.5 border-t border-white/20 pt-3.5"
+                >
                   <span className="text-[15px] font-extrabold">{rector.name}</span>
                   <span className="text-[13px] text-white/75">{t('home.rectorRole')}</span>
                 </figcaption>
@@ -406,8 +391,8 @@ export function MobileHome({
 
       {/* Hamkorlar: ikki qatorli harakatlanuvchi lenta (qarama-qarshi tomonga) */}
       {partners.length > 0 && (
-        <section className="flex flex-col gap-5 pt-10 pb-2">
-          <div className="flex items-end justify-between gap-3 px-4">
+        <section data-stagger className="flex flex-col gap-5 pt-10 pb-2">
+          <div data-reveal className="flex items-end justify-between gap-3 px-4">
             <div className="flex flex-col gap-2">
               <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
                 {t('home.mPartnersEyebrow')}
@@ -424,7 +409,10 @@ export function MobileHome({
               <ArrowRight size={15} />
             </Link>
           </div>
-          <div className="marq-wrap flex flex-col gap-3 overflow-hidden mask-[linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+          <div
+            data-reveal
+            className="marq-wrap flex flex-col gap-3 overflow-hidden mask-[linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]"
+          >
             {[
               partners.slice(0, Math.ceil(partners.length / 2)),
               partners.slice(Math.ceil(partners.length / 2)),
@@ -450,7 +438,7 @@ export function MobileHome({
                             >
                               {mark}
                             </span>
-                            <span className="text-base font-bold whitespace-nowrap">
+                            <span className="text-[15px] font-bold whitespace-nowrap">
                               {partnerShort(p.name)}
                             </span>
                           </li>
@@ -466,55 +454,49 @@ export function MobileHome({
 
       {/* Ko'p so'raladigan savollar va aloqa */}
       {faq.length > 0 && (
-        <section id="faq-m" className="flex flex-col gap-4 px-4 pt-9 pb-2">
-          <div className="flex flex-col gap-2.5">
-            <Eyebrow
-              icon={
-                <svg {...ICON}>
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M9.5 9.5a2.5 2.5 0 0 1 4.8 1c0 1.7-2.3 2-2.3 3.5M12 17h.01" />
-                </svg>
-              }
-            >
+        <section id="faq-m" data-stagger className="flex flex-col gap-5 px-4 pt-10 pb-2">
+          <div data-reveal className="flex flex-col gap-2">
+            <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
               {t('home.mFaqEyebrow')}
-            </Eyebrow>
-            <h2 className="m-0 text-[22px] leading-[1.2] font-extrabold">{t('admission.faq')}</h2>
+            </span>
+            <h2 className="m-0 max-w-[13ch] text-[26px] leading-[1.1] font-extrabold tracking-[-0.02em]">
+              {t('admission.faq')}
+            </h2>
           </div>
-          <div className="overflow-hidden rounded-2xl bg-white shadow-[0_6px_18px_rgba(17,24,39,.06)]">
+          <div className="flex flex-col gap-2">
             {faq.map((f, i) => (
               <details
                 key={f.id}
+                data-reveal
                 name="faq-m"
-                className="group border-t border-[#EEF0F3] first:border-t-0"
+                open={i === 0}
+                className="acc-m group rounded-2xl border border-[#EEF0F3] bg-white transition-[border-color,box-shadow] duration-200 open:border-[#F6CDD4] open:shadow-[0_8px_24px_rgba(179,19,43,.08)]"
               >
-                <summary className="flex min-h-[60px] cursor-pointer list-none items-center gap-3 px-4 py-3.5 text-[15px] leading-[1.4] font-bold [&::-webkit-details-marker]:hidden">
-                  <span className="w-7 flex-none text-xl font-black text-accent tabular-nums">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span className="flex-1">{f.question}</span>
-                  <span className="flex size-7 flex-none items-center justify-center rounded-lg bg-[#FDF0F2] text-accent transition-colors duration-200 group-open:bg-accent group-open:text-white">
+                <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 py-3.5 pr-3.5 pl-[18px] [&::-webkit-details-marker]:hidden">
+                  <span className="flex-1 text-[15px] leading-[1.35] font-bold">{f.question}</span>
+                  <span className="flex size-8 flex-none items-center justify-center rounded-full bg-[#F3F4F6] text-[#111827] transition-[background-color,color,transform] duration-[250ms] ease-[cubic-bezier(0.23,1,0.32,1)] group-open:rotate-180 group-open:bg-accent group-open:text-white">
                     <svg
                       aria-hidden="true"
-                      width="14"
-                      height="14"
+                      width="18"
+                      height="18"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      strokeWidth="2.6"
+                      strokeWidth="2.4"
                       strokeLinecap="round"
+                      strokeLinejoin="round"
                     >
-                      <path d="M6 12h12" />
-                      <path d="M12 6v12" className="group-open:hidden" />
+                      <path d="m6 9 6 6 6-6" />
                     </svg>
                   </span>
                 </summary>
-                <p className="m-0 px-4 pb-4 pl-14 text-sm leading-[1.6] whitespace-pre-line text-[#4B5563]">
+                <p className="m-0 mr-[18px] mb-[18px] ml-[18px] border-l-[3px] border-accent pl-3 text-sm leading-[1.6] whitespace-pre-line text-[#4B5563]">
                   {f.answer}
                 </p>
               </details>
             ))}
           </div>
-          <div className="flex flex-col gap-3 rounded-2xl bg-accent p-5 text-white">
+          <div data-reveal className="flex flex-col gap-3 rounded-2xl bg-accent p-5 text-white">
             <span className="text-lg font-extrabold">{t('home.faqAskTitle')}</span>
             <span className="text-sm leading-normal text-white/85">{t('home.faqAskText')}</span>
             {phone && (
@@ -538,19 +520,23 @@ export function MobileHome({
 
       {/* Foydali havolalar */}
       {links.length > 0 && (
-        <section className="px-4 pt-9 pb-8">
+        <section data-reveal className="px-4 pt-10 pb-8">
           <Stepper
             dots
             prevLabel={prev}
             nextLabel={next}
-            head={<h2 className="m-0 text-xl font-bold text-[#222A35]">{t('home.usefulLinks')}</h2>}
+            head={
+              <h2 className="m-0 max-w-[13ch] text-[26px] leading-[1.1] font-extrabold tracking-[-0.02em]">
+                {t('home.usefulLinks')}
+              </h2>
+            }
             items={links.map((l) => (
               <a
                 key={l.url}
                 href={l.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`press flex items-center gap-3.5 p-4 ${CARD}`}
+                className="press flex items-center gap-3.5 rounded-[18px] border border-[#EEF0F3] bg-white p-4"
               >
                 {l.logo ? (
                   <span className="flex size-14 flex-none items-center justify-center overflow-hidden rounded-full border border-[#EEF0F3] bg-white p-1.5">

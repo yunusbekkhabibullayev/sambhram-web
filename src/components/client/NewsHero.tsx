@@ -70,7 +70,7 @@ export function NewsHero({
             <div className="absolute inset-0 [&_.cms-img]:h-full">{s.image}</div>
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(40,4,10,0)_38%,rgba(40,4,10,.55)_62%,rgba(40,4,10,.92)_100%)]" />
             {/* Matn pastki qatordan (tugma va nuqtalar) doim 24px yuqorida tugaydi */}
-            <div className="absolute inset-x-5 bottom-[100px] flex flex-col items-start gap-3 text-white">
+            <div className="absolute inset-x-4 bottom-[100px] flex flex-col items-start gap-3 text-white">
               <span className="rounded-[4px] border border-white/35 bg-white/[.14] backdrop-blur-[8px] px-3 py-1.5 text-[13px] font-bold tabular-nums">
                 {s.date}
               </span>
@@ -90,7 +90,7 @@ export function NewsHero({
         </span>
       )}
       {/* Tugma chapda, nuqtalar o'ngda; slaydlar ustida turadi */}
-      <div className="absolute inset-x-5 bottom-8 flex h-11 items-center justify-between">
+      <div className="absolute inset-x-4 bottom-8 flex h-11 items-center justify-between">
         <Link
           href={slides[Math.min(cur, n - 1)].href}
           className="press flex h-11 items-center gap-2.5 border-[1.6px] border-white px-5 text-sm font-bold tracking-[.04em] text-white uppercase"

@@ -8,6 +8,7 @@ import { useEffect } from 'react'
  * Sahifalarga alohida klass yozish shart emas: `main` ichidagi sarlavhalar, kartalar,
  * yumaloq bloklar, ro'yxat bandlari, tugmalar, jadvallar, rasmlar va `data-reveal` belgisi qo'yilgan elementlar avtomatik
  * belgilanadi. Bir ota-ona ichidagi elementlar ketma-ket (90ms oraliq bilan) chiqadi.
+ * `data-stagger` blokidagi elementlar esa ichma-ich joylashgan bo'lsa ham blok tartibida ketma-ket chiqadi.
  * `data-no-reveal` ichidagi elementlarga (masalan, hero slayder) tegilmaydi.
  *
  * - Sahifa ochilganda ekranda turgan elementlar darhol ko'rinadi (miltillash bo'lmaydi).
@@ -74,9 +75,10 @@ export function Reveal() {
       const targets = found.filter((el) => !found.some((o) => o !== el && o.contains(el)))
       const steps = new Map<Element, number>()
       for (const el of targets) {
-        const parent = el.parentElement
-        const n = steps.get(parent!) ?? 0
-        steps.set(parent!, n + 1)
+        // data-stagger ichida elementlar ota-onasidan qat'i nazar shu blok tartibida ketma-ket chiqadi
+        const group = el.parentElement?.closest('[data-stagger]') ?? el.parentElement
+        const n = steps.get(group!) ?? 0
+        steps.set(group!, n + 1)
         if (initial && inView(el)) {
           // Sahifa ochilganda ko'rinib turgan element: animatsiyasiz, darhol tayyor
           el.dataset.revealDone = '1'
