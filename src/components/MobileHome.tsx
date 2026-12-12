@@ -15,7 +15,6 @@ export type MobileHomeProps = {
   t: T
   news: NewsItem[]
   stats: { id?: string | null; value: string; label?: string | null }[]
-  statsImage?: number | Media | null
   programs: {
     slug: string
     title: string
@@ -71,7 +70,6 @@ export function MobileHome({
   t,
   news,
   stats,
-  statsImage,
   programs,
   rector,
   quote,
@@ -193,50 +191,53 @@ export function MobileHome({
         </section>
       )}
 
-      {/* Universitet raqamlarda: to'q qizil bo'lim, orqada rasm */}
+      {/* Universitet raqamlarda: birinchi raqam qizil kartada, qolganlari ro'yxatda */}
       {stats.length > 0 && (
-        <section className="relative mt-9 overflow-hidden bg-[#5C0814] px-4 py-10 text-white">
-          {statsImage && (
-            <CmsImage
-              media={statsImage}
-              size="hero"
-              className="absolute inset-0 opacity-[.18]"
-              sizes="100vw"
-            />
-          )}
-          <div className="relative flex flex-col gap-[22px]">
-            <div className="flex flex-col items-center gap-3 text-center">
-              <Eyebrow
-                dark
-                icon={
-                  <svg {...ICON}>
-                    <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
-                  </svg>
-                }
+        <section className="flex flex-col gap-[22px] px-4 pt-10 pb-2">
+          <div className="flex flex-col gap-2">
+            <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+              {t('home.mStatsEyebrow')}
+            </span>
+            <h2 className="m-0 max-w-[12ch] text-[26px] leading-[1.1] font-extrabold tracking-[-0.02em]">
+              {t('home.stats')}
+            </h2>
+            <p className="m-0 mt-0.5 text-sm leading-normal text-[#6B7280]">
+              {t('home.mStatsLead')}
+            </p>
+          </div>
+          <div className="flex flex-col gap-3">
+            <div className="relative overflow-hidden rounded-[18px] bg-accent px-5 py-[22px] text-white">
+              <span className="absolute -top-10 -right-10 size-40 rounded-full bg-white/[.07]" />
+              <span
+                data-countup
+                className="relative block text-[52px] leading-none font-black tracking-[-0.03em] whitespace-nowrap tabular-nums"
               >
-                {t('home.mStatsEyebrow')}
-              </Eyebrow>
-              <h2 className="m-0 text-[26px] leading-[1.15] font-black tracking-[-0.01em]">
-                {t('home.stats')}
-              </h2>
-              <p className="m-0 text-sm leading-[1.55] text-white/80">{t('home.mStatsLead')}</p>
+                {stats[0].value}
+              </span>
+              <span className="relative mt-2.5 block text-sm leading-normal text-white/85">
+                {stats[0].label}
+              </span>
             </div>
-            <div className="grid grid-cols-2 gap-2.5">
-              {stats.map((s, i) => (
-                <div
-                  key={s.id ?? i}
-                  className={`flex flex-col gap-1.5 rounded-2xl border border-white/15 bg-white/[.08] px-4 py-[18px] ${i === stats.length - 1 && stats.length % 2 === 1 ? 'col-span-2' : ''}`}
-                >
-                  <span
-                    data-countup
-                    className="text-[30px] leading-none font-black tracking-[-0.02em] whitespace-nowrap tabular-nums"
+            {stats.length > 1 && (
+              <div className="rounded-[18px] border border-[#EEF0F3] bg-white px-[18px]">
+                {stats.slice(1).map((s, i) => (
+                  <div
+                    key={s.id ?? i}
+                    className="flex items-start gap-4 border-t border-[#EEF0F3] py-4 first:border-t-0"
                   >
-                    {s.value}
-                  </span>
-                  <span className="text-xs leading-[1.45] text-white/75">{s.label}</span>
-                </div>
-              ))}
-            </div>
+                    <span
+                      data-countup
+                      className="w-[84px] flex-none text-[30px] leading-none font-black tracking-[-0.02em] whitespace-nowrap text-accent tabular-nums"
+                    >
+                      {s.value}
+                    </span>
+                    <span className="pt-0.5 text-[13px] leading-normal text-[#4B5563]">
+                      {s.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </section>
       )}

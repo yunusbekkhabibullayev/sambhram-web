@@ -100,7 +100,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         t={t}
         news={newsItems}
         stats={stats}
-        statsImage={about.image}
         programs={programs.docs.map((p) => ({
           slug: p.slug ?? String(p.id),
           title: p.title,
