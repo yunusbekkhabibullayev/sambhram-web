@@ -57,7 +57,8 @@ export function Reveal() {
     if (!main) return
 
     // Telefonda birinchi ochilishda yuklanish ekrani yopilguncha elementlar kutib turadi
-    const splash = PHONE && !!document.querySelector('[data-splash]') && root.dataset.splashDone !== '1'
+    const splash =
+      PHONE && !!document.querySelector('[data-splash]') && root.dataset.splashDone !== '1'
     let gated = splash
     let queue: HTMLElement[] = []
 
@@ -123,7 +124,9 @@ export function Reveal() {
           (own(el) || !el.parentElement?.closest('.reveal, [data-reveal-done]')),
       )
       // Ichma-ich elementlardan faqat eng tashqisi animatsiya qilinadi
-      const targets = found.filter((el) => own(el) || !found.some((o) => o !== el && o.contains(el)))
+      const targets = found.filter(
+        (el) => own(el) || !found.some((o) => o !== el && o.contains(el)),
+      )
       const steps = new Map<Element, number>()
       for (const el of targets) {
         // data-stagger ichida elementlar ota-onasidan qat'i nazar shu blok tartibida ketma-ket chiqadi
@@ -171,16 +174,21 @@ function show(el: HTMLElement) {
   // Animatsiya tugagach reveal klasslari olib tashlanadi: kartalarning o'z hover
   // transition'i (tez, kechikishsiz) yana ishlay boshlaydi
   const step = Number(el.style.getPropertyValue('--reveal-step')) || 0
-  window.setTimeout(() => {
-    el.dataset.revealDone = '1'
-    el.classList.remove('reveal', 'is-revealed')
-    el.style.removeProperty('--reveal-step')
-  }, PHONE ? 500 + step * 55 : 800 + step * 90)
+  window.setTimeout(
+    () => {
+      el.dataset.revealDone = '1'
+      el.classList.remove('reveal', 'is-revealed')
+      el.style.removeProperty('--reveal-step')
+    },
+    PHONE ? 500 + step * 55 : 800 + step * 90,
+  )
 }
 
 /** "1 450+" kabi qiymatlarni 0 dan sanab chiqadi; raqam bo'lmasa tegilmaydi. */
 function countUp(scope: HTMLElement, instant: boolean) {
-  const els = scope.matches('[data-countup]') ? [scope] : [...scope.querySelectorAll<HTMLElement>('[data-countup]')]
+  const els = scope.matches('[data-countup]')
+    ? [scope]
+    : [...scope.querySelectorAll<HTMLElement>('[data-countup]')]
   for (const el of els) {
     if (el.dataset.counted) continue
     el.dataset.counted = '1'
@@ -189,11 +197,14 @@ function countUp(scope: HTMLElement, instant: boolean) {
     if (!m || instant) continue
     const target = Number(m[2].replace(/\D/g, ''))
     if (!target) continue
-    const fmt = (n: number) => m[1] + (target >= 1000 ? n.toLocaleString('ru-RU').replace(/,/g, ' ') : String(n)) + m[3]
+    const fmt = (n: number) =>
+      m[1] + (target >= 1000 ? n.toLocaleString('ru-RU').replace(/,/g, ' ') : String(n)) + m[3]
     // Kichik sonlar (3, 5, 14) ham sanaladi, lekin qisqaroq
     const duration = target < 10 ? 700 : target < 100 ? 1000 : 1400
     const start = performance.now()
     el.style.fontVariantNumeric = 'tabular-nums'
+    // Sanash paytida eni yakuniy qiymatnikicha qoladi — yonidagi birlik va matn siljimaydi
+    el.style.minWidth = `${el.getBoundingClientRect().width}px`
     const tick = (now: number) => {
       const p = Math.min(1, (now - start) / duration)
       const eased = 1 - Math.pow(1 - p, 3)

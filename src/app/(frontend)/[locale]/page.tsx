@@ -70,6 +70,34 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   const [mainNews, ...otherNews] =
     newsItems.length > 4 ? newsItems.slice(4, 8) : newsItems.slice(0, 4)
   const stats = site.stats ?? []
+  // Kompyuterda raqamlar ikki guruhda: izohida ":" bo'lganlari (fakultet, dastur) o'ngda ro'yxat bilan,
+  // qolganlari (talaba, o'qituvchilar) chapdagi qizil kartada. Ro'yxat ":" dan keyingi qismdan olinadi
+  const statList = (label?: string | null) => {
+    if (!label) return null
+    const i = label.indexOf(':')
+    if (i < 0) return null
+    const items = label
+      .slice(i + 1)
+      .split(/\s*,\s*(?:and\s+)?|\s+(?:va|and|и)\s+/)
+      .map((x) => x.trim())
+      .filter(Boolean)
+      .map((x) => x[0].toUpperCase() + x.slice(1))
+    return { unit: label.slice(0, i).trim(), items }
+  }
+  const statNum = (v: string) => Number(v.replace(/\D/g, '')) || 0
+  const [statMain, ...statRest] = stats
+  const statPeople = statRest.filter((s) => !statList(s.label))
+  const statLists = statRest.flatMap((s) => {
+    const l = statList(s.label)
+    return l ? [{ ...s, ...l }] : []
+  })
+  // Ikkinchi odamlar raqami birinchisining bir qismi bo'lsa (14 / 53), ulushi chiziq bilan ko'rsatiladi
+  const statShare =
+    statPeople.length === 2 && statNum(statPeople[1].value) < statNum(statPeople[0].value)
+      ? Math.round((statNum(statPeople[1].value) / statNum(statPeople[0].value)) * 100)
+      : 0
+  // Dasturlar ro'yxati dasturlar kolleksiyasiga to'liq mos kelsa — daraja bo'yicha guruhlanadi
+  const programLevel = new Map(programs.docs.map((p) => [p.degree, p.level]))
   const usefulLinks: LinkItem[] = (site.usefulLinks ?? [])
     .filter((l) => l.url)
     .map((l) => ({ label: l.label, url: l.url!, logo: mediaUrl(l.logo) || undefined }))
@@ -237,8 +265,140 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
 
         {/* Raqamlar: katta karta + ikkinchi karta, ostida uchta karta.
           Hamma kartada raqam, chiziqcha va izoh tepadan bir xil joyda turadi */}
+        {/* Kompyuter: chapda qizil karta (talabalar, o'qituvchilar), o'ngda ikki oq karta
+          (fakultetlar ro'yxati, darajasi bo'yicha dasturlar). Raqam va birlik bir qatorda */}
+        {statMain && (
+          <section className="wrap section flex flex-col gap-10 max-lap:hidden">
+            <div className="grid grid-cols-[minmax(0,1fr)_400px] items-end gap-16">
+              <div className="flex flex-col gap-3">
+                <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+                  {t('home.statsEyebrow')}
+                </span>
+                <h2 className="h2">{t('home.stats')}</h2>
+              </div>
+              <p className="m-0 text-base leading-relaxed text-pretty text-[#4B5563]">
+                {t('home.statsLead')}
+              </p>
+            </div>
+            <div className="grid grid-cols-[7fr_5fr] gap-5">
+              <div
+                data-reveal
+                className="flex flex-col gap-9 rounded-2xl bg-accent p-11 pb-10 text-white"
+              >
+                <div className="flex flex-col gap-3">
+                  {(() => {
+                    const l = statList(statMain.label)
+                    return (
+                      <>
+                        <p className="m-0 flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
+                          <span
+                            data-countup
+                            className="inline-block text-[96px] leading-[.9] font-extrabold tracking-[-0.04em] tabular-nums"
+                          >
+                            {statMain.value}
+                          </span>
+                          {l && <span className="text-[22px] font-bold">{l.unit}</span>}
+                        </p>
+                        <p className="m-0 max-w-[46ch] text-base leading-relaxed text-white/85">
+                          {l ? l.items.join(', ') : statMain.label}
+                        </p>
+                      </>
+                    )
+                  })()}
+                </div>
+                {statPeople.length > 0 && (
+                  <div className="mt-auto grid grid-cols-2 gap-7 border-t border-white/25 pt-7">
+                    {statPeople.map((s, i) => (
+                      <div key={s.id} className="flex flex-col gap-2">
+                        <span
+                          data-countup
+                          className="inline-block text-5xl leading-none font-extrabold tracking-[-0.03em] tabular-nums"
+                        >
+                          {s.value}
+                        </span>
+                        <span className="text-[15px] leading-normal text-white/85">{s.label}</span>
+                        {i === 1 && statShare > 0 && (
+                          <span
+                            aria-hidden="true"
+                            className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/25"
+                          >
+                            <span
+                              className="block h-full rounded-full bg-white"
+                              style={{ width: `${statShare}%` }}
+                            />
+                          </span>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+              {statLists.length > 0 && (
+                <div className="grid auto-rows-fr gap-5">
+                  {statLists.map((s) => {
+                    const grouped = s.items.every((x) => programLevel.has(x))
+                    return (
+                      <div
+                        key={s.id}
+                        data-reveal
+                        className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-8 pb-6"
+                      >
+                        <p className="m-0 flex items-baseline gap-3">
+                          <span
+                            data-countup
+                            className="inline-block text-[56px] leading-none font-extrabold tracking-[-0.03em] text-accent tabular-nums"
+                          >
+                            {s.value}
+                          </span>
+                          <span className="text-lg font-bold text-ink">{s.unit}</span>
+                        </p>
+                        {grouped ? (
+                          <div className="flex flex-col gap-2.5">
+                            {(['bachelor', 'master'] as const).map((lv) => {
+                              const list = s.items.filter((x) => programLevel.get(x) === lv)
+                              return list.length > 0 ? (
+                                <div key={lv} className="flex flex-wrap items-center gap-2">
+                                  <span className="w-[118px] text-xs font-bold tracking-[.06em] text-muted uppercase">
+                                    {t(lv === 'master' ? 'common.master' : 'common.bachelor')}
+                                  </span>
+                                  {list.map((x) => (
+                                    <span
+                                      key={x}
+                                      className="inline-flex h-[34px] items-center rounded-lg border border-line bg-soft px-3 text-sm font-bold text-ink"
+                                    >
+                                      {x}
+                                    </span>
+                                  ))}
+                                </div>
+                              ) : null
+                            })}
+                          </div>
+                        ) : (
+                          <ol className="m-0 list-none border-b border-line p-0">
+                            {s.items.map((x, i) => (
+                              <li
+                                key={x}
+                                className="flex items-center gap-2.5 border-t border-line py-2.5 text-[15px] font-semibold text-[#374151]"
+                              >
+                                <span className="w-[22px] font-bold text-accent tabular-nums">
+                                  {String(i + 1).padStart(2, '0')}
+                                </span>
+                                {x}
+                              </li>
+                            ))}
+                          </ol>
+                        )}
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
         {stats.length > 0 && (
-          <section className="wrap section max-tab:order-4 max-tab:pt-8">
+          <section className="wrap section max-tab:order-4 max-tab:pt-8 lap:hidden">
             <h2 className={`h2 mb-6 max-tab:mb-3.5 ${h2m}`}>{t('home.stats')}</h2>
             {/* Telefonda har bir raqam alohida karta (hammasi bir xil balandlikda): chapda raqam, o'ngda izoh */}
             <div className="grid grid-cols-2 gap-3 tab:gap-5 lap:grid-cols-6 max-tab:auto-rows-fr max-tab:grid-cols-1 max-tab:gap-2.5">

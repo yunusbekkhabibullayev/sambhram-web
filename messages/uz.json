@@ -142,45 +142,20 @@
     "aboutFact2Value": "Bengaluru",
     "aboutFact2Label": "Sambhram Group of Institutions (Hindiston) bilan institutsional aloqa",
     "aboutFact3Value": "Ingliz tili",
-    "aboutFact3Label": "Barcha dasturlarda o‘qish ingliz tilida, kunduzgi shaklda"
+    "aboutFact3Label": "Barcha dasturlarda o‘qish ingliz tilida, kunduzgi shaklda",
+    "statsEyebrow": "Rasmiy statistika",
+    "statsLead": "Talabalar, o‘qituvchilar, fakultetlar va ta’lim dasturlari bir qarashda."
   },
   "titles": {
-    "about": [
-      "Universitet ",
-      "haqida"
-    ],
-    "programs": [
-      "Ta'lim ",
-      "yo'nalishlari"
-    ],
-    "news": [
-      "Yangiliklar va ",
-      "e'lonlar"
-    ],
-    "science": [
-      "Ilm-fan va ",
-      "innovatsiyalar"
-    ],
-    "international": [
-      "Xalqaro ",
-      "aloqalar"
-    ],
-    "life": [
-      "Talabalar ",
-      "hayoti"
-    ],
-    "openData": [
-      "Ochiq ",
-      "ma'lumotlar"
-    ],
-    "contact": [
-      "Biz bilan ",
-      "bog'laning"
-    ],
-    "search": [
-      "Qidiruv ",
-      "natijalari"
-    ]
+    "about": ["Universitet ", "haqida"],
+    "programs": ["Ta'lim ", "yo'nalishlari"],
+    "news": ["Yangiliklar va ", "e'lonlar"],
+    "science": ["Ilm-fan va ", "innovatsiyalar"],
+    "international": ["Xalqaro ", "aloqalar"],
+    "life": ["Talabalar ", "hayoti"],
+    "openData": ["Ochiq ", "ma'lumotlar"],
+    "contact": ["Biz bilan ", "bog'laning"],
+    "search": ["Qidiruv ", "natijalari"]
   },
   "programs": {
     "mList": "Yo'nalishlar",
