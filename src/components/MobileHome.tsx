@@ -43,8 +43,6 @@ export type MobileHomeProps = {
     paragraphs: string[]
     highlights: { value: string; label: string }[]
     images: CarouselImage[]
-    /** Rasm ustidagi yorliq (birinchi slayd yorlig'i, masalan "Jizzax · 2021-yildan") */
-    tag?: string | null
   }
 }
 
