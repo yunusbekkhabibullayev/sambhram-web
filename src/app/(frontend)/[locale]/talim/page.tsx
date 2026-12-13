@@ -27,9 +27,10 @@ export default async function ProgramsPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations({ locale })
-  const [programs, admission] = await Promise.all([
+  const [programs, admission, site] = await Promise.all([
     list('programs', locale, { sort: 'order' }),
     getGlobal('admission', locale),
+    getGlobal('site', locale),
   ])
   const items = programs.docs.map((p) => ({ ...toProgramItem(p, t), level: p.level }))
 
@@ -44,9 +45,11 @@ export default async function ProgramsPage({ params }: Props) {
           level: p.level,
           years: p.years,
           summary: p.summary,
-          language: p.language || t('common.tbd'),
+          // "[Ingliz / O'zbek]" kabi namunali til telefonda ko'rsatilmaydi
+          language: filled(p.language),
           price: p.price,
         }))}
+        phone={site.phone}
       />
       <div className="max-tab:hidden">
         <PageHero
