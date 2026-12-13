@@ -1,8 +1,9 @@
+import Image from 'next/image'
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { NewsRow } from '@/components/cards'
-import { type CarouselImage, ImageCarousel } from '@/components/client/ImageCarousel'
+import { type CarouselImage } from '@/components/client/ImageCarousel'
 import { type LinkItem, LinksCarousel } from '@/components/client/LinksCarousel'
 import { FaqAccordion } from '@/components/client/FaqAccordion'
 import { ProgramsTabs } from '@/components/client/ProgramsTabs'
@@ -85,8 +86,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
     .map((m) => ({ src: mediaUrl(m, 'hero'), alt: mediaAlt(m) }))
     .filter((x): x is CarouselImage => !!x.src)
     .filter((x, i, all) => all.findIndex((y) => y.src === x.src) === i)
-  // "5 ta ta'lim dasturi" "Universitet raqamlarda"da bor — bu yerda takrorlanmaydi
-  const highlights = [{ value: t('home.aboutYear'), label: t('home.aboutYearLabel') }]
+  // Desktop "Biz haqimizda": bitta statik rasm (universitet surati) va raqamlar bo'limida yo'q uchta fakt
+  const aboutImage = aboutImages[0]
+  const aboutFacts = [1, 2, 3].map((n) => ({
+    value: t(`home.aboutFact${n}Value`),
+    label: t(`home.aboutFact${n}Label`),
+  }))
   const rector = rectors.docs[0]
   // Iqtibosning birinchi gapi sarlavha (harfma-harf yoziladi), qolgani ostidagi izoh
   const quote = (site.rectorQuote ?? '').trim()
@@ -171,36 +176,65 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           </section>
         )}
 
-        {/* Biz haqimizda: chapda matn, ikki raqam va "Batafsil", o'ngda rasmlar karuseli */}
+        {/* Biz haqimizda: chapda belgi, sarlavha, bitta abzats, uchta fakt va tugmalar; o'ngda bitta statik rasm.
+            Karusel yo'q — sahifada faqat hero harakatlanadi. Ikkinchi abzatsdagi raqamlar "Universitet raqamlarda"da bor. */}
         {aboutParagraphs.length > 0 && (
-          <section className="wrap section grid items-center gap-8 max-tab:hidden lap:grid-cols-2 lap:gap-12">
-            <div className="flex flex-col gap-6">
-              <h2 className="h2">{t('home.aboutTitle')}</h2>
-              <div className="flex flex-col gap-4">
-                {aboutParagraphs.map((x, i) => (
-                  <p key={i} className="m-0 text-lg leading-[1.65] text-body lap:text-xl">
-                    {x}
-                  </p>
-                ))}
+          <section className="wrap section grid gap-10 max-tab:hidden lap:grid-cols-[minmax(0,1fr)_480px] lap:gap-12 nav:grid-cols-[minmax(0,1fr)_560px] nav:gap-[72px]">
+            <div className="flex flex-col gap-6 lap:py-2">
+              <div className="flex flex-col gap-3">
+                <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+                  {t('home.aboutEyebrow')}
+                </span>
+                <h2 className="h2">{t('home.aboutTitle')}</h2>
               </div>
-              <div className="flex flex-wrap">
-                {highlights.map((h, i) => (
+              <p className="m-0 max-w-[62ch] text-lg leading-[1.65] text-pretty text-[#374151] lap:text-[19px]">
+                {aboutParagraphs[0]}
+              </p>
+              <dl className="m-0 mt-2 grid grid-cols-3 gap-7">
+                {aboutFacts.map((f, i) => (
                   <div
                     key={i}
-                    className={`flex min-w-[200px] flex-col gap-2 py-2 ${i > 0 ? 'border-l border-line pl-8 tab:pl-12' : 'pr-8 tab:pr-12'}`}
+                    className={`flex flex-col gap-2 border-t-2 pt-5 ${i === 0 ? 'border-accent' : 'border-line'}`}
                   >
-                    <span aria-hidden="true" className="h-[3px] w-8 rounded-full bg-accent" />
-                    <span className="text-[44px] leading-none font-extrabold tracking-tight text-accent tab:text-[60px]">
-                      {h.value}
-                    </span>
-                    <span className="max-w-[240px] text-[17px] leading-snug text-body tab:text-lg lap:text-xl">
-                      {h.label}
-                    </span>
+                    <dt
+                      className={`text-2xl leading-[1.1] font-extrabold tracking-[-0.01em] tabular-nums ${i === 0 ? 'text-accent' : 'text-ink'}`}
+                    >
+                      {f.value}
+                    </dt>
+                    <dd className="m-0 text-[15px] leading-[1.45] text-body">{f.label}</dd>
                   </div>
                 ))}
+              </dl>
+              <div className="mt-auto flex flex-wrap items-center gap-6 pt-3">
+                <Link
+                  href="/universitet"
+                  className="press flex h-[52px] items-center gap-2.5 rounded-xl border-[1.5px] border-accent pr-[22px] pl-[26px] text-base font-extrabold text-accent transition-colors duration-150 ease-out hover:bg-[#FDF0F2]"
+                >
+                  {t('home.aboutMore')}
+                  <ArrowRight size={18} />
+                </Link>
+                <Link
+                  href="/universitet/rahbariyat"
+                  className="flex min-h-11 items-center text-[15px] font-bold text-[#374151] transition-colors duration-150 ease-out hover:text-accent"
+                >
+                  {t('home.aboutLeadership')} ›
+                </Link>
               </div>
             </div>
-            <ImageCarousel images={aboutImages} className="aspect-[4/3] lap:aspect-[13/10]" />
+            {aboutImage && (
+              <figure className="relative m-0 min-h-[420px] overflow-hidden rounded-[20px] bg-soft max-lap:aspect-video lap:min-h-[480px]">
+                <Image
+                  src={aboutImage.src}
+                  alt={aboutImage.alt}
+                  fill
+                  sizes="(max-width: 1100px) 100vw, 560px"
+                  className="object-cover"
+                />
+                <figcaption className="absolute bottom-4 left-4 max-w-[calc(100%-32px)] rounded-xl bg-white/92 px-3.5 py-2.5 text-[13px] leading-[1.4] font-semibold text-[#374151] backdrop-blur-sm">
+                  {t('home.aboutCaption')}
+                </figcaption>
+              </figure>
+            )}
           </section>
         )}
 

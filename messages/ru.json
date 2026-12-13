@@ -133,7 +133,17 @@
     "play": "Продолжить слайдер",
     "heroBadge": "Новость",
     "heroRead": "Читать новость",
-    "heroAll": "Все новости"
+    "heroAll": "Все новости",
+    "aboutEyebrow": "Об университете",
+    "aboutMore": "Подробнее об университете",
+    "aboutLeadership": "Руководство",
+    "aboutCaption": "Джизакский университет Самбхрам",
+    "aboutFact1Value": "2021",
+    "aboutFact1Label": "Основан постановлением Кабинета Министров № 401",
+    "aboutFact2Value": "Бенгалуру",
+    "aboutFact2Label": "Институциональные связи с Sambhram Group of Institutions (Индия)",
+    "aboutFact3Value": "Английский",
+    "aboutFact3Label": "Обучение на всех программах на английском языке, очно"
   },
   "titles": {
     "about": [

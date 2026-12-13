@@ -133,7 +133,17 @@
     "play": "Play slideshow",
     "heroBadge": "News",
     "heroRead": "Read the story",
-    "heroAll": "All news"
+    "heroAll": "All news",
+    "aboutEyebrow": "About the university",
+    "aboutMore": "More about the university",
+    "aboutLeadership": "Leadership",
+    "aboutCaption": "Jizzakh Sambhram University",
+    "aboutFact1Value": "2021",
+    "aboutFact1Label": "Founded by Resolution No. 401 of the Cabinet of Ministers",
+    "aboutFact2Value": "Bengaluru",
+    "aboutFact2Label": "Institutional ties with Sambhram Group of Institutions (India)",
+    "aboutFact3Value": "English",
+    "aboutFact3Label": "All programmes are taught in English, full-time"
   },
   "titles": {
     "about": [
