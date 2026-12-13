@@ -316,7 +316,7 @@ export function MobileContact({
             className="absolute -top-10 -right-10 size-40 rounded-full bg-white/[.07]"
           />
           <span className="relative text-xl leading-[1.3] font-bold">{t('about.applyTitle')}</span>
-          <span className="relative text-[15px] leading-[1.55] text-white/[.88]">
+          <span className="relative text-[15px] leading-[1.55] text-white/[.88] text-justify hyphens-auto">
             {t('about.applyLead')}
           </span>
           <Link

@@ -355,7 +355,9 @@ export function MobileScience({
           <div data-reveal className={`flex flex-col gap-2.5 p-[18px] ${CARD}`}>
             <span className="text-lg leading-[1.3] font-bold">{journal.name}</span>
             {journal.text && (
-              <span className="text-base leading-[1.55] text-[#374151]">{journal.text}</span>
+              <span className="text-base leading-[1.55] text-[#374151] text-justify hyphens-auto">
+                {journal.text}
+              </span>
             )}
             {journal.latest && (
               <SmartLink
@@ -412,7 +414,7 @@ export function MobileScience({
         <div data-reveal className={`flex flex-col gap-2.5 ${RED_CARD}`}>
           <span aria-hidden="true" className={RED_SHAPE} />
           <span className="relative text-xl leading-[1.3] font-bold">{t('about.applyTitle')}</span>
-          <span className="relative text-[15px] leading-[1.55] text-white/[.88]">
+          <span className="relative text-[15px] leading-[1.55] text-white/[.88] text-justify hyphens-auto">
             {t('about.applyLead')}
           </span>
           <Link

@@ -266,7 +266,9 @@ export function MobileAbout({
                     aria-hidden="true"
                     className="absolute top-5 -left-1.5 size-2.5 rounded-full bg-accent shadow-[0_0_0_3px_#fff]"
                   />
-                  <span className="text-base leading-[1.55] text-[#374151]">{h.text}</span>
+                  <span className="text-base leading-[1.55] text-[#374151] text-justify hyphens-auto">
+                    {h.text}
+                  </span>
                 </span>
               </li>
             ))}
@@ -425,7 +427,9 @@ export function MobileAbout({
           className="flex flex-col gap-2.5 rounded-2xl bg-accent p-[22px] text-white"
         >
           <span className="text-xl leading-[1.3] font-bold">{t('about.ctaTitle')}</span>
-          <span className="text-[15px] leading-[1.55] text-white/[.88]">{t('about.ctaText')}</span>
+          <span className="text-[15px] leading-[1.55] text-white/[.88] text-justify hyphens-auto">
+            {t('about.ctaText')}
+          </span>
           <Link
             href="/qabul#ariza"
             className="press mt-1.5 flex h-[50px] items-center justify-center gap-1.5 rounded-xl bg-white text-[15px] font-semibold text-accent"

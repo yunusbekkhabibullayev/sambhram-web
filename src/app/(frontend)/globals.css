@@ -92,6 +92,17 @@ html[data-a11y~='contrast'] .phd {
   outline: 2px solid #000;
 }
 
+/* Telefonda (≤720px) matn xatboshilari ikki chetidan tekislanadi — o'ng cheti "zinapoya" bo'lmaydi.
+   Base qatlamida: markazlangan (text-center) va boshqa utility klasslar ustun turadi. */
+@layer base {
+  @media (width < 45.0625rem) {
+    main p {
+      text-align: justify;
+      hyphens: auto;
+    }
+  }
+}
+
 @layer components {
   /* Karta: oq fon, och kulrang ingichka chegara va yumshoq soya */
   .card {

@@ -149,7 +149,9 @@ export function MobilePrograms({
             </span>
             <span className="text-[19px] leading-[1.3] font-bold text-balance">{p.title}</span>
             {p.summary && (
-              <span className="text-[15px] leading-[1.55] text-[#6B7280]">{p.summary}</span>
+              <span className="text-[15px] leading-[1.55] text-[#6B7280] text-justify hyphens-auto">
+                {p.summary}
+              </span>
             )}
             <span className="mt-0.5 flex items-center justify-between gap-3 border-t border-[#E9EBEF] pt-3">
               {p.years ? (
@@ -225,7 +227,7 @@ export function MobilePrograms({
             className="absolute -top-10 -right-10 size-40 rounded-full bg-white/[.07]"
           />
           <span className="relative text-xl leading-[1.3] font-bold">{t('about.applyTitle')}</span>
-          <span className="relative text-[15px] leading-[1.55] text-white/[.88]">
+          <span className="relative text-[15px] leading-[1.55] text-white/[.88] text-justify hyphens-auto">
             {t('about.applyLead')}
           </span>
           <Link
