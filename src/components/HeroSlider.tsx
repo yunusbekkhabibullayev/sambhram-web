@@ -90,9 +90,9 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
       }}
     >
       <div
-        // Balandlik ekranga moslashadi: header (116px) + bo'shliqlar (40px) dan qolgan joy, 480–640px.
+        // Balandlik ekranga moslashadi: header (124px) + bo'shliqlar (40px) dan qolgan joy, 480–640px.
         // Shunda progress va tablar birinchi ekranda doim ko'rinadi.
-        className="relative h-[clamp(480px,calc(100svh-156px),560px)] overflow-hidden rounded-3xl bg-night text-white lap:h-[clamp(480px,calc(100svh-156px),640px)] lap:rounded-[28px] short:rounded-3xl"
+        className="relative h-[clamp(480px,calc(100svh-164px),560px)] overflow-hidden rounded-[20px] bg-night text-white lap:h-[clamp(480px,calc(100svh-164px),640px)]"
         onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
         onTouchEnd={(e) => {
           if (touchX.current === null || !many) return
@@ -174,7 +174,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                 >
                   <Link
                     href={s.href ?? '/talim'}
-                    className="press flex h-[54px] items-center gap-2.5 short:h-[50px] rounded-[14px] bg-white pr-6 pl-7 text-base font-extrabold whitespace-nowrap text-ink shadow-[0_10px_24px_-12px_rgba(0,0,0,.6)] transition-colors duration-150 ease-out hover:bg-[#F3F4F6]"
+                    className="press flex h-[54px] items-center gap-2.5 short:h-[50px] rounded-xl bg-white pr-6 pl-7 text-base font-extrabold whitespace-nowrap text-ink shadow-[0_10px_24px_-12px_rgba(0,0,0,.6)] transition-colors duration-150 ease-out hover:bg-[#F3F4F6]"
                   >
                     {s.cta ?? t('home.heroCta')}
                     <ArrowRight />

@@ -172,8 +172,8 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
       {/* Yuqori panel — desktop */}
       {/* Chiziq kontent kengligida (hero bilan bir xil), padding'ga chiqmaydi */}
       <div className="wrap hidden nav:block">
-        {/* Ixcham: 44px — 32px ijtimoiy tugmalar atrofida havo qoladi, hero birinchi ekranga sig'adi */}
-        <div className="flex min-h-11 items-center justify-between gap-4 border-b border-line2 text-[13px] font-medium">
+        {/* 52px: 32px ijtimoiy tugmalar tepadan va pastki chiziqdan 10px uzoqda (yopishib qolmaydi) */}
+        <div className="flex min-h-[52px] items-center justify-between gap-4 border-b border-line2 text-[13px] font-medium">
           <div className="flex items-center gap-5">
             <button
               type="button"
