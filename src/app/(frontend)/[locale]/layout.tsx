@@ -63,7 +63,12 @@ export default async function LocaleLayout({
   const accent = site.accent || '#B3132B'
 
   return (
-    <html lang={locale} className={montserrat.variable} suppressHydrationWarning>
+    <html
+      lang={locale}
+      className={montserrat.variable}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: a11yScript }} />
       </head>
