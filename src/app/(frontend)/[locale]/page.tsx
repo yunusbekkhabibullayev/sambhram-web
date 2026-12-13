@@ -222,7 +222,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               </div>
             </div>
             {aboutImage && (
-              <figure className="relative m-0 min-h-[420px] overflow-hidden rounded-[20px] bg-soft max-lap:aspect-video lap:min-h-[480px]">
+              <figure className="relative m-0 min-h-[420px] overflow-hidden bg-soft max-lap:aspect-video lap:min-h-[480px]">
                 <Image
                   src={aboutImage.src}
                   alt={aboutImage.alt}
@@ -230,9 +230,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   sizes="(max-width: 1100px) 100vw, 560px"
                   className="object-cover"
                 />
-                <figcaption className="absolute bottom-4 left-4 max-w-[calc(100%-32px)] rounded-xl bg-white/92 px-3.5 py-2.5 text-[13px] leading-[1.4] font-semibold text-[#374151] backdrop-blur-sm">
-                  {t('home.aboutCaption')}
-                </figcaption>
               </figure>
             )}
           </section>
