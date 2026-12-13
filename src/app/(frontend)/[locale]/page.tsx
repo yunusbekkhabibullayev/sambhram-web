@@ -67,6 +67,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
     cta: t('home.heroRead'),
   }))
   // Slayderdagi 4 ta yangilik bu bo'limda takrorlanmaydi (kam bo'lsa — birinchilari)
+  // Yangilik sarlavhasi: oxiridagi "..." va boshidagi emoji ko'rsatilmaydi (CMS matni o'zgarmaydi)
+  const newsTitle = (x: string) =>
+    displayTitle(x, locale).replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '')
   const [mainNews, ...otherNews] =
     newsItems.length > 4 ? newsItems.slice(4, 8) : newsItems.slice(0, 4)
   const stats = site.stats ?? []
@@ -819,7 +822,114 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           chapda asosiy yangilik, o'ngda keyingi uchtasi */}
         {mainNews && (
           <section className="wrap section max-tab:order-6 max-tab:pt-8">
-            <div className="mb-8 flex flex-wrap items-end justify-between gap-5 max-tab:mb-3 max-tab:flex-nowrap max-tab:items-center">
+            {/* Kompyuter: belgi, sarlavha, izoh va "Barcha yangiliklar →"; chapda asosiy yangilik
+              (rasm 16:10, turkum · sana, sarlavha, qisqa mazmun), o'ngda 3 ta qator va turkumlar bloki */}
+            <div className="flex flex-col gap-10 max-lap:hidden">
+              <div className="flex items-end justify-between gap-10">
+                <div className="flex flex-col gap-3">
+                  <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+                    {t('home.newsEyebrow')}
+                  </span>
+                  <h2 className="h2">{t('home.newsHeading')}</h2>
+                  <p className="m-0 max-w-[62ch] text-[17px] leading-relaxed text-pretty text-[#4B5563]">
+                    {t('home.newsLead')}
+                  </p>
+                </div>
+                <Link
+                  href="/yangiliklar"
+                  className="flex min-h-11 flex-none items-center gap-2 text-[15px] font-bold text-accent transition-colors duration-150 ease-out hover:text-[#8F0F22]"
+                >
+                  {t('news.allNews')}
+                  <ArrowRight size={18} />
+                </Link>
+              </div>
+              <div className="grid grid-cols-[minmax(0,1fr)_440px] items-stretch gap-12 nav:grid-cols-[minmax(0,1fr)_520px] nav:gap-14">
+                <Link href={`/yangiliklar/${mainNews.slug}`} className="group flex flex-col gap-5">
+                  <span className="block aspect-[16/10] overflow-hidden rounded-2xl">
+                    <CmsImage
+                      media={mainNews.cover}
+                      size="hero"
+                      label={t('common.photo')}
+                      className="h-full transition-transform duration-300 ease-out [@media(hover:hover)]:group-hover:scale-[1.04]"
+                      sizes="60vw"
+                    />
+                  </span>
+                  <span className="flex flex-col gap-3">
+                    <span className="flex items-center gap-2.5 text-sm font-bold">
+                      <span className="text-[13px] tracking-[.06em] text-accent uppercase">
+                        {mainNews.categoryLabel}
+                      </span>
+                      <span aria-hidden="true" className="size-[3px] rounded-full bg-[#9CA3AF]" />
+                      <span className="font-semibold text-[#6B7280]">{mainNews.date}</span>
+                    </span>
+                    <span className="text-[30px] leading-[1.22] font-extrabold tracking-[-0.015em] text-balance text-ink transition-colors duration-150 group-hover:text-accent group-focus-visible:text-accent">
+                      {newsTitle(mainNews.title)}
+                    </span>
+                    {mainNews.excerpt && (
+                      <span className="line-clamp-2 text-[17px] leading-relaxed text-[#4B5563]">
+                        {newsTitle(mainNews.excerpt)}
+                      </span>
+                    )}
+                  </span>
+                </Link>
+                <div className="flex flex-col gap-6">
+                  <ul className="m-0 list-none border-b border-line p-0">
+                    {otherNews.map((n) => (
+                      <li key={n.slug} className="border-t border-line">
+                        <Link
+                          href={`/yangiliklar/${n.slug}`}
+                          className="group grid grid-cols-[148px_minmax(0,1fr)] items-center gap-5 py-5 nav:grid-cols-[168px_minmax(0,1fr)]"
+                        >
+                          <span className="block aspect-[3/2] overflow-hidden rounded-xl">
+                            <CmsImage
+                              media={n.cover}
+                              label={t('common.photo')}
+                              className="h-full transition-transform duration-300 ease-out [@media(hover:hover)]:group-hover:scale-[1.04] [&_img]:object-[50%_30%]"
+                              sizes="170px"
+                            />
+                          </span>
+                          <span className="flex flex-col gap-2">
+                            <span className="flex items-center gap-2.5 text-[13px] font-bold">
+                              <span className="text-xs tracking-[.06em] text-accent uppercase">
+                                {n.categoryLabel}
+                              </span>
+                              <span
+                                aria-hidden="true"
+                                className="size-[3px] rounded-full bg-[#9CA3AF]"
+                              />
+                              <span className="font-semibold text-[#6B7280]">{n.date}</span>
+                            </span>
+                            <span className="line-clamp-3 text-lg leading-[1.35] font-bold text-ink transition-colors duration-150 group-hover:text-accent group-focus-visible:text-accent">
+                              {newsTitle(n.title)}
+                            </span>
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <nav
+                    aria-label={t('news.filterLabel')}
+                    className="mt-auto flex flex-col gap-3.5 rounded-2xl bg-soft p-6"
+                  >
+                    <span className="text-[13px] font-bold tracking-[.1em] text-[#6B7280] uppercase">
+                      {t('home.newsCategories')}
+                    </span>
+                    <span className="flex flex-wrap gap-2">
+                      {NEWS_CATEGORIES.map((c) => (
+                        <Link
+                          key={c.value}
+                          href={`/yangiliklar?turkum=${c.value}`}
+                          className="flex h-9 items-center rounded-[10px] border border-line bg-white px-3.5 text-sm font-semibold text-[#374151] transition-colors duration-150 hover:border-accent hover:text-accent"
+                        >
+                          {t(`news.categories.${c.value}`)}
+                        </Link>
+                      ))}
+                    </span>
+                  </nav>
+                </div>
+              </div>
+            </div>
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-5 max-tab:mb-3 max-tab:flex-nowrap max-tab:items-center lap:hidden">
               <div className="flex max-w-[680px] flex-col gap-3">
                 <h2 className={`h2 ${h2m}`}>{t('home.newsTitle')}</h2>
                 <p className="m-0 text-lg leading-[1.65] text-muted max-tab:hidden lap:text-xl">
@@ -852,7 +962,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 </Link>
               ))}
             </nav>
-            <div className="flex flex-wrap gap-6 max-tab:gap-3">
+            <div className="flex flex-wrap gap-6 max-tab:gap-3 lap:hidden">
               <Link
                 href={`/yangiliklar/${mainNews.slug}`}
                 data-reveal

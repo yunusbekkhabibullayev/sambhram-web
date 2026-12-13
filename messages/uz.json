@@ -163,7 +163,10 @@
     "programsHeading": "Ta’lim yo‘nalishlari",
     "programsIntro": "Ta’lim ingliz tilida, xalqaro o‘quv rejalari asosida: bakalavriatda {bachelor} ta, magistraturada {master} ta yo‘nalish.",
     "programsAll": "Barcha dasturlar",
-    "programsForm": "kunduzgi"
+    "programsForm": "kunduzgi",
+    "newsEyebrow": "Matbuot xizmati",
+    "newsHeading": "Yangiliklar va e’lonlar",
+    "newsCategories": "Turkumlar"
   },
   "titles": {
     "about": ["Universitet ", "haqida"],

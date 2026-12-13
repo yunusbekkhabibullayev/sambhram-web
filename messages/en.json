@@ -163,7 +163,10 @@
     "programsHeading": "Fields of study",
     "programsIntro": "Taught in English under international curricula: {bachelor} bachelor’s and {master} master’s programmes.",
     "programsAll": "All programmes",
-    "programsForm": "full-time"
+    "programsForm": "full-time",
+    "newsEyebrow": "Press office",
+    "newsHeading": "News and announcements",
+    "newsCategories": "Categories"
   },
   "titles": {
     "about": ["About the ", "university"],

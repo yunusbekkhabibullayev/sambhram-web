@@ -163,7 +163,10 @@
     "programsHeading": "Направления обучения",
     "programsIntro": "Обучение на английском языке по международным учебным планам: бакалавриат — {bachelor}, магистратура — {master}.",
     "programsAll": "Все программы",
-    "programsForm": "очно"
+    "programsForm": "очно",
+    "newsEyebrow": "Пресс-служба",
+    "newsHeading": "Новости и объявления",
+    "newsCategories": "Рубрики"
   },
   "titles": {
     "about": ["Об ", "университете"],
