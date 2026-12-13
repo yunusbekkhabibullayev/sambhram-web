@@ -1,5 +1,5 @@
 /**
- * Telefondagi "Universitet", "Ilm-fan" va "Xalqaro" sahifalari uchun 3D ko'rinishli bezak belgilari (gradient, qalinlik, yaltiroq dog').
+ * Telefondagi "Universitet", "Ilm-fan", "Xalqaro" va "Talabalar hayoti" sahifalari uchun 3D ko'rinishli bezak belgilari (gradient, qalinlik, yaltiroq dog').
  * Hammasi dekorativ: aria-hidden. Gradient id lari takrorlansa ham bir xil, shuning uchun muammo yo'q.
  */
 
@@ -259,5 +259,40 @@ export const Laptop3D = ({ size = 68 }: P) => (
     <path d="M6 44h52l-4 7H10z" fill="#F7A9B6" />
     <path d="M6 44h52v2H6z" fill="#fff" />
     <path d="M15 18h8" stroke="#fff" strokeWidth="2" strokeLinecap="round" opacity=".7" />
+  </svg>
+)
+
+/** Talabalar hayoti, qizil kartada: yotoqxona binosi */
+export const Dorm3D = ({ size = 70 }: P) => (
+  <svg aria-hidden="true" width={size} height={size} viewBox="0 0 64 64">
+    <defs>
+      <linearGradient id="i3d-ld1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#fff" />
+        <stop offset="1" stopColor="#FFC9D2" />
+      </linearGradient>
+      <linearGradient id="i3d-ld2" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#F7A9B6" />
+        <stop offset="1" stopColor="#DD7186" />
+      </linearGradient>
+    </defs>
+    <path d="M8 56h50" stroke="#9E1026" strokeOpacity=".35" strokeWidth="4" strokeLinecap="round" />
+    <path d="M12 24 32 10l20 14v30H12z" fill="#B23A50" transform="translate(2 2)" />
+    <path d="M12 24 32 10l20 14v30H12z" fill="url(#i3d-ld1)" />
+    <path d="M32 10l20 14v30H32z" fill="url(#i3d-ld2)" />
+    <path
+      d="M8 26 32 8l24 18"
+      fill="none"
+      stroke="#fff"
+      strokeWidth="4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <g fill="#B3132B">
+      <rect x="18" y="28" width="6" height="6" rx="1" />
+      <rect x="18" y="38" width="6" height="6" rx="1" />
+      <rect x="38" y="28" width="6" height="6" rx="1" opacity=".8" />
+      <rect x="38" y="38" width="6" height="6" rx="1" opacity=".8" />
+    </g>
+    <path d="M28 54V44h8v10" fill="#B3132B" />
   </svg>
 )
