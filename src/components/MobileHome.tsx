@@ -112,95 +112,8 @@ export function MobileHome({
         }))}
       />
 
-      {/* Biz haqimizda: slayderdan keyin, yangiliklardan oldin */}
+      {/* Biz haqimizda: slayderdan keyin (kompyuterdagi tartib bilan bir xil) */}
       {about && about.paragraphs.length > 0 && <HomeAboutMobile {...about} />}
-
-      {/* Universitet yangiliklari: eng so'nggisi katta kartada, qolganlari ixcham qatorlarda */}
-      {listNews.length > 0 && (
-        <section data-stagger className="flex flex-col gap-5 px-4 pt-10 pb-2">
-          <div className="flex items-end justify-between gap-3">
-            <div className="flex flex-col gap-2">
-              <span
-                data-reveal
-                className="text-xs font-bold tracking-[.12em] text-accent uppercase"
-              >
-                {t('nav.news')}
-              </span>
-              <h2 className="m-0 max-w-[12ch] text-[26px] leading-[1.1] font-extrabold tracking-[-0.02em]">
-                {t('home.mNewsTitle')}
-              </h2>
-            </div>
-            <Link
-              href="/yangiliklar"
-              data-reveal
-              className="press flex h-11 flex-none items-center gap-1.5 rounded-[10px] border border-[#EEF0F3] bg-white px-3.5 text-[13px] font-bold text-accent"
-            >
-              {t('common.all')}
-              <ArrowRight size={15} />
-            </Link>
-          </div>
-          <div className="flex flex-col gap-3">
-            {listNews.map((n, i) =>
-              i === 0 ? (
-                <Link
-                  key={n.slug}
-                  data-reveal
-                  href={`/yangiliklar/${n.slug}`}
-                  className="press block overflow-hidden rounded-[18px] border border-[#EEF0F3] bg-white"
-                >
-                  <span className="relative block h-[220px] bg-[#3A0A12]">
-                    <CmsImage media={n.cover} dark className="absolute inset-0" sizes="100vw" />
-                    <span className="rounded-[4px] border border-white/35 bg-white/[.14] backdrop-blur-[8px] absolute top-3 left-3 px-2.5 py-[5px] text-xs font-bold text-white tabular-nums">
-                      {n.date}
-                    </span>
-                  </span>
-                  <span className="flex flex-col gap-2 px-4 pt-4 pb-[18px]">
-                    <span className="text-[11px] font-extrabold tracking-[.08em] text-accent uppercase">
-                      {n.categoryLabel}
-                    </span>
-                    <span className="line-clamp-3 text-lg leading-[1.3] font-extrabold tracking-[-0.01em]">
-                      {n.title}
-                    </span>
-                    <span className="mt-0.5 flex items-center gap-1.5 text-[13px] font-bold text-accent">
-                      {t('common.more')}
-                      <ArrowRight size={15} />
-                    </span>
-                  </span>
-                </Link>
-              ) : (
-                <Link
-                  key={n.slug}
-                  data-reveal
-                  href={`/yangiliklar/${n.slug}`}
-                  className="press flex items-center gap-3.5 rounded-[14px] border border-[#EEF0F3] bg-white p-3"
-                >
-                  <span className="relative size-[88px] flex-none overflow-hidden rounded-[10px] bg-[#3A0A12]">
-                    <CmsImage
-                      media={n.cover}
-                      size="thumb"
-                      dark
-                      className="absolute inset-0"
-                      sizes="88px"
-                    />
-                  </span>
-                  <span className="flex min-w-0 flex-col gap-1.5">
-                    <span className="flex min-w-0 items-center gap-2">
-                      <span className="truncate text-[11px] font-extrabold tracking-[.08em] text-accent uppercase">
-                        {n.categoryLabel}
-                      </span>
-                      <span className="size-[3px] flex-none rounded-full bg-[#D1D5DB]" />
-                      <span className="flex-none text-xs font-semibold text-[#6B7280] tabular-nums">
-                        {n.date}
-                      </span>
-                    </span>
-                    <span className="line-clamp-2 text-sm leading-[1.35] font-bold">{n.title}</span>
-                  </span>
-                </Link>
-              ),
-            )}
-          </div>
-        </section>
-      )}
 
       {/* Universitet raqamlarda: birinchi raqam qizil kartada, qolganlari ro'yxatda */}
       {stats.length > 0 && (
@@ -257,6 +170,61 @@ export function MobileHome({
               </div>
             )}
           </div>
+        </section>
+      )}
+
+      {/* Rektor murojaati: butun kenglikdagi rasm, pastga qarab to'q qizilga o'tadi, ustida iqtibos */}
+      {(quoteHead || rector) && (
+        <section className="mt-10">
+          <figure
+            data-stagger
+            className="relative m-0 flex min-h-[560px] flex-col justify-end overflow-hidden bg-[#5C0814] text-white"
+          >
+            {/* Fon rasm joyida turadi, siljimaydi */}
+            {rector?.photo && (
+              <div data-no-reveal className="absolute inset-0">
+                <CmsImage
+                  media={rector.photo}
+                  size="hero"
+                  dark
+                  className="absolute inset-0 [&_img]:object-top"
+                  sizes="100vw"
+                />
+              </div>
+            )}
+            <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(92,8,20,0)_25%,rgba(92,8,20,.78)_55%,#5C0814_88%)]" />
+            <span className="rounded-[4px] border border-white/35 bg-white/[.14] backdrop-blur-[8px] absolute top-5 left-4 px-2.5 py-1.5 text-[11px] font-bold tracking-[.12em] uppercase">
+              {t('home.mRectorEyebrow')}
+            </span>
+            <div className="relative flex flex-col gap-3.5 px-4 pt-40 pb-7">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 34 26"
+                data-reveal
+                className="h-[23px] w-[30px] text-[#FBBF24]"
+                fill="currentColor"
+              >
+                <path d="M0 26V15C0 6 5 1 13 0l1 4c-4 1-6 4-6 8h6v14H0zm20 0V15c0-9 5-14 13-15l1 4c-4 1-6 4-6 8h6v14H20z" />
+              </svg>
+              {quoteHead && (
+                <blockquote
+                  data-reveal
+                  className="m-0 text-xl leading-[1.4] font-bold tracking-[-0.01em] text-pretty"
+                >
+                  {quoteHead}
+                </blockquote>
+              )}
+              {rector && (
+                <figcaption
+                  data-reveal
+                  className="flex flex-col gap-0.5 border-t border-white/20 pt-3.5"
+                >
+                  <span className="text-[15px] font-extrabold">{rector.name}</span>
+                  <span className="text-[13px] text-white/75">{t('home.rectorRole')}</span>
+                </figcaption>
+              )}
+            </div>
+          </figure>
         </section>
       )}
 
@@ -360,58 +328,90 @@ export function MobileHome({
         </section>
       )}
 
-      {/* Rektor murojaati: butun kenglikdagi rasm, pastga qarab to'q qizilga o'tadi, ustida iqtibos */}
-      {(quoteHead || rector) && (
-        <section className="mt-10">
-          <figure
-            data-stagger
-            className="relative m-0 flex min-h-[560px] flex-col justify-end overflow-hidden bg-[#5C0814] text-white"
-          >
-            {/* Fon rasm joyida turadi, siljimaydi */}
-            {rector?.photo && (
-              <div data-no-reveal className="absolute inset-0">
-                <CmsImage
-                  media={rector.photo}
-                  size="hero"
-                  dark
-                  className="absolute inset-0 [&_img]:object-top"
-                  sizes="100vw"
-                />
-              </div>
-            )}
-            <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(92,8,20,0)_25%,rgba(92,8,20,.78)_55%,#5C0814_88%)]" />
-            <span className="rounded-[4px] border border-white/35 bg-white/[.14] backdrop-blur-[8px] absolute top-5 left-4 px-2.5 py-1.5 text-[11px] font-bold tracking-[.12em] uppercase">
-              {t('home.mRectorEyebrow')}
-            </span>
-            <div className="relative flex flex-col gap-3.5 px-4 pt-40 pb-7">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 34 26"
+      {/* Universitet yangiliklari: eng so'nggisi katta kartada, qolganlari ixcham qatorlarda */}
+      {listNews.length > 0 && (
+        <section data-stagger className="flex flex-col gap-5 px-4 pt-10 pb-2">
+          <div className="flex items-end justify-between gap-3">
+            <div className="flex flex-col gap-2">
+              <span
                 data-reveal
-                className="h-[23px] w-[30px] text-[#FBBF24]"
-                fill="currentColor"
+                className="text-xs font-bold tracking-[.12em] text-accent uppercase"
               >
-                <path d="M0 26V15C0 6 5 1 13 0l1 4c-4 1-6 4-6 8h6v14H0zm20 0V15c0-9 5-14 13-15l1 4c-4 1-6 4-6 8h6v14H20z" />
-              </svg>
-              {quoteHead && (
-                <blockquote
-                  data-reveal
-                  className="m-0 text-xl leading-[1.4] font-bold tracking-[-0.01em] text-pretty"
-                >
-                  {quoteHead}
-                </blockquote>
-              )}
-              {rector && (
-                <figcaption
-                  data-reveal
-                  className="flex flex-col gap-0.5 border-t border-white/20 pt-3.5"
-                >
-                  <span className="text-[15px] font-extrabold">{rector.name}</span>
-                  <span className="text-[13px] text-white/75">{t('home.rectorRole')}</span>
-                </figcaption>
-              )}
+                {t('nav.news')}
+              </span>
+              <h2 className="m-0 max-w-[12ch] text-[26px] leading-[1.1] font-extrabold tracking-[-0.02em]">
+                {t('home.mNewsTitle')}
+              </h2>
             </div>
-          </figure>
+            <Link
+              href="/yangiliklar"
+              data-reveal
+              className="press flex h-11 flex-none items-center gap-1.5 rounded-[10px] border border-[#EEF0F3] bg-white px-3.5 text-[13px] font-bold text-accent"
+            >
+              {t('common.all')}
+              <ArrowRight size={15} />
+            </Link>
+          </div>
+          <div className="flex flex-col gap-3">
+            {listNews.map((n, i) =>
+              i === 0 ? (
+                <Link
+                  key={n.slug}
+                  data-reveal
+                  href={`/yangiliklar/${n.slug}`}
+                  className="press block overflow-hidden rounded-[18px] border border-[#EEF0F3] bg-white"
+                >
+                  <span className="relative block h-[220px] bg-[#3A0A12]">
+                    <CmsImage media={n.cover} dark className="absolute inset-0" sizes="100vw" />
+                    <span className="rounded-[4px] border border-white/35 bg-white/[.14] backdrop-blur-[8px] absolute top-3 left-3 px-2.5 py-[5px] text-xs font-bold text-white tabular-nums">
+                      {n.date}
+                    </span>
+                  </span>
+                  <span className="flex flex-col gap-2 px-4 pt-4 pb-[18px]">
+                    <span className="text-[11px] font-extrabold tracking-[.08em] text-accent uppercase">
+                      {n.categoryLabel}
+                    </span>
+                    <span className="line-clamp-3 text-lg leading-[1.3] font-extrabold tracking-[-0.01em]">
+                      {n.title}
+                    </span>
+                    <span className="mt-0.5 flex items-center gap-1.5 text-[13px] font-bold text-accent">
+                      {t('common.more')}
+                      <ArrowRight size={15} />
+                    </span>
+                  </span>
+                </Link>
+              ) : (
+                <Link
+                  key={n.slug}
+                  data-reveal
+                  href={`/yangiliklar/${n.slug}`}
+                  className="press flex items-center gap-3.5 rounded-[14px] border border-[#EEF0F3] bg-white p-3"
+                >
+                  <span className="relative size-[88px] flex-none overflow-hidden rounded-[10px] bg-[#3A0A12]">
+                    <CmsImage
+                      media={n.cover}
+                      size="thumb"
+                      dark
+                      className="absolute inset-0"
+                      sizes="88px"
+                    />
+                  </span>
+                  <span className="flex min-w-0 flex-col gap-1.5">
+                    <span className="flex min-w-0 items-center gap-2">
+                      <span className="truncate text-[11px] font-extrabold tracking-[.08em] text-accent uppercase">
+                        {n.categoryLabel}
+                      </span>
+                      <span className="size-[3px] flex-none rounded-full bg-[#D1D5DB]" />
+                      <span className="flex-none text-xs font-semibold text-[#6B7280] tabular-nums">
+                        {n.date}
+                      </span>
+                    </span>
+                    <span className="line-clamp-2 text-sm leading-[1.35] font-bold">{n.title}</span>
+                  </span>
+                </Link>
+              ),
+            )}
+          </div>
         </section>
       )}
 
