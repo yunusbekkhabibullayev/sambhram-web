@@ -121,6 +121,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         faq={faq.docs.map((f) => ({ id: f.id, question: f.question, answer: f.answer ?? '' }))}
         phone={site.phone}
         links={usefulLinks}
+        about={{ paragraphs: aboutParagraphs, highlights, images: aboutImages }}
       />
       {/* Planshet va kompyuter: bo'limlar tartibi misol saytdagidek: hero → qabul → biz haqimizda →
           raqamlar → rektor → yo'nalishlar → yangiliklar → hamkorlar → savollar → ariza → foydali havolalar */}

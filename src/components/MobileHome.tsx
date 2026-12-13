@@ -1,3 +1,4 @@
+import { type CarouselImage, ImageCarousel } from '@/components/client/ImageCarousel'
 import { NewsHero } from '@/components/client/NewsHero'
 import { Stepper } from '@/components/client/Stepper'
 import type { NewsItem } from '@/components/cards'
@@ -36,6 +37,12 @@ export type MobileHomeProps = {
   faq: { id: string | number; question: string; answer: string }[]
   phone?: string | null
   links: { label: string; url: string; logo?: string }[]
+  /** "Biz haqimizda": matn xatboshilari, ikki raqam va rasmlar */
+  about?: {
+    paragraphs: string[]
+    highlights: { value: string; label: string }[]
+    images: CarouselImage[]
+  }
 }
 
 /** Telefondagi bosh sahifa (≤720px), karsu.uz tartibida. Planshet va kompyuterda ko'rsatilmaydi. */
@@ -68,6 +75,7 @@ export function MobileHome({
   faq,
   phone,
   links,
+  about,
 }: MobileHomeProps) {
   const heroNews = news.slice(0, 4)
   const listNews = news.length > 4 ? news.slice(4, 7) : news.slice(0, 3)
@@ -185,6 +193,61 @@ export function MobileHome({
               ),
             )}
           </div>
+        </section>
+      )}
+
+      {/* Biz haqimizda: matn oq kartada, ikki raqam yonma-yon, ostida rasmlar karuseli */}
+      {about && about.paragraphs.length > 0 && (
+        <section data-stagger className="flex flex-col gap-5 px-4 pt-10 pb-2">
+          <h2 className="m-0 text-[26px] leading-[1.1] font-extrabold tracking-[-0.02em]">
+            {t('home.aboutTitle')}
+          </h2>
+          <div
+            data-reveal
+            className="flex flex-col gap-3.5 rounded-[18px] border border-[#EEF0F3] bg-white px-[18px] py-5"
+          >
+            {about.paragraphs.map((x, i) => (
+              <p key={i} className="m-0 text-[15px] leading-[1.6] text-[#374151]">
+                {x}
+              </p>
+            ))}
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            {about.highlights.map((h, i) => (
+              <div
+                key={i}
+                data-reveal
+                className={`relative flex flex-col gap-2 overflow-hidden rounded-[18px] p-4 ${i === 0 ? 'bg-accent text-white' : 'border border-[#EEF0F3] bg-white'}`}
+              >
+                {i === 0 && (
+                  <span className="absolute -top-8 -right-8 size-24 rounded-full bg-white/[.07]" />
+                )}
+                <span
+                  className={`relative text-[30px] leading-none font-black tracking-[-0.02em] tabular-nums ${i === 0 ? '' : 'text-accent'}`}
+                >
+                  {h.value}
+                </span>
+                <span
+                  className={`relative text-[13px] leading-snug ${i === 0 ? 'text-white/85' : 'text-[#4B5563]'}`}
+                >
+                  {h.label}
+                </span>
+              </div>
+            ))}
+          </div>
+          {about.images.length > 0 && (
+            <div data-reveal className="overflow-hidden rounded-[18px]">
+              <ImageCarousel images={about.images} className="aspect-[4/3]" />
+            </div>
+          )}
+          <Link
+            data-reveal
+            href="/universitet"
+            className="press flex h-[50px] items-center justify-center gap-2 rounded-xl border-[1.5px] border-accent text-[15px] font-bold text-accent"
+          >
+            {t('common.more')}
+            <ArrowRight size={15} />
+          </Link>
         </section>
       )}
 
