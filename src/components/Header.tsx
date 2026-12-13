@@ -293,7 +293,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
             aria-label={t('header.mainMenu')}
             // 16px, yarim qalin (600), bandlar orasida teng qat'iy oraliq,
             // menyu logotip va tugma o'rtasida joylashadi; ruscha yorliqlar uzun — 14px
-            className={`flex min-w-0 flex-1 items-center justify-center font-semibold whitespace-nowrap text-ink ${locale === 'ru' ? 'gap-x-2.5 text-[13px] min-[1440px]:gap-x-3 min-[1440px]:text-sm' : 'gap-x-4 text-sm min-[1440px]:gap-x-[22px] min-[1440px]:text-[15px]'}`}
+            className={`flex min-w-0 flex-1 items-center justify-center font-semibold whitespace-nowrap text-ink ${locale === 'ru' ? 'gap-x-2.5 text-[13px] min-[1440px]:gap-x-3' : 'gap-x-4 text-[13.5px] min-[1440px]:gap-x-6 min-[1440px]:text-sm'}`}
           >
             {NAV.map((n) => (
               <Link
@@ -735,11 +735,11 @@ function Brand({ compact = false }: { compact?: boolean }) {
       </span>
       <span aria-hidden="true" className="flex flex-col gap-1 uppercase">
         <span
-          className={`leading-none font-black tracking-[.02em] text-accent ${compact ? 'text-xl' : 'text-[22px]'}`}
+          className={`leading-none font-extrabold tracking-[.04em] text-accent ${compact ? 'text-[17px]' : 'text-[19px]'}`}
         >
           {t('brandMark')}
         </span>
-        <span className="text-xs leading-none font-bold tracking-[.24em] text-ink">
+        <span className="text-[11px] leading-none font-bold tracking-[.26em] text-ink">
           {t('brandKind')}
         </span>
       </span>
