@@ -1,9 +1,11 @@
-import { SectionNav } from '@/components/client/SectionNav'
+import Image from 'next/image'
+
+import roundLogo from '@/assets/sambhram-round.png'
 import { CmsImage } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Media } from '@/payload-types'
 
-import { ArrowRight } from './icons'
+import { ArrowRight, ChevronRight } from './icons'
 
 type T = ((key: string, values?: Record<string, string | number>) => string) & {
   raw: (key: string) => string | string[]
@@ -13,13 +15,10 @@ type Item = { id?: string | null }
 
 export type MobileAboutProps = {
   t: T
-  image?: number | Media | null
-  missionImage?: number | Media | null
   mission?: string | null
   paragraphs: string[]
   history: (Item & { year?: string | null; text?: string | null })[]
   facts: (Item & { value: string; label?: string | null })[]
-  valuesLead?: string | null
   values: (Item & { title: string; text?: string | null })[]
   leaders: {
     id: string | number
@@ -39,165 +38,271 @@ export type MobileAboutProps = {
   steps: (Item & { title: string; text?: string | null })[]
 }
 
-const EYEBROW = 'text-xs font-bold tracking-[.12em] text-accent uppercase'
-const H2 = 'm-0 text-[26px] leading-[1.1] font-extrabold tracking-[-0.02em]'
-const SECTION = 'flex scroll-mt-[136px] flex-col gap-5 px-4 pt-10'
 const BOX = 'rounded-[18px] border border-[#EEF0F3] bg-white'
+const SECTION = 'flex scroll-mt-[88px] flex-col gap-3.5 px-4 pt-8'
+const PINK_TILE = 'flex flex-none items-center justify-center bg-[#FDF0F2] text-accent'
 
-function Head({ eyebrow, title }: { eyebrow: string; title: string }) {
+/** karsu.uz uslubidagi bo'lim sarlavhasi: oq yorliq, ostida qizil chiziq */
+function TabHead({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-2">
-      <span data-reveal className={EYEBROW}>
-        {eyebrow}
-      </span>
-      <h2 data-reveal className={H2}>
-        {title}
+    <div data-reveal className="flex items-end border-b-2 border-accent">
+      <h2 className="m-0 rounded-t-xl bg-white px-3.5 py-2.5 text-[17px] font-black tracking-[.04em] uppercase">
+        {children}
       </h2>
     </div>
   )
 }
 
-/** Telefondagi "Universitet haqida" sahifasi (≤720px). Planshet va kompyuterda ko'rsatilmaydi. */
+const Svg = ({ children, size = 22 }: { children: React.ReactNode; size?: number }) => (
+  <svg
+    aria-hidden="true"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    {children}
+  </svg>
+)
+
+const ICONS: Record<string, React.ReactNode> = {
+  mission: (
+    <Svg>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="5" />
+      <circle cx="12" cy="12" r="1" />
+    </Svg>
+  ),
+  history: (
+    <Svg>
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+      <path d="M3 3v5h5M12 7v5l3 2" />
+    </Svg>
+  ),
+  numbers: (
+    <Svg>
+      <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+    </Svg>
+  ),
+  values: (
+    <Svg>
+      <path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" />
+    </Svg>
+  ),
+  leadership: (
+    <Svg>
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6" />
+      <path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.4.6 4 2.7 4 6" />
+    </Svg>
+  ),
+  documents: (
+    <Svg>
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+      <path d="M14 3v5h5M9 13h6M9 17h4" />
+    </Svg>
+  ),
+}
+
+/**
+ * Telefondagi "Universitet haqida" sahifasi (≤720px), karsu.uz uslubida: qizil bosh karta,
+ * bo'limlarga olib boruvchi kataklar, oq yorliqli bo'lim sarlavhalari.
+ * Planshet va kompyuterda ko'rsatilmaydi.
+ */
 export function MobileAbout({
   t,
-  image,
-  missionImage,
   mission,
   paragraphs,
   history,
   facts,
-  valuesLead,
   values,
   leaders,
   docs,
   steps,
 }: MobileAboutProps) {
-  const title = t.raw('titles.about') as string[]
   const [rector, ...others] = leaders
-  const nav = [
-    mission && { id: 'm-missiya', label: t('about.mNav.mission') },
-    history.length > 0 && { id: 'm-tarix', label: t('about.mNav.history') },
-    facts.length > 0 && { id: 'm-raqamlar', label: t('about.mNav.numbers') },
-    values.length > 0 && { id: 'm-qadriyatlar', label: t('about.mNav.values') },
-    leaders.length > 0 && { id: 'm-rahbariyat', label: t('about.mNav.leadership') },
-    docs.length > 0 && { id: 'm-hujjatlar', label: t('about.mNav.documents') },
-    steps.length > 0 && { id: 'm-qabul', label: t('about.mNav.admission') },
-  ].filter((x): x is { id: string; label: string } => !!x)
+  const [firstPara, ...restParas] = paragraphs
+  const tiles = [
+    { id: 'm-missiya', key: 'mission', on: !!mission || paragraphs.length > 0 },
+    { id: 'm-tarix', key: 'history', on: history.length > 0 },
+    { id: 'm-raqamlar', key: 'numbers', on: facts.length > 0 },
+    { id: 'm-qadriyatlar', key: 'values', on: values.length > 0 },
+    { id: 'm-rahbariyat', key: 'leadership', on: leaders.length > 0 },
+    { id: 'm-hujjatlar', key: 'documents', on: docs.length > 0 },
+  ].filter((x) => x.on)
 
   return (
     <div className="flex flex-col bg-[#F8FAFC] pb-10 text-[#111827] tab:hidden">
-      {/* Banner: rasm pastga qarab to'q qizilga o'tadi, ustida yo'l va sarlavha */}
-      <section className="relative flex h-[340px] flex-col justify-end overflow-hidden bg-[#5C0814] text-white">
-        <div data-no-reveal className="absolute inset-0">
-          <CmsImage
-            media={image}
-            size="hero"
-            dark
-            priority
-            className="absolute inset-0"
-            sizes="100vw"
+      {/* Yo'l qatori: oq kartada */}
+      <div className="px-4 pt-3">
+        <nav
+          data-reveal
+          aria-label={t('common.home')}
+          className="flex items-center gap-2 rounded-xl border border-[#EEF0F3] bg-white px-3.5 py-3 text-[13px] font-semibold"
+        >
+          <Link href="/" className="text-accent">
+            {t('common.home')}
+          </Link>
+          <span aria-hidden="true" className="text-[#D1D5DB]">
+            ·
+          </span>
+          <span className="text-[#6B7280]">{t('nav.about')}</span>
+        </nav>
+      </div>
+
+      {/* Bosh karta: qiya chiziqli qizil fon, logotip, nom, pastida asosiy raqamlar */}
+      <section className="px-4 pt-4">
+        <div className="relative overflow-hidden rounded-[20px] bg-[linear-gradient(160deg,#B3132B,#7E0D1F)] text-white">
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 bg-[repeating-linear-gradient(135deg,rgba(255,255,255,.05)_0_14px,transparent_14px_28px)]"
           />
-        </div>
-        <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(92,8,20,.15)_0%,rgba(92,8,20,.55)_45%,#5C0814_100%)]" />
-        <div className="relative flex flex-col gap-3 px-4 pb-7">
-          <nav
-            data-reveal
-            aria-label={t('common.home')}
-            className="flex items-center gap-1.5 text-xs font-semibold text-white/75"
-          >
-            <Link href="/">{t('common.home')}</Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-white">{t('nav.about')}</span>
-          </nav>
-          <h1 className="m-0 text-4xl leading-[1.05] font-black tracking-[-0.03em]">
-            {title.map((p, i) => (
-              <span key={i} data-reveal className="block">
-                {p}
+          <div className="relative flex flex-col gap-3.5 px-5 pt-6 pb-5">
+            <div data-reveal className="flex items-center gap-3.5">
+              <span className="size-[68px] flex-none rounded-full bg-white p-[3px] shadow-[0_6px_18px_rgba(0,0,0,.25)]">
+                <Image
+                  src={roundLogo}
+                  alt=""
+                  width={62}
+                  height={62}
+                  priority
+                  className="size-full rounded-full object-cover"
+                />
               </span>
-            ))}
-          </h1>
+              <span className="text-xs font-bold tracking-[.12em] text-white/80 uppercase">
+                {t('nav.about')}
+              </span>
+            </div>
+            <h1
+              data-reveal
+              className="m-0 text-[30px] leading-[1.12] font-black tracking-[-0.02em] text-balance"
+            >
+              {t('about.mHeroTitle')}
+            </h1>
+            <p data-reveal className="m-0 text-sm leading-[1.55] text-white/[.88]">
+              {t('about.mHeroLead')}
+            </p>
+          </div>
+          {facts.length >= 3 && (
+            <div className="relative grid grid-cols-3 border-t border-white/[.18] bg-black/[.12]">
+              {facts.slice(0, 3).map((f, i) => (
+                <span
+                  key={f.id ?? i}
+                  className="flex flex-col items-center gap-[3px] border-white/[.18] px-1.5 py-3.5 text-center not-first:border-l"
+                >
+                  <b className="text-xl font-black whitespace-nowrap tabular-nums">{f.value}</b>
+                  <span className="text-[11px] leading-[1.3] text-white/80">{f.label}</span>
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
-      {nav.length > 1 && <SectionNav items={nav} label={t('about.mNavLabel')} />}
+      {/* Bo'limlarga olib boruvchi kataklar */}
+      {tiles.length > 1 && (
+        <nav aria-label={t('about.mNavLabel')} className="px-4 pt-4">
+          <div data-reveal className="grid grid-cols-3 gap-2">
+            {tiles.map((x) => (
+              <a
+                key={x.id}
+                href={`#${x.id}`}
+                className={`press flex flex-col items-center gap-2 px-2 py-3.5 text-center ${BOX} rounded-[14px]`}
+              >
+                <span className={`size-11 rounded-xl ${PINK_TILE}`}>{ICONS[x.key]}</span>
+                <span className="text-[13px] font-bold">{t(`about.mNav.${x.key}`)}</span>
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
 
-      {/* Missiya: rasm va qo'shtirnoqli matn chap tomoni qizil kartada */}
-      {mission && (
-        <section id="m-missiya" data-stagger className={SECTION}>
-          <Head eyebrow={t('about.mission')} title={t('about.ourMission')} />
-          <CmsImage
-            media={missionImage}
-            label={t('common.photo')}
-            className="h-[220px] rounded-[18px]"
-            sizes="100vw"
-          />
-          <div
-            data-reveal
-            className="flex flex-col gap-2.5 rounded-[18px] border border-l-4 border-[#EEF0F3] border-l-accent bg-white p-5"
-          >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 34 26"
-              className="h-5 w-[26px] text-accent"
-              fill="currentColor"
+      {/* Missiya va universitet haqida matn: birinchi xatboshi ko'rinadi, qolgani ochiladi */}
+      {(mission || firstPara) && (
+        <section id="m-missiya" className={SECTION}>
+          <TabHead>{t('about.mNav.mission')}</TabHead>
+          {mission && (
+            <div
+              data-reveal
+              className="rounded-2xl border-l-4 border-accent bg-[linear-gradient(135deg,#FDF0F2,#FBE3E7)] px-4 py-[18px]"
             >
-              <path d="M0 26V15C0 6 5 1 13 0l1 4c-4 1-6 4-6 8h6v14H0zm20 0V15c0-9 5-14 13-15l1 4c-4 1-6 4-6 8h6v14H20z" />
-            </svg>
-            <p className="m-0 text-[17px] leading-[1.55] font-semibold text-pretty">{mission}</p>
+              <p className="m-0 text-[15px] leading-[1.65] text-[#4B1019] italic text-pretty">
+                {mission}
+              </p>
+            </div>
+          )}
+          {firstPara && (
+            <div data-reveal className={`flex flex-col gap-3 p-4 ${BOX} rounded-2xl`}>
+              <p className="m-0 text-[15px] leading-[1.65] text-[#374151]">{firstPara}</p>
+              {restParas.length > 0 && (
+                <details className="group flex flex-col">
+                  <summary className="press flex h-10 w-fit cursor-pointer list-none items-center gap-1.5 rounded-[10px] border border-[#F6CDD4] bg-[#FDF0F2] px-3.5 text-[13px] font-extrabold text-accent group-open:order-last group-open:mt-3 [&::-webkit-details-marker]:hidden">
+                    <span className="group-open:hidden">{t('about.mMore')}</span>
+                    <span className="hidden group-open:inline">{t('about.mLess')}</span>
+                  </summary>
+                  <div className="flex flex-col gap-3">
+                    {restParas.map((x, i) => (
+                      <p key={i} className="m-0 text-[15px] leading-[1.65] text-[#374151]">
+                        {x}
+                      </p>
+                    ))}
+                  </div>
+                </details>
+              )}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* Raqamlar: oq kartalar, sonlari qizil; toq oxirgisi butun qatorda */}
+      {facts.length > 0 && (
+        <section id="m-raqamlar" className={SECTION}>
+          <TabHead>{t('about.mNav.numbers')}</TabHead>
+          <div data-stagger className="grid grid-cols-2 gap-2">
+            {facts.map((f, i) => (
+              <div
+                key={f.id ?? i}
+                data-reveal
+                className={`flex flex-col items-center gap-1 px-2.5 py-4 text-center ${BOX} rounded-[14px] last:odd:col-span-2 last:odd:flex-row last:odd:justify-center last:odd:gap-3`}
+              >
+                <span
+                  data-countup
+                  className="text-[28px] leading-none font-black whitespace-nowrap text-accent tabular-nums"
+                >
+                  {f.value}
+                </span>
+                <span className="text-xs font-semibold text-[#6B7280]">{f.label}</span>
+              </div>
+            ))}
           </div>
         </section>
       )}
 
-      {/* Universitet haqida: birinchi xatboshi katta, qolganlari oddiy matn */}
-      {paragraphs.length > 0 && (
-        <section data-stagger className={SECTION}>
-          <Head eyebrow={t('nav.about')} title={t('about.aboutTitle')} />
-          {paragraphs.map((x, i) => (
-            <p
-              key={i}
-              data-reveal
-              className={`m-0 ${i === 0 ? 'text-[17px] leading-[1.6] font-semibold text-pretty' : 'text-[15px] leading-[1.7] text-[#374151]'}`}
-            >
-              {x}
-            </p>
-          ))}
-        </section>
-      )}
-
-      {/* Tarix: yil, nuqta va chiziq, voqea */}
+      {/* Tarixiy bosqichlar: yil chapda, chiziq va nuqta, voqea o'ngda */}
       {history.length > 0 && (
-        <section id="m-tarix" data-stagger className={SECTION}>
-          <Head
-            eyebrow={[history[0].year, history[history.length - 1].year]
-              .filter(Boolean)
-              .join(' — ')}
-            title={t('about.history')}
-          />
-          <ol data-reveal className={`m-0 list-none px-[18px] py-5 ${BOX}`}>
+        <section id="m-tarix" className={SECTION}>
+          <TabHead>{t('about.mHistory')}</TabHead>
+          <ol data-reveal className={`m-0 list-none py-1.5 pr-4 pl-1 ${BOX}`}>
             {history.map((h, i) => {
               const last = i === history.length - 1
               return (
-                <li
-                  key={h.id ?? i}
-                  data-reveal
-                  className="grid grid-cols-[52px_16px_minmax(0,1fr)] gap-x-2.5"
-                >
-                  <span className="pt-px text-[17px] font-black text-accent tabular-nums">
+                <li key={h.id ?? i} className="grid grid-cols-[58px_1fr] gap-3">
+                  <span className="pt-3 text-right text-[17px] font-black text-accent tabular-nums">
                     {h.year || '—'}
                   </span>
-                  <span aria-hidden="true" className="relative flex justify-center">
-                    <span
-                      className={`pop relative z-10 mt-[5px] size-3 rounded-full border-[2.5px] border-accent ${last ? 'bg-accent' : 'bg-white'}`}
-                    />
-                    {!last && (
-                      <span className="draw-y absolute top-[17px] -bottom-[5px] w-0.5 bg-[#F6CDD4]" />
-                    )}
-                  </span>
-                  <p
-                    className={`m-0 text-sm leading-[1.6] text-[#374151] ${last ? '' : 'pb-[22px]'}`}
+                  <span
+                    className={`relative border-l-2 py-3 pl-[18px] ${last ? 'border-[#F6CDD4]' : 'border-accent'}`}
                   >
-                    {h.text}
-                  </p>
+                    <span
+                      aria-hidden="true"
+                      className="pop absolute top-4 -left-[7px] size-3 rounded-full bg-accent shadow-[0_0_0_4px_#FDF0F2]"
+                    />
+                    <span className="text-sm leading-[1.55] text-[#374151]">{h.text}</span>
+                  </span>
                 </li>
               )
             })}
@@ -205,149 +310,82 @@ export function MobileAbout({
         </section>
       )}
 
-      {/* Raqamlar: qizil gradientli karta, ichida shaffof kataklar */}
-      {facts.length > 0 && (
-        <section id="m-raqamlar" className="scroll-mt-[136px] px-4 pt-10">
-          <div
-            data-stagger
-            className="flex flex-col gap-[18px] rounded-[20px] bg-[linear-gradient(140deg,#7E0D1F_0%,#B3132B_60%,#C8243D_100%)] px-[18px] pt-6 pb-[18px] text-white"
-          >
-            <div className="flex flex-col gap-2">
-              <span
-                data-reveal
-                className="text-xs font-bold tracking-[.12em] text-[#FFC9D1] uppercase"
-              >
-                {t('home.mStatsEyebrow')}
-              </span>
-              <h2 data-reveal className={H2}>
-                {t('about.inNumbers')}
-              </h2>
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              {facts.map((f, i) => (
-                <div
-                  key={f.id ?? i}
-                  data-reveal
-                  className="flex flex-col gap-1.5 rounded-[14px] border border-white/[.16] bg-white/10 p-4 last:odd:col-span-2 last:odd:flex-row last:odd:items-center last:odd:gap-3.5"
-                >
-                  <span
-                    data-countup
-                    className={`leading-none font-black tracking-[-0.03em] whitespace-nowrap tabular-nums ${i === 0 ? 'text-[34px]' : 'text-[30px]'}`}
-                  >
-                    {f.value}
-                  </span>
-                  <span className="text-[13px] leading-[1.35] text-white/80">{f.label}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Qadriyatlar: har biri alohida kartada, burchakda xira tartib raqami */}
+      {/* Qadriyatlar: yonga suriladigan kartalar */}
       {values.length > 0 && (
-        <section id="m-qadriyatlar" data-stagger className={SECTION}>
-          <div className="flex flex-col gap-2">
-            <span data-reveal className={EYEBROW}>
-              {t('about.values')}
-            </span>
-            <h2 data-reveal className={H2}>
-              {t('about.ourValues')}
-            </h2>
-            {valuesLead && (
-              <span data-reveal className="text-sm font-bold text-accent">
-                {valuesLead}
-              </span>
-            )}
-          </div>
-          <div className="flex flex-col gap-2.5">
+        <section id="m-qadriyatlar" className={SECTION}>
+          <TabHead>{t('about.mNav.values')}</TabHead>
+          <div
+            data-reveal
+            className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
             {values.map((v, i) => (
               <div
                 key={v.id ?? i}
-                data-reveal
-                className={`relative flex flex-col gap-2 overflow-hidden px-[18px] py-5 ${BOX}`}
+                className={`flex w-[250px] flex-none snap-start flex-col gap-2.5 px-4 py-[18px] ${BOX} rounded-2xl`}
               >
-                <span
-                  aria-hidden="true"
-                  className="absolute top-3 right-4 text-[40px] leading-none font-black text-accent/[.12] tabular-nums"
-                >
+                <span className="text-[34px] leading-none font-black text-[#F6CDD4] tabular-nums">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <span className="h-[3px] w-7 rounded-sm bg-accent" />
-                <h3 className="m-0 mt-1 text-lg font-extrabold tracking-[-0.01em]">{v.title}</h3>
-                {v.text && <p className="m-0 text-sm leading-[1.6] text-[#4B5563]">{v.text}</p>}
+                <h3 className="m-0 text-[17px] font-extrabold">{v.title}</h3>
+                {v.text && <p className="m-0 text-sm leading-[1.55] text-[#4B5563]">{v.text}</p>}
               </div>
             ))}
           </div>
         </section>
       )}
 
-      {/* Rahbariyat: rektor katta kartada, qolganlar yonga suriladigan kartalarda */}
+      {/* Rahbariyat: rektor yotiq qizil kartada, qolganlar 2 ustunli to'rda */}
       {rector && (
-        <section
-          id="m-rahbariyat"
-          data-stagger
-          className="flex scroll-mt-[136px] flex-col gap-5 pt-10"
-        >
-          <div className="px-4">
-            <Head
-              eyebrow={t('about.mLeaders', { count: leaders.length })}
-              title={t('about.leadership')}
-            />
-          </div>
+        <section id="m-rahbariyat" className={SECTION}>
+          <TabHead>{t('about.leadership')}</TabHead>
           <Link
             href={`/universitet/rahbariyat/${rector.slug}`}
             data-reveal
-            className={`press mx-4 flex flex-col overflow-hidden rounded-[20px] border border-[#EEF0F3] bg-white`}
+            className="press grid grid-cols-[132px_1fr] overflow-hidden rounded-[18px] bg-accent text-white"
           >
-            <span className="relative block h-[250px] bg-[#5C0814]">
+            <span className="relative block min-h-[190px] bg-[#5C0814]">
               <CmsImage
                 media={rector.photo}
                 dark
                 className="absolute inset-0 [&_img]:object-top"
-                sizes="100vw"
+                sizes="132px"
               />
+            </span>
+            <span className="flex flex-col justify-center gap-1.5 px-3.5 py-4">
               {rector.position && (
-                <span className="absolute top-3 left-3 rounded-[4px] border border-white/35 bg-white/[.14] px-2.5 py-[5px] text-[11px] font-bold tracking-[.12em] text-white uppercase backdrop-blur-[8px]">
+                <span className="text-[11px] font-extrabold tracking-[.12em] text-white/80 uppercase">
                   {rector.position}
                 </span>
               )}
-            </span>
-            <span className="flex flex-col gap-1.5 px-[18px] pt-4 pb-[18px]">
-              <span className="text-[19px] leading-[1.25] font-extrabold tracking-[-0.01em]">
-                {rector.name}
-              </span>
+              <span className="text-[17px] leading-[1.25] font-black">{rector.name}</span>
               {rector.degree && (
-                <span className="text-[13px] leading-[1.45] text-[#6B7280]">{rector.degree}</span>
+                <span className="text-xs leading-[1.4] text-white/85">{rector.degree}</span>
               )}
-              <span className="mt-1.5 flex items-center gap-1.5 text-[13px] font-bold text-accent">
+              <span className="mt-1.5 flex h-[38px] w-fit items-center gap-1.5 rounded-[10px] bg-white px-3.5 text-[13px] font-extrabold text-accent">
                 {t('common.more')}
                 <ArrowRight size={15} />
               </span>
             </span>
           </Link>
           {others.length > 0 && (
-            <div
-              data-reveal
-              className="flex snap-x snap-mandatory scroll-px-4 gap-2.5 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            >
+            <div data-stagger className="grid grid-cols-2 gap-2.5">
               {others.map((l) => (
                 <Link
                   key={l.id}
                   data-reveal
                   href={`/universitet/rahbariyat/${l.slug}`}
-                  className="press flex w-[200px] flex-none snap-start flex-col overflow-hidden rounded-[18px] border border-[#EEF0F3] bg-white"
+                  className={`press flex flex-col overflow-hidden ${BOX} rounded-2xl`}
                 >
                   <CmsImage
                     media={l.photo}
                     label={t('common.photo')}
-                    className="h-[240px] bg-[#F3F4F6] [&_img]:object-top"
-                    sizes="200px"
+                    className="aspect-[4/5] bg-[#F3F4F6] [&_img]:object-top"
+                    sizes="50vw"
                   />
-                  <span className="flex flex-col gap-1.5 p-3.5">
-                    <span className="text-[15px] leading-[1.3] font-extrabold">{l.name}</span>
+                  <span className="flex flex-col gap-[5px] px-2.5 pt-2.5 pb-3">
+                    <span className="text-sm leading-[1.3] font-extrabold">{l.name}</span>
                     {l.position && (
-                      <span className="line-clamp-3 text-xs leading-[1.45] text-[#6B7280]">
+                      <span className="text-[11px] leading-[1.4] font-semibold text-accent">
                         {l.position}
                       </span>
                     )}
@@ -359,61 +397,31 @@ export function MobileAbout({
         </section>
       )}
 
-      {/* Me'yoriy hujjatlar: belgi, nomi, sana va yuklab olish */}
+      {/* Me'yoriy hujjatlar */}
       {docs.length > 0 && (
-        <section id="m-hujjatlar" data-stagger className={SECTION}>
-          <Head eyebrow={t('about.mDocs', { count: docs.length })} title={t('about.documents')} />
-          <div data-reveal className={`px-4 ${BOX}`}>
+        <section id="m-hujjatlar" className={SECTION}>
+          <TabHead>{t('about.documents')}</TabHead>
+          <div data-reveal className={`px-4 py-0.5 ${BOX}`}>
             {docs.map((d) => {
               const body = (
                 <>
-                  <span className="flex size-11 flex-none items-center justify-center rounded-xl bg-[#FDF0F2] text-accent">
-                    <svg
-                      aria-hidden="true"
-                      width="20"
-                      height="20"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                      <path d="M14 3v5h5M9 13h6M9 17h4" />
-                    </svg>
+                  <span className={`size-[42px] rounded-[10px] ${PINK_TILE}`}>
+                    {ICONS.documents}
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
-                    <span className="line-clamp-2 text-sm leading-[1.35] font-bold">{d.title}</span>
+                    <span className="line-clamp-3 text-sm leading-[1.4] font-bold">{d.title}</span>
                     {d.meta && (
-                      <span className="text-xs text-[#6B7280] tabular-nums">{d.meta}</span>
+                      <span className="text-xs text-[#9CA3AF] tabular-nums">{d.meta}</span>
                     )}
                   </span>
-                  {d.href && (
-                    <span className="flex size-9 flex-none items-center justify-center rounded-full bg-[#F3F4F6]">
-                      <svg
-                        aria-hidden="true"
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M12 4v11m-5-5 5 5 5-5M5 20h14" />
-                      </svg>
-                    </span>
-                  )}
+                  {d.href && <ChevronRight size={16} className="flex-none text-[#D1D5DB]" />}
                 </>
               )
               const row =
-                'flex items-center gap-3 border-t border-[#EEF0F3] py-3.5 first:border-t-0'
+                'flex items-center gap-3 border-t border-[#F0F1F4] py-3.5 first:border-t-0'
               return d.href ? (
                 <a
                   key={d.id}
-                  data-reveal
                   href={d.href}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -423,7 +431,7 @@ export function MobileAbout({
                   {body}
                 </a>
               ) : (
-                <div key={d.id} data-reveal className={row}>
+                <div key={d.id} className={row}>
                   {body}
                 </div>
               )
@@ -432,38 +440,33 @@ export function MobileAbout({
         </section>
       )}
 
-      {/* Qabul bosqichlari: raqamli doiralar chiziq bilan tutashgan */}
+      {/* Qabul bosqichlari: raqamli qizil doiralar */}
       {steps.length > 0 && (
-        <section id="m-qabul" data-stagger className={SECTION}>
-          <Head eyebrow={t('admission.steps')} title={t('about.stepsLead')} />
-          <ol data-reveal className={`m-0 list-none px-[18px] py-5 ${BOX}`}>
-            {steps.map((s, i) => {
-              const last = i === steps.length - 1
-              return (
-                <li key={s.id ?? i} data-reveal className="flex gap-3.5">
-                  <span className="flex flex-col items-center">
-                    <span
-                      className={`pop flex size-9 flex-none items-center justify-center rounded-full border-2 border-accent text-sm font-black tabular-nums ${i === 0 ? 'bg-accent text-white' : 'bg-white text-accent'}`}
-                    >
-                      {i + 1}
-                    </span>
-                    {!last && <span className="draw-y my-1 w-0.5 flex-1 bg-[#F6CDD4]" />}
-                  </span>
-                  <span className={`flex flex-col gap-1 pt-1.5 ${last ? '' : 'pb-5'}`}>
-                    <span className="text-[15px] font-extrabold">{s.title}</span>
-                    {s.text && (
-                      <span className="text-[13px] leading-[1.55] text-[#4B5563]">{s.text}</span>
-                    )}
-                  </span>
-                </li>
-              )
-            })}
+        <section id="m-qabul" className={SECTION}>
+          <TabHead>{t('admission.steps')}</TabHead>
+          <ol data-reveal className={`m-0 list-none px-4 py-0.5 ${BOX}`}>
+            {steps.map((s, i) => (
+              <li
+                key={s.id ?? i}
+                className="flex gap-3.5 border-t border-dashed border-[#E5E7EB] py-3.5 first:border-t-0"
+              >
+                <span className="flex size-9 flex-none items-center justify-center rounded-full bg-accent text-[15px] font-black text-white tabular-nums">
+                  {i + 1}
+                </span>
+                <span className="flex flex-col gap-[3px]">
+                  <span className="text-[15px] font-extrabold">{s.title}</span>
+                  {s.text && (
+                    <span className="text-[13px] leading-normal text-[#6B7280]">{s.text}</span>
+                  )}
+                </span>
+              </li>
+            ))}
           </ol>
         </section>
       )}
 
-      {/* Oxirida: to'q karta va ariza tugmasi */}
-      <section className="px-4 pt-10">
+      {/* Oxirida: qizil ariza kartasi */}
+      <section className="px-4 pt-8">
         <div
           data-reveal
           className="flex flex-col gap-3.5 rounded-[20px] bg-accent px-5 py-[22px] text-white"

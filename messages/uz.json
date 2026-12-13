@@ -265,6 +265,11 @@
     "nextPhoto": "Keyingi rasm"
   },
   "about": {
+    "mHeroTitle": "Jizzax Sambhram universiteti",
+    "mHeroLead": "Nodavlat oliy ta’lim muassasasi · Vazirlar Mahkamasining 2021-yil 29-iyundagi 401-son qarori",
+    "mMore": "Batafsil o‘qish",
+    "mLess": "Yopish",
+    "mHistory": "Tarixiy bosqichlar",
     "mission": "MISSIYA",
     "vision": "VIZYON",
     "values": "QADRIYATLAR",

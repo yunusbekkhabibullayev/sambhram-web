@@ -48,13 +48,10 @@ export default async function AboutPage({ params }: Props) {
       {/* Telefon (≤720px): alohida, ixcham ko'rinish */}
       <MobileAbout
         t={t}
-        image={a.image}
-        missionImage={a.missionImage}
         mission={a.mission}
         paragraphs={paragraphs}
         history={a.history ?? []}
         facts={a.facts ?? []}
-        valuesLead={a.values}
         values={values}
         leaders={leaders.docs.map((l) => ({
           id: l.id,

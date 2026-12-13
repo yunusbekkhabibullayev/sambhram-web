@@ -265,6 +265,11 @@
     "nextPhoto": "Next photo"
   },
   "about": {
+    "mHeroTitle": "Sambhram University, Jizzakh",
+    "mHeroLead": "Private higher education institution · Cabinet of Ministers Resolution No. 401 of 29 June 2021",
+    "mMore": "Read more",
+    "mLess": "Show less",
+    "mHistory": "Milestones",
     "mission": "MISSION",
     "vision": "VISION",
     "values": "VALUES",
