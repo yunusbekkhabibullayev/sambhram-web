@@ -60,9 +60,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
     tag: `${n.categoryLabel} · ${n.date}`,
     a: displayTitle(n.title, locale),
     image: mediaUrl(n.cover, 'hero'),
+    thumb: mediaUrl(n.cover, 'thumb'),
     alt: mediaAlt(n.cover),
     href: `/yangiliklar/${n.slug}`,
-    cta: t('common.more'),
+    cta: t('home.heroRead'),
   }))
   // Slayderdagi 4 ta yangilik bu bo'limda takrorlanmaydi (kam bo'lsa — birinchilari)
   const [mainNews, ...otherNews] =

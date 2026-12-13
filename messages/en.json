@@ -128,7 +128,10 @@
     "readMore": "Read more",
     "readLess": "Show less",
     "pause": "Pause slideshow",
-    "play": "Play slideshow"
+    "play": "Play slideshow",
+    "heroBadge": "News",
+    "heroRead": "Read the story",
+    "heroAll": "All news"
   },
   "titles": {
     "about": [

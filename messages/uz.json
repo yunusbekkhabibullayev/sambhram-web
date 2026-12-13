@@ -128,7 +128,10 @@
     "readMore": "Ko‘proq o‘qish",
     "readLess": "Yopish",
     "pause": "Slayderni to‘xtatish",
-    "play": "Slayderni davom ettirish"
+    "play": "Slayderni davom ettirish",
+    "heroBadge": "Yangilik",
+    "heroRead": "Yangilikni o‘qish",
+    "heroAll": "Barcha yangiliklar"
   },
   "titles": {
     "about": [
