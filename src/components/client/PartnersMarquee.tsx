@@ -9,6 +9,7 @@ export type PartnerItem = {
   name: string
   logo: string | null
   url?: string | null
+  country?: string | null
 }
 
 /**
@@ -16,8 +17,18 @@ export type PartnerItem = {
  * sirpanadi; sichqoncha yoki barmoq bilan surish mumkin, sichqoncha ustida turganda to'xtaydi.
  * `prefers-reduced-motion` yoqilgan bo'lsa o'zi aylanmaydi (surish ishlaydi).
  */
-export function PartnersMarquee({ items, label }: { items: PartnerItem[]; label: string }) {
+export function PartnersMarquee({
+  items,
+  label,
+  single = false,
+}: {
+  items: PartnerItem[]
+  label: string
+  /** Kompyuter: bitta qator, chetlari so'nadi, kartalar bir xil kenglikda (mamlakat va to'liq nom) */
+  single?: boolean
+}) {
   if (!items.length) return null
+  if (single) return <Row items={items} dir={-1} label={label} wide />
   // Hamkorlar ikki qatorga bo'linadi; kam bo'lsa ikkala qatorda hammasi chiqadi
   const half = Math.ceil(items.length / 2)
   const rows =
@@ -33,21 +44,32 @@ export function PartnersMarquee({ items, label }: { items: PartnerItem[]; label:
 
 const SPEED = 40 // px/soniya
 
-function Row({ items, dir, label }: { items: PartnerItem[]; dir: 1 | -1; label?: string }) {
+function Row({
+  items,
+  dir,
+  label,
+  wide = false,
+}: {
+  items: PartnerItem[]
+  dir: 1 | -1
+  label?: string
+  wide?: boolean
+}) {
   const trackRef = useRef<HTMLDivElement>(null)
   const setRef = useRef<HTMLUListElement>(null)
   const moved = useRef(false)
   const offset = useRef(0)
   const drag = useRef<{ x: number; start: number } | null>(null)
   const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
   const [dragging, setDragging] = useState(false)
   const paused = useRef(false)
   useEffect(() => {
-    paused.current = hovered || dragging
-  }, [hovered, dragging])
+    paused.current = hovered || dragging || focused
+  }, [hovered, dragging, focused])
 
   // Bitta to'plam kamida 8 ta logotipdan iborat bo'lsin — keng ekranda ham bo'sh joy qolmaydi
-  const reps = Math.max(1, Math.ceil(8 / items.length))
+  const reps = wide ? 1 : Math.max(1, Math.ceil(8 / items.length))
   const set = Array.from({ length: reps }, () => items).flat()
 
   useEffect(() => {
@@ -95,7 +117,9 @@ function Row({ items, dir, label }: { items: PartnerItem[]; dir: 1 | -1; label?:
 
   return (
     <div
-      className={`overflow-hidden select-none touch-pan-y ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
+      className={`overflow-hidden select-none touch-pan-y ${dragging ? 'cursor-grabbing' : 'cursor-grab'} ${wide ? 'py-1 [mask-image:linear-gradient(90deg,transparent,#000_120px,#000_calc(100%-120px),transparent)]' : ''}`}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
       onPointerDown={onDown}
       onPointerMove={onMove}
       onPointerUp={onUp}
@@ -122,7 +146,7 @@ function Row({ items, dir, label }: { items: PartnerItem[]; dir: 1 | -1; label?:
                 aria-hidden={(copy === 0 && n >= items.length) || undefined}
                 className="flex flex-none items-center py-1 pr-4"
               >
-                <Logo p={p} />
+                {wide ? <WideCard p={p} /> : <Logo p={p} />}
               </li>
             ))}
           </ul>
@@ -161,6 +185,47 @@ function Logo({ p }: { p: PartnerItem }) {
     </span>
   )
   const cls = 'group block'
+  return p.url ? (
+    <a href={p.url} target="_blank" rel="noopener noreferrer" draggable={false} className={cls}>
+      {inner}
+    </a>
+  ) : (
+    <span className={cls}>{inner}</span>
+  )
+}
+
+/** Kompyuter kartasi: 340×120, chapda 72×72 kulrang logotip maydoni, o'ngda mamlakat va to'liq nom */
+function WideCard({ p }: { p: PartnerItem }) {
+  const mark = partnerMark(p.name)
+  const inner = (
+    <span className="grid h-[120px] w-[340px] grid-cols-[72px_minmax(0,1fr)] items-center gap-4 rounded-2xl border border-line bg-white px-5 transition-colors duration-150 ease-out group-hover:border-accent group-focus-visible:border-accent">
+      <span className="flex size-[72px] items-center justify-center rounded-xl bg-[#F6F7F9] p-2.5">
+        {p.logo ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={p.logo}
+            alt=""
+            draggable={false}
+            loading="lazy"
+            className="max-h-full max-w-full object-contain"
+          />
+        ) : (
+          <span className="text-[17px] font-extrabold text-accent">{mark}</span>
+        )}
+      </span>
+      <span className="flex min-w-0 flex-col gap-1">
+        {p.country && (
+          <span className="text-[11px] font-bold tracking-[.08em] text-[#6B7280] uppercase">
+            {p.country}
+          </span>
+        )}
+        <span className="line-clamp-3 text-[15px] leading-[1.3] font-bold text-ink transition-colors duration-150 group-hover:text-accent group-focus-visible:text-accent">
+          {p.name}
+        </span>
+      </span>
+    </span>
+  )
+  const cls = 'group block rounded-2xl outline-none'
   return p.url ? (
     <a href={p.url} target="_blank" rel="noopener noreferrer" draggable={false} className={cls}>
       {inner}

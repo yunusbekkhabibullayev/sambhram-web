@@ -982,8 +982,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         {partners.docs.length > 0 && (
           <section className="wrap section max-tab:order-10 max-tab:pt-8">
             <>
-              {/* Kompyuter: lenta o'rniga harakatsiz 4 ustunli to'r — logotip, mamlakat, to'liq nom,
-                hamkorlik turi va memorandum havolasi; hover'da faqat chegara qizil */}
+              {/* Kompyuter: bitta qatorli lenta, chetlari so'nadi; bir xil kartalar (logotip, mamlakat,
+                to'liq nom), bosilganda memorandum PDF; kursor yoki fokusda to'xtaydi */}
               <div className="flex flex-col gap-10 max-lap:hidden">
                 <div className="flex items-end justify-between gap-10">
                   <div className="flex flex-col gap-3">
@@ -1010,71 +1010,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     <ArrowRight size={18} />
                   </Link>
                 </div>
-                <ul className="m-0 grid list-none grid-cols-4 gap-5 p-0">
-                  {partners.docs.map((p) => (
-                    <li
-                      key={p.id}
-                      className="flex flex-col gap-[18px] rounded-2xl border border-line bg-white p-6 transition-colors duration-150 ease-out hover:border-accent"
-                    >
-                      <span className="flex h-16 w-[120px] items-center justify-start">
-                        {mediaUrl(p.logo) ? (
-                          <Image
-                            src={mediaUrl(p.logo)!}
-                            alt={mediaAlt(p.logo) || p.name}
-                            width={120}
-                            height={64}
-                            className="max-h-16 w-auto max-w-[120px] object-contain"
-                          />
-                        ) : (
-                          <span className="text-xl font-extrabold text-accent">
-                            {p.name.match(/\(([^)]+)\)/)?.[1] ?? p.name.split(' ')[0]}
-                          </span>
-                        )}
-                      </span>
-                      <span className="flex flex-1 flex-col gap-1.5">
-                        {p.country && (
-                          <span className="text-xs font-bold tracking-[.08em] text-[#6B7280] uppercase">
-                            {p.country}
-                          </span>
-                        )}
-                        <span className="text-lg leading-[1.3] font-bold text-ink">{p.name}</span>
-                        {p.kind && (
-                          <span className="text-sm leading-normal text-[#4B5563]">{p.kind}</span>
-                        )}
-                      </span>
-                      <span className="border-t border-[#EEF0F3] pt-3.5">
-                        {p.url ? (
-                          <a
-                            href={p.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex min-h-6 items-center gap-1.5 text-sm font-bold text-accent hover:text-[#8F0F22]"
-                          >
-                            <svg
-                              aria-hidden="true"
-                              width="16"
-                              height="16"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            >
-                              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                              <path d="M14 3v5h5M9 14h6M9 17h4" />
-                            </svg>
-                            {t('home.partnersMou')}
-                          </a>
-                        ) : (
-                          <span className="text-sm font-semibold text-[#9CA3AF]">
-                            {t('home.partnersSigned')}
-                          </span>
-                        )}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                <PartnersMarquee
+                  single
+                  label={t('home.partnersTitle')}
+                  items={partners.docs.map((p) => ({
+                    id: p.id,
+                    name: p.name,
+                    logo: mediaUrl(p.logo),
+                    url: p.url || null,
+                    country: p.country,
+                  }))}
+                />
               </div>
               <span className="mb-3 block text-xs font-bold tracking-[.12em] text-accent uppercase max-tab:hidden lap:hidden">
                 {t('home.partnersEyebrow')}
