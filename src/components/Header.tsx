@@ -293,7 +293,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
             aria-label={t('header.mainMenu')}
             // 16px, yarim qalin (600), bandlar orasida teng qat'iy oraliq,
             // menyu logotip va tugma o'rtasida joylashadi; ruscha yorliqlar uzun — 14px
-            className={`flex min-w-0 flex-1 items-center justify-center font-semibold whitespace-nowrap text-ink ${locale === 'ru' ? 'gap-x-2.5 text-[13px] min-[1440px]:gap-x-3' : 'gap-x-4 text-[13.5px] min-[1440px]:gap-x-6 min-[1440px]:text-sm'}`}
+            className={`flex min-w-0 flex-1 items-center justify-center font-semibold whitespace-nowrap text-ink ${locale === 'ru' ? 'gap-x-2.5 text-[13px] min-[1440px]:gap-x-3 min-[1440px]:text-[13.5px]' : 'gap-x-4 text-sm min-[1440px]:gap-x-6 min-[1440px]:text-[14.5px]'}`}
           >
             {NAV.map((n) => (
               <Link
