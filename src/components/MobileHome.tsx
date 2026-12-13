@@ -41,7 +41,6 @@ export type MobileHomeProps = {
   /** "Biz haqimizda": matn xatboshilari, ikki raqam va rasmlar */
   about?: {
     paragraphs: string[]
-    highlights: { value: string; label: string }[]
     images: CarouselImage[]
   }
 }

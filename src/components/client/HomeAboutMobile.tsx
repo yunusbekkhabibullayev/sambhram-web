@@ -8,16 +8,13 @@ import type { CarouselImage } from './ImageCarousel'
 
 /**
  * Telefondagi bosh sahifa: "Biz haqimizda" (slayderdan keyin). Bitta oq karta: tepada bitta rasm,
- * birinchi xatboshi ochiq, qolgani "Ko'proq o'qish" yozuvi bilan ochiladi, oxirida ikki fakt qatori
- * (pushti katakda qiymat, yonida izoh).
+ * birinchi xatboshi ochiq, qolgani "Ko'proq o'qish" yozuvi bilan ochiladi.
  */
 export function HomeAboutMobile({
   paragraphs,
-  highlights,
   images,
 }: {
   paragraphs: string[]
-  highlights: { value: string; label: string }[]
   images: CarouselImage[]
 }) {
   const t = useTranslations()
@@ -83,19 +80,6 @@ export function HomeAboutMobile({
                 </svg>
               </button>
             </>
-          )}
-
-          {highlights.length > 0 && (
-            <ul className="m-0 mt-1 flex list-none flex-col gap-3 border-t border-[#E9EBEF] p-0 pt-4">
-              {highlights.map((h, i) => (
-                <li key={i} className="flex items-center gap-3.5">
-                  <span className="flex h-[52px] min-w-16 flex-none items-center justify-center rounded-[14px] bg-[#FDF0F2] px-2.5 text-[19px] font-black tracking-[-0.01em] text-accent tabular-nums">
-                    {h.value}
-                  </span>
-                  <span className="text-[15px] leading-[1.4] font-semibold">{h.label}</span>
-                </li>
-              ))}
-            </ul>
           )}
         </div>
       </div>

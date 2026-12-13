@@ -123,7 +123,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         links={usefulLinks}
         about={{
           paragraphs: aboutParagraphs,
-          highlights,
           images: aboutImages,
         }}
       />
