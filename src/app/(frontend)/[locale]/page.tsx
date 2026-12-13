@@ -672,7 +672,69 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         {/* Ta'lim yo'nalishlari (misoldagi "Ta'lim dasturi" kabi): chapda sarlavha, o'ngda izoh;
           kulrang kartalar, ustiga kelganda yo'nalish rasmi ochiladi va matn oqaradi */}
         <section id="dasturlar" className="wrap section max-tab:order-5 max-tab:pt-8">
-          <div className="mb-8 grid items-start gap-4 max-tab:mb-3.5 max-tab:flex max-tab:items-center max-tab:justify-between lap:mb-12 lap:grid-cols-2 lap:gap-12">
+          {/* Kompyuter: belgi, sarlavha va bir gaplik izoh, o'ngda "Barcha dasturlar"; ostida dasturlar
+            ro'yxati — kod, nom va tavsif, muddat, o'q. Hover: qator och pushti, o'q qizil */}
+          <div className="flex flex-col gap-10 max-lap:hidden">
+            <div className="flex items-end justify-between gap-10">
+              <div className="flex flex-col gap-3">
+                <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+                  {t('home.programsEyebrow')}
+                </span>
+                <h2 className="h2">{t('home.programsHeading')}</h2>
+                <p className="m-0 max-w-[62ch] text-[17px] leading-relaxed text-pretty text-[#4B5563]">
+                  {t('home.programsIntro', {
+                    bachelor: programs.docs.filter((p) => p.level !== 'master').length,
+                    master: programs.docs.filter((p) => p.level === 'master').length,
+                  })}
+                </p>
+              </div>
+              <Link
+                href="/talim"
+                className="flex min-h-11 flex-none items-center gap-2 text-[15px] font-bold text-accent transition-colors duration-150 ease-out hover:text-[#8F0F22]"
+              >
+                {t('home.programsAll')}
+                <ArrowRight size={18} />
+              </Link>
+            </div>
+            <ul className="m-0 list-none border-b border-line p-0">
+              {programs.docs.map((p) => (
+                <li key={p.id} className="border-t border-line">
+                  <Link
+                    href={`/talim/${p.slug}`}
+                    className="group grid grid-cols-[150px_minmax(0,1fr)_200px_44px] items-center gap-8 px-5 py-6 transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[#FBF1F3] focus-visible:bg-[#FBF1F3]"
+                  >
+                    <span className="text-[22px] font-extrabold tracking-[-0.01em] text-accent">
+                      {p.degree}
+                    </span>
+                    <span className="flex flex-col gap-1.5">
+                      <span className="text-xl leading-snug font-bold text-ink">{p.title}</span>
+                      {p.summary && (
+                        <span className="text-[15px] leading-normal text-[#4B5563]">
+                          {p.summary}
+                        </span>
+                      )}
+                    </span>
+                    <span className="flex flex-col gap-0.5">
+                      <span className="text-base font-bold text-ink tabular-nums">
+                        {p.years} {t('common.years')}
+                      </span>
+                      <span className="text-sm text-[#6B7280]">
+                        {p.level === 'master' ? t('common.master') : t('common.bachelor')} ·{' '}
+                        {t('home.programsForm')}
+                      </span>
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="flex size-11 items-center justify-center rounded-xl bg-soft text-ink transition-colors duration-150 group-hover:bg-accent group-hover:text-white group-focus-visible:bg-accent group-focus-visible:text-white"
+                    >
+                      <ArrowRight size={18} />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="mb-8 grid items-start gap-4 max-tab:mb-3.5 max-tab:flex max-tab:items-center max-tab:justify-between lap:hidden">
             <h2 className={`h2 ${h2m}`}>{t('home.programsTitle')}</h2>
             <Link
               href="/talim"
@@ -702,7 +764,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               }}
             />
           </div>
-          <div className="grid grid-cols-2 gap-3 max-tab:hidden tab:gap-4 lap:grid-cols-5 lap:gap-5">
+          <div className="grid grid-cols-2 gap-3 max-tab:hidden tab:gap-4 lap:hidden">
             {programs.docs.map((p) => (
               // Telefonda ham 2 ustun (ro'yxat cho'zilmaydi); toq sonli oxirgisi to'liq kenglikda
               <div

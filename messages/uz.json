@@ -158,45 +158,23 @@
     "aboutRow3Label": "Ta’lim tili",
     "aboutRow3Value": "Ingliz tili",
     "aboutRow3Note": "Barcha dasturlarda, kunduzgi shakl",
-    "aboutName": "Jizzax Sambhram universiteti"
+    "aboutName": "Jizzax Sambhram universiteti",
+    "programsEyebrow": "Ta’lim dasturlari",
+    "programsHeading": "Ta’lim yo‘nalishlari",
+    "programsIntro": "Ta’lim ingliz tilida, xalqaro o‘quv rejalari asosida: bakalavriatda {bachelor} ta, magistraturada {master} ta yo‘nalish.",
+    "programsAll": "Barcha dasturlar",
+    "programsForm": "kunduzgi"
   },
   "titles": {
-    "about": [
-      "Universitet ",
-      "haqida"
-    ],
-    "programs": [
-      "Ta'lim ",
-      "yo'nalishlari"
-    ],
-    "news": [
-      "Yangiliklar va ",
-      "e'lonlar"
-    ],
-    "science": [
-      "Ilm-fan va ",
-      "innovatsiyalar"
-    ],
-    "international": [
-      "Xalqaro ",
-      "aloqalar"
-    ],
-    "life": [
-      "Talabalar ",
-      "hayoti"
-    ],
-    "openData": [
-      "Ochiq ",
-      "ma'lumotlar"
-    ],
-    "contact": [
-      "Biz bilan ",
-      "bog'laning"
-    ],
-    "search": [
-      "Qidiruv ",
-      "natijalari"
-    ]
+    "about": ["Universitet ", "haqida"],
+    "programs": ["Ta'lim ", "yo'nalishlari"],
+    "news": ["Yangiliklar va ", "e'lonlar"],
+    "science": ["Ilm-fan va ", "innovatsiyalar"],
+    "international": ["Xalqaro ", "aloqalar"],
+    "life": ["Talabalar ", "hayoti"],
+    "openData": ["Ochiq ", "ma'lumotlar"],
+    "contact": ["Biz bilan ", "bog'laning"],
+    "search": ["Qidiruv ", "natijalari"]
   },
   "programs": {
     "mList": "Yo'nalishlar",
