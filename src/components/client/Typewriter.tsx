@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from 'react'
  */
 export function Typewriter({
   text,
-  speed = 28,
+  speed = 18,
   typedClassName = '',
 }: {
   text: string
@@ -17,13 +17,15 @@ export function Typewriter({
   typedClassName?: string
 }) {
   const ref = useRef<HTMLSpanElement>(null)
-  const [count, setCount] = useState<number | null>(null)
+  const out = useRef<HTMLSpanElement>(null)
+  // Faqat yozish boshlanganini bildiradi; har bir harf React state orqali emas, to'g'ridan-to'g'ri DOM'ga yoziladi
+  const [typing, setTyping] = useState(false)
 
   useEffect(() => {
     const el = ref.current
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let timer: number | undefined
-    setCount(0)
+    setTyping(true)
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return
@@ -31,7 +33,7 @@ export function Typewriter({
         let i = 0
         timer = window.setInterval(() => {
           i += 1
-          setCount(i)
+          if (out.current) out.current.textContent = text.slice(0, i)
           if (i >= text.length) window.clearInterval(timer)
         }, speed)
       },
@@ -44,13 +46,12 @@ export function Typewriter({
     }
   }, [text, speed])
 
-  const typing = count !== null
   return (
     <span ref={ref} className="relative inline-block">
       <span className={typing ? 'invisible' : ''}>{text}</span>
       {typing && (
         <span aria-hidden="true" className="absolute inset-0">
-          <span className={typedClassName}>{text.slice(0, count)}</span>
+          <span ref={out} className={typedClassName} />
           <span className="ml-0.5 inline-block h-[0.82em] w-0.5 animate-[typewriter-blink_.9s_step-end_infinite] bg-accent align-[-0.08em]" />
         </span>
       )}

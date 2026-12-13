@@ -126,7 +126,9 @@
     "mDegree": "Degree",
     "mTuition": "Tuition",
     "readMore": "Read more",
-    "readLess": "Show less"
+    "readLess": "Show less",
+    "pause": "Pause slideshow",
+    "play": "Play slideshow"
   },
   "titles": {
     "about": [

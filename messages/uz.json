@@ -126,7 +126,9 @@
     "mDegree": "Daraja",
     "mTuition": "Kontrakt",
     "readMore": "Ko‘proq o‘qish",
-    "readLess": "Yopish"
+    "readLess": "Yopish",
+    "pause": "Slayderni to‘xtatish",
+    "play": "Slayderni davom ettirish"
   },
   "titles": {
     "about": [

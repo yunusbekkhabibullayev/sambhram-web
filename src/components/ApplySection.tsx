@@ -20,7 +20,8 @@ export async function ApplySection({ locale }: { locale: Locale }) {
   ])
   const options: ProgramOption[] = programs.docs.map((p) => ({
     id: p.id,
-    label: `${p.title} (${p.degree})`,
+    // Daraja nomi boshida — tor ro'yxatda kesilsa ham qaysi dastur ekani ko'rinadi
+    label: p.degree ? `${p.degree} — ${p.title}` : p.title,
     level: p.level,
   }))
 

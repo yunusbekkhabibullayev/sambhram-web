@@ -28,16 +28,28 @@ export type Slide = {
  * - Planshet va kompyuterda matn chapda, rasm ustida chapdan o'ngga so'nadigan qoplama.
  * - Telefonda baland karta, matn pastda, qoplama pastdan.
  * - Strelkalar: ≥1500px da slaydning ikki yonida, undan tor ekranda slayd ostida.
- * - Faqat faol slayd o'qiladi va fokuslanadi (qolganlari inert), sarlavhasi h1.
+ * - Faqat faol slayd o'qiladi va fokuslanadi (qolganlari inert), sarlavhasi h2 (sahifaning h1 i alohida).
+ * - O'zi almashganda ekran o'quvchiga e'lon qilinmaydi (faqat qo'lda almashtirilganda); pauza tugmasi bor.
  */
 export function HeroSlider({ slides }: { slides: Slide[] }) {
   const t = useTranslations()
   const [i, setI] = useState(0)
   const touchX = useRef<number | null>(null)
   const many = slides.length > 1
+  const [paused, setPaused] = useState(false)
+  // Foydalanuvchi o'zi almashtirganmi — faqat shunda yangi slayd ekran o'quvchiga e'lon qilinadi
+  const [manual, setManual] = useState(false)
   const go = (n: number) => setI((n + slides.length) % slides.length)
-  // Har 6 soniyada keyingi slayd (sichqoncha ustida yoki fokusda to'xtaydi)
-  const autoplay = useAutoplay(() => go(i + 1), { delay: 6000, enabled: many, resetKey: i })
+  const goManual = (n: number) => {
+    setManual(true)
+    go(n)
+  }
+  // Har 6 soniyada keyingi slayd (sichqoncha ustida, fokusda yoki pauzada to'xtaydi)
+  const autoplay = useAutoplay(() => go(i + 1), {
+    delay: 6000,
+    enabled: many && !paused,
+    resetKey: i,
+  })
   if (!slides.length) return null
 
   return (
@@ -49,13 +61,13 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
       {...autoplay}
     >
       <div
-        className="overflow-hidden rounded-3xl max-tab:rounded-none"
+        className="relative overflow-hidden rounded-3xl max-tab:rounded-none"
         onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
         onTouchEnd={(e) => {
           if (touchX.current === null || !many) return
           const dx = e.changedTouches[0].clientX - touchX.current
           touchX.current = null
-          if (Math.abs(dx) > 50) go(dx < 0 ? i + 1 : i - 1)
+          if (Math.abs(dx) > 50) goManual(dx < 0 ? i + 1 : i - 1)
         }}
       >
         <div
@@ -64,7 +76,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
         >
           {slides.map((s, n) => {
             const active = n === i
-            const Title = active ? 'h1' : 'p'
+            const Title = active ? 'h2' : 'p'
             // Faol slayd matni ketma-ket pastdan ko'tariladi (slayd almashganda qayta)
             const anim = active ? 'hero-rise' : ''
             return (
@@ -97,7 +109,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                 </div>
                 <div
                   className="relative flex w-full flex-col justify-end gap-6 p-5 pb-6 max-tab:static max-tab:gap-4 max-tab:px-4 max-tab:pt-[18px] max-tab:pb-2 tab:max-w-[56%] tab:justify-between tab:px-10 tab:py-10 lap:max-w-[50%] lap:px-20 lap:py-[60px]"
-                  aria-live={active ? 'polite' : undefined}
+                  aria-live={active && manual ? 'polite' : 'off'}
                 >
                   <div className="flex flex-col gap-4 lap:gap-5">
                     {s.tag && (
@@ -143,6 +155,23 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
             )
           })}
         </div>
+        {many && (
+          <button
+            type="button"
+            onClick={() => setPaused((p) => !p)}
+            aria-pressed={paused}
+            aria-label={paused ? t('home.play') : t('home.pause')}
+            className="press absolute right-5 bottom-5 z-10 flex size-11 cursor-pointer items-center justify-center rounded-full border border-white/40 bg-black/35 text-white backdrop-blur-sm transition-colors hover:bg-black/55 max-tab:hidden"
+          >
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              {paused ? (
+                <path d="M8 5.5v13l11-6.5z" />
+              ) : (
+                <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+              )}
+            </svg>
+          </button>
+        )}
       </div>
 
       {many && (
@@ -152,7 +181,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
             <button
               key={n}
               type="button"
-              onClick={() => go(n)}
+              onClick={() => goManual(n)}
               aria-label={t('home.slide', { n: n + 1 })}
               aria-current={n === i ? 'true' : undefined}
               className="flex h-11 cursor-pointer items-center px-[3px]"
@@ -166,8 +195,8 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
       )}
       {many && (
         <div className="mt-5 flex justify-center gap-4 max-tab:hidden tab:justify-end min-[1500px]:pointer-events-none min-[1500px]:absolute min-[1500px]:inset-0 min-[1500px]:mt-0">
-          <Arrow dir="prev" label={t('home.prevSlide')} onClick={() => go(i - 1)} />
-          <Arrow dir="next" label={t('home.nextSlide')} onClick={() => go(i + 1)} />
+          <Arrow dir="prev" label={t('home.prevSlide')} onClick={() => goManual(i - 1)} />
+          <Arrow dir="next" label={t('home.nextSlide')} onClick={() => goManual(i + 1)} />
         </div>
       )}
     </div>

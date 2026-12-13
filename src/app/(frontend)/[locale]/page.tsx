@@ -17,7 +17,7 @@ import { CmsImage } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal, list, mediaAlt, mediaUrl } from '@/lib/cms'
-import { localizePrice, telHref } from '@/lib/format'
+import { displayTitle, localizePrice, telHref } from '@/lib/format'
 import { toNewsItem } from '@/lib/mappers'
 import { alternates } from '@/lib/seo'
 
@@ -45,8 +45,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
     list('news', locale, {
       where: { isNotice: { not_equals: true }, _status: { equals: 'published' } },
       sort: '-publishedAt',
-      // Telefonda: 4 tasi hero slayderida, keyingi 3 tasi ro'yxatda
-      limit: 7,
+      // 4 tasi hero slayderida; keyingilari yangiliklar bo'limida (telefonda 3 ta, kompyuterda 4 ta)
+      limit: 8,
     }),
     list('programs', locale, { sort: 'order' }),
     list('partners', locale, { where: { showOnHome: { equals: true } }, sort: 'order', limit: 10 }),
@@ -58,13 +58,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   // Hero slayderi telefondagi bilan bir xil: oxirgi 4 ta yangilik (rasmi, turkumi va sanasi, sarlavhasi)
   const slides = newsItems.slice(0, 4).map((n) => ({
     tag: `${n.categoryLabel} · ${n.date}`,
-    a: n.title,
+    a: displayTitle(n.title, locale),
     image: mediaUrl(n.cover, 'hero'),
     alt: mediaAlt(n.cover),
     href: `/yangiliklar/${n.slug}`,
     cta: t('common.more'),
   }))
-  const [mainNews, ...otherNews] = newsItems.slice(0, 4)
+  // Slayderdagi 4 ta yangilik bu bo'limda takrorlanmaydi (kam bo'lsa — birinchilari)
+  const [mainNews, ...otherNews] =
+    newsItems.length > 4 ? newsItems.slice(4, 8) : newsItems.slice(0, 4)
   const stats = site.stats ?? []
   const usefulLinks: LinkItem[] = (site.usefulLinks ?? [])
     .filter((l) => l.url)
@@ -82,10 +84,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
     .map((m) => ({ src: mediaUrl(m, 'hero'), alt: mediaAlt(m) }))
     .filter((x): x is CarouselImage => !!x.src)
     .filter((x, i, all) => all.findIndex((y) => y.src === x.src) === i)
-  const highlights = [
-    { value: t('home.aboutYear'), label: t('home.aboutYearLabel') },
-    { value: t('home.aboutPrograms'), label: t('home.aboutProgramsLabel') },
-  ]
+  // "5 ta ta'lim dasturi" "Universitet raqamlarda"da bor — bu yerda takrorlanmaydi
+  const highlights = [{ value: t('home.aboutYear'), label: t('home.aboutYearLabel') }]
   const rector = rectors.docs[0]
   // Iqtibosning birinchi gapi sarlavha (harfma-harf yoziladi), qolgani ostidagi izoh
   const quote = (site.rectorQuote ?? '').trim()
@@ -95,6 +95,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
 
   return (
     <>
+      {/* Bosh sahifaning yagona h1 i (ko'rinmaydi): slayd sarlavhalari h2 */}
+      <h1 className="sr-only">{t('header.brandName')}</h1>
       {/* Telefon (≤720px): karsu.uz uslubidagi alohida bosh sahifa */}
       <MobileHome
         t={t}
@@ -383,7 +385,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   {mediaUrl(p.cover) && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-0 -z-10 opacity-0 transition-opacity duration-400 group-hover:opacity-100 group-focus-visible:opacity-100 after:absolute after:inset-0 after:bg-[linear-gradient(rgba(10,10,11,.25),rgba(10,10,11,.45)_45%,rgba(10,10,11,.72))]"
+                      className="absolute inset-0 -z-10 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 after:absolute after:inset-0 after:bg-[linear-gradient(rgba(10,10,11,.25),rgba(10,10,11,.45)_45%,rgba(10,10,11,.72))]"
                     >
                       <CmsImage
                         media={p.cover}
@@ -395,16 +397,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   {!mediaUrl(p.cover) && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-0 -z-10 bg-accent opacity-0 transition-opacity duration-400 group-hover:opacity-100"
+                      className="absolute inset-0 -z-10 bg-accent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
                     />
                   )}
                   <span className="absolute top-4 left-4 rounded-full border border-line bg-white/70 px-3 py-1 text-xs font-bold tracking-[.04em] text-accent transition-colors group-hover:border-white group-hover:bg-white/15 group-hover:text-white tab:top-5 tab:left-5 lap:top-6 lap:left-6">
                     {p.degree}
                   </span>
-                  <h3 className="m-0 text-base leading-[1.3] font-bold transition-transform tab:text-lg duration-500 lap:text-[22px] [@media(hover:hover)]:group-hover:-translate-y-1">
+                  <h3 className="m-0 text-base leading-[1.3] font-bold transition-transform tab:text-lg duration-200 lap:text-[22px] [@media(hover:hover)]:group-hover:-translate-y-1">
                     {p.title}
                   </h3>
-                  <div className="mt-4 flex flex-col text-base leading-[1.3] font-bold text-subtle tab:mt-6 tab:text-[22px] transition-[transform,color] duration-500 group-hover:text-white [@media(hover:hover)]:group-hover:-translate-y-1.5">
+                  <div className="mt-4 flex flex-col text-base leading-[1.3] font-bold text-subtle tab:mt-6 tab:text-[22px] transition-[transform,color] duration-200 group-hover:text-white [@media(hover:hover)]:group-hover:-translate-y-1.5">
                     <b className="mb-3 bg-[linear-gradient(281deg,#8d0b20_11.88%,#e11d3d_84.86%)] bg-clip-text text-[54px] leading-none font-black text-transparent group-hover:bg-none group-hover:text-white max-tab:text-[44px] lap:mb-4 lap:text-[70px]">
                       {p.years}
                     </b>

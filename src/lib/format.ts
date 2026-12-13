@@ -63,3 +63,18 @@ export const mailHref = (email: string | null | undefined) =>
  */
 export const filled = (text: string | null | undefined): string | null =>
   text && text.trim() && !/\[[^\]]+\]/.test(text) ? text : null
+
+/**
+ * Slayder sarlavhasi uchun: oxiridagi "..." / "…" olib tashlanadi, butunlay katta harf bilan
+ * yozilgan sarlavha oddiy yozuvga keltiriladi (birinchi harf katta). Ma'lumotning o'zi o'zgarmaydi.
+ */
+export const displayTitle = (title: string, locale: string): string => {
+  let s = title.trim().replace(/\s*(\.{2,}|…)$/u, '')
+  const letters = s.replace(/[^\p{L}]/gu, '')
+  const upper = letters.replace(/[^\p{Lu}]/gu, '')
+  if (letters.length > 8 && upper.length / letters.length > 0.7) {
+    s = s.toLocaleLowerCase(locale)
+    s = s.replace(/\p{L}/u, (c) => c.toLocaleUpperCase(locale))
+  }
+  return s
+}
