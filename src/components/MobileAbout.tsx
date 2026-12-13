@@ -5,7 +5,7 @@ import { CmsImage } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Media } from '@/payload-types'
 
-import { Arrow3D, Bulb3D, Star3D, Users3D } from './Icons3D'
+import { Users3D } from './Icons3D'
 import { ChevronRight } from './icons'
 
 type T = ((key: string, values?: Record<string, string | number>) => string) & {
@@ -47,9 +47,6 @@ const ROW = 'border-t border-[#E9EBEF] first:border-t-0'
 const RED_CARD = 'relative overflow-hidden rounded-[18px] bg-accent px-5 py-[22px] text-white'
 const RED_SHAPE = 'absolute -top-10 -right-10 size-40 rounded-full bg-white/[.07]'
 const SHADOW_RED = 'drop-shadow-[0_8px_10px_rgba(70,0,12,.35)]'
-
-/** Qadriyatlar uchun 3D belgilar tartib bo'yicha (ko'p bo'lsa takrorlanadi) */
-const VALUE_ICONS = [Star3D, Bulb3D, Arrow3D]
 
 /** Bo'lim sarlavhasi Ta'lim sahifasidagi kabi: oq yorliq, katta harflar, ostida qizil chiziq */
 function TabHead({ children }: { children: React.ReactNode }) {
@@ -276,27 +273,21 @@ export function MobileAbout({
         </section>
       )}
 
-      {/* Qadriyatlar: qizil kartalar, burchakda 3D belgi */}
+      {/* Qadriyatlar: qizil kartalar */}
       {values.length > 0 && (
         <section id="m-qadriyatlar" className={SECTION}>
           <TabHead>{t('about.mNav.values')}</TabHead>
           <div className="flex flex-col gap-3">
             {values.map((v, i) => {
-              const Icon = VALUE_ICONS[i % VALUE_ICONS.length]
               return (
                 <div key={v.id ?? i} data-reveal className={RED_CARD}>
                   <span aria-hidden="true" className={RED_SHAPE} />
-                  <span className={`absolute top-3.5 right-4 flex ${SHADOW_RED}`}>
-                    <Icon />
-                  </span>
                   <span className="relative flex flex-col gap-2">
-                    <h3 className="m-0 pr-[84px] text-[22px] leading-[1.2] font-extrabold tracking-[-0.02em]">
+                    <h3 className="m-0 text-[22px] leading-[1.2] font-extrabold tracking-[-0.02em]">
                       {v.title}
                     </h3>
                     {v.text && (
-                      <p className="m-0 pr-14 text-[15px] leading-[1.55] text-white/[.88]">
-                        {v.text}
-                      </p>
+                      <p className="m-0 text-[15px] leading-[1.55] text-white/[.88]">{v.text}</p>
                     )}
                   </span>
                 </div>
@@ -398,18 +389,24 @@ export function MobileAbout({
         </section>
       )}
 
-      {/* Qabul bosqichlari: pushti doirada raqam */}
+      {/* Qabul bosqichlari: Qabul sahifasidagi kabi qizil raqamli doiralar va ular orasida chiziq */}
       {steps.length > 0 && (
         <section id="m-qabul" className={SECTION}>
           <TabHead>{t('admission.steps')}</TabHead>
-          <ol data-reveal className={`m-0 list-none px-4 py-0.5 ${CARD}`}>
+          <ol data-reveal className={`m-0 flex list-none flex-col px-4 py-5 ${CARD}`}>
             {steps.map((s, i) => (
-              <li key={s.id ?? i} data-reveal className={`flex gap-3.5 py-[15px] ${ROW}`}>
-                <span className="flex size-9 flex-none items-center justify-center rounded-full bg-[#FDF0F2] text-base font-bold text-accent tabular-nums">
+              <li key={s.id ?? i} data-reveal className="relative flex gap-3.5 pb-5 last:pb-0">
+                {i < steps.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-11 -bottom-1 left-[19px] w-0.5 bg-[#F3C9D1]"
+                  />
+                )}
+                <span className="relative flex size-10 flex-none items-center justify-center rounded-full bg-accent text-base font-extrabold text-white tabular-nums shadow-[0_6px_14px_rgba(179,19,43,.25)]">
                   {i + 1}
                 </span>
-                <span className="flex flex-col gap-[3px] pt-1.5">
-                  <span className="text-[17px] font-bold">{s.title}</span>
+                <span className="flex flex-col gap-1 pt-2">
+                  <span className="text-[17px] leading-[1.3] font-bold">{s.title}</span>
                   {s.text && (
                     <span className="text-[15px] leading-normal text-[#6B7280]">{s.text}</span>
                   )}

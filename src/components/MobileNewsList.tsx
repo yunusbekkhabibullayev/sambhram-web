@@ -100,21 +100,37 @@ export function MobileNewsList({
         </div>
       </section>
 
-      {/* Turkumlar: yonga suriladigan qator */}
-      <nav
-        aria-label={t('news.filterLabel')}
-        className="flex gap-2 overflow-x-auto px-4 pt-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {cats.map((c) => (
-          <Link
-            key={c.href}
-            href={c.href}
-            aria-current={c.on ? 'page' : undefined}
-            className={`press flex h-10 flex-none items-center rounded-full border-[1.5px] px-4 text-sm font-semibold ${c.on ? 'border-accent bg-accent text-white' : 'border-[#E9EBEF] bg-white text-[#374151]'}`}
-          >
-            {c.label}
-          </Link>
-        ))}
+      {/* Turkumlar: hammasi ko'rinib turadi (yonga surilmaydi), bosilganda sahifa tepaga sakramaydi */}
+      <nav aria-label={t('news.filterLabel')} className="px-4 pt-4">
+        <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+          {cats.map((c) => (
+            <li key={c.href}>
+              <Link
+                href={c.href}
+                scroll={false}
+                aria-current={c.on ? 'page' : undefined}
+                className={`press flex h-10 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition-[background-color,border-color,color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${c.on ? 'pointer-events-none border-accent bg-accent text-white' : 'border-[#E9EBEF] bg-white text-[#374151] active:border-accent active:text-accent'}`}
+              >
+                {c.on && (
+                  <svg
+                    aria-hidden="true"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="m5 12 5 5 9-10" />
+                  </svg>
+                )}
+                {c.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </nav>
 
       <section className="flex flex-col gap-2.5 px-4 pt-5">

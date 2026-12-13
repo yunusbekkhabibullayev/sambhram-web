@@ -3,6 +3,7 @@
 import { type ReactNode, useState } from 'react'
 
 import { ChevronLeft, ChevronRight } from '../icons'
+import { useAutoplay } from './useAutoplay'
 
 const ARROW =
   'press flex size-11 flex-none cursor-pointer items-center justify-center rounded-[10px] border border-[#E5E7EB] bg-white text-ink'
@@ -10,11 +11,13 @@ const ARROW =
 /**
  * Telefonda bitta karta ko'rinadi, o'qlar bilan almashadi (karsu.uz dagi "1 / 17" kabi).
  * `head` — o'qlar chapidagi sarlavha; berilmasa "1 / 5" hisoblagich chiqadi. `dots` — pastda sahifalar chizig'i.
+ * `autoplay` — shuncha ms da o'zi keyingi kartaga o'tadi (o'q bosilsa taymer qaytadan boshlanadi).
  */
 export function Stepper({
   items,
   head,
   dots = false,
+  autoplay,
   prevLabel,
   nextLabel,
   className = '',
@@ -22,17 +25,23 @@ export function Stepper({
   items: ReactNode[]
   head?: ReactNode
   dots?: boolean
+  autoplay?: number
   prevLabel: string
   nextLabel: string
   className?: string
 }) {
   const [i, setI] = useState(0)
   const n = items.length
-  if (!n) return null
   const go = (d: number) => setI((v) => (v + d + n) % n)
+  const auto = useAutoplay(() => go(1), {
+    delay: autoplay ?? 0,
+    enabled: !!autoplay && n > 1,
+    resetKey: i,
+  })
+  if (!n) return null
 
   return (
-    <div className={`flex flex-col gap-3 ${className}`}>
+    <div className={`flex flex-col gap-3 ${className}`} {...(autoplay ? auto : {})}>
       <div className="flex items-center justify-between gap-3">
         {head ?? (
           <span className="rounded-lg bg-[#F3F4F6] px-3 py-1.5 text-sm font-extrabold tabular-nums">
@@ -54,7 +63,7 @@ export function Stepper({
       <div data-reveal>
         <div
           key={i}
-          aria-live="polite"
+          aria-live={autoplay ? 'off' : 'polite'}
           className="transition-[opacity,translate] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none starting:translate-x-3 starting:opacity-0"
         >
           {items[i]}

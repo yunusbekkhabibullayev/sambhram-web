@@ -240,14 +240,6 @@ export function MobileHome({
                 {t('home.programsTitle')}
               </h2>
             </div>
-            <Link
-              href="/talim"
-              data-reveal
-              className="press flex h-11 flex-none items-center gap-1.5 rounded-[10px] border border-[#EEF0F3] bg-white px-3.5 text-[13px] font-bold text-accent"
-            >
-              {t('common.all')}
-              <ArrowRight size={15} />
-            </Link>
           </div>
           <div
             data-reveal
@@ -427,14 +419,6 @@ export function MobileHome({
                 {t('home.partnersTitle')}
               </h2>
             </div>
-            <Link
-              href="/xalqaro"
-              data-reveal
-              className="press flex h-11 flex-none items-center gap-1.5 rounded-[10px] border border-[#EEF0F3] bg-white px-3.5 text-[13px] font-bold text-accent"
-            >
-              {t('common.all')}
-              <ArrowRight size={15} />
-            </Link>
           </div>
           <div
             data-reveal
@@ -549,6 +533,7 @@ export function MobileHome({
         <section className="px-4 pt-10 pb-8">
           <Stepper
             dots
+            autoplay={4000}
             prevLabel={prev}
             nextLabel={next}
             head={
