@@ -8,7 +8,7 @@ import { SocialLinks } from '@/components/SocialLinks'
 import { PageHero } from '@/components/ui'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal } from '@/lib/cms'
-import { mailHref, telHref } from '@/lib/format'
+import { filled, mailHref, telHref } from '@/lib/format'
 import { alternates } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
@@ -61,7 +61,8 @@ export default async function ContactPage({ params }: Props) {
       {/* Telefon (≤720px): alohida, ixcham ko'rinish */}
       <MobileContact
         t={t}
-        main={offices[0]}
+        // "Du–Sha, [09:00–18:00]" kabi namunali ish vaqti telefonda ko'rsatilmaydi
+        main={{ ...offices[0], hours: filled(offices[0].hours) }}
         departments={offices.slice(1)}
         address={address}
         embed={embed}

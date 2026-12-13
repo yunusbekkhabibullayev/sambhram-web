@@ -1,11 +1,12 @@
-import type { ComponentType, ReactNode } from 'react'
+import Image from 'next/image'
+import type { ComponentType } from 'react'
 
+import roundLogo from '@/assets/sambhram-round.png'
 import { Link } from '@/i18n/navigation'
 import { mailHref, telHref } from '@/lib/format'
 
 import {
-  ArrowRight,
-  ArrowUpRight,
+  ChevronRight,
   ClockIcon,
   FacebookIcon,
   InstagramIcon,
@@ -15,6 +16,7 @@ import {
   TelegramIcon,
   YoutubeIcon,
 } from './icons'
+import { TabHead } from './MobileAdmission'
 import type { Socials } from './SocialLinks'
 
 type T = ((key: string, values?: Record<string, string | number>) => string) & {
@@ -30,10 +32,10 @@ export type Office = {
 
 type Icon = ComponentType<{ size?: number; className?: string }>
 
-const BOX = 'rounded-[18px] border border-[#EEF0F3] bg-white'
-const H2 = 'm-0 text-[28px] leading-[1.1] font-black tracking-[-0.02em]'
-const CAPTION = 'text-[11px] font-bold tracking-[.06em] text-[#9CA3AF] uppercase'
-const TILE = 'flex flex-none items-center justify-center bg-[#FDF0F2] text-accent'
+const CARD = 'rounded-2xl border border-[#E9EBEF] bg-white'
+const SECTION = 'flex flex-col gap-3.5 px-4 pt-8'
+const TILE =
+  'flex size-11 flex-none items-center justify-center rounded-xl bg-[#FDF0F2] text-accent'
 
 const SOCIALS: { key: keyof Socials; label: string; Icon: Icon }[] = [
   { key: 'telegram', label: 'Telegram', Icon: TelegramIcon },
@@ -42,20 +44,23 @@ const SOCIALS: { key: keyof Socials; label: string; Icon: Icon }[] = [
   { key: 'youtube', label: 'YouTube', Icon: YoutubeIcon },
 ]
 
-/** karsu.uz'dagi kabi pushti yorliq: belgi va qisqa matn */
-function Badge({ Icon, children }: { Icon: Icon; children: ReactNode }) {
-  return (
-    <span
-      data-reveal
-      className="inline-flex items-center gap-1.5 self-start rounded-full border border-[#F6CDD4] bg-[#FDF0F2] px-3 py-1.5 text-xs font-bold text-accent"
-    >
-      <Icon size={13} />
-      {children}
-    </span>
-  )
-}
+const MapIcon = () => (
+  <svg
+    aria-hidden="true"
+    width={18}
+    height={18}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14" />
+  </svg>
+)
 
-/** "Aloqa va manzil" kartasidagi qator: belgi katagi, kichik yozuv va qalin qiymat */
+/** "Aloqa va manzil" kartasidagi qator: pushti katakda belgi, kichik yozuv, qalin qiymat */
 function Info({
   Icon,
   caption,
@@ -69,18 +74,19 @@ function Info({
 }) {
   const body = (
     <>
-      <span className={`size-10 rounded-[10px] border-[1.5px] border-[#F6CDD4] ${TILE}`}>
-        <Icon size={18} />
+      <span className={TILE}>
+        <Icon size={20} />
       </span>
-      <span className="flex min-w-0 flex-col gap-[3px]">
-        <span className={CAPTION}>{caption}</span>
-        <span className="text-base leading-[1.4] font-extrabold break-words tabular-nums">
-          {value}
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="text-xs font-bold tracking-[.06em] text-[#6B7280] uppercase">
+          {caption}
         </span>
+        <span className="text-base leading-[1.4] font-bold break-words tabular-nums">{value}</span>
       </span>
+      {href && <ChevronRight size={18} className="flex-none text-[#D1D5DB]" />}
     </>
   )
-  const cls = 'flex gap-3 border-t border-[#F0F1F4] py-3'
+  const cls = 'flex items-center gap-3.5 border-t border-[#E9EBEF] py-3.5 first:border-t-0'
   return href ? (
     <a href={href} className={`press ${cls}`}>
       {body}
@@ -90,7 +96,29 @@ function Info({
   )
 }
 
-/** Telefondagi "Aloqa" sahifasi (≤720px), karsu.uz uslubida. Planshet va kompyuterda ko'rsatilmaydi. */
+/** Bo'lim kartasidagi telefon yoki pochta tugmasi */
+function Chip({ Icon, value, href }: { Icon: Icon; value: string; href?: string }) {
+  // Namunali ("[Telefon]") qiymat bo'lsa havola yo'q — tugma ko'rsatilmaydi
+  if (!href) return null
+  return (
+    <a
+      href={href}
+      className="press flex h-[46px] min-w-0 items-center gap-2.5 rounded-xl border border-[#E9EBEF] bg-[#F9FAFB] px-3"
+    >
+      <Icon size={18} className="flex-none text-accent" />
+      <span className="truncate text-[15px] font-semibold tracking-[-0.01em] tabular-nums">
+        {value}
+      </span>
+    </a>
+  )
+}
+
+/**
+ * Telefondagi "Aloqa" sahifasi (≤720px), Universitet sahifasi uslubida: yo'l qatori va bosh karta,
+ * "Aloqa va manzil" bitta oq kartada belgili qatorlar va ijtimoiy tarmoqlar, bo'limlar raqamli oq
+ * kartalarda telefon/pochta tugmalari bilan, xarita kartasi (Yandex va Google tugmalari), qizil ariza
+ * kartasi. Planshet va kompyuterda ko'rsatilmaydi.
+ */
 export function MobileContact({
   t,
   main,
@@ -111,76 +139,94 @@ export function MobileContact({
   socials?: Socials | null
 }) {
   const social = SOCIALS.filter((s) => socials?.[s.key])
+  const title = t.raw('titles.contact') as string[]
 
   return (
     <div className="flex flex-col bg-[#F8FAFC] pb-10 text-[#111827] tab:hidden">
-      {/* Sarlavha: yo'l, pushti yorliq, sarlavha va qisqa matn */}
-      <section className="flex flex-col gap-3 px-4 pt-8 pb-5">
+      <div className="px-4 pt-3">
         <nav
           data-reveal
           aria-label={t('common.home')}
-          className="flex items-center gap-1.5 text-xs font-semibold text-[#9CA3AF]"
+          className="flex items-center gap-2 rounded-xl border border-[#E9EBEF] bg-white px-3.5 py-3 text-sm font-medium"
         >
-          <Link href="/">{t('common.home')}</Link>
-          <span aria-hidden="true">/</span>
-          <span className="text-[#111827]">{t('nav.contact')}</span>
+          <Link href="/" className="text-accent">
+            {t('common.home')}
+          </Link>
+          <span aria-hidden="true" className="text-[#D1D5DB]">
+            /
+          </span>
+          <span className="text-[#6B7280]">{t('nav.contact')}</span>
         </nav>
-        <Badge Icon={PhoneIcon}>{t('nav.contact')}</Badge>
-        <h1 data-reveal className="m-0 text-[34px] leading-[1.05] font-black tracking-[-0.03em]">
-          {(t.raw('titles.contact') as string[]).join('')}
-        </h1>
-        <p data-reveal className="m-0 text-[15px] leading-[1.6] text-[#4B5563]">
-          {t('contact.lead')}
-        </p>
+      </div>
+
+      <section className="px-4 pt-3">
+        <div data-reveal className={`flex flex-col gap-3 px-4 pt-5 pb-[18px] ${CARD}`}>
+          <div data-reveal className="flex items-center gap-3">
+            <Image
+              src={roundLogo}
+              alt=""
+              width={56}
+              height={56}
+              priority
+              className="size-14 rounded-full border border-[#E9EBEF]"
+            />
+            <span className="text-[13px] font-semibold tracking-[.08em] text-accent uppercase">
+              {t('nav.contact')}
+            </span>
+          </div>
+          <h1
+            data-reveal
+            className="m-0 text-[27px] leading-[1.2] font-bold tracking-[-0.02em] text-balance"
+          >
+            {title[0]}
+            <span className="text-accent">{title[1]}</span>
+          </h1>
+          <p data-reveal className="m-0 text-base leading-[1.55] text-[#6B7280]">
+            {t('contact.lead')}
+          </p>
+        </div>
       </section>
 
-      {/* Aloqa va manzil: oq karta, yuqori cheti qizil */}
-      <section className="px-4">
-        <div
-          data-reveal
-          className="flex flex-col gap-3.5 rounded-[20px] border border-t-4 border-[#EEF0F3] border-t-accent bg-white px-[18px] pt-5 pb-[18px] shadow-[0_12px_32px_rgba(17,24,39,.06)]"
-        >
-          <span className="text-[13px] font-extrabold tracking-[.1em] text-accent uppercase">
-            {t('contact.mInfoTitle')}
-          </span>
-          <div>
-            {address && <Info Icon={PinIcon} caption={t('contact.address')} value={address} />}
-            {main.phone && (
-              <Info
-                Icon={PhoneIcon}
-                caption={main.name}
-                value={main.phone}
-                href={telHref(main.phone)}
-              />
-            )}
-            {main.email && (
-              <Info
-                Icon={MailIcon}
-                caption={t('contact.email')}
-                value={main.email}
-                href={mailHref(main.email)}
-              />
-            )}
-            {main.hours && (
-              <Info Icon={ClockIcon} caption={t('contact.workHours')} value={main.hours} />
-            )}
-          </div>
+      {/* Aloqa va manzil */}
+      <section className={SECTION}>
+        <TabHead>{t('contact.mInfoTitle')}</TabHead>
+        <div data-reveal className={`px-4 pt-0.5 pb-4 ${CARD}`}>
+          {address && <Info Icon={PinIcon} caption={t('contact.address')} value={address} />}
+          {main.phone && (
+            <Info
+              Icon={PhoneIcon}
+              caption={main.name}
+              value={main.phone}
+              href={telHref(main.phone)}
+            />
+          )}
+          {main.email && (
+            <Info
+              Icon={MailIcon}
+              caption={t('contact.email')}
+              value={main.email}
+              href={mailHref(main.email)}
+            />
+          )}
+          {main.hours && (
+            <Info Icon={ClockIcon} caption={t('contact.workHours')} value={main.hours} />
+          )}
           {social.length > 0 && (
-            <div className="flex flex-col gap-2.5 border-t border-[#F0F1F4] pt-3.5">
-              <span className="text-xs font-extrabold tracking-[.1em] text-[#6B7280] uppercase">
-                {t('contact.mSocialEyebrow')}:
+            <div className="flex flex-col gap-2.5 border-t border-[#E9EBEF] pt-3.5">
+              <span className="text-xs font-bold tracking-[.06em] text-[#6B7280] uppercase">
+                {t('contact.mSocialEyebrow')}
               </span>
-              <div className="flex gap-2">
+              <div className="grid grid-cols-2 gap-2">
                 {social.map(({ key, label, Icon }) => (
                   <a
                     key={key}
                     href={socials![key]!}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={label}
-                    className={`press size-11 rounded-[10px] border border-[#F6CDD4] ${TILE}`}
+                    className="press flex h-[46px] items-center justify-center gap-2 rounded-xl bg-[#FDF0F2] text-sm font-bold text-accent"
                   >
-                    <Icon size={18} />
+                    <Icon size={19} />
+                    {label}
                   </a>
                 ))}
               </div>
@@ -189,137 +235,96 @@ export function MobileContact({
         </div>
       </section>
 
-      {/* Bo'limlar: karsu'dagi xizmat kartalari kabi */}
+      {/* Bo'limlar: raqamli oq kartalar, ostida telefon va pochta tugmalari */}
       {departments.length > 0 && (
-        <section className="flex flex-col gap-5 px-4 pt-10">
+        <section className={SECTION}>
+          <TabHead>{t('contact.mDeptsTitle')}</TabHead>
           <div className="flex flex-col gap-2.5">
-            <Badge Icon={MailIcon}>{t('contact.mDepts', { count: departments.length })}</Badge>
-            <h2 data-reveal className={H2}>
-              {t('contact.mDeptsTitle')}
-            </h2>
-          </div>
-          <div className="flex flex-col gap-2.5">
-            {departments.map((d, i) => {
-              const DIcon = d.phone ? PhoneIcon : MailIcon
-              const link = d.phone ? telHref(d.phone) : d.email ? mailHref(d.email) : undefined
-              return (
-                <div
-                  key={i}
-                  data-reveal
-                  className={`relative flex flex-col gap-3.5 p-[18px] ${BOX}`}
-                >
-                  <span className="flex items-center gap-3 pr-9">
-                    <span className={`size-12 rounded-xl ${TILE}`}>
-                      <DIcon size={20} />
-                    </span>
-                    <h3 className="m-0 text-base leading-[1.3] font-extrabold">{d.name}</h3>
+            {departments.map((d, i) => (
+              <div key={i} data-reveal className={`flex flex-col gap-2.5 p-4 ${CARD}`}>
+                <span className="flex items-start gap-3">
+                  <span className="flex size-7 flex-none items-center justify-center rounded-lg bg-accent text-[13px] font-extrabold text-white tabular-nums">
+                    {i + 1}
                   </span>
-                  {link && (
-                    <a
-                      href={link}
-                      aria-label={d.name}
-                      className="press absolute top-3.5 right-3.5 flex size-[30px] items-center justify-center rounded-lg border border-[#EEF0F3] text-[#9CA3AF]"
-                    >
-                      <ArrowUpRight size={14} />
-                    </a>
-                  )}
-                  <div className="flex flex-col gap-2.5 border-t border-dashed border-[#E5E7EB] pt-3">
-                    {d.phone && (
-                      <span className="flex flex-col gap-0.5">
-                        <span className={CAPTION}>{t('contact.colPhone')}</span>
-                        <a
-                          href={telHref(d.phone)}
-                          className="text-[15px] font-extrabold tabular-nums"
-                        >
-                          {d.phone}
-                        </a>
-                      </span>
-                    )}
-                    {d.email && (
-                      <span className="flex flex-col gap-0.5">
-                        <span className={CAPTION}>{t('contact.colEmail')}</span>
-                        <a
-                          href={mailHref(d.email)}
-                          className="text-[15px] font-extrabold break-all text-accent"
-                        >
-                          {d.email}
-                        </a>
-                      </span>
-                    )}
-                  </div>
-                </div>
-              )
-            })}
+                  <h3 className="m-0 pt-[3px] text-base leading-[1.35] font-bold">{d.name}</h3>
+                </span>
+                {d.phone && <Chip Icon={PhoneIcon} value={d.phone} href={telHref(d.phone)} />}
+                {d.email && <Chip Icon={MailIcon} value={d.email} href={mailHref(d.email)} />}
+              </div>
+            ))}
           </div>
         </section>
       )}
 
-      {/* Joylashuv: katta xarita, ustida Yandex tugmasi va pastda Google tugmasi */}
+      {/* Joylashuv: xarita, manzil, izoh, Yandex va Google tugmalari */}
       {address && (
-        <section className="flex flex-col gap-4 px-4 pt-10">
-          <div className="flex flex-col gap-2.5">
-            <Badge Icon={PinIcon}>{t('contact.address')}</Badge>
-            <h2 data-reveal className={H2}>
-              {t('contact.mMapTitle')}
-            </h2>
-            <p className="m-0 text-sm leading-[1.55] text-[#6B7280]">{t('contact.addressLead')}</p>
-          </div>
-          <div
-            data-reveal
-            className="relative overflow-hidden rounded-[20px] border border-[#EEF0F3] bg-[#F3F4F6]"
-          >
+        <section className={SECTION}>
+          <TabHead>{t('contact.mMapTitle')}</TabHead>
+          <div data-reveal className={`overflow-hidden ${CARD}`}>
             {embed && (
               <iframe
                 src={embed}
                 title={t('contact.map')}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="block h-[300px] w-full border-0"
+                className="block h-[220px] w-full border-0 bg-[#EEF1F4]"
               />
             )}
-            {yandexUrl && (
-              <a
-                href={yandexUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="press absolute top-3 left-3 flex h-[34px] items-center gap-1.5 rounded-lg bg-white px-3 text-[13px] font-bold text-accent shadow-[0_2px_8px_rgba(0,0,0,.15)]"
-              >
-                {t('contact.yandex')}
-                <ArrowUpRight size={14} />
-              </a>
-            )}
-            {googleUrl && (
-              <a
-                href={googleUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`press flex h-[46px] items-center justify-center gap-2 rounded-xl bg-accent text-sm font-extrabold text-white shadow-[0_8px_20px_rgba(179,19,43,.35)] ${embed ? 'absolute inset-x-3 bottom-3' : 'm-3'}`}
-              >
-                <PinIcon size={16} />
-                {t('contact.mMapGoogle')}
-                <ArrowRight size={15} />
-              </a>
-            )}
+            <div className="flex flex-col gap-3 p-4">
+              <span className="flex items-start gap-2.5 text-[15px] leading-normal font-semibold">
+                <PinIcon size={20} className="mt-px flex-none text-accent" />
+                {address}
+              </span>
+              <p className="m-0 text-[15px] leading-[1.55] text-[#6B7280]">
+                {t('contact.addressLead')}
+              </p>
+              {yandexUrl && (
+                <a
+                  href={yandexUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="press flex h-[50px] items-center justify-center gap-2 rounded-xl bg-accent text-[15px] font-semibold text-white"
+                >
+                  <MapIcon />
+                  {t('contact.yandex')}
+                </a>
+              )}
+              {googleUrl && (
+                <a
+                  href={googleUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="press flex h-[50px] items-center justify-center gap-1.5 rounded-xl border-[1.5px] border-accent text-[15px] font-semibold text-accent"
+                >
+                  {t('contact.mMapGoogle')}
+                  <ChevronRight size={16} />
+                </a>
+              )}
+            </div>
           </div>
         </section>
       )}
 
       {/* Oxirida: qizil ariza kartasi */}
-      <section className="px-4 pt-10">
+      <section className="px-4 pt-8">
         <div
           data-reveal
-          className="flex flex-col gap-3.5 rounded-[20px] bg-accent px-5 py-[22px] text-white"
+          className="relative flex flex-col gap-2.5 overflow-hidden rounded-[18px] bg-accent px-5 py-[22px] text-white"
         >
-          <span className="text-xl leading-[1.25] font-extrabold tracking-[-0.01em]">
-            {t('about.applyTitle')}
+          <span
+            aria-hidden="true"
+            className="absolute -top-10 -right-10 size-40 rounded-full bg-white/[.07]"
+          />
+          <span className="relative text-xl leading-[1.3] font-bold">{t('about.applyTitle')}</span>
+          <span className="relative text-[15px] leading-[1.55] text-white/[.88]">
+            {t('about.applyLead')}
           </span>
-          <span className="text-sm leading-[1.55] text-white/85">{t('about.applyLead')}</span>
           <Link
             href="/qabul#ariza"
-            className="press flex h-[50px] items-center justify-center gap-2 rounded-xl bg-white text-[15px] font-extrabold text-accent"
+            className="press relative mt-1.5 flex h-[50px] items-center justify-center gap-1.5 rounded-xl bg-white text-[15px] font-semibold text-accent"
           >
             {t('home.applyNow')}
-            <ArrowRight size={15} />
+            <ChevronRight size={16} />
           </Link>
         </div>
       </section>
