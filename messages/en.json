@@ -145,7 +145,8 @@
     "aboutFact3Label": "All programmes are taught in English, full-time",
     "statsEyebrow": "Official figures",
     "statsLead": "Students, faculty, faculties and degree programmes at a glance.",
-    "rectorEyebrow": "Rector's message"
+    "rectorEyebrow": "Rector's message",
+    "statsShare": "{share}% of {total}"
   },
   "titles": {
     "about": ["About the ", "university"],

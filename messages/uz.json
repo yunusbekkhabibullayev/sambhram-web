@@ -145,7 +145,8 @@
     "aboutFact3Label": "Barcha dasturlarda o‘qish ingliz tilida, kunduzgi shaklda",
     "statsEyebrow": "Rasmiy statistika",
     "statsLead": "Talabalar, o‘qituvchilar, fakultetlar va ta’lim dasturlari bir qarashda.",
-    "rectorEyebrow": "Rektor murojaati"
+    "rectorEyebrow": "Rektor murojaati",
+    "statsShare": "{total} o‘qituvchidan {share}%"
   },
   "titles": {
     "about": ["Universitet ", "haqida"],
