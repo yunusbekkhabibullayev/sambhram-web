@@ -46,8 +46,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
     list('news', locale, {
       where: { isNotice: { not_equals: true }, _status: { equals: 'published' } },
       sort: '-publishedAt',
-      // 4 tasi hero slayderida; keyingilari yangiliklar bo'limida (telefonda 3 ta, kompyuterda 4 ta)
-      limit: 8,
+      // 4 tasi hero slayderida; keyingilari yangiliklar bo'limida (asosiy + telefon/planshetda 3 ta,
+      // kompyuterda 4 ta — o'ng ustun chap ustun balandligini ortiqcha bo'shliqsiz to'ldiradi)
+      limit: 9,
     }),
     list('programs', locale, { sort: 'order' }),
     list('partners', locale, { where: { showOnHome: { equals: true } }, sort: 'order', limit: 10 }),
@@ -71,7 +72,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   const newsTitle = (x: string) =>
     displayTitle(x, locale).replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '')
   const [mainNews, ...otherNews] =
-    newsItems.length > 4 ? newsItems.slice(4, 8) : newsItems.slice(0, 4)
+    newsItems.length > 4 ? newsItems.slice(4, 9) : newsItems.slice(0, 5)
   const stats = site.stats ?? []
   // Kompyuterda raqamlar ikki guruhda: izohida ":" bo'lganlari (fakultet, dastur) o'ngda ro'yxat bilan,
   // qolganlari (talaba, o'qituvchilar) chapdagi qizil kartada. Ro'yxat ":" dan keyingi qismdan olinadi
@@ -823,7 +824,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         {mainNews && (
           <section className="wrap section max-tab:order-6 max-tab:pt-8">
             {/* Kompyuter: belgi, sarlavha, izoh va "Barcha yangiliklar →"; chapda asosiy yangilik
-              (rasm 16:10, turkum · sana, sarlavha, qisqa mazmun), o'ngda 3 ta qator ustun balandligiga teng taqsimlanadi */}
+              (rasm 16:10, turkum · sana, sarlavha, qisqa mazmun), o'ngda 4 ta qator ustun balandligiga teng taqsimlanadi */}
             <div className="flex flex-col gap-10 max-lap:hidden">
               <div className="flex items-end justify-between gap-10">
                 <div className="flex flex-col gap-3">
@@ -965,7 +966,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               </Link>
               {otherNews.length > 0 && (
                 <div className="flex flex-[1_1_260px] flex-col gap-4 max-tab:gap-3">
-                  {otherNews.map((n) => (
+                  {otherNews.slice(0, 3).map((n) => (
                     <NewsRow
                       key={n.slug}
                       n={n}
