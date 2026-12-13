@@ -670,20 +670,26 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
               </button>
             </form>
 
-            {/* Har bir band to'g'ridan-to'g'ri o'z sahifasiga olib boradi */}
-            <ul className="mt-4">
-              {MOBILE_NAV.map(({ key, href }) => (
-                <li key={key}>
-                  <Link
-                    href={href}
-                    aria-current={isActive(href) ? 'page' : undefined}
-                    className={`flex min-h-11 w-full items-center justify-between gap-2 border-b border-[#F3F4F6] px-1 py-3 text-left text-sm leading-[1.3] font-semibold uppercase transition-colors ${isActive(href) ? 'text-accent' : 'text-[#8F0F22]'}`}
-                  >
-                    {t(`nav.${key}`)}
-                    <ChevronRight size={14} className="flex-none text-[#9CA3AF]" />
-                  </Link>
-                </li>
-              ))}
+            {/* Har band o'z sahifasini ochadi (">" belgisi); faol band qizil matn va pushti fonda */}
+            <ul className="mt-4 flex flex-col gap-0.5">
+              {MOBILE_NAV.map(({ key, href }) => {
+                const on = isActive(href)
+                return (
+                  <li key={key}>
+                    <Link
+                      href={href}
+                      aria-current={on ? 'page' : undefined}
+                      className={`press flex min-h-12 w-full items-center justify-between gap-2 rounded-xl px-3 py-3 text-left text-[15px] leading-[1.3] transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${on ? 'bg-[#FDF0F2] font-bold text-accent' : 'font-semibold text-[#111827]'}`}
+                    >
+                      {t(`nav.${key}`)}
+                      <ChevronRight
+                        size={16}
+                        className={`flex-none ${on ? 'text-accent' : 'text-[#9CA3AF]'}`}
+                      />
+                    </Link>
+                  </li>
+                )
+              })}
             </ul>
 
             {phone && (
