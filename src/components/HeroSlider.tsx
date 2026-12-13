@@ -18,6 +18,9 @@ export type Slide = {
   text?: string | null
   image?: string | null
   alt?: string
+  /** Tugma manzili va yozuvi (berilmasa — ta'lim yo'nalishlari) */
+  href?: string
+  cta?: string
 }
 
 /**
@@ -110,7 +113,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                     <div className="max-tab:absolute max-tab:inset-x-4 max-tab:top-0 max-tab:flex max-tab:h-[440px] max-tab:items-end tab:contents">
                       <Title
                         style={rise(1)}
-                        className={`${anim} m-0 text-[32px] leading-[1.15] font-bold max-tab:leading-[1.1] max-tab:font-extrabold max-tab:tracking-[-0.02em] max-tab:text-white tab:text-[38px] lap:text-[46px] lap:leading-[1.2]`}
+                        className={`${anim} m-0 line-clamp-4 text-[32px] leading-[1.15] font-bold max-tab:leading-[1.1] max-tab:font-extrabold max-tab:tracking-[-0.02em] max-tab:text-white tab:text-[38px] lap:text-[46px] lap:leading-[1.2]`}
                       >
                         {s.a}
                         <span className="text-accent-bright">{s.b}</span>
@@ -129,10 +132,10 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                   {/* Telefonda tugmalar yo'q: matn va slayd nuqtalari yetarli */}
                   <div style={rise(3)} className={`${anim} flex gap-2.5 max-tab:hidden`}>
                     <Link
-                      href="/talim"
+                      href={s.href ?? '/talim'}
                       className="sweep sweep-dark inline-flex h-14 w-full items-center justify-center rounded-2xl bg-white px-10 text-[17px] font-extrabold whitespace-nowrap text-ink shadow-[0_8px_24px_-12px_rgba(0,0,0,.45)] transition-colors hover:bg-white/90 tab:w-auto lap:h-[68px] lap:px-12 lap:text-lg"
                     >
-                      {t('home.heroCta')}
+                      {s.cta ?? t('home.heroCta')}
                     </Link>
                   </div>
                 </div>

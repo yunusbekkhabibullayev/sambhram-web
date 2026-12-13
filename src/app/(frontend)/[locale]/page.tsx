@@ -54,16 +54,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
     list('faq', locale, { sort: 'order', limit: 6 }),
   ])
 
-  const slides = (site.heroSlides ?? []).map((s) => ({
-    tag: s.tag,
-    a: s.titleA,
-    b: s.titleB,
-    c: s.titleC,
-    text: s.text,
-    image: mediaUrl(s.image, 'hero'),
-    alt: mediaAlt(s.image),
-  }))
   const newsItems = news.docs.map((n) => toNewsItem(n, locale, t))
+  // Hero slayderi telefondagi bilan bir xil: oxirgi 4 ta yangilik (rasmi, turkumi va sanasi, sarlavhasi)
+  const slides = newsItems.slice(0, 4).map((n) => ({
+    tag: `${n.categoryLabel} · ${n.date}`,
+    a: n.title,
+    image: mediaUrl(n.cover, 'hero'),
+    alt: mediaAlt(n.cover),
+    href: `/yangiliklar/${n.slug}`,
+    cta: t('common.more'),
+  }))
   const [mainNews, ...otherNews] = newsItems.slice(0, 4)
   const stats = site.stats ?? []
   const usefulLinks: LinkItem[] = (site.usefulLinks ?? [])
