@@ -84,11 +84,11 @@ const fixQuotes = (x: string) =>
   )
 
 /**
- * Kompyuter: birinchi savol ochiq, bir vaqtda bittasi. Kichik kulrang "01" raqam, 19px savol,
+ * Kompyuter: boshida hammasi yopiq, bosilganda ochiladi (bir vaqtda bittasi). Kichik kulrang "01" raqam, 19px savol,
  * 40px "+" tugma (radius 10px); ochiqda tugma qizil va "×", savol qizil. Hover: faqat matn va "+" qizil.
  */
 export function FaqAccordionDesktop({ items }: { items: FaqItem[] }) {
-  const [open, setOpen] = useState<number | null>(0)
+  const [open, setOpen] = useState<number | null>(null)
   const base = useId()
 
   return (
