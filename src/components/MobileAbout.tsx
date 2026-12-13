@@ -5,7 +5,7 @@ import { CmsImage } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Media } from '@/payload-types'
 
-import { Arrow3D, Book3D, Building3D, Bulb3D, Cap3D, Globe3D, Star3D, Users3D } from './Icons3D'
+import { Arrow3D, Bulb3D, Star3D, Users3D } from './Icons3D'
 import { ChevronRight } from './icons'
 
 type T = ((key: string, values?: Record<string, string | number>) => string) & {
@@ -47,10 +47,8 @@ const ROW = 'border-t border-[#E9EBEF] first:border-t-0'
 const RED_CARD = 'relative overflow-hidden rounded-[18px] bg-accent px-5 py-[22px] text-white'
 const RED_SHAPE = 'absolute -top-10 -right-10 size-40 rounded-full bg-white/[.07]'
 const SHADOW_RED = 'drop-shadow-[0_8px_10px_rgba(70,0,12,.35)]'
-const SHADOW_WHITE = 'drop-shadow-[0_6px_8px_rgba(120,10,30,.25)]'
 
-/** Raqamlar va qadriyatlar uchun 3D belgilar tartib bo'yicha (ko'p bo'lsa takrorlanadi) */
-const STAT_ICONS = [Cap3D, Building3D, Book3D, Globe3D]
+/** Qadriyatlar uchun 3D belgilar tartib bo'yicha (ko'p bo'lsa takrorlanadi) */
 const VALUE_ICONS = [Star3D, Bulb3D, Arrow3D]
 
 /** Bo'lim sarlavhasi Ta'lim sahifasidagi kabi: oq yorliq, katta harflar, ostida qizil chiziq */
@@ -206,7 +204,7 @@ export function MobileAbout({
         </section>
       )}
 
-      {/* Raqamlar: birinchisi qizil katta karta, qolganlari oq kartalar; hammasida 3D belgi */}
+      {/* Raqamlar: birinchisi qizil katta karta, qolganlari oq kartalar; burchakda pushti shakl */}
       {bigFact && (
         <section id="m-raqamlar" className={SECTION}>
           <TabHead>{t('about.mNav.numbers')}</TabHead>
@@ -227,20 +225,16 @@ export function MobileAbout({
               </span>
             </div>
             {restFacts.map((f, i) => {
-              const Icon = STAT_ICONS[i % STAT_ICONS.length]
               return (
                 <div
                   key={f.id ?? i}
                   data-reveal
-                  className="relative flex flex-col overflow-hidden rounded-[18px] border border-[#E9EBEF] bg-white px-4 pt-[78px] pb-[18px] last:even:col-span-2"
+                  className="relative flex flex-col overflow-hidden rounded-[18px] border border-[#E9EBEF] bg-white px-4 pt-[60px] pb-[18px] last:even:col-span-2"
                 >
                   <span
                     aria-hidden="true"
                     className="absolute -top-[34px] -right-[34px] size-[110px] rounded-full bg-[#FDF0F2]"
                   />
-                  <span className={`absolute top-2.5 right-2.5 flex ${SHADOW_WHITE}`}>
-                    <Icon />
-                  </span>
                   <span
                     data-countup
                     className="relative text-[34px] leading-none font-extrabold tracking-[-0.02em] whitespace-nowrap tabular-nums"
