@@ -117,6 +117,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           country: p.country,
           kind: p.kind,
           url: p.url || null,
+          logo: mediaUrl(p.logo),
         }))}
         faq={faq.docs.map((f) => ({ id: f.id, question: f.question, answer: f.answer ?? '' }))}
         phone={site.phone}

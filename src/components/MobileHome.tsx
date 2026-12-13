@@ -34,6 +34,8 @@ export type MobileHomeProps = {
     country?: string | null
     kind?: string | null
     url?: string | null
+    /** Hamkor logotipi; bo'lmasa bosh harflar chiqadi */
+    logo?: string | null
   }[]
   faq: { id: string | number; question: string; answer: string }[]
   phone?: string | null
@@ -444,11 +446,24 @@ export function MobileHome({
                             key={p.id}
                             className="flex h-[76px] flex-none items-center gap-3.5 rounded-[18px] border border-[#EEF0F3] bg-white pr-5 pl-2.5"
                           >
-                            <span
-                              className={`flex size-14 flex-none items-center justify-center rounded-[14px] bg-[#FDF0F2] font-black text-accent ${mark.length > 2 ? 'text-base' : 'text-xl'}`}
-                            >
-                              {mark}
-                            </span>
+                            {p.logo ? (
+                              <span className="flex h-14 w-[72px] flex-none items-center justify-center">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                  src={p.logo}
+                                  alt=""
+                                  loading="lazy"
+                                  draggable={false}
+                                  className="max-h-14 max-w-[72px] object-contain"
+                                />
+                              </span>
+                            ) : (
+                              <span
+                                className={`flex size-14 flex-none items-center justify-center rounded-[14px] bg-[#FDF0F2] font-black text-accent ${mark.length > 2 ? 'text-base' : 'text-xl'}`}
+                              >
+                                {mark}
+                              </span>
+                            )}
                             <span className="text-[15px] font-bold whitespace-nowrap">
                               {partnerShort(p.name)}
                             </span>
