@@ -484,7 +484,62 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 </figcaption>
               )}
             </figure>
-            <div className="grid items-stretch gap-8 max-tab:hidden tab:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lap:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lap:gap-12">
+            {/* Kompyuter: "Rektor murojaati" belgisi, kichik qizil qo'shtirnoq, yaxlit (gradientsiz,
+              animatsiyasiz) iqtibos; matn bloki rasm balandligiga cho'ziladi va pastda chiziq ustida
+              imzo hamda "Rahbariyat" havolasi turadi. Portret 16px burchak, rektor ramka markazida */}
+            <div className="grid grid-cols-[minmax(0,1fr)_400px] items-stretch gap-14 max-lap:hidden nav:grid-cols-[minmax(0,1fr)_460px] nav:gap-20">
+              <div data-reveal className="flex flex-col justify-between gap-10 py-2">
+                <div className="flex flex-col gap-7">
+                  <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+                    {t('home.rectorEyebrow')}
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 77 60"
+                    className="h-[34px] w-11 text-accent"
+                    fill="currentColor"
+                  >
+                    <path d="M0 60V36.5C0 17.6 9.4 5.4 28.2 0l3.6 7.2C21.4 11.2 16.3 18 15.6 27.6H32V60H0Zm45 0V36.5C45 17.6 54.4 5.4 73.2 0l3.6 7.2C66.4 11.2 61.3 18 60.6 27.6H77V60H45Z" />
+                  </svg>
+                  {quoteHead && (
+                    <blockquote className="m-0 text-[32px] leading-[1.25] font-bold tracking-[-0.02em] text-balance text-ink nav:text-4xl">
+                      {quoteHead}
+                    </blockquote>
+                  )}
+                  {quoteRest && (
+                    <p className="m-0 max-w-[58ch] text-lg leading-[1.65] text-[#4B5563]">
+                      {quoteRest}
+                    </p>
+                  )}
+                </div>
+                {rector && (
+                  <div className="flex items-center justify-between gap-6 border-t border-line pt-6">
+                    <span className="flex flex-col gap-1">
+                      <span className="text-lg leading-tight font-bold text-ink">
+                        {rector.name}
+                      </span>
+                      <span className="text-[15px] text-[#6B7280]">{t('home.rectorRole')}</span>
+                    </span>
+                    <Link
+                      href="/universitet/rahbariyat"
+                      className="flex min-h-11 flex-none items-center text-[15px] font-bold text-accent transition-colors duration-150 ease-out hover:text-[#8F0F22]"
+                    >
+                      {t('home.aboutLeadership')} ›
+                    </Link>
+                  </div>
+                )}
+              </div>
+              <div data-reveal>
+                <CmsImage
+                  media={rector?.photo}
+                  dark
+                  label={rector?.name ?? ''}
+                  className="h-[520px] rounded-2xl bg-[#2a211c] nav:h-[560px] [&_img]:object-[42%_30%]"
+                  sizes="460px"
+                />
+              </div>
+            </div>
+            <div className="grid items-stretch gap-8 max-tab:hidden lap:hidden tab:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lap:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lap:gap-12">
               <div data-reveal className="flex flex-col justify-center">
                 <svg
                   aria-hidden="true"
