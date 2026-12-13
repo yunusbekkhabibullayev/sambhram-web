@@ -166,7 +166,10 @@
     "programsForm": "kunduzgi",
     "newsEyebrow": "Matbuot xizmati",
     "newsHeading": "Yangiliklar va e’lonlar",
-    "newsCategories": "Turkumlar"
+    "partnersLead": "{countries} mamlakatdagi {count} ta universitet va institut bilan hamkorlik memorandumlari imzolangan.",
+    "partnersAll": "Xalqaro aloqalar",
+    "partnersMou": "Memorandum",
+    "partnersSigned": "Memorandum imzolangan"
   },
   "titles": {
     "about": ["Universitet ", "haqida"],

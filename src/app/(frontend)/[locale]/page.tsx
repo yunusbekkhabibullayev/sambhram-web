@@ -823,7 +823,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         {mainNews && (
           <section className="wrap section max-tab:order-6 max-tab:pt-8">
             {/* Kompyuter: belgi, sarlavha, izoh va "Barcha yangiliklar →"; chapda asosiy yangilik
-              (rasm 16:10, turkum · sana, sarlavha, qisqa mazmun), o'ngda 3 ta qator va turkumlar bloki */}
+              (rasm 16:10, turkum · sana, sarlavha, qisqa mazmun), o'ngda 3 ta qator ustun balandligiga teng taqsimlanadi */}
             <div className="flex flex-col gap-10 max-lap:hidden">
               <div className="flex items-end justify-between gap-10">
                 <div className="flex flex-col gap-3">
@@ -872,13 +872,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     )}
                   </span>
                 </Link>
-                <div className="flex flex-col gap-6">
-                  <ul className="m-0 list-none border-b border-line p-0">
+                <div className="flex flex-col">
+                  <ul className="m-0 flex flex-1 list-none flex-col border-b border-line p-0">
                     {otherNews.map((n) => (
-                      <li key={n.slug} className="border-t border-line">
+                      <li key={n.slug} className="flex flex-1 items-center border-t border-line">
                         <Link
                           href={`/yangiliklar/${n.slug}`}
-                          className="group grid grid-cols-[148px_minmax(0,1fr)] items-center gap-5 py-5 nav:grid-cols-[168px_minmax(0,1fr)]"
+                          className="group grid w-full grid-cols-[148px_minmax(0,1fr)] items-center gap-5 py-5 nav:grid-cols-[168px_minmax(0,1fr)]"
                         >
                           <span className="block aspect-[3/2] overflow-hidden rounded-xl">
                             <CmsImage
@@ -907,25 +907,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                       </li>
                     ))}
                   </ul>
-                  <nav
-                    aria-label={t('news.filterLabel')}
-                    className="mt-auto flex flex-col gap-3.5 rounded-2xl bg-soft p-6"
-                  >
-                    <span className="text-[13px] font-bold tracking-[.1em] text-[#6B7280] uppercase">
-                      {t('home.newsCategories')}
-                    </span>
-                    <span className="flex flex-wrap gap-2">
-                      {NEWS_CATEGORIES.map((c) => (
-                        <Link
-                          key={c.value}
-                          href={`/yangiliklar?turkum=${c.value}`}
-                          className="flex h-9 items-center rounded-[10px] border border-line bg-white px-3.5 text-sm font-semibold text-[#374151] transition-colors duration-150 hover:border-accent hover:text-accent"
-                        >
-                          {t(`news.categories.${c.value}`)}
-                        </Link>
-                      ))}
-                    </span>
-                  </nav>
                 </div>
               </div>
             </div>
@@ -997,17 +978,111 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           </section>
         )}
 
-        {/* Hamkorlar: ikki qatorli cheksiz lenta */}
+        {/* Hamkorlar: telefon va planshetda ikki qatorli cheksiz lenta, kompyuterda to'r */}
         {partners.docs.length > 0 && (
           <section className="wrap section max-tab:order-10 max-tab:pt-8">
             <>
-              <span className="mb-3 block text-xs font-bold tracking-[.12em] text-accent uppercase max-tab:hidden">
+              {/* Kompyuter: lenta o'rniga harakatsiz 4 ustunli to'r — logotip, mamlakat, to'liq nom,
+                hamkorlik turi va memorandum havolasi; hover'da faqat chegara qizil */}
+              <div className="flex flex-col gap-10 max-lap:hidden">
+                <div className="flex items-end justify-between gap-10">
+                  <div className="flex flex-col gap-3">
+                    <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+                      {t('home.partnersEyebrow')}
+                    </span>
+                    <h2 className="h2">{t('home.partnersTitle')}</h2>
+                    <p className="m-0 max-w-[62ch] text-[17px] leading-relaxed text-pretty text-[#4B5563]">
+                      {t('home.partnersLead', {
+                        countries: new Set(
+                          partners.docs
+                            .map((p) => (p.country ?? '').split(',')[0].trim())
+                            .filter(Boolean),
+                        ).size,
+                        count: partners.docs.length,
+                      })}
+                    </p>
+                  </div>
+                  <Link
+                    href="/xalqaro"
+                    className="flex min-h-11 flex-none items-center gap-2 text-[15px] font-bold text-accent transition-colors duration-150 ease-out hover:text-[#8F0F22]"
+                  >
+                    {t('home.partnersAll')}
+                    <ArrowRight size={18} />
+                  </Link>
+                </div>
+                <ul className="m-0 grid list-none grid-cols-4 gap-5 p-0">
+                  {partners.docs.map((p) => (
+                    <li
+                      key={p.id}
+                      className="flex flex-col gap-[18px] rounded-2xl border border-line bg-white p-6 transition-colors duration-150 ease-out hover:border-accent"
+                    >
+                      <span className="flex h-16 w-[120px] items-center justify-start">
+                        {mediaUrl(p.logo) ? (
+                          <Image
+                            src={mediaUrl(p.logo)!}
+                            alt={mediaAlt(p.logo) || p.name}
+                            width={120}
+                            height={64}
+                            className="max-h-16 w-auto max-w-[120px] object-contain"
+                          />
+                        ) : (
+                          <span className="text-xl font-extrabold text-accent">
+                            {p.name.match(/\(([^)]+)\)/)?.[1] ?? p.name.split(' ')[0]}
+                          </span>
+                        )}
+                      </span>
+                      <span className="flex flex-1 flex-col gap-1.5">
+                        {p.country && (
+                          <span className="text-xs font-bold tracking-[.08em] text-[#6B7280] uppercase">
+                            {p.country}
+                          </span>
+                        )}
+                        <span className="text-lg leading-[1.3] font-bold text-ink">{p.name}</span>
+                        {p.kind && (
+                          <span className="text-sm leading-normal text-[#4B5563]">{p.kind}</span>
+                        )}
+                      </span>
+                      <span className="border-t border-[#EEF0F3] pt-3.5">
+                        {p.url ? (
+                          <a
+                            href={p.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-6 items-center gap-1.5 text-sm font-bold text-accent hover:text-[#8F0F22]"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            >
+                              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                              <path d="M14 3v5h5M9 14h6M9 17h4" />
+                            </svg>
+                            {t('home.partnersMou')}
+                          </a>
+                        ) : (
+                          <span className="text-sm font-semibold text-[#9CA3AF]">
+                            {t('home.partnersSigned')}
+                          </span>
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <span className="mb-3 block text-xs font-bold tracking-[.12em] text-accent uppercase max-tab:hidden lap:hidden">
                 {t('home.partnersEyebrow')}
               </span>
-              <h2 className={`h2 mb-8 max-tab:mb-3.5 lap:mb-10 ${h2m}`}>
+              <h2 className={`h2 mb-8 max-tab:mb-3.5 lap:hidden ${h2m}`}>
                 {t('home.partnersTitle')}
               </h2>
-              <div data-reveal>
+              <div data-reveal className="lap:hidden">
                 <PartnersMarquee
                   label={t('home.partnersTitle')}
                   items={partners.docs.map((p) => ({

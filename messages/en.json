@@ -166,7 +166,10 @@
     "programsForm": "full-time",
     "newsEyebrow": "Press office",
     "newsHeading": "News and announcements",
-    "newsCategories": "Categories"
+    "partnersLead": "Cooperation memoranda signed with {count} universities and institutes in {countries} countries.",
+    "partnersAll": "International relations",
+    "partnersMou": "Memorandum",
+    "partnersSigned": "Memorandum signed"
   },
   "titles": {
     "about": ["About the ", "university"],
