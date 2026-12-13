@@ -146,18 +146,57 @@
     "statsEyebrow": "Rasmiy statistika",
     "statsLead": "Talabalar, o‘qituvchilar, fakultetlar va ta’lim dasturlari bir qarashda.",
     "rectorEyebrow": "Rektor murojaati",
-    "statsShare": "{total} o‘qituvchidan {share}%"
+    "statsShare": "{total} o‘qituvchidan {share}%",
+    "aboutLead": "Nodavlat oliy ta’lim muassasasi: axborot texnologiyalari va biznes boshqaruvi yo‘nalishlarida bakalavr va magistrlar tayyorlaymiz.",
+    "aboutSince": "yildan beri Jizzaxda",
+    "aboutRow1Label": "Tashkil etilgan",
+    "aboutRow1Value": "2021-yil",
+    "aboutRow1Note": "Vazirlar Mahkamasining 401-son qarori",
+    "aboutRow2Label": "Hamkor",
+    "aboutRow2Value": "Sambhram Group of Institutions",
+    "aboutRow2Note": "Bengaluru, Hindiston",
+    "aboutRow3Label": "Ta’lim tili",
+    "aboutRow3Value": "Ingliz tili",
+    "aboutRow3Note": "Barcha dasturlarda, kunduzgi shakl",
+    "aboutName": "Jizzax Sambhram universiteti"
   },
   "titles": {
-    "about": ["Universitet ", "haqida"],
-    "programs": ["Ta'lim ", "yo'nalishlari"],
-    "news": ["Yangiliklar va ", "e'lonlar"],
-    "science": ["Ilm-fan va ", "innovatsiyalar"],
-    "international": ["Xalqaro ", "aloqalar"],
-    "life": ["Talabalar ", "hayoti"],
-    "openData": ["Ochiq ", "ma'lumotlar"],
-    "contact": ["Biz bilan ", "bog'laning"],
-    "search": ["Qidiruv ", "natijalari"]
+    "about": [
+      "Universitet ",
+      "haqida"
+    ],
+    "programs": [
+      "Ta'lim ",
+      "yo'nalishlari"
+    ],
+    "news": [
+      "Yangiliklar va ",
+      "e'lonlar"
+    ],
+    "science": [
+      "Ilm-fan va ",
+      "innovatsiyalar"
+    ],
+    "international": [
+      "Xalqaro ",
+      "aloqalar"
+    ],
+    "life": [
+      "Talabalar ",
+      "hayoti"
+    ],
+    "openData": [
+      "Ochiq ",
+      "ma'lumotlar"
+    ],
+    "contact": [
+      "Biz bilan ",
+      "bog'laning"
+    ],
+    "search": [
+      "Qidiruv ",
+      "natijalari"
+    ]
   },
   "programs": {
     "mList": "Yo'nalishlar",

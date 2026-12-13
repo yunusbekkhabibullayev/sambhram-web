@@ -122,6 +122,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
     value: t(`home.aboutFact${n}Value`),
     label: t(`home.aboutFact${n}Label`),
   }))
+  // Kompyuterdagi yangi "Biz haqimizda": uch qatorli faktlar (yorliq, qiymat, izoh)
+  const aboutRows = [1, 2, 3].map((n) => ({
+    label: t(`home.aboutRow${n}Label`),
+    value: t(`home.aboutRow${n}Value`),
+    note: t(`home.aboutRow${n}Note`),
+  }))
   const rector = rectors.docs[0]
   // Iqtibosning birinchi gapi sarlavha (harfma-harf yoziladi), qolgani ostidagi izoh
   const quote = (site.rectorQuote ?? '').trim()
@@ -209,7 +215,76 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         {/* Biz haqimizda: chapda belgi, sarlavha, bitta abzats, uchta fakt va tugmalar; o'ngda bitta statik rasm.
             Karusel yo'q — sahifada faqat hero harakatlanadi. Ikkinchi abzatsdagi raqamlar "Universitet raqamlarda"da bor. */}
         {aboutParagraphs.length > 0 && (
-          <section className="wrap section grid gap-10 max-tab:hidden lap:grid-cols-[minmax(0,1fr)_480px] lap:gap-12 nav:grid-cols-[minmax(0,1fr)_560px] nav:gap-[72px]">
+          <section className="wrap section grid grid-cols-[440px_minmax(0,1fr)] items-stretch gap-14 max-lap:hidden nav:grid-cols-[520px_minmax(0,1fr)] nav:gap-20">
+            {/* Kompyuter: rasm chapda (rektor bo'limida o'ngda — navbatma-navbat), o'ngda belgi,
+              universitet nomi, bitta gaplik lead, uch qatorli faktlar va to'liq qizil tugma */}
+            <figure className="relative m-0 min-h-[520px] overflow-hidden bg-soft nav:min-h-[560px]">
+              {aboutImage && (
+                <Image
+                  src={aboutImage.src}
+                  alt={aboutImage.alt}
+                  fill
+                  sizes="520px"
+                  className="object-cover object-[62%_50%] contrast-[1.06] saturate-[1.08]"
+                />
+              )}
+              <span className="absolute bottom-0 left-0 flex items-center gap-2.5 bg-white px-[18px] py-3.5">
+                <b className="text-[28px] leading-none font-extrabold tracking-[-0.02em] text-accent tabular-nums">
+                  2021
+                </b>
+                <span className="max-w-[90px] text-[13px] leading-[1.3] font-semibold text-[#374151]">
+                  {t('home.aboutSince')}
+                </span>
+              </span>
+            </figure>
+            <div className="flex flex-col justify-center gap-7">
+              <div className="flex flex-col gap-3.5">
+                <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+                  {t('home.aboutTitle')}
+                </span>
+                <h2 className="m-0 text-[40px] leading-[1.1] font-extrabold tracking-[-0.025em] text-ink nav:text-[44px]">
+                  {t('home.aboutName')}
+                </h2>
+              </div>
+              <p className="m-0 max-w-[40ch] text-[20px] leading-[1.55] font-semibold text-pretty text-[#1F2937]">
+                {t('home.aboutLead')}
+              </p>
+              <dl className="m-0 border-b border-line">
+                {aboutRows.map((r) => (
+                  <div
+                    key={r.label}
+                    className="grid grid-cols-[150px_minmax(0,1fr)] gap-6 border-t border-line py-4"
+                  >
+                    <dt className="pt-[3px] text-xs font-extrabold tracking-[.08em] text-[#6B7280] uppercase">
+                      {r.label}
+                    </dt>
+                    <dd className="m-0 flex flex-col gap-[3px]">
+                      <b className="text-[17px] font-bold text-ink">{r.value}</b>
+                      <span className="text-sm text-[#6B7280]">{r.note}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="flex flex-wrap items-center gap-6">
+                <Link
+                  href="/universitet"
+                  className="press flex h-[52px] items-center gap-2.5 rounded-xl bg-accent px-6 text-[15px] font-bold text-white shadow-[0_6px_14px_-6px_rgba(179,19,43,.5)] transition-colors duration-150 ease-out hover:bg-[#8F0F22]"
+                >
+                  {t('home.aboutMore')}
+                  <ArrowRight size={18} />
+                </Link>
+                <Link
+                  href="/universitet/rahbariyat"
+                  className="flex min-h-11 items-center text-[15px] font-bold text-accent transition-colors duration-150 ease-out hover:text-[#8F0F22]"
+                >
+                  {t('home.aboutLeadership')} ›
+                </Link>
+              </div>
+            </div>
+          </section>
+        )}
+        {aboutParagraphs.length > 0 && (
+          <section className="wrap section grid gap-10 max-tab:hidden lap:hidden lap:grid-cols-[minmax(0,1fr)_480px] lap:gap-12 nav:grid-cols-[minmax(0,1fr)_560px] nav:gap-[72px]">
             <div className="flex flex-col gap-6 lap:py-2">
               <div className="flex flex-col gap-3">
                 <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">

@@ -146,18 +146,57 @@
     "statsEyebrow": "Official figures",
     "statsLead": "Students, faculty, faculties and degree programmes at a glance.",
     "rectorEyebrow": "Rector's message",
-    "statsShare": "{share}% of {total}"
+    "statsShare": "{share}% of {total}",
+    "aboutLead": "A private university training bachelors and masters in information technology and business administration.",
+    "aboutSince": "founded in Jizzakh",
+    "aboutRow1Label": "Founded",
+    "aboutRow1Value": "2021",
+    "aboutRow1Note": "Cabinet of Ministers Resolution No. 401",
+    "aboutRow2Label": "Partner",
+    "aboutRow2Value": "Sambhram Group of Institutions",
+    "aboutRow2Note": "Bengaluru, India",
+    "aboutRow3Label": "Language",
+    "aboutRow3Value": "English",
+    "aboutRow3Note": "All programmes, full-time",
+    "aboutName": "Sambhram University, Jizzakh"
   },
   "titles": {
-    "about": ["About the ", "university"],
-    "programs": ["Study ", "programmes"],
-    "news": ["News and ", "announcements"],
-    "science": ["Research and ", "innovation"],
-    "international": ["International ", "relations"],
-    "life": ["Student ", "life"],
-    "openData": ["Open ", "data"],
-    "contact": ["Get in ", "touch"],
-    "search": ["Search ", "results"]
+    "about": [
+      "About the ",
+      "university"
+    ],
+    "programs": [
+      "Study ",
+      "programmes"
+    ],
+    "news": [
+      "News and ",
+      "announcements"
+    ],
+    "science": [
+      "Research and ",
+      "innovation"
+    ],
+    "international": [
+      "International ",
+      "relations"
+    ],
+    "life": [
+      "Student ",
+      "life"
+    ],
+    "openData": [
+      "Open ",
+      "data"
+    ],
+    "contact": [
+      "Get in ",
+      "touch"
+    ],
+    "search": [
+      "Search ",
+      "results"
+    ]
   },
   "programs": {
     "mList": "Programmes",
