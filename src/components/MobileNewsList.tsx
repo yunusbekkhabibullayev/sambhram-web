@@ -94,6 +94,9 @@ export function MobileNewsList({
             {title[0]}
             <span className="text-accent">{title[1]}</span>
           </h1>
+          <p data-reveal className="m-0 text-base leading-[1.55] text-[#6B7280]">
+            {t('home.newsLead')}
+          </p>
         </div>
       </section>
 
