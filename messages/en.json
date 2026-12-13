@@ -347,7 +347,9 @@
     "admissionRules": "Admission rules",
     "english": "English version",
     "office": "International Relations Office",
-    "head": "Head of office:"
+    "head": "Head of office:",
+    "mEmail": "Email",
+    "mPhone": "Phone"
   },
   "life": {
     "sportTitle": "Sports and student events",

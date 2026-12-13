@@ -347,7 +347,9 @@
     "admissionRules": "Qabul tartibi",
     "english": "Inglizcha versiya",
     "office": "Xalqaro aloqalar bo'limi",
-    "head": "Bo'lim boshlig'i:"
+    "head": "Bo'lim boshlig'i:",
+    "mEmail": "Elektron pochta",
+    "mPhone": "Telefon"
   },
   "life": {
     "sportTitle": "Sport va talabalar tadbirlari",

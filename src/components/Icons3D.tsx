@@ -1,5 +1,5 @@
 /**
- * Telefondagi "Universitet" va "Ilm-fan" sahifalari uchun 3D ko'rinishli bezak belgilari (gradient, qalinlik, yaltiroq dog').
+ * Telefondagi "Universitet", "Ilm-fan" va "Xalqaro" sahifalari uchun 3D ko'rinishli bezak belgilari (gradient, qalinlik, yaltiroq dog').
  * Hammasi dekorativ: aria-hidden. Gradient id lari takrorlansa ham bir xil, shuning uchun muammo yo'q.
  */
 
@@ -196,5 +196,68 @@ export const Rocket3D = ({ size = 68 }: P) => (
     <path d="M22 42 32 32" stroke="#F3B6C1" strokeWidth="2" />
     <circle cx="44" cy="20" r="5" fill="#B3132B" />
     <circle cx="43" cy="19" r="1.6" fill="#fff" />
+  </svg>
+)
+
+/** Xalqaro sahifa, qizil kartada: oq-pushti globus */
+export const GlobeLight3D = ({ size = 64 }: P) => (
+  <svg aria-hidden="true" width={size} height={size} viewBox="0 0 64 64">
+    <defs>
+      <radialGradient id="i3d-xg1" cx=".35" cy=".3" r=".85">
+        <stop offset="0" stopColor="#fff" />
+        <stop offset="1" stopColor="#F7A9B6" />
+      </radialGradient>
+    </defs>
+    <circle cx="33.5" cy="33.5" r="22" fill="#9E1026" opacity=".35" />
+    <circle cx="32" cy="32" r="22" fill="url(#i3d-xg1)" />
+    <g fill="none" stroke="#C8243D" strokeWidth="2.2" opacity=".75">
+      <ellipse cx="32" cy="32" rx="9" ry="22" />
+      <path d="M10 32h44M13.5 21h37M13.5 43h37M32 10v44" />
+    </g>
+    <ellipse cx="24" cy="20" rx="5" ry="3" transform="rotate(-35 24 20)" fill="#fff" />
+  </svg>
+)
+
+/** Xalqaro sahifa, qizil kartada: samolyot */
+export const Plane3D = ({ size = 68 }: P) => (
+  <svg aria-hidden="true" width={size} height={size} viewBox="0 0 64 64">
+    <defs>
+      <linearGradient id="i3d-xp1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#fff" />
+        <stop offset="1" stopColor="#FFC2CC" />
+      </linearGradient>
+    </defs>
+    <path
+      d="M12 52 54 12"
+      stroke="#fff"
+      strokeOpacity=".25"
+      strokeWidth="2"
+      strokeDasharray="3 5"
+    />
+    <path d="M30 26 10 22l-4 4 18 10z" fill="#E98597" />
+    <path d="M38 34l4 20-4 4-10-18z" fill="#E98597" />
+    <path d="M20 46 14 44l-3 3 8 4 4 8 3-3-2-6z" fill="#F7A9B6" />
+    <path d="M51 9c3-1 5 1 4 4L26 42l-7-1-1-7z" fill="#B23A50" transform="translate(1.5 1.5)" />
+    <path d="M51 9c3-1 5 1 4 4L26 42l-7-1-1-7z" fill="url(#i3d-xp1)" />
+    <path d="M46 14 22 38" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
+  </svg>
+)
+
+/** Xalqaro sahifa, qizil kartada: noutbuk (onlayn faoliyat) */
+export const Laptop3D = ({ size = 68 }: P) => (
+  <svg aria-hidden="true" width={size} height={size} viewBox="0 0 64 64">
+    <defs>
+      <linearGradient id="i3d-xl1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#fff" />
+        <stop offset="1" stopColor="#FFC9D2" />
+      </linearGradient>
+    </defs>
+    <rect x="13.5" y="13.5" width="40" height="28" rx="4" fill="#B23A50" />
+    <rect x="12" y="12" width="40" height="28" rx="4" fill="url(#i3d-xl1)" />
+    <rect x="16" y="16" width="32" height="20" rx="2" fill="#B3132B" />
+    <path d="m29 21 7 5-7 5z" fill="#fff" />
+    <path d="M6 44h52l-4 7H10z" fill="#F7A9B6" />
+    <path d="M6 44h52v2H6z" fill="#fff" />
+    <path d="M15 18h8" stroke="#fff" strokeWidth="2" strokeLinecap="round" opacity=".7" />
   </svg>
 )
