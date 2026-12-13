@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 
+import { partnerMark, partnerShort } from '@/lib/partners'
+
 export type PartnerItem = {
   id: string | number
   name: string
@@ -21,7 +23,7 @@ export function PartnersMarquee({ items, label }: { items: PartnerItem[]; label:
   const rows =
     items.length >= 6 ? [items.slice(0, half), items.slice(half)] : [items, [...items].reverse()]
   return (
-    <div className="grid gap-7 lap:gap-10">
+    <div className="grid gap-4">
       {rows.map((row, i) => (
         <Row key={i} items={row} dir={i === 0 ? -1 : 1} label={i === 0 ? label : undefined} />
       ))}
@@ -118,7 +120,7 @@ function Row({ items, dir, label }: { items: PartnerItem[]; dir: 1 | -1; label?:
               <li
                 key={n}
                 aria-hidden={(copy === 0 && n >= items.length) || undefined}
-                className="flex flex-none items-center py-2 pr-11 lap:pr-14"
+                className="flex flex-none items-center py-1 pr-4"
               >
                 <Logo p={p} />
               </li>
@@ -130,22 +132,35 @@ function Row({ items, dir, label }: { items: PartnerItem[]; dir: 1 | -1; label?:
   )
 }
 
+/** Telefondagi kabi karta: chapda logotip (bo'lmasa pushti katakda bosh harflar), yonida qisqa nom */
 function Logo({ p }: { p: PartnerItem }) {
-  const inner = p.logo ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={p.logo}
-      alt={p.name}
-      draggable={false}
-      loading="lazy"
-      className="h-11 w-[132px] object-contain lap:h-12 lap:w-40"
-    />
-  ) : (
-    <span className="flex h-11 w-[200px] items-center justify-center text-center text-[17px] leading-tight font-extrabold text-ink/75 transition-colors group-hover:text-accent lap:h-12 lap:w-[230px] lap:text-lg">
-      {p.name}
+  const mark = partnerMark(p.name)
+  const inner = (
+    <span className="flex h-[84px] items-center gap-4 rounded-[18px] border border-[#EEF0F3] bg-white pr-6 pl-3 transition-colors group-hover:border-accent/40">
+      {p.logo ? (
+        <span className="flex h-14 w-20 flex-none items-center justify-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={p.logo}
+            alt=""
+            draggable={false}
+            loading="lazy"
+            className="max-h-14 max-w-20 object-contain"
+          />
+        </span>
+      ) : (
+        <span
+          className={`flex size-14 flex-none items-center justify-center rounded-[14px] bg-[#FDF0F2] font-black text-accent ${mark.length > 2 ? 'text-base' : 'text-xl'}`}
+        >
+          {mark}
+        </span>
+      )}
+      <span className="text-base font-bold whitespace-nowrap text-ink transition-colors group-hover:text-accent">
+        {partnerShort(p.name)}
+      </span>
     </span>
   )
-  const cls = 'group block opacity-90 transition-opacity hover:opacity-100'
+  const cls = 'group block'
   return p.url ? (
     <a href={p.url} target="_blank" rel="noopener noreferrer" draggable={false} className={cls}>
       {inner}
