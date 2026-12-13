@@ -2,12 +2,13 @@ import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { DocRow } from '@/components/cards'
+import { MobileOpenData } from '@/components/MobileOpenData'
 import { PageHero, SmartLink } from '@/components/ui'
 import { DOCUMENT_CATEGORIES } from '@/collections/content'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { cmsHref, getGlobal, list, mediaUrl } from '@/lib/cms'
-import { formatDate } from '@/lib/format'
+import { filled, formatDate } from '@/lib/format'
 import { alternates } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }>; searchParams: Promise<{ bolim?: string }> }
@@ -43,75 +44,98 @@ export default async function OpenDataPage({ params, searchParams }: Props) {
   const current = docs.docs.filter((d) => d.category === cat)
   const survey = cmsHref(g.surveyUrl, locale)
 
+  // Telefon uchun: "[Yil] ..." kabi namunalar ko'rsatilmaydi, sonlar ham faqat haqiqiylaridan
+  const real = docs.docs.filter((d) => filled(d.title))
+
   return (
     <>
-      <PageHero
-        crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.openData') }]}
-        parts={t.raw('titles.openData')}
-        lead={g.intro}
+      <MobileOpenData
+        t={t}
+        title={t.raw('titles.openData') as [string, string]}
+        intro={g.intro}
+        cats={CATS.map((c) => ({ value: c, count: real.filter((d) => d.category === c).length }))}
+        current={cat}
+        docs={real
+          .filter((d) => d.category === cat)
+          .map((d) => ({
+            id: d.id,
+            title: d.title,
+            meta: d.publishedAt
+              ? t('openData.uploaded', { date: formatDate(d.publishedAt, locale) })
+              : undefined,
+            href: mediaUrl(d.file) || d.url,
+          }))}
+        survey={survey}
       />
+      <div className="max-tab:hidden">
+        <PageHero
+          crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.openData') }]}
+          parts={t.raw('titles.openData')}
+          lead={g.intro}
+        />
 
-      <section className="wrap section flex flex-wrap items-start gap-8">
-        <nav
-          data-reveal
-          aria-label={t('openData.sections')}
-          className="flex flex-[1_1_260px] flex-col gap-1 lap:sticky lap:top-6 lap:max-w-[300px]"
-        >
-          <h2 className="m-0 mb-3 text-sm font-bold tracking-[.06em] text-muted uppercase">
-            {t('openData.sections')}
-          </h2>
-          {CATS.map((c) => (
-            <Link
-              key={c}
-              href={c === CATS[0] ? '/ochiq-malumotlar' : `/ochiq-malumotlar?bolim=${c}`}
-              scroll={false}
-              aria-current={c === cat ? 'page' : undefined}
-              className={`flex min-h-11 items-center justify-between gap-3 rounded-[14px] px-4 py-3 text-[15px] font-semibold ${c === cat ? 'bg-accent text-white' : 'hover:bg-soft'}`}
-            >
-              {t(`openData.categories.${c}`)}
-              <span className={`text-[13px] ${c === cat ? 'text-white/80' : 'text-subtle'}`}>
-                {counts[c]}
-              </span>
-            </Link>
-          ))}
-        </nav>
-        <div className="min-w-0 flex-[3_1_480px]">
-          <h2 className="h2s mb-2">{t(`openData.categories.${cat}`)}</h2>
-          {current.length === 0 ? (
-            <p className="m-0 rounded-[20px] bg-soft p-8 text-lg text-muted lap:text-xl">
-              {t('openData.empty')}
-            </p>
-          ) : (
-            current.map((d) => (
-              <DocRow
-                key={d.id}
-                title={d.title}
-                meta={
-                  d.publishedAt
-                    ? t('openData.uploaded', { date: formatDate(d.publishedAt, locale) })
-                    : undefined
-                }
-                href={mediaUrl(d.file) || d.url}
-                action={mediaUrl(d.file) ? t('openData.download') : t('openData.view')}
-              />
-            ))
-          )}
-        </div>
-      </section>
-
-      {survey && (
-        <section className="wrap pb-16 tab:pb-24">
-          <div className="box flex flex-wrap items-center justify-between gap-6 rounded-[28px] bg-soft">
-            <div className="flex-[1_1_320px]">
-              <h2 className="m-0 text-2xl font-extrabold">{t('openData.rateTitle')}</h2>
-              <p className="m-0 mt-2 text-lg text-muted lap:text-xl">{t('openData.rateText')}</p>
-            </div>
-            <SmartLink href={survey} className="btn btn-accent">
-              {t('openData.survey')}
-            </SmartLink>
+        <section className="wrap section flex flex-wrap items-start gap-8">
+          <nav
+            data-reveal
+            aria-label={t('openData.sections')}
+            className="flex flex-[1_1_260px] flex-col gap-1 lap:sticky lap:top-6 lap:max-w-[300px]"
+          >
+            <h2 className="m-0 mb-3 text-sm font-bold tracking-[.06em] text-muted uppercase">
+              {t('openData.sections')}
+            </h2>
+            {CATS.map((c) => (
+              <Link
+                key={c}
+                href={c === CATS[0] ? '/ochiq-malumotlar' : `/ochiq-malumotlar?bolim=${c}`}
+                scroll={false}
+                aria-current={c === cat ? 'page' : undefined}
+                className={`flex min-h-11 items-center justify-between gap-3 rounded-[14px] px-4 py-3 text-[15px] font-semibold ${c === cat ? 'bg-accent text-white' : 'hover:bg-soft'}`}
+              >
+                {t(`openData.categories.${c}`)}
+                <span className={`text-[13px] ${c === cat ? 'text-white/80' : 'text-subtle'}`}>
+                  {counts[c]}
+                </span>
+              </Link>
+            ))}
+          </nav>
+          <div className="min-w-0 flex-[3_1_480px]">
+            <h2 className="h2s mb-2">{t(`openData.categories.${cat}`)}</h2>
+            {current.length === 0 ? (
+              <p className="m-0 rounded-[20px] bg-soft p-8 text-lg text-muted lap:text-xl">
+                {t('openData.empty')}
+              </p>
+            ) : (
+              current.map((d) => (
+                <DocRow
+                  key={d.id}
+                  title={d.title}
+                  meta={
+                    d.publishedAt
+                      ? t('openData.uploaded', { date: formatDate(d.publishedAt, locale) })
+                      : undefined
+                  }
+                  href={mediaUrl(d.file) || d.url}
+                  action={mediaUrl(d.file) ? t('openData.download') : t('openData.view')}
+                />
+              ))
+            )}
           </div>
         </section>
-      )}
+
+        {survey && (
+          <section className="wrap pb-16 tab:pb-24">
+            <div className="box flex flex-wrap items-center justify-between gap-6 rounded-[28px] bg-soft">
+              <div className="flex-[1_1_320px]">
+                <h2 className="m-0 text-2xl font-extrabold">{t('openData.rateTitle')}</h2>
+                <p className="m-0 mt-2 text-lg text-muted lap:text-xl">{t('openData.rateText')}</p>
+              </div>
+              <SmartLink href={survey} className="btn btn-accent">
+                {t('openData.survey')}
+              </SmartLink>
+            </div>
+          </section>
+        )}
+      </div>
     </>
   )
 }
