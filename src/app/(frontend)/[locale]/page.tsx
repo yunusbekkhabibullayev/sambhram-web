@@ -17,7 +17,7 @@ import { CmsImage } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal, list, mediaAlt, mediaUrl } from '@/lib/cms'
-import { localizePrice, telHref } from '@/lib/format'
+import { filled, localizePrice, telHref } from '@/lib/format'
 import { toNewsItem } from '@/lib/mappers'
 import { alternates } from '@/lib/seo'
 
@@ -121,7 +121,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         faq={faq.docs.map((f) => ({ id: f.id, question: f.question, answer: f.answer ?? '' }))}
         phone={site.phone}
         links={usefulLinks}
-        about={{ paragraphs: aboutParagraphs, highlights, images: aboutImages }}
+        about={{
+          paragraphs: aboutParagraphs,
+          highlights,
+          images: aboutImages,
+          tag: filled(site.heroSlides?.[0]?.tag),
+        }}
       />
       {/* Planshet va kompyuter: bo'limlar tartibi misol saytdagidek: hero → qabul → biz haqimizda →
           raqamlar → rektor → yo'nalishlar → yangiliklar → hamkorlar → savollar → ariza → foydali havolalar */}

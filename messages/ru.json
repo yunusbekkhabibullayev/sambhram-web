@@ -124,7 +124,9 @@
     "mFaqEyebrow": "Абитуриентам",
     "mYears": "Лет обучения",
     "mDegree": "Степень",
-    "mTuition": "Контракт"
+    "mTuition": "Контракт",
+    "readMore": "Читать далее",
+    "readLess": "Свернуть"
   },
   "titles": {
     "about": [
