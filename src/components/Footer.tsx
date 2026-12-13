@@ -11,7 +11,8 @@ import { ContactValue } from './ui'
 
 import { SocialLinks } from './SocialLinks'
 
-const col = 'flex flex-[0_1_200px] flex-col text-[15px] gap-0 lap:gap-2.5 [&_a]:flex [&_a]:min-h-11 [&_a]:items-center lap:[&_a]:min-h-0'
+// Telefon va planshetda (≤1100px) faqat logotip va aloqa qismi ko'rsatiladi
+const col = 'max-lap:hidden flex flex-[0_1_200px] flex-col text-[15px] gap-0 lap:gap-2.5 [&_a]:flex [&_a]:min-h-11 [&_a]:items-center lap:[&_a]:min-h-0'
 
 export async function Footer({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale })
@@ -79,7 +80,7 @@ export async function Footer({ locale }: { locale: Locale }) {
             <Link href="/aloqa">{t('nav.contact')}</Link>
           </nav>
         </div>
-        <div className="mt-10 flex flex-wrap justify-between gap-3 border-t border-white/25 pt-5 text-[13px] text-white/90">
+        <div className="mt-10 flex flex-wrap justify-between max-lap:hidden gap-3 border-t border-white/25 pt-5 text-[13px] text-white/90">
           <span>{t('footer.rights', { year: new Date().getFullYear() })}</span>
         </div>
       </div>
