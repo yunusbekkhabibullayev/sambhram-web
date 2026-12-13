@@ -56,9 +56,9 @@ const MOBILE_NAV = [
   { key: 'contact', href: '/aloqa' },
 ] as const
 
-/** Telefondagi yuqori panel tugmasi (32px) va ochiladigan oyna */
+/** Telefondagi yuqori panel tugmasi (32px belgi, bosiladigan maydon ::before bilan 44px) va ochiladigan oyna */
 const TOP_BTN =
-  'flex size-8 flex-none cursor-pointer items-center justify-center rounded-lg text-white/90 transition-colors'
+  "relative flex size-8 flex-none cursor-pointer items-center justify-center rounded-lg text-white/90 transition-colors before:absolute before:-inset-1.5 before:content-['']"
 const POPUP =
   'absolute top-[46px] z-30 rounded-[14px] bg-white p-2 text-ink shadow-[0_12px_32px_rgba(17,24,39,.18),0_0_0_1px_rgba(17,24,39,.04)] transition-[opacity,scale] duration-150 ease-out starting:scale-95 starting:opacity-0'
 
@@ -407,7 +407,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
               onClick={() => togglePop('lang')}
               aria-expanded={pop === 'lang'}
               aria-label={t('header.language')}
-              className={`flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-xs font-semibold transition-colors ${pop === 'lang' ? 'bg-white/15' : ''}`}
+              className={`relative flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-xs font-semibold transition-colors before:absolute before:inset-x-0 before:-inset-y-1.5 before:content-[''] ${pop === 'lang' ? 'bg-white/15' : ''}`}
             >
               <GlobeIcon size={17} />
               {LANG_NAMES[locale as keyof typeof LANG_NAMES]}
@@ -652,19 +652,19 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
             <form
               role="search"
               action={searchAction}
-              className="flex h-[42px] items-center gap-2 rounded-[10px] border border-[#E5E7EB] bg-[#F9FAFB] pr-1.5 pl-3"
+              className="flex h-11 items-center gap-2 rounded-[10px] border border-[#E5E7EB] bg-[#F9FAFB] pr-1 pl-3"
             >
               <input
                 type="search"
                 name="q"
                 aria-label={t('header.searchLabel')}
                 placeholder={`${t('header.searchLabel')}...`}
-                className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-[#9CA3AF]"
+                className="min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-[#9CA3AF]"
               />
               <button
                 type="submit"
                 aria-label={t('header.searchButton')}
-                className="flex size-8 cursor-pointer items-center justify-center text-[#8F0F22]"
+                className="flex size-10 cursor-pointer items-center justify-center text-[#8F0F22]"
               >
                 <SearchIcon size={17} />
               </button>

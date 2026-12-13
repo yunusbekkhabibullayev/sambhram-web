@@ -1,6 +1,6 @@
 'use client'
 
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useRef, useState } from 'react'
 
 import { ChevronLeft, ChevronRight } from '../icons'
 import { useAutoplay } from './useAutoplay'
@@ -31,6 +31,7 @@ export function Stepper({
   className?: string
 }) {
   const [i, setI] = useState(0)
+  const touchX = useRef<number | null>(null)
   const n = items.length
   const go = (d: number) => setI((v) => (v + d + n) % n)
   const auto = useAutoplay(() => go(1), {
@@ -60,7 +61,18 @@ export function Stepper({
         )}
       </div>
       {/* Tashqi blok bir marta paydo bo'ladi; ichidagi kartaning o'z almashish animatsiyasi bor */}
-      <div data-reveal>
+      {/* Barmoq bilan chapga/o'ngga surish (50px dan ko'p) — vertikal aylantirish brauzerda qoladi */}
+      <div
+        data-reveal
+        className="touch-pan-y"
+        onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+        onTouchEnd={(e) => {
+          if (touchX.current === null || n < 2) return
+          const dx = e.changedTouches[0].clientX - touchX.current
+          touchX.current = null
+          if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1)
+        }}
+      >
         <div
           key={i}
           aria-live={autoplay ? 'off' : 'polite'}

@@ -34,6 +34,20 @@
   --accent-bright: color-mix(in srgb, var(--accent) 60%, #ff3b5c);
 }
 
+/* Sensorli ekran: tugmalarda ikki marta bosib kattalashtirish kechikishi yo'q, uzoq bosilganda matn belgilanmaydi */
+@layer base {
+  button,
+  a,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+  button,
+  [role='button'] {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
@@ -53,8 +67,11 @@ body {
   border-radius: 6px;
 }
 
-a:hover {
-  opacity: 0.88;
+/* Hover faqat sichqoncha bor qurilmada: sensorli ekranda bosilgandan keyin "yopishib" qolmaydi */
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    opacity: 0.88;
+  }
 }
 
 /* Telefonda barcha sahifalar ilovadek: kulrang fon, bloklar oq kartalar (chegara va soyasiz).
@@ -116,7 +133,6 @@ html[data-a11y~='contrast'] .phd {
       transform 0.3s var(--ease-out-soft);
   }
   /* Hover: karta ko'tariladi, soyasi kuchayadi (akkordeonlar bundan mustasno) */
-  .card:not(details, :has(input, textarea, select)):hover,
   a.card:focus-visible {
     opacity: 1;
     border-color: color-mix(in srgb, var(--accent) 28%, var(--color-line));
@@ -124,6 +140,16 @@ html[data-a11y~='contrast'] .phd {
       0 1px 2px rgb(10 10 11 / 0.04),
       0 22px 40px -24px rgb(10 10 11 / 0.45);
     transform: translateY(-4px);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card:not(details, :has(input, textarea, select)):hover {
+      opacity: 1;
+      border-color: color-mix(in srgb, var(--accent) 28%, var(--color-line));
+      box-shadow:
+        0 1px 2px rgb(10 10 11 / 0.04),
+        0 22px 40px -24px rgb(10 10 11 / 0.45);
+      transform: translateY(-4px);
+    }
   }
 
   /* Tugma hover'ida ustidan qiya yaltiroq chiziq o'tadi */
@@ -153,11 +179,15 @@ html[data-a11y~='contrast'] .phd {
     background: linear-gradient(90deg, transparent, var(--sweep-color), transparent);
     transform: translateX(-200%) rotate(27deg);
   }
-  .btn:hover::after,
   .btn:focus-visible::after,
-  .sweep:hover::after,
   .sweep:focus-visible::after {
     animation: btn-sweep 0.75s ease-out;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover::after,
+    .sweep:hover::after {
+      animation: btn-sweep 0.75s ease-out;
+    }
   }
 
   /* Rasm yuklanguncha o'rnida och kulrang fon turadi (bo'sh oq joy emas) */
@@ -168,10 +198,14 @@ html[data-a11y~='contrast'] .phd {
   .cms-img img {
     transition: transform 0.7s var(--ease-out-soft);
   }
-  a:hover .cms-img img,
-  a:focus-visible .cms-img img,
-  .card:hover .cms-img img {
+  a:focus-visible .cms-img img {
     transform: scale(1.06);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover .cms-img img,
+    .card:hover .cms-img img {
+      transform: scale(1.06);
+    }
   }
 
   /* Menyu bandi: hover'da ostidagi chiziq chapdan o'sib chiqadi */
@@ -190,10 +224,14 @@ html[data-a11y~='contrast'] .phd {
     transform-origin: left;
     transition: transform 0.35s var(--ease-out-soft);
   }
-  .nav-line:hover::after,
   .nav-line:focus-visible::after,
   .nav-line[aria-current='page']::after {
     transform: scaleX(1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .nav-line:hover::after {
+      transform: scaleX(1);
+    }
   }
 
   /* Mobil ilovadek bosilish: element bosilganda biroz kichrayadi */
@@ -294,8 +332,10 @@ html[data-a11y~='contrast'] .phd {
   .input {
     @apply h-[60px] w-full rounded-[14px] border border-line bg-white px-5 text-[17px] font-medium text-ink outline-none transition-colors placeholder:font-normal placeholder:text-muted;
   }
-  .input:hover {
-    @apply border-ink/30;
+  @media (hover: hover) and (pointer: fine) {
+    .input:hover {
+      @apply border-ink/30;
+    }
   }
   /* Ochiladigan ro'yxat: brauzer o'qi o'rniga ingichka chevron */
   .select {

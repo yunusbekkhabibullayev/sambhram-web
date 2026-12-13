@@ -14,24 +14,16 @@ export function Splash({ city, name }: { city: string; name: string }) {
   const [phase, setPhase] = useState<'on' | 'out' | 'gone'>('on')
 
   useEffect(() => {
-    let t1 = 0
-    let t2 = 0
-    const start = performance.now()
-    const done = () => {
-      // Juda tez yuklansa ham ekran bir zum ko'rinib turadi (miltillamasligi uchun)
-      const wait = Math.max(0, 700 - (performance.now() - start))
-      t1 = window.setTimeout(() => {
-        setPhase('out')
-        // Sahifa animatsiyalari (Reveal) shu paytdan boshlanadi
-        document.documentElement.dataset.splashDone = '1'
-        window.dispatchEvent(new Event('splash-out'))
-        t2 = window.setTimeout(() => setPhase('gone'), 200)
-      }, wait)
-    }
-    if (document.readyState === 'complete') done()
-    else window.addEventListener('load', done, { once: true })
+    // Hamma rasm yuklanishini (load) kutmaymiz: sahifa chizilgach qisqa vaqtda yo'qoladi,
+    // rasmlar orqada yuklanaveradi (sekin internetda ham matn darhol ko'rinadi)
+    const t1 = window.setTimeout(() => {
+      setPhase('out')
+      // Sahifa animatsiyalari (Reveal) shu paytdan boshlanadi
+      document.documentElement.dataset.splashDone = '1'
+      window.dispatchEvent(new Event('splash-out'))
+    }, 450)
+    const t2 = window.setTimeout(() => setPhase('gone'), 650)
     return () => {
-      window.removeEventListener('load', done)
       window.clearTimeout(t1)
       window.clearTimeout(t2)
     }

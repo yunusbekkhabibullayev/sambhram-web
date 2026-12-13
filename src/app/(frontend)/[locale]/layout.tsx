@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Montserrat } from 'next/font/google'
@@ -24,6 +24,14 @@ const montserrat = Montserrat({
 })
 
 // Sahifalar birinchi so'rovda tayyorlanadi va keshlanadi (ISR); CMS o'zgarganda hook keshni yangilaydi.
+/** iPhone'da notch va pastki chiziq uchun env(safe-area-inset-*) ishlashi va brauzer paneli rangi */
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#B3132B',
+}
+
 export const revalidate = 600
 export const dynamicParams = true
 export function generateStaticParams() {

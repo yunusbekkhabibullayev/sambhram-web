@@ -27,7 +27,7 @@ export async function ApplySection({ locale }: { locale: Locale }) {
   return (
     <section
       id="ariza"
-      className="wrap section scroll-mt-6 max-tab:bg-[#F8FAFC] max-tab:pt-8 max-tab:pb-10 max-tab:text-[#111827]"
+      className="wrap section scroll-mt-6 max-tab:scroll-mt-[88px] max-tab:bg-[#F8FAFC] max-tab:pt-8 max-tab:pb-10 max-tab:text-[#111827]"
     >
       <h2 className="h2 mb-6 max-tab:hidden">{t('about.applyTitle')}</h2>
       <div className="mb-3.5 tab:hidden">

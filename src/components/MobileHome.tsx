@@ -141,7 +141,7 @@ export function MobileHome({
                   >
                     <span
                       data-countup
-                      className="w-[84px] flex-none text-[30px] leading-none font-black tracking-[-0.02em] whitespace-nowrap text-accent tabular-nums"
+                      className="min-w-[84px] flex-none text-[30px] leading-none font-black tracking-[-0.02em] whitespace-nowrap text-accent tabular-nums"
                     >
                       {s.value}
                     </span>
