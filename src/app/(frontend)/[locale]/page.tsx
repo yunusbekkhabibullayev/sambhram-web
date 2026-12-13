@@ -133,7 +133,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       {/* Planshet va kompyuter: bo'limlar tartibi misol saytdagidek: hero → qabul → biz haqimizda →
           raqamlar → rektor → yo'nalishlar → yangiliklar → hamkorlar → savollar → ariza → foydali havolalar */}
       <div className="flex flex-col max-tab:hidden">
-        <section className="wrap pt-6 max-tab:order-1 max-tab:px-0 max-tab:pt-0">
+        <section className="wrap pt-4 max-tab:order-1 max-tab:px-0 max-tab:pt-0">
           <HeroSlider slides={slides} />
         </section>
 

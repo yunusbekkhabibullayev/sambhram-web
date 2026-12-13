@@ -26,6 +26,9 @@
   --breakpoint-nav: 83.75rem; /* 1340px — undan tor ekranda burger menyu */
 }
 
+/* Past ekran (kompyuter, balandligi 712px dan kam): hero ixcham rejimga o'tadi (HeroSlider) */
+@custom-variant short (@media (min-width: 1101px) and (max-height: 711px));
+
 :root {
   --ease-out-soft: cubic-bezier(0.16, 0.84, 0.44, 1);
   --accent: #b3132b;

@@ -4,7 +4,6 @@ import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 
-import logo from '@/assets/sambhram-logo.png'
 import roundLogo from '@/assets/sambhram-round.png'
 
 import { Link, usePathname } from '@/i18n/navigation'
@@ -173,15 +172,16 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
       {/* Yuqori panel — desktop */}
       {/* Chiziq kontent kengligida (hero bilan bir xil), padding'ga chiqmaydi */}
       <div className="wrap hidden nav:block">
-        <div className="flex min-h-[52px] items-center justify-between gap-4 border-b border-line2 text-sm font-medium">
+        {/* Ixcham: 40px (birinchi ekranda hero to'liq ko'rinishi uchun) */}
+        <div className="flex min-h-10 items-center justify-between gap-4 border-b border-line2 text-[13px] font-medium">
           <div className="flex items-center gap-5">
             <button
               type="button"
               onClick={() => setSearchOpen((v) => !v)}
               aria-expanded={searchOpen}
-              className="flex min-h-11 cursor-pointer items-center gap-2 transition-colors hover:text-accent"
+              className="flex h-10 cursor-pointer items-center gap-2 transition-colors hover:text-accent"
             >
-              <SearchIcon size={18} />
+              <SearchIcon size={16} />
               {t('header.search')}
             </button>
             <Divider />
@@ -201,9 +201,9 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
                 type="button"
                 onClick={() => setA11yOpen((v) => !v)}
                 aria-expanded={a11yOpen}
-                className="flex min-h-11 cursor-pointer items-center gap-2 transition-colors hover:text-accent"
+                className="flex h-10 cursor-pointer items-center gap-2 transition-colors hover:text-accent"
               >
-                <EyeIcon size={18} />
+                <EyeIcon size={16} />
                 {t('header.a11y')}
               </button>
               {a11yOpen && (
@@ -235,17 +235,17 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 transition-colors hover:text-accent"
               >
-                <UserIcon size={18} />
+                <UserIcon size={16} />
                 {t('header.cabinet')}
               </a>
             )}
           </div>
-          <div className="flex items-center gap-6">
-            <SocialLinks socials={socials} size={34} showAll />
+          <div className="flex items-center gap-5">
+            <SocialLinks socials={socials} size={28} showAll />
             {phone && (
               <a
                 href={telHref(phone)}
-                className="text-lg font-semibold whitespace-nowrap transition-colors hover:text-accent"
+                className="text-[15px] font-bold whitespace-nowrap tabular-nums transition-colors hover:text-accent"
               >
                 {phone}
               </a>
@@ -283,14 +283,14 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
       {/* Asosiy sarlavha — desktop */}
       <header className="hidden nav:block">
         <div
-          className={`wrap flex min-h-[92px] items-center justify-between gap-5 py-3 ${locale === 'ru' ? '' : 'min-[1440px]:gap-8'}`}
+          className={`wrap flex h-[72px] items-center justify-between gap-5 ${locale === 'ru' ? '' : 'min-[1440px]:gap-8'}`}
         >
           <Brand />
           <nav
             aria-label={t('header.mainMenu')}
             // 16px, yarim qalin (600), bandlar orasida teng qat'iy oraliq,
             // menyu logotip va tugma o'rtasida joylashadi; ruscha yorliqlar uzun — 14px
-            className={`flex min-w-0 flex-1 items-center justify-center font-semibold whitespace-nowrap text-ink ${locale === 'ru' ? 'gap-x-3 text-sm' : 'gap-x-5 text-base'}`}
+            className={`flex min-w-0 flex-1 items-center justify-center font-semibold whitespace-nowrap text-ink ${locale === 'ru' ? 'gap-x-3 text-sm' : 'gap-x-4 text-sm min-[1440px]:gap-x-[22px] min-[1440px]:text-[15px]'}`}
           >
             {NAV.map((n) => (
               <Link
@@ -305,7 +305,8 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
           </nav>
           <Link
             href="/qabul#ariza"
-            className={`sweep sweep-dark inline-flex h-[46px] flex-none items-center justify-center rounded-[14px] border border-accent font-bold whitespace-nowrap text-accent transition-colors hover:bg-accent hover:text-white ${locale === 'ru' ? 'px-4 text-sm' : 'px-[19px] text-[15px]'}`}
+            // Sahifadagi asosiy harakat — to'liq qizil
+            className={`press inline-flex h-[42px] flex-none items-center justify-center rounded-xl bg-accent font-extrabold whitespace-nowrap text-white transition-colors duration-150 ease-out hover:bg-[#8F0F22] ${locale === 'ru' ? 'px-4 text-[13px]' : 'px-[18px] text-sm'}`}
           >
             {t('nav.apply')}
           </Link>
@@ -712,18 +713,37 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
   )
 }
 
+/** Desktop logotipi telefondagi bilan bir xil: oq doiradagi dumaloq gerb, yonida shahar va universitet nomi */
 function Brand({ compact = false }: { compact?: boolean }) {
   const t = useTranslations('header')
+  const [first, ...rest] = t('brandName').split(' ')
   return (
-    <Link href="/" className="flex flex-none items-center" aria-label={`SAMBHRAM ${t('brandSub')}`}>
-      {/* unoptimized: PNG qayta siqilmaydi, harflar tiniq qoladi */}
-      <Image
-        src={logo}
-        alt=""
-        priority
-        unoptimized
-        className={compact ? 'h-10 w-auto tab:h-11' : 'h-[50px] w-auto'}
-      />
+    <Link
+      href="/"
+      className="flex flex-none items-center gap-3"
+      aria-label={`${t('brandCity')} ${t('brandName')}`}
+    >
+      <span
+        className={`flex-none rounded-full bg-white p-0.5 shadow-[0_0_0_1px_#F1C7CE,0_2px_8px_rgba(179,19,43,.18)] ${compact ? 'size-11' : 'size-[52px]'}`}
+      >
+        {/* unoptimized: PNG qayta siqilmaydi, gerb tiniq qoladi */}
+        <Image
+          src={roundLogo}
+          alt=""
+          priority
+          unoptimized
+          className="size-full rounded-full object-cover"
+        />
+      </span>
+      <span aria-hidden="true" className="flex flex-col gap-0.5 uppercase">
+        <span className="text-xs leading-[14px] font-bold tracking-[.06em] text-accent">
+          {t('brandCity')}
+        </span>
+        <span className="text-base leading-[19px] font-extrabold tracking-[-0.01em] text-ink">
+          {first} <br />
+          {rest.join(' ')}
+        </span>
+      </span>
     </Link>
   )
 }

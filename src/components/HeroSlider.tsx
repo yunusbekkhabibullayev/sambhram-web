@@ -90,7 +90,9 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
       }}
     >
       <div
-        className="relative h-[560px] overflow-hidden rounded-3xl bg-night text-white lap:h-[640px] lap:rounded-[28px]"
+        // Balandlik ekranga moslashadi: header (112px) + bo'shliqlar (40px) dan qolgan joy, 480–640px.
+        // Shunda progress va tablar birinchi ekranda doim ko'rinadi.
+        className="relative h-[clamp(480px,calc(100svh-152px),560px)] overflow-hidden rounded-3xl bg-night text-white lap:h-[clamp(480px,calc(100svh-152px),640px)] lap:rounded-[28px] short:rounded-3xl"
         onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
         onTouchEnd={(e) => {
           if (touchX.current === null || !many) return
@@ -127,16 +129,17 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
               {/* Eased gradient: chapdan (matn uchun) va pastdan (tablar uchun) — chegara ko'rinmaydi */}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,6,8,.86)_0%,rgba(10,6,8,.8)_14%,rgba(10,6,8,.66)_26%,rgba(10,6,8,.46)_37%,rgba(10,6,8,.26)_47%,rgba(10,6,8,.11)_56%,rgba(10,6,8,.03)_64%,rgba(10,6,8,0)_72%)]"
+                className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,6,8,.9)_0%,rgba(10,6,8,.85)_16%,rgba(10,6,8,.74)_28%,rgba(10,6,8,.55)_39%,rgba(10,6,8,.33)_49%,rgba(10,6,8,.15)_58%,rgba(10,6,8,.04)_66%,rgba(10,6,8,0)_74%)]"
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-[300px] bg-[linear-gradient(0deg,rgba(10,6,8,.88)_0%,rgba(10,6,8,.72)_22%,rgba(10,6,8,.45)_48%,rgba(10,6,8,.16)_76%,rgba(10,6,8,0)_100%)]"
+                className="absolute inset-x-0 bottom-0 h-[300px] bg-[linear-gradient(0deg,rgba(10,6,8,.9)_0%,rgba(10,6,8,.74)_22%,rgba(10,6,8,.46)_48%,rgba(10,6,8,.16)_76%,rgba(10,6,8,0)_100%)] short:h-[240px]"
               />
 
-              {/* Matn bloki: meta → sarlavha → tugmalar ketma-ket, orasida bo'shliq yo'q */}
+              {/* Matn bloki: meta → sarlavha → tugmalar ketma-ket; tepadagi chekinish bilan tablar orasidagi
+                  maydonning o'rtasida turadi (tepada tiqilib, pastda bo'sh joy qolmaydi) */}
               <div
-                className="absolute top-10 left-10 flex w-[min(680px,64%)] flex-col gap-5 lap:top-[72px] lap:left-[72px]"
+                className={`absolute top-10 left-10 flex w-[min(680px,64%)] flex-col justify-center gap-5 lap:top-[72px] lap:left-[72px] short:top-12 short:left-12 short:gap-4 ${many ? 'bottom-[124px] lap:bottom-[128px] short:bottom-[98px]' : 'bottom-10 lap:bottom-[72px] short:bottom-12'}`}
                 aria-live={active && manual ? 'polite' : 'off'}
               >
                 <span style={rise(0)} className={`${anim} flex items-center gap-2.5`}>
@@ -151,7 +154,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                 </span>
                 <Title
                   style={rise(1)}
-                  className={`${anim} m-0 line-clamp-3 max-w-[21ch] text-[38px] leading-[1.1] font-extrabold tracking-[-0.025em] text-balance lap:text-[52px] lap:leading-[1.08]`}
+                  className={`${anim} m-0 line-clamp-3 max-w-[520px] text-[38px] leading-[1.1] font-extrabold tracking-[-0.025em] text-balance [text-shadow:0_2px_24px_rgba(0,0,0,.35)] lap:max-w-[640px] lap:text-[52px] lap:leading-[1.08] short:max-w-[540px] short:text-[44px]`}
                 >
                   {s.a}
                   <span className="text-accent-bright">{s.b}</span>
@@ -165,10 +168,13 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                     {s.text}
                   </p>
                 )}
-                <span style={rise(3)} className={`${anim} mt-2 flex items-center gap-[22px]`}>
+                <span
+                  style={rise(3)}
+                  className={`${anim} mt-2 flex items-center gap-[22px] short:mt-1`}
+                >
                   <Link
                     href={s.href ?? '/talim'}
-                    className="press flex h-[54px] items-center gap-2.5 rounded-[14px] bg-white pr-6 pl-7 text-base font-extrabold whitespace-nowrap text-ink shadow-[0_10px_24px_-12px_rgba(0,0,0,.6)] transition-colors duration-150 ease-out hover:bg-[#F3F4F6]"
+                    className="press flex h-[54px] items-center gap-2.5 short:h-[50px] rounded-[14px] bg-white pr-6 pl-7 text-base font-extrabold whitespace-nowrap text-ink shadow-[0_10px_24px_-12px_rgba(0,0,0,.6)] transition-colors duration-150 ease-out hover:bg-[#F3F4F6]"
                   >
                     {s.cta ?? t('home.heroCta')}
                     <ArrowRight />
@@ -189,7 +195,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
         {many && (
           <>
             {/* Barcha boshqaruvlar bitta pillda — har qanday kenglikda karta ichida */}
-            <div className="absolute top-6 right-6 z-10 flex items-center gap-1 rounded-full border border-white/18 bg-[rgba(10,6,8,.38)] py-1 pr-1 pl-4 backdrop-blur-md lap:top-10 lap:right-10">
+            <div className="absolute top-6 right-6 z-10 flex items-center gap-1 rounded-full border border-white/18 bg-[rgba(10,6,8,.38)] py-1 pr-1 pl-4 backdrop-blur-md lap:top-10 lap:right-10 short:top-6 short:right-6">
               <span aria-hidden="true" className="mr-2 text-sm font-bold tabular-nums">
                 {pad(i + 1)}
                 <span className="opacity-55"> / {pad(slides.length)}</span>
@@ -223,7 +229,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
 
             {/* Pastda barcha slaydlar: progress + kichik rasm + meta + sarlavha */}
             <div
-              className="absolute inset-x-10 bottom-8 z-10 grid gap-5 lap:inset-x-[72px] lap:bottom-9 lap:gap-7"
+              className="absolute inset-x-10 bottom-8 z-10 grid gap-5 lap:inset-x-[72px] lap:bottom-9 lap:gap-7 short:inset-x-12 short:bottom-6 short:gap-5"
               style={{ gridTemplateColumns: `repeat(${slides.length}, minmax(0, 1fr))` }}
               onKeyDown={onTabKey}
             >
@@ -240,7 +246,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                     aria-current={on ? 'true' : undefined}
                     aria-label={`${t('home.slide', { n: n + 1 })}: ${s.a ?? ''}`}
                     tabIndex={on ? 0 : -1}
-                    className="group flex min-h-11 cursor-pointer flex-col gap-3 pb-1 text-left"
+                    className="group flex min-h-11 cursor-pointer flex-col gap-3 pb-1 text-left short:gap-2.5"
                   >
                     <span className="relative h-[3px] overflow-hidden rounded-sm bg-white/28">
                       <span
@@ -261,7 +267,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                     <span className="flex items-center gap-3">
                       {(s.thumb ?? s.image) && (
                         <span
-                          className={`relative h-11 w-16 flex-none overflow-hidden rounded-lg transition-opacity duration-200 ease-out max-lap:hidden ${on ? '' : 'opacity-70 group-hover:opacity-100'}`}
+                          className={`relative h-11 w-16 flex-none overflow-hidden rounded-lg transition-opacity duration-200 ease-out max-lap:hidden short:hidden ${on ? '' : 'opacity-70 group-hover:opacity-100'}`}
                         >
                           <Image
                             src={(s.thumb ?? s.image)!}
@@ -281,7 +287,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                           </span>
                         )}
                         <span
-                          className={`line-clamp-2 text-sm leading-[1.3] transition-colors duration-200 ease-out ${on ? 'font-bold text-white' : 'font-semibold text-white/72 group-hover:text-white'}`}
+                          className={`line-clamp-2 text-sm leading-[1.3] short:line-clamp-1 transition-colors duration-200 ease-out ${on ? 'font-bold text-white' : 'font-semibold text-white/72 group-hover:text-white'}`}
                         >
                           {s.a}
                         </span>
