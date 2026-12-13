@@ -34,9 +34,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function SciencePage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
-  const [t, s, centers, events, grants, news] = await Promise.all([
+  const [t, s, site, centers, events, grants, news] = await Promise.all([
     getTranslations({ locale }),
     getGlobal('science', locale),
+    getGlobal('site', locale),
     list('research-centers', locale, { sort: 'order' }),
     list('events', locale, { where: { section: { equals: 'science' } }, sort: 'date' }),
     list('grants', locale, { sort: 'order' }),
@@ -91,6 +92,7 @@ export default async function SciencePage({ params }: Props) {
       <MobileScience
         t={t}
         intro={s.intro}
+        phone={site.phone}
         stats={s.stats ?? []}
         centers={centers.docs.map((c) => ({
           id: c.id,

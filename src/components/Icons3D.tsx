@@ -1,5 +1,5 @@
 /**
- * Telefondagi "Universitet" sahifasi uchun 3D ko'rinishli bezak belgilari (gradient, qalinlik, yaltiroq dog').
+ * Telefondagi "Universitet" va "Ilm-fan" sahifalari uchun 3D ko'rinishli bezak belgilari (gradient, qalinlik, yaltiroq dog').
  * Hammasi dekorativ: aria-hidden. Gradient id lari takrorlansa ham bir xil, shuning uchun muammo yo'q.
  */
 
@@ -108,5 +108,93 @@ export const Arrow3D = ({ size = 68 }: P) => (
     <path d="M15 53l24-24-8-8h25v25l-8-8-24 24z" fill="#C93B53" transform="translate(3 3)" />
     <path d="M12 50l24-24-8-8h25v25l-8-8-24 24z" fill="url(#i3d-a1)" />
     <path d="M30 20h20l-3 3H33z" fill="#fff" />
+  </svg>
+)
+
+/** Ilm-fan markazlari, qizil kartada: mikrosxema */
+export const Chip3D = ({ size = 68 }: P) => (
+  <svg aria-hidden="true" width={size} height={size} viewBox="0 0 64 64">
+    <defs>
+      <linearGradient id="i3d-ch1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#fff" />
+        <stop offset="1" stopColor="#FFC9D2" />
+      </linearGradient>
+    </defs>
+    <path
+      d="M24 8v8M32 8v8M40 8v8M24 48v8M32 48v8M40 48v8M8 24h8M8 32h8M8 40h8M48 24h8M48 32h8M48 40h8"
+      stroke="#F7A9B6"
+      strokeWidth="3.2"
+      strokeLinecap="round"
+    />
+    <rect x="17" y="19" width="32" height="32" rx="6" fill="#B23A50" />
+    <rect x="15" y="16" width="32" height="32" rx="6" fill="url(#i3d-ch1)" />
+    <rect x="23" y="24" width="16" height="16" rx="3" fill="#B3132B" />
+    <path
+      d="M27 36v-8h3a2 2 0 0 1 0 4h-3M34 28v8"
+      stroke="#fff"
+      strokeWidth="2"
+      fill="none"
+      strokeLinecap="round"
+    />
+    <path d="M18 20h10" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
+  </svg>
+)
+
+/** Ilm-fan markazlari, qizil kartada: qalqon */
+export const Shield3D = ({ size = 68 }: P) => (
+  <svg aria-hidden="true" width={size} height={size} viewBox="0 0 64 64">
+    <defs>
+      <linearGradient id="i3d-sh1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#fff" />
+        <stop offset="1" stopColor="#FFC2CC" />
+      </linearGradient>
+      <linearGradient id="i3d-sh2" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#F7A9B6" />
+        <stop offset="1" stopColor="#DD7186" />
+      </linearGradient>
+    </defs>
+    <path
+      d="M34.5 9 13 17v15c0 12 9 20 21.5 24C47 52 56 44 56 32V17z"
+      fill="#9E1026"
+      opacity=".35"
+    />
+    <path d="M32 6 10 14v15c0 12 9 20 22 24 13-4 22-12 22-24V14z" fill="url(#i3d-sh1)" />
+    <path d="M32 6v47c13-4 22-12 22-24V14z" fill="url(#i3d-sh2)" />
+    <path
+      d="m22 29 7 7 13-13"
+      fill="none"
+      stroke="#B3132B"
+      strokeWidth="5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path d="M15 17l10-3.7v6" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
+  </svg>
+)
+
+/** Ilm-fan markazlari, qizil kartada: raketa */
+export const Rocket3D = ({ size = 68 }: P) => (
+  <svg aria-hidden="true" width={size} height={size} viewBox="0 0 64 64">
+    <defs>
+      <linearGradient id="i3d-rk1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#fff" />
+        <stop offset="1" stopColor="#FFC9D2" />
+      </linearGradient>
+      <linearGradient id="i3d-rk2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#FFD166" />
+        <stop offset="1" stopColor="#F08A24" />
+      </linearGradient>
+    </defs>
+    <path d="M20 44c-5 2-7 9-7 9s7-2 9-7z" fill="url(#i3d-rk2)" />
+    <path d="M18 34 10 32l8-9h9zM30 46l2 8 9-8v-9z" fill="#E98597" />
+    <path
+      d="M22 42 30 34c4-16 14-25 28-26-1 14-10 24-26 28z"
+      fill="#B23A50"
+      transform="translate(1.5 1.5)"
+    />
+    <path d="M22 42 30 34c4-16 14-25 28-26-1 14-10 24-26 28z" fill="url(#i3d-rk1)" />
+    <path d="M22 42 32 32" stroke="#F3B6C1" strokeWidth="2" />
+    <circle cx="44" cy="20" r="5" fill="#B3132B" />
+    <circle cx="43" cy="19" r="1.6" fill="#fff" />
   </svg>
 )
