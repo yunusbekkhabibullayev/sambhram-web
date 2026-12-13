@@ -167,7 +167,10 @@
     "newsEyebrow": "Press office",
     "newsHeading": "News and announcements",
     "partnersLead": "Cooperation memoranda signed with {count} universities and institutes in {countries} countries.",
-    "partnersAll": "International relations"
+    "partnersAll": "International relations",
+    "faqTag": "FAQ",
+    "faqHeading": "Frequently asked questions",
+    "faqMore": "Admissions"
   },
   "titles": {
     "about": ["About the ", "university"],

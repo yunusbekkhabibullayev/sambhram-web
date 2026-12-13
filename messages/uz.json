@@ -167,7 +167,10 @@
     "newsEyebrow": "Matbuot xizmati",
     "newsHeading": "Yangiliklar va e’lonlar",
     "partnersLead": "{countries} mamlakatdagi {count} ta universitet va institut bilan hamkorlik memorandumlari imzolangan.",
-    "partnersAll": "Xalqaro aloqalar"
+    "partnersAll": "Xalqaro aloqalar",
+    "faqTag": "Savol-javob",
+    "faqHeading": "Ko‘p beriladigan savollar",
+    "faqMore": "Qabul bo‘limi"
   },
   "titles": {
     "about": ["Universitet ", "haqida"],

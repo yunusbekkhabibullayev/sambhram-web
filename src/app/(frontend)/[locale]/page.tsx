@@ -5,7 +5,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { NewsRow } from '@/components/cards'
 import { type CarouselImage } from '@/components/client/ImageCarousel'
 import { type LinkItem, LinksCarousel } from '@/components/client/LinksCarousel'
-import { FaqAccordion } from '@/components/client/FaqAccordion'
+import { FaqAccordion, FaqAccordionDesktop } from '@/components/client/FaqAccordion'
 import { ProgramsTabs } from '@/components/client/ProgramsTabs'
 import { PartnersMarquee } from '@/components/client/PartnersMarquee'
 import { Typewriter } from '@/components/client/Typewriter'
@@ -1051,7 +1051,66 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             id="faq"
             className="wrap section scroll-mt-6 max-tab:order-8 max-tab:scroll-mt-24 max-tab:pt-8"
           >
-            <div className="grid items-start gap-10 max-tab:gap-3.5 lap:grid-cols-[5fr_7fr] lap:gap-16">
+            {/* Kompyuter: chapda (440px) sarlavha qismi va pastda tekis qizil karta, o'ngda savollar
+              (birinchisi ochiq) va "Qabul bo'limi →"; ikkala ustun bir xil balandlikda tugaydi */}
+            <div className="grid grid-cols-[400px_minmax(0,1fr)] items-stretch gap-16 max-lap:hidden nav:grid-cols-[440px_minmax(0,1fr)] nav:gap-20">
+              <div className="flex flex-col gap-8">
+                <div className="flex flex-col gap-3">
+                  <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+                    {t('home.faqTag')}
+                  </span>
+                  <h2 className="h2">{t('home.faqHeading')}</h2>
+                  <p className="m-0 text-[17px] leading-relaxed text-pretty text-[#4B5563]">
+                    {t('home.faqLead')}
+                  </p>
+                </div>
+                <div className="mt-auto flex flex-col gap-5 rounded-2xl bg-accent p-8 text-white">
+                  <div className="flex flex-col gap-2.5">
+                    <h3 className="m-0 text-2xl leading-[1.25] font-bold">
+                      {t('home.faqAskTitle')}
+                    </h3>
+                    <p className="m-0 text-base leading-relaxed text-white/90">
+                      {t('home.faqAskText')}
+                    </p>
+                  </div>
+                  <div className="flex flex-col gap-3">
+                    <a
+                      href="#ariza"
+                      className="flex h-[52px] items-center justify-center gap-2.5 rounded-xl bg-white text-[15px] font-bold text-accent transition-colors duration-150 ease-out hover:bg-[#FBF1F3]"
+                    >
+                      {t('home.applyNow')}
+                      <ArrowRight size={18} />
+                    </a>
+                    {site.phone && (
+                      <a
+                        href={telHref(site.phone)}
+                        className="flex h-[52px] items-center justify-center gap-2.5 rounded-xl border border-white/40 text-[15px] font-bold text-white transition-colors duration-150 ease-out hover:border-white hover:bg-white/10"
+                      >
+                        <PhoneIcon size={18} />
+                        {site.phone}
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+              <div className="flex flex-col">
+                <FaqAccordionDesktop
+                  items={faq.docs.map((f) => ({
+                    id: f.id,
+                    question: f.question,
+                    answer: f.answer ?? '',
+                  }))}
+                />
+                <Link
+                  href="/qabul"
+                  className="mt-6 inline-flex min-h-11 items-center gap-2 self-start text-[15px] font-bold text-accent transition-colors duration-150 ease-out hover:text-[#8F0F22]"
+                >
+                  {t('home.faqMore')}
+                  <ArrowRight size={18} />
+                </Link>
+              </div>
+            </div>
+            <div className="grid items-start gap-10 max-tab:gap-3.5 lap:hidden">
               <div className="flex flex-col lap:sticky lap:top-6">
                 <span className="mb-3 text-xs font-bold tracking-[.12em] text-accent uppercase max-tab:hidden">
                   {t('home.faqEyebrow')}

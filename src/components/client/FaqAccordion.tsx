@@ -76,3 +76,84 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
     </div>
   )
 }
+
+/** O'zbekcha matndagi oddiy apostrof: o/g dan keyin ‘ (o‘, g‘), qolgan joyda ’ (ta’lim) */
+const fixQuotes = (x: string) =>
+  x.replace(/([A-Za-z\u0400-\u04FF])'(?=[A-Za-z\u0400-\u04FF])/g, (_, c: string) =>
+    /[oOgG]/.test(c) ? `${c}\u2018` : `${c}\u2019`,
+  )
+
+/**
+ * Kompyuter: birinchi savol ochiq, bir vaqtda bittasi. Kichik kulrang "01" raqam, 19px savol,
+ * 40px "+" tugma (radius 10px); ochiqda tugma qizil va "×", savol qizil. Hover: faqat matn va "+" qizil.
+ */
+export function FaqAccordionDesktop({ items }: { items: FaqItem[] }) {
+  const [open, setOpen] = useState<number | null>(0)
+  const base = useId()
+
+  return (
+    <div className="border-b border-line">
+      {items.map((f, i) => {
+        const isOpen = open === i
+        const btnId = `${base}-d${i}`
+        const panelId = `${base}-q${i}`
+        return (
+          <div key={f.id} className="border-t border-line">
+            <h3 className="m-0">
+              <button
+                id={btnId}
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                onClick={() => setOpen(isOpen ? null : i)}
+                className="group grid w-full cursor-pointer grid-cols-[36px_minmax(0,1fr)_40px] items-center gap-4 py-6 text-left outline-none"
+              >
+                <span className="text-sm font-bold text-[#9CA3AF] tabular-nums">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span
+                  className={`text-[19px] leading-[1.35] font-bold transition-colors duration-150 ease-out group-hover:text-accent group-focus-visible:text-accent ${isOpen ? 'text-accent' : 'text-ink'}`}
+                >
+                  {fixQuotes(f.question)}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={`flex size-10 items-center justify-center rounded-[10px] transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${
+                    isOpen
+                      ? 'bg-accent text-white'
+                      : 'bg-soft text-ink group-hover:text-accent group-focus-visible:text-accent'
+                  }`}
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    className={`transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${isOpen ? 'rotate-45' : ''}`}
+                  >
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </span>
+              </button>
+            </h3>
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={btnId}
+              className={`grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+            >
+              <div className="overflow-hidden" inert={!isOpen}>
+                <p className="m-0 max-w-[60ch] pb-6 pl-[52px] text-base leading-[1.65] whitespace-pre-line text-[#4B5563]">
+                  {fixQuotes(f.answer)}
+                </p>
+              </div>
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
