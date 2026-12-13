@@ -502,12 +502,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     <path d="M0 60V36.5C0 17.6 9.4 5.4 28.2 0l3.6 7.2C21.4 11.2 16.3 18 15.6 27.6H32V60H0Zm45 0V36.5C45 17.6 54.4 5.4 73.2 0l3.6 7.2C66.4 11.2 61.3 18 60.6 27.6H77V60H45Z" />
                   </svg>
                   {quoteHead && (
-                    <blockquote className="m-0 text-[32px] leading-[1.25] font-bold tracking-[-0.02em] text-balance text-ink nav:text-4xl">
+                    <blockquote className="m-0 text-4xl leading-[1.22] font-bold tracking-[-0.02em] text-balance text-ink nav:text-[40px] nav:leading-[1.2]">
                       {quoteHead}
                     </blockquote>
                   )}
                   {quoteRest && (
-                    <p className="m-0 max-w-[58ch] text-lg leading-[1.65] text-[#4B5563]">
+                    <p className="m-0 max-w-[58ch] text-lg leading-[1.65] text-[#4B5563] nav:text-xl">
                       {quoteRest}
                     </p>
                   )}
@@ -534,7 +534,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   media={rector?.photo}
                   dark
                   label={rector?.name ?? ''}
-                  className="h-[520px] rounded-2xl bg-[#2a211c] nav:h-[560px] [&_img]:object-[42%_30%]"
+                  className="h-full min-h-[460px] rounded-2xl bg-[#2a211c] nav:min-h-[500px] [&_img]:object-[42%_30%]"
                   sizes="460px"
                 />
               </div>
