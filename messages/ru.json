@@ -53,7 +53,9 @@
     "groupInfo": "Информация",
     "brandCity": "Джизак",
     "brandName": "Университет Самбхрам",
-    "contactInfo": "Контактная информация"
+    "contactInfo": "Контактная информация",
+    "brandMark": "Самбхрам",
+    "brandKind": "Университет"
   },
   "footer": {
     "university": "УНИВЕРСИТЕТ",

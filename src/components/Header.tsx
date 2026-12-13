@@ -172,14 +172,14 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
       {/* Yuqori panel — desktop */}
       {/* Chiziq kontent kengligida (hero bilan bir xil), padding'ga chiqmaydi */}
       <div className="wrap hidden nav:block">
-        {/* Ixcham: 40px (birinchi ekranda hero to'liq ko'rinishi uchun) */}
-        <div className="flex min-h-10 items-center justify-between gap-4 border-b border-line2 text-[13px] font-medium">
+        {/* Ixcham: 44px — 32px ijtimoiy tugmalar atrofida havo qoladi, hero birinchi ekranga sig'adi */}
+        <div className="flex min-h-11 items-center justify-between gap-4 border-b border-line2 text-[13px] font-medium">
           <div className="flex items-center gap-5">
             <button
               type="button"
               onClick={() => setSearchOpen((v) => !v)}
               aria-expanded={searchOpen}
-              className="flex h-10 cursor-pointer items-center gap-2 transition-colors hover:text-accent"
+              className="flex h-11 cursor-pointer items-center gap-2 transition-colors hover:text-accent"
             >
               <SearchIcon size={16} />
               {t('header.search')}
@@ -201,7 +201,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
                 type="button"
                 onClick={() => setA11yOpen((v) => !v)}
                 aria-expanded={a11yOpen}
-                className="flex h-10 cursor-pointer items-center gap-2 transition-colors hover:text-accent"
+                className="flex h-11 cursor-pointer items-center gap-2 transition-colors hover:text-accent"
               >
                 <EyeIcon size={16} />
                 {t('header.a11y')}
@@ -241,7 +241,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
             )}
           </div>
           <div className="flex items-center gap-5">
-            <SocialLinks socials={socials} size={28} showAll />
+            <SocialLinks socials={socials} size={32} showAll className="gap-2" />
             {phone && (
               <a
                 href={telHref(phone)}
@@ -256,23 +256,26 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
 
       {searchOpen && (
         <div className="hidden border-b border-line2 bg-soft nav:block">
-          <form role="search" action={searchAction} className="wrap flex items-center gap-3 py-4">
+          <form role="search" action={searchAction} className="wrap flex items-center gap-3 py-3">
             <input
               type="search"
               name="q"
               autoFocus
               aria-label={t('header.searchLabel')}
               placeholder={t('header.searchPlaceholder')}
-              className="input h-[52px] min-w-0 flex-1 rounded-full px-[22px]"
+              className="input h-12 min-w-0 flex-1 rounded-xl px-5 text-base focus:border-accent"
             />
-            <button type="submit" className="btn btn-accent cursor-pointer">
+            <button
+              type="submit"
+              className="press h-12 flex-none cursor-pointer rounded-xl bg-accent px-6 text-[15px] font-bold text-white transition-colors duration-150 ease-out hover:bg-[#8F0F22]"
+            >
               {t('header.searchButton')}
             </button>
             <button
               type="button"
               onClick={() => setSearchOpen(false)}
               aria-label={t('header.closeSearch')}
-              className="flex size-[52px] flex-none cursor-pointer items-center justify-center rounded-full border-[1.5px] border-line bg-white"
+              className="press flex size-12 flex-none cursor-pointer items-center justify-center rounded-xl border border-line bg-white transition-colors duration-150 ease-out hover:border-ink/30"
             >
               <CloseIcon />
             </button>
@@ -290,7 +293,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
             aria-label={t('header.mainMenu')}
             // 16px, yarim qalin (600), bandlar orasida teng qat'iy oraliq,
             // menyu logotip va tugma o'rtasida joylashadi; ruscha yorliqlar uzun — 14px
-            className={`flex min-w-0 flex-1 items-center justify-center font-semibold whitespace-nowrap text-ink ${locale === 'ru' ? 'gap-x-3 text-sm' : 'gap-x-4 text-sm min-[1440px]:gap-x-[22px] min-[1440px]:text-[15px]'}`}
+            className={`flex min-w-0 flex-1 items-center justify-center font-semibold whitespace-nowrap text-ink ${locale === 'ru' ? 'gap-x-2.5 text-[13px] min-[1440px]:gap-x-3 min-[1440px]:text-sm' : 'gap-x-4 text-sm min-[1440px]:gap-x-[22px] min-[1440px]:text-[15px]'}`}
           >
             {NAV.map((n) => (
               <Link
@@ -306,7 +309,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
           <Link
             href="/qabul#ariza"
             // Sahifadagi asosiy harakat — to'liq qizil
-            className={`press inline-flex h-[42px] flex-none items-center justify-center rounded-xl bg-accent font-extrabold whitespace-nowrap text-white transition-colors duration-150 ease-out hover:bg-[#8F0F22] ${locale === 'ru' ? 'px-4 text-[13px]' : 'px-[18px] text-sm'}`}
+            className={`press inline-flex h-11 flex-none items-center justify-center rounded-xl bg-accent font-bold whitespace-nowrap text-white shadow-[0_6px_16px_-8px_rgba(179,19,43,.6)] transition-colors duration-150 ease-out hover:bg-[#8F0F22] ${locale === 'ru' ? 'px-3.5 text-[13px] min-[1440px]:px-4 min-[1440px]:text-sm' : 'px-5 text-[15px]'}`}
           >
             {t('nav.apply')}
           </Link>
@@ -713,16 +716,11 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
   )
 }
 
-/** Desktop logotipi telefondagi bilan bir xil: oq doiradagi dumaloq gerb, yonida shahar va universitet nomi */
+/** Desktop logotipi: oq doiradagi dumaloq gerb, yonida qizil "SAMBHRAM" va keng harfli "UNIVERSITETI" */
 function Brand({ compact = false }: { compact?: boolean }) {
   const t = useTranslations('header')
-  const [first, ...rest] = t('brandName').split(' ')
   return (
-    <Link
-      href="/"
-      className="flex flex-none items-center gap-3"
-      aria-label={`${t('brandCity')} ${t('brandName')}`}
-    >
+    <Link href="/" className="flex flex-none items-center gap-3" aria-label={t('brandName')}>
       <span
         className={`flex-none rounded-full bg-white p-0.5 shadow-[0_0_0_1px_#F1C7CE,0_2px_8px_rgba(179,19,43,.18)] ${compact ? 'size-11' : 'size-[52px]'}`}
       >
@@ -735,13 +733,14 @@ function Brand({ compact = false }: { compact?: boolean }) {
           className="size-full rounded-full object-cover"
         />
       </span>
-      <span aria-hidden="true" className="flex flex-col gap-0.5 uppercase">
-        <span className="text-xs leading-[14px] font-bold tracking-[.06em] text-accent">
-          {t('brandCity')}
+      <span aria-hidden="true" className="flex flex-col gap-1 uppercase">
+        <span
+          className={`leading-none font-black tracking-[.02em] text-accent ${compact ? 'text-xl' : 'text-[22px]'}`}
+        >
+          {t('brandMark')}
         </span>
-        <span className="text-base leading-[19px] font-extrabold tracking-[-0.01em] text-ink">
-          {first} <br />
-          {rest.join(' ')}
+        <span className="text-xs leading-none font-bold tracking-[.24em] text-ink">
+          {t('brandKind')}
         </span>
       </span>
     </Link>

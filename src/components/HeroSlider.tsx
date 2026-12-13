@@ -90,9 +90,9 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
       }}
     >
       <div
-        // Balandlik ekranga moslashadi: header (112px) + bo'shliqlar (40px) dan qolgan joy, 480–640px.
+        // Balandlik ekranga moslashadi: header (116px) + bo'shliqlar (40px) dan qolgan joy, 480–640px.
         // Shunda progress va tablar birinchi ekranda doim ko'rinadi.
-        className="relative h-[clamp(480px,calc(100svh-152px),560px)] overflow-hidden rounded-3xl bg-night text-white lap:h-[clamp(480px,calc(100svh-152px),640px)] lap:rounded-[28px] short:rounded-3xl"
+        className="relative h-[clamp(480px,calc(100svh-156px),560px)] overflow-hidden rounded-3xl bg-night text-white lap:h-[clamp(480px,calc(100svh-156px),640px)] lap:rounded-[28px] short:rounded-3xl"
         onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
         onTouchEnd={(e) => {
           if (touchX.current === null || !many) return
