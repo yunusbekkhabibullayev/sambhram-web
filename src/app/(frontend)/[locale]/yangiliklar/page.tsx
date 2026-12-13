@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { NewsCard } from '@/components/cards'
+import { MobileNewsList } from '@/components/MobileNewsList'
 import { PageHero } from '@/components/ui'
 import { NEWS_CATEGORIES } from '@/collections/content'
 import { Link } from '@/i18n/navigation'
@@ -57,75 +58,92 @@ export default async function NewsListPage({ params, searchParams }: Props) {
     return s ? `/yangiliklar?${s}` : '/yangiliklar'
   }
 
+  const items = news.docs.map((n) => toNewsItem(n, locale, t))
+
   return (
     <>
-      <PageHero
-        crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.news') }]}
-        parts={t.raw('titles.news')}
+      {/* Telefon (≤720px): alohida ko'rinish */}
+      <MobileNewsList
+        t={t}
+        title={t.raw('titles.news') as [string, string]}
+        cats={[
+          { label: t('common.all'), href: href(), on: !cat },
+          ...CATS.map((c) => ({ label: t(`news.categories.${c}`), href: href(c), on: cat === c })),
+        ]}
+        news={items}
+        page={page}
+        totalPages={news.totalPages}
+        pageHref={(p) => href(cat, p)}
       />
+      <div className="max-tab:hidden">
+        <PageHero
+          crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.news') }]}
+          parts={t.raw('titles.news')}
+        />
 
-      <section className="wrap pt-8">
-        <nav
-          aria-label={t('news.filterLabel')}
-          className="flex flex-wrap gap-2.5 max-tab:-mx-4 max-tab:flex-nowrap max-tab:overflow-x-auto max-tab:px-4 max-tab:[scrollbar-width:none] max-tab:[&>*]:flex-none"
-        >
-          <Link href={href()} className="chip" aria-current={!cat ? 'page' : undefined}>
-            {t('common.all')}
-          </Link>
-          {CATS.map((c) => (
-            <Link
-              key={c}
-              href={href(c)}
-              className="chip"
-              aria-current={cat === c ? 'page' : undefined}
-            >
-              {t(`news.categories.${c}`)}
-            </Link>
-          ))}
-        </nav>
-      </section>
-
-      <section className="wrap section">
-        {news.docs.length === 0 ? (
-          <p className="m-0 rounded-[20px] bg-soft p-8 text-center text-lg text-muted lap:text-xl">
-            {t('news.empty')}
-          </p>
-        ) : (
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-x-6 gap-y-3 tab:gap-y-10">
-            {news.docs.map((n) => (
-              <NewsCard key={n.id} n={toNewsItem(n, locale, t)} />
-            ))}
-          </div>
-        )}
-
-        {news.totalPages > 1 && (
+        <section className="wrap pt-8">
           <nav
-            aria-label={t('news.pages')}
-            className="mt-12 flex flex-wrap items-center justify-center gap-2"
+            aria-label={t('news.filterLabel')}
+            className="flex flex-wrap gap-2.5 max-tab:-mx-4 max-tab:flex-nowrap max-tab:overflow-x-auto max-tab:px-4 max-tab:[scrollbar-width:none] max-tab:[&>*]:flex-none"
           >
-            {news.hasPrevPage && (
-              <Link href={href(cat, page - 1)} className="chip" aria-label={t('news.prevPage')}>
-                ←
-              </Link>
-            )}
-            {Array.from({ length: news.totalPages }, (_, i) => i + 1).map((p) => (
+            <Link href={href()} className="chip" aria-current={!cat ? 'page' : undefined}>
+              {t('common.all')}
+            </Link>
+            {CATS.map((c) => (
               <Link
-                key={p}
-                href={href(cat, p)}
-                className="chip min-w-11 justify-center"
-                aria-current={p === page ? 'page' : undefined}
+                key={c}
+                href={href(c)}
+                className="chip"
+                aria-current={cat === c ? 'page' : undefined}
               >
-                {p}
+                {t(`news.categories.${c}`)}
               </Link>
             ))}
-            {news.hasNextPage && (
-              <Link href={href(cat, page + 1)} className="chip" aria-label={t('news.nextPage')}>
-                →
-              </Link>
-            )}
           </nav>
-        )}
-      </section>
+        </section>
+
+        <section className="wrap section">
+          {news.docs.length === 0 ? (
+            <p className="m-0 rounded-[20px] bg-soft p-8 text-center text-lg text-muted lap:text-xl">
+              {t('news.empty')}
+            </p>
+          ) : (
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-x-6 gap-y-3 tab:gap-y-10">
+              {items.map((n) => (
+                <NewsCard key={n.slug} n={n} />
+              ))}
+            </div>
+          )}
+
+          {news.totalPages > 1 && (
+            <nav
+              aria-label={t('news.pages')}
+              className="mt-12 flex flex-wrap items-center justify-center gap-2"
+            >
+              {news.hasPrevPage && (
+                <Link href={href(cat, page - 1)} className="chip" aria-label={t('news.prevPage')}>
+                  ←
+                </Link>
+              )}
+              {Array.from({ length: news.totalPages }, (_, i) => i + 1).map((p) => (
+                <Link
+                  key={p}
+                  href={href(cat, p)}
+                  className="chip min-w-11 justify-center"
+                  aria-current={p === page ? 'page' : undefined}
+                >
+                  {p}
+                </Link>
+              ))}
+              {news.hasNextPage && (
+                <Link href={href(cat, page + 1)} className="chip" aria-label={t('news.nextPage')}>
+                  →
+                </Link>
+              )}
+            </nav>
+          )}
+        </section>
+      </div>
     </>
   )
 }

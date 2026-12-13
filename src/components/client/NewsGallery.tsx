@@ -23,7 +23,7 @@ export function NewsGallery({ images }: { images: GalleryImage[] }) {
   return (
     <div className="flex flex-col gap-3" data-no-reveal>
       <div
-        className="relative aspect-[16/10] overflow-hidden rounded-[24px] bg-soft"
+        className="relative aspect-[16/10] overflow-hidden rounded-[24px] bg-soft max-tab:aspect-[4/3] max-tab:rounded-[18px]"
         onKeyDown={(e) => {
           if (!many) return
           if (e.key === 'ArrowLeft') go(-1)
@@ -45,7 +45,7 @@ export function NewsGallery({ images }: { images: GalleryImage[] }) {
               type="button"
               onClick={() => go(-1)}
               aria-label={t('prevPhoto')}
-              className="absolute top-1/2 left-3 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-ink shadow-md transition-colors hover:bg-white hover:text-accent"
+              className="absolute top-1/2 left-3 flex size-11 max-tab:left-2.5 max-tab:size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-ink shadow-md transition-colors hover:bg-white hover:text-accent"
             >
               <ChevronLeft size={20} />
             </button>
@@ -53,13 +53,13 @@ export function NewsGallery({ images }: { images: GalleryImage[] }) {
               type="button"
               onClick={() => go(1)}
               aria-label={t('nextPhoto')}
-              className="absolute top-1/2 right-3 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-ink shadow-md transition-colors hover:bg-white hover:text-accent"
+              className="absolute top-1/2 right-3 flex size-11 max-tab:right-2.5 max-tab:size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-ink shadow-md transition-colors hover:bg-white hover:text-accent"
             >
               <ChevronRight size={20} />
             </button>
             <span
               aria-live="polite"
-              className="absolute right-3 bottom-3 rounded-full bg-black/55 px-3 py-1 text-xs font-bold text-white"
+              className="absolute right-3 bottom-3 rounded-full bg-black/55 px-3 py-1 text-xs font-bold text-white tabular-nums max-tab:top-3 max-tab:bottom-auto max-tab:px-2.5 max-tab:text-[13px] max-tab:font-semibold"
             >
               {active + 1} / {images.length}
             </span>
@@ -67,7 +67,7 @@ export function NewsGallery({ images }: { images: GalleryImage[] }) {
         )}
       </div>
       {many && (
-        <div className="grid grid-cols-4 gap-2.5 tab:grid-cols-5 tab:gap-3">
+        <div className="grid grid-cols-4 gap-2.5 max-tab:gap-2 tab:grid-cols-5 tab:gap-3">
           {images.map((img, i) => (
             <button
               key={img.src}
@@ -75,8 +75,10 @@ export function NewsGallery({ images }: { images: GalleryImage[] }) {
               onClick={() => setActive(i)}
               aria-label={t('photo', { n: i + 1 })}
               aria-pressed={i === active}
-              className={`relative aspect-[4/3] cursor-pointer overflow-hidden rounded-[14px] outline-offset-2 transition-[opacity,box-shadow] ${
-                i === active ? 'opacity-100 ring-[3px] ring-accent' : 'opacity-60 hover:opacity-100'
+              className={`relative aspect-[4/3] cursor-pointer overflow-hidden rounded-[14px] outline-offset-2 max-tab:rounded-[10px] transition-[opacity,box-shadow] ${
+                i === active
+                  ? 'opacity-100 ring-[3px] ring-accent max-tab:ring-2'
+                  : 'opacity-60 hover:opacity-100'
               }`}
             >
               <Image src={img.thumb} alt="" fill sizes="160px" className="object-cover" />

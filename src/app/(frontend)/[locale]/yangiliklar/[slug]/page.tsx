@@ -5,13 +5,21 @@ import { notFound } from 'next/navigation'
 import { ApplySection } from '@/components/ApplySection'
 import { CopyLink } from '@/components/client/CopyLink'
 import { NewsGallery, type GalleryImage } from '@/components/client/NewsGallery'
-import { ArrowRight, ClockIcon, FacebookIcon, TelegramIcon } from '@/components/icons'
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  ClockIcon,
+  FacebookIcon,
+  TelegramIcon,
+} from '@/components/icons'
 import { RichText } from '@/components/RichText'
+import { TabHead } from '@/components/MobileAdmission'
 import { Crumbs } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { findBySlug, list, mediaAlt, mediaUrl } from '@/lib/cms'
-import { formatDate } from '@/lib/format'
+import { dayMonth, formatDate } from '@/lib/format'
 import { readMinutes } from '@/lib/readTime'
 import { alternates, serverURL } from '@/lib/seo'
 import type { Media } from '@/payload-types'
@@ -38,16 +46,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const shareBtn =
   'flex size-11 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:border-accent hover:bg-accent hover:text-white'
+/** Telefonda: pushti dumaloq tugma */
+const shareBtnPhone =
+  'press flex size-11 items-center justify-center rounded-full bg-[#FDF0F2] text-accent'
+const CARD = 'rounded-2xl border border-[#E9EBEF] bg-white'
 
 /** Telegram, Facebook va havolani nusxalash tugmalari. */
 function ShareButtons({
   url,
   title,
   labels,
+  btn = shareBtn,
 }: {
   url: string
   title: string
   labels: { telegram: string; facebook: string }
+  btn?: string
 }) {
   const u = encodeURIComponent(url)
   return (
@@ -58,7 +72,7 @@ function ShareButtons({
         rel="noopener noreferrer"
         aria-label={labels.telegram}
         title={labels.telegram}
-        className={shareBtn}
+        className={btn}
       >
         <TelegramIcon size={17} />
       </a>
@@ -68,11 +82,11 @@ function ShareButtons({
         rel="noopener noreferrer"
         aria-label={labels.facebook}
         title={labels.facebook}
-        className={shareBtn}
+        className={btn}
       >
         <FacebookIcon size={17} />
       </a>
-      <CopyLink round className={shareBtn} />
+      <CopyLink round className={btn} />
     </>
   )
 }
@@ -111,7 +125,111 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     <>
-      <section className="wrap pt-6 pb-4">
+      {/* Telefon (≤720px): orqaga tugmasi, sarlavha kartasi, galereya, matn kartasi va ulashish,
+          so'nggi yangiliklar (sana pushti katakda). Ariza bo'limi umumiy (pastda) */}
+      <div className="flex flex-col bg-[#F8FAFC] text-[#111827] tab:hidden">
+        <div className="px-4 pt-3">
+          <Link
+            href="/yangiliklar"
+            data-reveal
+            className={`press inline-flex h-[46px] items-center gap-1.5 pr-3.5 pl-2.5 text-sm font-semibold text-accent ${CARD} rounded-xl`}
+          >
+            <ChevronLeft size={18} />
+            {t('nav.news')}
+          </Link>
+        </div>
+
+        <header className="px-4 pt-3">
+          <div data-reveal className={`flex flex-col gap-3 px-4 py-[18px] ${CARD}`}>
+            {n.isNotice ? (
+              <span className="self-start rounded-full bg-[#FDF0F2] px-[9px] py-1 text-xs font-bold tracking-[.06em] text-accent uppercase">
+                {tag}
+              </span>
+            ) : (
+              <Link
+                href={`/yangiliklar?turkum=${n.category}`}
+                className="press self-start rounded-full bg-[#FDF0F2] px-[9px] py-1 text-xs font-bold tracking-[.06em] text-accent uppercase"
+              >
+                {tag}
+              </Link>
+            )}
+            <h1 className="m-0 text-2xl leading-[1.28] font-bold tracking-[-0.015em] text-balance">
+              {n.title}
+            </h1>
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-[#6B7280] tabular-nums">
+              <time dateTime={n.publishedAt ?? undefined}>{formatDate(n.publishedAt, locale)}</time>
+              <span className="flex items-center gap-1.5">
+                <ClockIcon size={16} />
+                {readTime}
+              </span>
+            </div>
+          </div>
+        </header>
+
+        {images.length > 0 && (
+          <div className="px-4 pt-3">
+            <NewsGallery images={images} />
+          </div>
+        )}
+
+        <article className="px-4 pt-3">
+          <div data-reveal className={`flex flex-col gap-4 px-4 py-5 ${CARD}`}>
+            <div className="prose-uz">
+              <RichText data={n.content} />
+            </div>
+            <footer className="mt-1 flex items-center justify-between gap-3 border-t border-[#E9EBEF] pt-4">
+              <span className="text-[15px] font-bold">{t('news.shareTitle')}</span>
+              <span className="flex gap-2">
+                <ShareButtons url={url} title={n.title} labels={share} btn={shareBtnPhone} />
+              </span>
+            </footer>
+          </div>
+        </article>
+
+        {latest.docs.length > 0 && (
+          <section className="flex flex-col gap-3.5 px-4 pt-8">
+            <TabHead>{t('news.latest')}</TabHead>
+            <div data-reveal className={`px-4 py-0.5 ${CARD}`}>
+              {latest.docs.map((x) => {
+                const dm = dayMonth(x.publishedAt, locale)
+                return (
+                  <Link
+                    key={x.id}
+                    href={`/yangiliklar/${x.slug}`}
+                    data-reveal
+                    className="press flex items-center gap-3.5 border-t border-[#E9EBEF] py-3.5 first:border-t-0"
+                  >
+                    {dm && (
+                      <span className="flex h-14 w-[52px] flex-none flex-col items-center justify-center rounded-xl bg-[#FDF0F2] leading-[1.1] text-accent tabular-nums">
+                        <b className="text-[19px] font-extrabold">{dm.day}</b>
+                        <span className="text-xs font-semibold">{dm.month}</span>
+                      </span>
+                    )}
+                    <span className="flex min-w-0 flex-col gap-1">
+                      <span className="line-clamp-3 text-[15px] leading-[1.4] font-bold">
+                        {x.title}
+                      </span>
+                      <span className="text-xs font-bold tracking-[.06em] text-[#6B7280] uppercase">
+                        {t(`news.categories.${x.category}`)}
+                      </span>
+                    </span>
+                  </Link>
+                )
+              })}
+            </div>
+            <Link
+              href="/yangiliklar"
+              data-reveal
+              className="press flex h-[50px] items-center justify-center gap-1.5 rounded-xl border-[1.5px] border-accent text-[15px] font-semibold text-accent"
+            >
+              {t('news.allNews')}
+              <ChevronRight size={16} />
+            </Link>
+          </section>
+        )}
+      </div>
+
+      <section className="wrap pt-6 pb-4 max-tab:hidden">
         <Crumbs
           items={[
             { label: t('common.home'), href: '/' },
