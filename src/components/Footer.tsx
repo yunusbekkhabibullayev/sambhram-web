@@ -80,7 +80,7 @@ export async function Footer({ locale }: { locale: Locale }) {
             <Link href="/aloqa">{t('nav.contact')}</Link>
           </nav>
         </div>
-        <div className="mt-10 flex flex-wrap justify-between max-lap:hidden gap-3 border-t border-white/25 pt-5 text-[13px] text-white/90">
+        <div className="mt-10 flex flex-wrap justify-between gap-3 border-t border-white/25 pt-5 text-[13px] text-white/90">
           <span>{t('footer.rights', { year: new Date().getFullYear() })}</span>
         </div>
       </div>
