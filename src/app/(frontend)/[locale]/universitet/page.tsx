@@ -86,20 +86,22 @@ export default async function AboutPage({ params }: Props) {
         {/* Kompyuter (≥1101px): matn rasm tepasida, rasm alohida, ostida fakt kartalari.
           Rasm balandligi ekranga qarab: hero kartalar bilan birinchi ekranga sigadi */}
         <section className="wrap pt-6 max-lap:hidden" data-no-reveal>
-          <div className="grid grid-cols-[minmax(0,1fr)_420px] items-end gap-16 pt-1 pb-6 nav:grid-cols-[minmax(0,1fr)_460px]">
-            <div className="flex flex-col gap-3">
+          <div className="grid grid-cols-[auto_minmax(0,720px)] justify-between gap-16 pt-1 pb-6">
+            <div className="flex flex-col justify-between gap-3">
               <div className="flex items-center gap-3 [&_.crumbs]:text-sm [&_[aria-current]]:font-bold [&_[aria-current]]:text-accent">
                 <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                 <Crumbs
                   items={[{ label: t('common.home'), href: '/' }, { label: t('nav.about') }]}
                 />
               </div>
-              <h1 className="m-0 text-[52px] leading-[1.05] font-extrabold tracking-[-.03em] text-ink">
+              <h1 className="m-0 text-[52px] leading-[1.05] font-extrabold tracking-[-.03em] whitespace-nowrap text-ink">
                 {(t.raw('titles.about') as string[]).join('')}
               </h1>
             </div>
-            <div className="flex flex-col gap-3.5 pb-1">
-              <p className="m-0 text-lg leading-[1.6] text-muted">{t('about.dLead')}</p>
+            <div className="flex flex-col justify-between gap-3">
+              <p className="m-0 text-lg leading-[1.6] text-balance text-muted">
+                {t('about.dLead')}
+              </p>
               <a
                 href="#rahbariyat"
                 className="inline-flex items-center gap-2 self-start font-bold text-accent hover:underline"
