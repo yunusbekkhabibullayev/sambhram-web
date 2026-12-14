@@ -68,7 +68,12 @@
     "schedule": "Dars jadvali",
     "privacy": "Maxfiylik siyosati",
     "terms": "Foydalanish shartlari",
-    "rights": "© {year} Sambhram Universiteti. Barcha huquqlar himoyalangan."
+    "rights": "© {year} Sambhram Universiteti. Barcha huquqlar himoyalangan.",
+    "phoneLabel": "Telefon",
+    "emailLabel": "Elektron pochta",
+    "addressLabel": "Manzil",
+    "hoursLabel": "Ish vaqti",
+    "toTop": "Yuqoriga"
   },
   "home": {
     "services": "Interaktiv xizmatlar",

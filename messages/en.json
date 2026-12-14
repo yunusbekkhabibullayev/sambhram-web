@@ -68,7 +68,12 @@
     "schedule": "Timetable",
     "privacy": "Privacy policy",
     "terms": "Terms of use",
-    "rights": "© {year} Sambhram University. All rights reserved."
+    "rights": "© {year} Sambhram University. All rights reserved.",
+    "phoneLabel": "Phone",
+    "emailLabel": "Email",
+    "addressLabel": "Address",
+    "hoursLabel": "Working hours",
+    "toTop": "Back to top"
   },
   "home": {
     "services": "Online services",
