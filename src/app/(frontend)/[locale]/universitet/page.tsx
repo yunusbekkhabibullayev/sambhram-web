@@ -83,23 +83,23 @@ export default async function AboutPage({ params }: Props) {
           />
         </div>
 
-        {/* Kompyuter (≥1101px): matn rasm tepasida, rasm alohida, ostida fakt kartalari */}
+        {/* Kompyuter (≥1101px): matn rasm tepasida, rasm alohida, ostida fakt kartalari.
+          Rasm balandligi ekranga qarab: hero kartalar bilan birinchi ekranga sigadi */}
         <section className="wrap pt-6 max-lap:hidden" data-no-reveal>
-          <div className="flex h-[52px] items-center rounded-[14px] border border-line bg-white px-[22px] [&_.crumbs]:text-[15px] [&_[aria-current]]:text-ink">
-            <Crumbs items={[{ label: t('common.home'), href: '/' }, { label: t('nav.about') }]} />
-          </div>
-          <div className="grid grid-cols-[minmax(0,1fr)_420px] items-end gap-16 pt-14 pb-10 nav:grid-cols-[minmax(0,1fr)_480px]">
-            <div className="flex flex-col gap-[18px]">
-              <span className="flex items-center gap-3 text-sm font-extrabold tracking-[.12em] text-accent uppercase">
+          <div className="grid grid-cols-[minmax(0,1fr)_420px] items-end gap-16 pt-1 pb-6 nav:grid-cols-[minmax(0,1fr)_460px]">
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center gap-3 [&_.crumbs]:text-sm [&_[aria-current]]:font-bold [&_[aria-current]]:text-accent">
                 <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
-                {t('nav.about')}
-              </span>
-              <h1 className="m-0 text-[64px] leading-none font-extrabold tracking-[-.04em] text-ink nav:text-[72px]">
+                <Crumbs
+                  items={[{ label: t('common.home'), href: '/' }, { label: t('nav.about') }]}
+                />
+              </div>
+              <h1 className="m-0 text-[52px] leading-[1.05] font-extrabold tracking-[-.03em] text-ink">
                 {(t.raw('titles.about') as string[]).join('')}
               </h1>
             </div>
-            <div className="flex flex-col gap-5 pb-1.5">
-              <p className="m-0 text-lg leading-[1.6] text-muted">{t('about.dLead')}</p>
+            <div className="flex flex-col gap-3.5 pb-1">
+              <p className="m-0 text-[17px] leading-[1.6] text-muted">{t('about.dLead')}</p>
               <a
                 href="#rahbariyat"
                 className="inline-flex items-center gap-2 self-start font-bold text-accent hover:underline"
@@ -109,7 +109,7 @@ export default async function AboutPage({ params }: Props) {
               </a>
             </div>
           </div>
-          <div className="relative h-[440px] overflow-hidden rounded-3xl bg-soft">
+          <div className="relative h-[clamp(280px,calc(100svh-390px),460px)] overflow-hidden rounded-3xl bg-soft">
             {mediaUrl(a.image, 'hero') && (
               <Image
                 src={mediaUrl(a.image, 'hero')!}
@@ -120,22 +120,16 @@ export default async function AboutPage({ params }: Props) {
                 className="object-cover object-[60%_35%]"
               />
             )}
-            <span className="absolute top-6 left-6 flex h-[38px] items-center gap-2 rounded-[10px] bg-white/95 px-3.5 text-sm font-semibold text-ink">
-              <span aria-hidden="true" className="size-2 rounded-full bg-accent" />
-              {t('about.dPhoto')}
-            </span>
           </div>
-          <ul className="relative m-0 mx-12 -mt-14 grid list-none grid-cols-3 gap-5 p-0">
+          <ul className="relative m-0 mx-12 -mt-[52px] grid list-none grid-cols-3 gap-5 p-0">
             {([1, 2, 3] as const).map((n) => (
               <li
                 key={n}
-                className="flex flex-col gap-2 rounded-2xl border border-line bg-white px-[26px] py-6 shadow-[0_18px_36px_-22px_rgba(16,24,40,.35)]"
+                className="flex flex-col gap-2 rounded-2xl border border-line bg-white px-6 py-5 shadow-[0_18px_36px_-22px_rgba(16,24,40,.35)]"
               >
-                <span className="text-[13px] font-extrabold tracking-[.08em] text-accent">
-                  0{n}
-                </span>
-                <b className="text-[22px] leading-[1.15] text-ink">{t(`about.dFact${n}Title`)}</b>
-                <span className="text-[15px] leading-normal text-subtle">
+                <span className="text-xs font-extrabold tracking-[.08em] text-accent">0{n}</span>
+                <b className="text-xl leading-[1.15] text-ink">{t(`about.dFact${n}Title`)}</b>
+                <span className="text-sm leading-[1.45] text-subtle">
                   {t(`about.dFact${n}Text`)}
                 </span>
               </li>
