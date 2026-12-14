@@ -209,7 +209,7 @@ export default async function AboutPage({ params }: Props) {
           </section>
         )}
 
-        {/* Kompyuter: qisqacha ma'lumot — chapda matn, o'ngda dasturlar paneli */}
+        {/* Kompyuter: qisqacha ma'lumot — chapda matn, o'ngda dasturlar ro'yxati */}
         {paragraphs.length > 0 && (
           <section className="wrap section grid grid-cols-[minmax(0,1fr)_460px] items-start gap-16 max-lap:hidden">
             <div className="flex flex-col gap-[22px]">
@@ -236,11 +236,11 @@ export default async function AboutPage({ params }: Props) {
               ))}
             </div>
             {levels.length > 0 && (
-              <div className="flex flex-col gap-3.5 rounded-3xl bg-soft p-6">
-                {levels.map((g, gi) => (
-                  <div key={g.level} className={`flex flex-col gap-3.5 ${gi > 0 ? 'pt-2' : ''}`}>
-                    <div className="flex items-baseline justify-between px-1">
-                      <h3 className="m-0 text-[13px] font-extrabold tracking-[.08em] text-subtle uppercase">
+              <div className="flex flex-col gap-8 pt-1.5">
+                {levels.map((g) => (
+                  <div key={g.level} className="flex flex-col">
+                    <div className="flex items-baseline justify-between pb-3">
+                      <h3 className="m-0 text-[13px] font-extrabold tracking-[.1em] text-accent uppercase">
                         {t(`common.${g.level}`)}
                       </h3>
                       {g.items[0].years && (
@@ -249,23 +249,21 @@ export default async function AboutPage({ params }: Props) {
                         </span>
                       )}
                     </div>
-                    <ul className="m-0 flex list-none flex-col gap-2 p-0">
+                    <ul className="m-0 list-none border-b border-line p-0">
                       {g.items.map((p) => (
-                        <li key={p.id}>
+                        <li key={p.id} className="border-t border-line">
                           <Link
                             href={`/talim/${p.slug}`}
-                            className="group flex h-[60px] items-center gap-3.5 rounded-[14px] border border-line bg-white px-4 transition-colors hover:border-accent"
+                            className="group grid grid-cols-[104px_minmax(0,1fr)_18px] items-center gap-4 py-4"
                           >
-                            <span className="inline-flex h-[30px] min-w-[72px] shrink-0 items-center justify-center rounded-lg bg-[#FDF0F2] px-2.5 text-[13px] font-extrabold text-accent">
-                              {p.degree}
-                            </span>
-                            <span className="flex-1 text-[15px] leading-[1.3] font-semibold text-ink">
+                            <b className="text-[17px] font-extrabold text-ink">{p.degree}</b>
+                            <span className="text-[15px] leading-[1.4] text-muted transition-colors group-hover:text-ink">
                               {p.title}
                             </span>
                             <ArrowRight
                               width={18}
                               height={18}
-                              className="text-[#9CA3AF] transition-colors group-hover:text-accent"
+                              className="text-accent transition-transform group-hover:translate-x-1"
                             />
                           </Link>
                         </li>
