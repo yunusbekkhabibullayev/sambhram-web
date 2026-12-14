@@ -350,7 +350,9 @@
     "dFact2Title": "In English",
     "dFact2Text": "Teaching is full-time",
     "dFact3Title": "Bengaluru",
-    "dFact3Text": "Institutional link with Sambhram Group of Institutions"
+    "dFact3Text": "Institutional link with Sambhram Group of Institutions",
+    "dAboutKicker": "About the university",
+    "dAboutTitle": "At a glance"
   },
   "science": {
     "mCenters": "{count, plural, one {# centre} other {# centres}}",

@@ -7,7 +7,7 @@ import { DocRow } from '@/components/cards'
 import { MobileAbout } from '@/components/MobileAbout'
 import { AdmissionSteps } from '@/components/AdmissionSteps'
 import { ApplySection } from '@/components/ApplySection'
-import { ArrowRight } from '@/components/icons'
+import { ArrowRight, EyeIcon } from '@/components/icons'
 import { CmsImage, Crumbs, PageBanner } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
@@ -30,18 +30,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function AboutPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
-  const [t, a, leaders, docs, admission] = await Promise.all([
+  const [t, a, leaders, docs, admission, programs] = await Promise.all([
     getTranslations({ locale }),
     getGlobal('about', locale),
     list('leaders', locale, { sort: 'order' }),
     list('documents', locale, { where: { showOnAbout: { equals: true } }, sort: 'order' }),
     getGlobal('admission', locale),
+    list('programs', locale, { sort: 'order' }),
   ])
   const paragraphs = (a.intro ?? '')
     .split(/\n\s*\n/)
     .map((x) => x.trim())
     .filter(Boolean)
   const values = a.valuesList ?? []
+  // "1 450" kabi raqamlar qatorga bo'linmasin
+  const keepNumbers = (x: string) => x.replace(/(\d) (\d{3})/g, '$1\u00a0$2')
+  const levels = (['bachelor', 'master'] as const)
+    .map((level) => ({ level, items: programs.docs.filter((p) => p.level === level) }))
+    .filter((g) => g.items.length > 0)
 
   return (
     <>
@@ -139,9 +145,9 @@ export default async function AboutPage({ params }: Props) {
           </ul>
         </section>
 
-        {/* Missiya: chapda rasm, o'ngda matn */}
+        {/* Planshet: missiya — rasm va matn ustma-ust */}
         {a.mission && (
-          <section className="wrap section grid items-center gap-6 lap:grid-cols-2 lap:gap-12">
+          <section className="wrap section grid items-center gap-6 lap:hidden">
             <CmsImage
               media={a.missionImage}
               label={t('common.photo')}
@@ -156,9 +162,9 @@ export default async function AboutPage({ params }: Props) {
           </section>
         )}
 
-        {/* Universitet haqida: chapda sarlavha, o'ngda matn */}
+        {/* Planshet: universitet haqida */}
         {paragraphs.length > 0 && (
-          <section className="wrap section grid gap-5 lap:grid-cols-[5fr_7fr] lap:gap-12">
+          <section className="wrap section grid gap-5 lap:hidden">
             <h2 className="h2s">{t('about.aboutTitle')}</h2>
             <div className="flex flex-col gap-4">
               {paragraphs.map((x, i) => (
@@ -167,6 +173,116 @@ export default async function AboutPage({ params }: Props) {
                 </p>
               ))}
             </div>
+          </section>
+        )}
+
+        {/* Kompyuter (≥1101px): missiya keng rasm ustida, vizyon kartasi rasm ichida o'ng pastda */}
+        {a.mission && (
+          <section className="wrap section max-lap:hidden">
+            <div className="relative h-[520px] overflow-hidden rounded-[28px] bg-ink text-white">
+              {mediaUrl(a.missionImage, 'hero') && (
+                <Image
+                  src={mediaUrl(a.missionImage, 'hero')!}
+                  alt=""
+                  fill
+                  sizes="1280px"
+                  className="object-cover object-[50%_40%]"
+                />
+              )}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-[linear-gradient(90deg,rgba(20,6,10,.92)_0%,rgba(20,6,10,.8)_42%,rgba(20,6,10,.25)_70%,rgba(20,6,10,.1)_100%)]"
+              />
+              <div className="absolute top-16 left-16 flex w-[min(600px,calc(100%-588px))] flex-col gap-5">
+                <h2 className="m-0 flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-[#FFD6DC] uppercase">
+                  <span aria-hidden="true" className="h-0.5 w-7 bg-white/60" />
+                  {t('about.ourMission')}
+                </h2>
+                <p className="m-0 text-[27px] leading-[1.45] font-semibold tracking-[-.015em]">
+                  {a.mission}
+                </p>
+              </div>
+              {a.vision && (
+                <div className="absolute right-8 bottom-8 flex w-[460px] flex-col gap-3 rounded-[20px] bg-white/[.96] px-7 py-6 text-ink shadow-[0_20px_40px_-20px_rgba(0,0,0,.45)]">
+                  <h3 className="m-0 flex items-center gap-3 text-lg font-bold">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#FDF0F2] text-accent">
+                      <EyeIcon width={22} height={22} />
+                    </span>
+                    {t('about.ourVision')}
+                  </h3>
+                  <p className="m-0 text-base leading-[1.6] text-[#2b2d31]">{a.vision}</p>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
+        {/* Kompyuter: qisqacha ma'lumot — chapda matn, o'ngda dasturlar paneli */}
+        {paragraphs.length > 0 && (
+          <section className="wrap section grid grid-cols-[minmax(0,1fr)_460px] items-start gap-16 max-lap:hidden">
+            <div className="flex flex-col gap-[22px]">
+              <div className="flex flex-col gap-3.5">
+                <span className="flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-accent uppercase">
+                  <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
+                  {t('about.dAboutKicker')}
+                </span>
+                <h2 className="m-0 text-[40px] leading-[1.15] font-extrabold tracking-[-.02em] text-ink">
+                  {t('about.dAboutTitle')}
+                </h2>
+              </div>
+              {paragraphs.map((x, i) => (
+                <p
+                  key={i}
+                  className={
+                    i === 0
+                      ? 'm-0 text-[19px] leading-[1.65] font-medium text-ink'
+                      : 'm-0 text-lg leading-[1.7] text-muted'
+                  }
+                >
+                  {keepNumbers(x)}
+                </p>
+              ))}
+            </div>
+            {levels.length > 0 && (
+              <div className="flex flex-col gap-3.5 rounded-3xl bg-soft p-6">
+                {levels.map((g, gi) => (
+                  <div key={g.level} className={`flex flex-col gap-3.5 ${gi > 0 ? 'pt-2' : ''}`}>
+                    <div className="flex items-baseline justify-between px-1">
+                      <h3 className="m-0 text-[13px] font-extrabold tracking-[.08em] text-subtle uppercase">
+                        {t(`common.${g.level}`)}
+                      </h3>
+                      {g.items[0].years && (
+                        <span className="text-[13px] font-semibold text-subtle">
+                          {t('program.yearsValue', { n: g.items[0].years })}
+                        </span>
+                      )}
+                    </div>
+                    <ul className="m-0 flex list-none flex-col gap-2 p-0">
+                      {g.items.map((p) => (
+                        <li key={p.id}>
+                          <Link
+                            href={`/talim/${p.slug}`}
+                            className="group flex h-[60px] items-center gap-3.5 rounded-[14px] border border-line bg-white px-4 transition-colors hover:border-accent"
+                          >
+                            <span className="inline-flex h-[30px] min-w-[72px] shrink-0 items-center justify-center rounded-lg bg-[#FDF0F2] px-2.5 text-[13px] font-extrabold text-accent">
+                              {p.degree}
+                            </span>
+                            <span className="flex-1 text-[15px] leading-[1.3] font-semibold text-ink">
+                              {p.title}
+                            </span>
+                            <ArrowRight
+                              width={18}
+                              height={18}
+                              className="text-[#9CA3AF] transition-colors group-hover:text-accent"
+                            />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            )}
           </section>
         )}
 

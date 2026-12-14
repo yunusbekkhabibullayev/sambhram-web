@@ -350,7 +350,9 @@
     "dFact2Title": "На английском",
     "dFact2Text": "Обучение ведётся в очной форме",
     "dFact3Title": "Бенгалуру",
-    "dFact3Text": "Институциональная связь с Sambhram Group of Institutions"
+    "dFact3Text": "Институциональная связь с Sambhram Group of Institutions",
+    "dAboutKicker": "Об университете",
+    "dAboutTitle": "Коротко об университете"
   },
   "science": {
     "mCenters": "{count, plural, one {# центр} few {# центра} other {# центров}}",

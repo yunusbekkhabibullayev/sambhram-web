@@ -350,7 +350,9 @@
     "dFact2Title": "Ingliz tilida",
     "dFact2Text": "Ta’lim kunduzgi shaklda olib boriladi",
     "dFact3Title": "Bengaluru",
-    "dFact3Text": "Sambhram Group of Institutions bilan institutsional aloqa"
+    "dFact3Text": "Sambhram Group of Institutions bilan institutsional aloqa",
+    "dAboutKicker": "Universitet haqida",
+    "dAboutTitle": "Qisqacha ma’lumot"
   },
   "science": {
     "mCenters": "{count} ta markaz",
