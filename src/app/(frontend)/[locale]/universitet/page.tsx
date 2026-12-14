@@ -99,7 +99,7 @@ export default async function AboutPage({ params }: Props) {
               </h1>
             </div>
             <div className="flex flex-col gap-3.5 pb-1">
-              <p className="m-0 text-[17px] leading-[1.6] text-muted">{t('about.dLead')}</p>
+              <p className="m-0 text-lg leading-[1.6] text-muted">{t('about.dLead')}</p>
               <a
                 href="#rahbariyat"
                 className="inline-flex items-center gap-2 self-start font-bold text-accent hover:underline"
@@ -109,7 +109,7 @@ export default async function AboutPage({ params }: Props) {
               </a>
             </div>
           </div>
-          <div className="relative h-[clamp(280px,calc(100svh-390px),460px)] overflow-hidden rounded-3xl bg-soft">
+          <div className="relative h-[clamp(260px,calc(100svh-430px),440px)] overflow-hidden rounded-3xl bg-soft">
             {mediaUrl(a.image, 'hero') && (
               <Image
                 src={mediaUrl(a.image, 'hero')!}
@@ -121,15 +121,15 @@ export default async function AboutPage({ params }: Props) {
               />
             )}
           </div>
-          <ul className="relative m-0 mx-12 -mt-[52px] grid list-none grid-cols-3 gap-5 p-0">
+          <ul className="relative m-0 mx-10 -mt-16 grid list-none grid-cols-3 gap-5 p-0">
             {([1, 2, 3] as const).map((n) => (
               <li
                 key={n}
-                className="flex flex-col gap-2 rounded-2xl border border-line bg-white px-6 py-5 shadow-[0_18px_36px_-22px_rgba(16,24,40,.35)]"
+                className="flex flex-col gap-2.5 rounded-[20px] border border-line bg-white px-8 py-7 shadow-[0_18px_36px_-22px_rgba(16,24,40,.35)]"
               >
-                <span className="text-xs font-extrabold tracking-[.08em] text-accent">0{n}</span>
-                <b className="text-xl leading-[1.15] text-ink">{t(`about.dFact${n}Title`)}</b>
-                <span className="text-sm leading-[1.45] text-subtle">
+                <span className="text-sm font-extrabold tracking-[.08em] text-accent">0{n}</span>
+                <b className="text-[26px] leading-[1.15] text-ink">{t(`about.dFact${n}Title`)}</b>
+                <span className="text-base leading-normal text-subtle">
                   {t(`about.dFact${n}Text`)}
                 </span>
               </li>
