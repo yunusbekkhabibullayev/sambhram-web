@@ -98,7 +98,7 @@ export default async function AboutPage({ params }: Props) {
                 {(t.raw('titles.about') as string[]).join('')}
               </h1>
             </div>
-            <div className="flex flex-col justify-between gap-3">
+            <div className="flex w-fit max-w-[640px] flex-col justify-between gap-3 justify-self-end">
               <p className="m-0 text-lg leading-[1.6] text-balance text-muted">
                 {t('about.dLead')}
               </p>
@@ -111,7 +111,7 @@ export default async function AboutPage({ params }: Props) {
               </a>
             </div>
           </div>
-          <div className="relative h-[clamp(260px,calc(100svh-430px),440px)] overflow-hidden rounded-3xl bg-soft">
+          <div className="relative h-[clamp(300px,calc(100svh-390px),480px)] overflow-hidden rounded-3xl bg-soft">
             {mediaUrl(a.image, 'hero') && (
               <Image
                 src={mediaUrl(a.image, 'hero')!}
