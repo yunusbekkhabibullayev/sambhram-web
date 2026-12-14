@@ -352,7 +352,14 @@
     "dFact3Title": "Bengaluru",
     "dFact3Text": "Institutional link with Sambhram Group of Institutions",
     "dAboutKicker": "About the university",
-    "dAboutTitle": "At a glance"
+    "dAboutTitle": "At a glance",
+    "dHistTitle": "From {year} to today",
+    "dHistLead": "An educational tradition that began in Bengaluru has continued in Jizzakh since 2021.",
+    "dEraIndia": "India",
+    "dEraIndiaCity": "Bengaluru",
+    "dEraUz": "Uzbekistan",
+    "dEraUzCity": "Jizzakh",
+    "dHistGap": "{n} years"
   },
   "science": {
     "mCenters": "{count, plural, one {# centre} other {# centres}}",

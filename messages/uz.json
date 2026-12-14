@@ -352,7 +352,14 @@
     "dFact3Title": "Bengaluru",
     "dFact3Text": "Sambhram Group of Institutions bilan institutsional aloqa",
     "dAboutKicker": "Universitet haqida",
-    "dAboutTitle": "Qisqacha ma’lumot"
+    "dAboutTitle": "Qisqacha ma’lumot",
+    "dHistTitle": "{year}-yildan bugungacha",
+    "dHistLead": "Bengaluruda boshlangan ta’lim an’anasi 2021-yildan Jizzaxda davom etmoqda.",
+    "dEraIndia": "Hindiston",
+    "dEraIndiaCity": "Bengaluru",
+    "dEraUz": "O‘zbekiston",
+    "dEraUzCity": "Jizzax",
+    "dHistGap": "{n} yil"
   },
   "science": {
     "mCenters": "{count} ta markaz",

@@ -352,7 +352,14 @@
     "dFact3Title": "Бенгалуру",
     "dFact3Text": "Институциональная связь с Sambhram Group of Institutions",
     "dAboutKicker": "Об университете",
-    "dAboutTitle": "Коротко об университете"
+    "dAboutTitle": "Коротко об университете",
+    "dHistTitle": "С {year} года до наших дней",
+    "dHistLead": "Образовательная традиция, начатая в Бенгалуру, с 2021 года продолжается в Джизаке.",
+    "dEraIndia": "Индия",
+    "dEraIndiaCity": "Бенгалуру",
+    "dEraUz": "Узбекистан",
+    "dEraUzCity": "Джизак",
+    "dHistGap": "{n, plural, one {# год} few {# года} other {# лет}}"
   },
   "science": {
     "mCenters": "{count, plural, one {# центр} few {# центра} other {# центров}}",

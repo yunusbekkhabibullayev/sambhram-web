@@ -44,6 +44,9 @@ export default async function AboutPage({ params }: Props) {
     .filter(Boolean)
   const values = a.valuesList ?? []
   // "1 450" kabi raqamlar qatorga bo'linmasin
+  // Tarix: 2021-yilgacha Hindiston (Bengaluru), 2021-yildan Jizzax
+  const history = a.history ?? []
+  const founded = history.findIndex((h) => Number(h.year) >= 2021)
   const keepNumbers = (x: string) => x.replace(/(\d) (\d{3})/g, '$1\u00a0$2')
   const levels = (['bachelor', 'master'] as const)
     .map((level) => ({ level, items: programs.docs.filter((p) => p.level === level) }))
@@ -275,9 +278,9 @@ export default async function AboutPage({ params }: Props) {
           </section>
         )}
 
-        {/* Tarix: kulrang blokda yil (katta), nuqta va voqea */}
+        {/* Planshet: tarix — kulrang blokda yil (katta), nuqta va voqea */}
         {!!a.history?.length && (
-          <section className="wrap section">
+          <section className="wrap section lap:hidden">
             <h2 className="h2 mb-6">{t('about.history')}</h2>
             <ol className="m-0 flex list-none flex-col rounded-3xl bg-soft p-6 tab:p-10 lap:p-12">
               {a.history.map((h, i) => (
@@ -301,6 +304,101 @@ export default async function AboutPage({ params }: Props) {
                 </li>
               ))}
             </ol>
+          </section>
+        )}
+
+        {/* Kompyuter: tarix — gorizontal vaqt chizig'i; ikki davr, asosiy sana 2021 */}
+        {history.length > 0 && (
+          <section className="wrap section flex flex-col gap-10 max-lap:hidden">
+            <div className="flex items-end justify-between gap-12">
+              <div className="flex flex-col gap-3.5">
+                <span className="flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-accent uppercase">
+                  <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
+                  {t('about.history')}
+                </span>
+                <h2 className="m-0 text-[40px] leading-[1.15] font-extrabold tracking-[-.02em] text-ink">
+                  {t('about.dHistTitle', { year: history[0].year ?? '' })}
+                </h2>
+              </div>
+              <p className="m-0 max-w-[460px] text-[17px] leading-[1.6] text-muted">
+                {t('about.dHistLead')}
+              </p>
+            </div>
+            <div>
+              {founded > 0 && (
+                <div
+                  aria-hidden="true"
+                  className="grid"
+                  style={{ gridTemplateColumns: `repeat(${history.length}, minmax(0, 1fr))` }}
+                >
+                  {[
+                    { span: founded, label: t('about.dEraIndia'), place: t('about.dEraIndiaCity') },
+                    {
+                      span: history.length - founded,
+                      label: t('about.dEraUz'),
+                      place: t('about.dEraUzCity'),
+                    },
+                  ].map((e) => (
+                    <div
+                      key={e.label}
+                      className="flex flex-col gap-2.5 pr-7"
+                      style={{ gridColumn: `span ${e.span}` }}
+                    >
+                      <span className="flex items-baseline gap-2.5">
+                        <b className="text-[13px] font-extrabold tracking-[.1em] text-ink uppercase">
+                          {e.label}
+                        </b>
+                        <span className="text-[13px] font-semibold text-subtle">{e.place}</span>
+                      </span>
+                      <span className="h-0.5 rounded-full bg-line" />
+                    </div>
+                  ))}
+                </div>
+              )}
+              <ol
+                className="m-0 mt-6 grid list-none p-0"
+                style={{ gridTemplateColumns: `repeat(${history.length}, minmax(0, 1fr))` }}
+              >
+                {history.map((h, i) => {
+                  const key = i === founded
+                  const gap = i === founded - 1
+                  const last = i === history.length - 1
+                  return (
+                    <li key={h.id ?? i} className="relative flex flex-col gap-[18px] pr-7">
+                      <span
+                        className={`text-[44px] leading-none font-extrabold tracking-[-.03em] tabular-nums ${key ? 'text-accent' : 'text-ink'}`}
+                      >
+                        {h.year || '[...]'}
+                      </span>
+                      <span aria-hidden="true" className="relative flex h-[22px] items-center">
+                        {!last && (
+                          <span
+                            className={`absolute top-1/2 right-0 left-[7px] h-0.5 -translate-y-1/2 ${gap ? 'bg-[repeating-linear-gradient(90deg,var(--color-accent)_0_6px,transparent_6px_12px)] opacity-45' : 'bg-accent/35'}`}
+                          />
+                        )}
+                        {gap && Number(history[founded].year) - Number(h.year) > 0 && (
+                          <span className="absolute top-1/2 left-1/2 -translate-1/2 rounded-full border border-line bg-white px-2.5 py-0.5 text-xs font-bold whitespace-nowrap text-subtle tabular-nums">
+                            {t('about.dHistGap', {
+                              n: Number(history[founded].year) - Number(h.year),
+                            })}
+                          </span>
+                        )}
+                        {key ? (
+                          <span className="relative size-[22px] rounded-full bg-accent shadow-[0_0_0_6px_#FDE3E7]" />
+                        ) : (
+                          <span className="relative size-3.5 rounded-full border-[3px] border-accent bg-white" />
+                        )}
+                      </span>
+                      <p
+                        className={`m-0 max-w-[34ch] text-base leading-[1.6] break-words ${key ? 'font-semibold text-ink' : 'text-muted'}`}
+                      >
+                        {h.text}
+                      </p>
+                    </li>
+                  )
+                })}
+              </ol>
+            </div>
           </section>
         )}
 
