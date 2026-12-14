@@ -71,16 +71,42 @@ const FormError = ({ state }: { state: FormState }) => {
 
 export type ProgramOption = { id: number; label: string; level: 'bachelor' | 'master' }
 
-export function AdmissionForm({ programs }: { programs: ProgramOption[] }) {
+export function AdmissionForm({
+  programs,
+  desktop = false,
+}: {
+  programs: ProgramOption[]
+  /** Kompyuter ko'rinishi: 56px maydonlar, majburiy * belgisi, yo'nalish keng ustunda, tugma to'liq kenglikda */
+  desktop?: boolean
+}) {
   const [key, setKey] = useState(0)
-  return <AdmissionFormInner key={key} programs={programs} onReset={() => setKey((k) => k + 1)} />
+  return (
+    <AdmissionFormInner
+      key={key}
+      programs={programs}
+      desktop={desktop}
+      onReset={() => setKey((k) => k + 1)}
+    />
+  )
 }
+
+// Kompyuter ko'rinishidagi maydon va yorliq uslubi
+const dInput =
+  'h-14 rounded-xl border-[#D9DDE3] px-4 text-base transition-[border-color,box-shadow] duration-150 ease-out focus:border-accent focus:shadow-[0_0_0_4px_rgba(179,19,43,.12)] placeholder:text-[#9CA3AF]'
+const Req = () => (
+  <span aria-hidden="true" className="text-accent">
+    {' '}
+    *
+  </span>
+)
 
 function AdmissionFormInner({
   programs,
+  desktop,
   onReset,
 }: {
   programs: ProgramOption[]
+  desktop: boolean
   onReset: () => void
 }) {
   const t = useTranslations()
@@ -91,11 +117,17 @@ function AdmissionFormInner({
   const fe = state.fieldErrors ?? {}
   const err = (k: string) => (fe[k] ? t(`errors.${fe[k]}`) : undefined)
   const v = state.values ?? {}
+  // Kompyuter va planshet formalari sahifada birga turadi — id'lar takrorlanmasin
+  const idp = desktop ? 'd-' : ''
 
   if (state.ok) {
     return (
       <Success
-        className="min-h-[280px] flex-[2_1_400px] rounded-[20px] card p-8"
+        className={
+          desktop
+            ? 'h-full rounded-2xl border border-[#E4E7EC] bg-white p-10'
+            : 'min-h-[280px] flex-[2_1_400px] rounded-[20px] card p-8'
+        }
         title={t('admission.successTitle')}
         text={t('admission.successText')}
         again={t('admission.again')}
@@ -110,30 +142,40 @@ function AdmissionFormInner({
     <form
       action={action}
       noValidate
-      className="relative grid flex-[2_1_400px] grid-cols-1 gap-x-5 gap-y-6 tab:grid-cols-2"
+      className={
+        desktop
+          ? 'relative grid h-full grid-cols-6 content-start gap-x-5 gap-y-[22px] rounded-2xl border border-[#E4E7EC] bg-white p-10'
+          : 'relative grid flex-[2_1_400px] grid-cols-1 gap-x-5 gap-y-6 tab:grid-cols-2'
+      }
     >
       <Honeypot />
       <input type="hidden" name="locale" value={locale} />
       {/* Ariza yuborilishi rozilik sifatida qabul qilinadi (tugma yonidagi izoh) */}
       <input type="hidden" name="consent" value="on" />
-      <label className="field">
-        {t('admission.fullName')}
+      <label className={desktop ? 'field col-span-3 gap-2 text-sm text-[#374151]' : 'field'}>
+        <span>
+          {t('admission.fullName')}
+          {desktop && <Req />}
+        </span>
         <input
-          className="input"
+          className={desktop ? `input ${dInput}` : 'input'}
           name="fullName"
           defaultValue={v.fullName}
           autoComplete="name"
           required
           placeholder={t('admission.fullNamePh')}
           aria-invalid={!!fe.fullName}
-          aria-describedby="e-fullName"
+          aria-describedby={`${idp}e-fullName`}
         />
-        <FieldError id="e-fullName" msg={err('fullName')} />
+        <FieldError id={`${idp}e-fullName`} msg={err('fullName')} />
       </label>
-      <label className="field">
-        {t('admission.phone')}
+      <label className={desktop ? 'field col-span-3 gap-2 text-sm text-[#374151]' : 'field'}>
+        <span>
+          {t('admission.phone')}
+          {desktop && <Req />}
+        </span>
         <input
-          className="input"
+          className={desktop ? `input ${dInput}` : 'input'}
           name="phone"
           defaultValue={v.phone}
           type="tel"
@@ -142,14 +184,17 @@ function AdmissionFormInner({
           required
           placeholder="+998 __ ___-__-__"
           aria-invalid={!!fe.phone}
-          aria-describedby="e-phone"
+          aria-describedby={`${idp}e-phone`}
         />
-        <FieldError id="e-phone" msg={err('phone')} />
+        <FieldError id={`${idp}e-phone`} msg={err('phone')} />
       </label>
-      <label className="field">
-        {t('admission.level')}
+      <label className={desktop ? 'field col-span-2 gap-2 text-sm text-[#374151]' : 'field'}>
+        <span>
+          {t('admission.level')}
+          {desktop && <Req />}
+        </span>
         <select
-          className="input select"
+          className={desktop ? `input select ${dInput} pr-11` : 'input select'}
           name="level"
           value={level}
           onChange={(e) => setLevel(e.target.value as 'bachelor' | 'master')}
@@ -158,11 +203,14 @@ function AdmissionFormInner({
           <option value="master">{t('common.master')}</option>
         </select>
       </label>
-      <label className="field">
-        {t('admission.program')}
+      <label className={desktop ? 'field col-span-4 gap-2 text-sm text-[#374151]' : 'field'}>
+        <span>
+          {t('admission.program')}
+          {desktop && <Req />}
+        </span>
         <select
           key={level}
-          className="input select"
+          className={desktop ? `input select ${dInput} truncate pr-11` : 'input select'}
           name="program"
           value={
             program && options.some((o) => String(o.id) === program)
@@ -172,7 +220,7 @@ function AdmissionFormInner({
           onChange={(e) => setProgram(e.target.value)}
           required
           aria-invalid={!!fe.program}
-          aria-describedby="e-program"
+          aria-describedby={`${idp}e-program`}
         >
           {options.map((p) => (
             <option key={p.id} value={p.id}>
@@ -180,21 +228,51 @@ function AdmissionFormInner({
             </option>
           ))}
         </select>
-        <FieldError id="e-program" msg={err('program')} />
+        <FieldError id={`${idp}e-program`} msg={err('program')} />
       </label>
       <FormError state={state} />
-      <div className="col-span-full mt-2 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <button
-          type="submit"
-          disabled={pending}
-          className="btn btn-accent h-[60px] cursor-pointer rounded-[14px] px-8 text-lg disabled:opacity-60 max-tab:w-full"
-        >
-          {pending ? t('admission.sending') : t('admission.submit')}
-        </button>
-        <p className="m-0 max-w-[380px] flex-1 basis-[220px] text-[15px] leading-[1.5] text-muted">
-          {t('admission.consentNote')}
-        </p>
-      </div>
+      {desktop ? (
+        <div className="col-span-full mt-1.5 flex flex-col gap-3">
+          <button
+            type="submit"
+            disabled={pending}
+            className="flex h-14 w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-accent text-base font-bold text-white transition-colors duration-150 ease-out hover:bg-[#8F0F22] disabled:opacity-60"
+          >
+            {pending ? t('admission.sending') : t('admission.submit')}
+            {!pending && (
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            )}
+          </button>
+          <p className="m-0 text-center text-[13px] leading-normal text-[#6B7280]">
+            {t('admission.consentNote')}
+          </p>
+        </div>
+      ) : (
+        <div className="col-span-full mt-2 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <button
+            type="submit"
+            disabled={pending}
+            className="btn btn-accent h-[60px] cursor-pointer rounded-[14px] px-8 text-lg disabled:opacity-60 max-tab:w-full"
+          >
+            {pending ? t('admission.sending') : t('admission.submit')}
+          </button>
+          <p className="m-0 max-w-[380px] flex-1 basis-[220px] text-[15px] leading-[1.5] text-muted">
+            {t('admission.consentNote')}
+          </p>
+        </div>
+      )}
     </form>
   )
 }

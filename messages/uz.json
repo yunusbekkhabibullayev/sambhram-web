@@ -236,7 +236,7 @@
     "fullNamePh": "Masalan: Karimova Madina",
     "phone": "Telefon raqam",
     "level": "Daraja",
-    "program": "Yo'nalish",
+    "program": "Yo‘nalish",
     "consent": "Shaxsiy ma'lumotlarimni qayta ishlashga roziman",
     "submit": "Arizani yuborish",
     "sending": "Yuborilmoqda…",
@@ -246,7 +246,16 @@
     "faq": "Ko'p beriladigan savollar",
     "closed": "Qabul hozircha yopiq. Qabul ochilishi bilan shu yerda onlayn ariza formasi paydo bo‘ladi.",
     "closedTelegram": "Telegram kanalimizni kuzating",
-    "consentNote": "Ariza yuborish bilan siz shaxsiy ma’lumotlaringiz qayta ishlanishiga rozilik bildirasiz."
+    "consentNote": "Ariza yuborish bilan siz shaxsiy ma’lumotlaringiz qayta ishlanishiga rozilik bildirasiz.",
+    "applyTag": "Qabul",
+    "howTitle": "Qanday ishlaydi",
+    "step1Title": "Ariza qoldirasiz",
+    "step1Text": "Ism, telefon va yo‘nalishni tanlang.",
+    "step2Title": "Qabul bo‘limi bog‘lanadi",
+    "step2Text": "Savollaringizga javob beradi.",
+    "step3Title": "Yo‘nalish tanlaysiz",
+    "step3Text": "Qabul bo‘limi tanlashga yordam beradi.",
+    "phoneLabel": "Savollar bo‘yicha"
   },
   "errors": {
     "required": "Bu maydonni to'ldiring",
