@@ -341,7 +341,16 @@
     "mNavLabel": "Sahifa bo‘limlari",
     "mLeaders": "{count} nafar rahbar",
     "mDocs": "{count} ta hujjat",
-    "applyLead": "Formani to‘ldirib, aloqa ma’lumotlaringizni qoldiring. Qabul bo‘limi siz bilan bog‘lanadi, savollaringizga javob beradi va yo‘nalish tanlashga yordam beradi."
+    "applyLead": "Formani to‘ldirib, aloqa ma’lumotlaringizni qoldiring. Qabul bo‘limi siz bilan bog‘lanadi, savollaringizga javob beradi va yo‘nalish tanlashga yordam beradi.",
+    "dLead": "Axborot texnologiyalari va biznes boshqaruvi yo‘nalishlarida bakalavr va magistrlar tayyorlaydigan nodavlat oliy ta’lim muassasasi.",
+    "dLeadersLink": "Rahbariyat bilan tanishing",
+    "dPhoto": "Jizzax Sambhram universiteti binosi",
+    "dFact1Title": "2021",
+    "dFact1Text": "Vazirlar Mahkamasining 401-son qarori bilan tashkil etilgan",
+    "dFact2Title": "Ingliz tilida",
+    "dFact2Text": "Ta’lim kunduzgi shaklda olib boriladi",
+    "dFact3Title": "Bengaluru",
+    "dFact3Text": "Sambhram Group of Institutions bilan institutsional aloqa"
   },
   "science": {
     "mCenters": "{count} ta markaz",

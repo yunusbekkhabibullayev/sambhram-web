@@ -341,7 +341,16 @@
     "mNavLabel": "Page sections",
     "mLeaders": "{count, plural, one {# leader} other {# leaders}}",
     "mDocs": "{count, plural, one {# document} other {# documents}}",
-    "applyLead": "Fill in the form and leave your contact details. The admissions office will contact you, answer your questions and help you choose a programme."
+    "applyLead": "Fill in the form and leave your contact details. The admissions office will contact you, answer your questions and help you choose a programme.",
+    "dLead": "A non-state higher education institution training bachelor’s and master’s students in information technology and business administration.",
+    "dLeadersLink": "Meet the leadership",
+    "dPhoto": "Sambhram University building, Jizzakh",
+    "dFact1Title": "2021",
+    "dFact1Text": "Established by Cabinet of Ministers Resolution No. 401",
+    "dFact2Title": "In English",
+    "dFact2Text": "Teaching is full-time",
+    "dFact3Title": "Bengaluru",
+    "dFact3Text": "Institutional link with Sambhram Group of Institutions"
   },
   "science": {
     "mCenters": "{count, plural, one {# centre} other {# centres}}",

@@ -8,7 +8,7 @@ import { MobileAbout } from '@/components/MobileAbout'
 import { AdmissionSteps } from '@/components/AdmissionSteps'
 import { ApplySection } from '@/components/ApplySection'
 import { ArrowRight } from '@/components/icons'
-import { CmsImage, PageBanner } from '@/components/ui'
+import { CmsImage, Crumbs, PageBanner } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal, list, mediaUrl } from '@/lib/cms'
@@ -75,11 +75,73 @@ export default async function AboutPage({ params }: Props) {
       <div className="max-tab:hidden">
         {/* Bo'limlar tartibi misol saytdagi "About" sahifasidek:
           banner → missiya → universitet haqida → tarix → raqamlar → qadriyatlar → ... */}
-        <PageBanner
-          crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.about') }]}
-          parts={t.raw('titles.about')}
-          media={a.image}
-        />
+        <div className="lap:hidden">
+          <PageBanner
+            crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.about') }]}
+            parts={t.raw('titles.about')}
+            media={a.image}
+          />
+        </div>
+
+        {/* Kompyuter (≥1101px): matn rasm tepasida, rasm alohida, ostida fakt kartalari */}
+        <section className="wrap pt-6 max-lap:hidden" data-no-reveal>
+          <div className="flex h-[52px] items-center rounded-[14px] border border-line bg-white px-[22px] [&_.crumbs]:text-[15px] [&_[aria-current]]:text-ink">
+            <Crumbs items={[{ label: t('common.home'), href: '/' }, { label: t('nav.about') }]} />
+          </div>
+          <div className="grid grid-cols-[minmax(0,1fr)_420px] items-end gap-16 pt-14 pb-10 nav:grid-cols-[minmax(0,1fr)_480px]">
+            <div className="flex flex-col gap-[18px]">
+              <span className="flex items-center gap-3 text-sm font-extrabold tracking-[.12em] text-accent uppercase">
+                <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
+                {t('nav.about')}
+              </span>
+              <h1 className="m-0 text-[64px] leading-none font-extrabold tracking-[-.04em] text-ink nav:text-[72px]">
+                {(t.raw('titles.about') as string[]).join('')}
+              </h1>
+            </div>
+            <div className="flex flex-col gap-5 pb-1.5">
+              <p className="m-0 text-lg leading-[1.6] text-muted">{t('about.dLead')}</p>
+              <a
+                href="#rahbariyat"
+                className="inline-flex items-center gap-2 self-start font-bold text-accent hover:underline"
+              >
+                {t('about.dLeadersLink')}
+                <ArrowRight width={18} height={18} />
+              </a>
+            </div>
+          </div>
+          <div className="relative h-[440px] overflow-hidden rounded-3xl bg-soft">
+            {mediaUrl(a.image, 'hero') && (
+              <Image
+                src={mediaUrl(a.image, 'hero')!}
+                alt={t('about.dPhoto')}
+                fill
+                sizes="1280px"
+                priority
+                className="object-cover object-[60%_35%]"
+              />
+            )}
+            <span className="absolute top-6 left-6 flex h-[38px] items-center gap-2 rounded-[10px] bg-white/95 px-3.5 text-sm font-semibold text-ink">
+              <span aria-hidden="true" className="size-2 rounded-full bg-accent" />
+              {t('about.dPhoto')}
+            </span>
+          </div>
+          <ul className="relative m-0 mx-12 -mt-14 grid list-none grid-cols-3 gap-5 p-0">
+            {([1, 2, 3] as const).map((n) => (
+              <li
+                key={n}
+                className="flex flex-col gap-2 rounded-2xl border border-line bg-white px-[26px] py-6 shadow-[0_18px_36px_-22px_rgba(16,24,40,.35)]"
+              >
+                <span className="text-[13px] font-extrabold tracking-[.08em] text-accent">
+                  0{n}
+                </span>
+                <b className="text-[22px] leading-[1.15] text-ink">{t(`about.dFact${n}Title`)}</b>
+                <span className="text-[15px] leading-normal text-subtle">
+                  {t(`about.dFact${n}Text`)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         {/* Missiya: chapda rasm, o'ngda matn */}
         {a.mission && (
