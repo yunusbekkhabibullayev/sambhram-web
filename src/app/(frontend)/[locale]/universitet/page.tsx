@@ -7,7 +7,7 @@ import { DocRow } from '@/components/cards'
 import { MobileAbout } from '@/components/MobileAbout'
 import { AdmissionSteps } from '@/components/AdmissionSteps'
 import { ApplySection } from '@/components/ApplySection'
-import { ArrowRight, EyeIcon } from '@/components/icons'
+import { ArrowRight } from '@/components/icons'
 import { CmsImage, Crumbs, PageBanner } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
@@ -176,7 +176,7 @@ export default async function AboutPage({ params }: Props) {
           </section>
         )}
 
-        {/* Kompyuter (≥1101px): missiya keng rasm ustida, vizyon kartasi rasm ichida o'ng pastda */}
+        {/* Kompyuter (≥1101px): missiya keng rasm ustida */}
         {a.mission && (
           <section className="wrap section max-lap:hidden">
             <div className="relative h-[520px] overflow-hidden rounded-[28px] bg-ink text-white">
@@ -193,7 +193,7 @@ export default async function AboutPage({ params }: Props) {
                 aria-hidden="true"
                 className="absolute inset-0 bg-[linear-gradient(90deg,rgba(20,6,10,.92)_0%,rgba(20,6,10,.8)_42%,rgba(20,6,10,.25)_70%,rgba(20,6,10,.1)_100%)]"
               />
-              <div className="absolute top-16 left-16 flex w-[min(600px,calc(100%-588px))] flex-col gap-5">
+              <div className="absolute top-16 left-16 flex w-[600px] flex-col gap-5">
                 <h2 className="m-0 flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-[#FFD6DC] uppercase">
                   <span aria-hidden="true" className="h-0.5 w-7 bg-white/60" />
                   {t('about.ourMission')}
@@ -202,17 +202,6 @@ export default async function AboutPage({ params }: Props) {
                   {a.mission}
                 </p>
               </div>
-              {a.vision && (
-                <div className="absolute right-8 bottom-8 flex w-[460px] flex-col gap-3 rounded-[20px] bg-white/[.96] px-7 py-6 text-ink shadow-[0_20px_40px_-20px_rgba(0,0,0,.45)]">
-                  <h3 className="m-0 flex items-center gap-3 text-lg font-bold">
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#FDF0F2] text-accent">
-                      <EyeIcon width={22} height={22} />
-                    </span>
-                    {t('about.ourVision')}
-                  </h3>
-                  <p className="m-0 text-base leading-[1.6] text-[#2b2d31]">{a.vision}</p>
-                </div>
-              )}
             </div>
           </section>
         )}
