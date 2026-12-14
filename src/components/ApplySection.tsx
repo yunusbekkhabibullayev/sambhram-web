@@ -32,55 +32,60 @@ export async function ApplySection({ locale }: { locale: Locale }) {
     >
       {/* Kompyuter: belgi, sarlavha va izoh; chapda (400px) "Qanday ishlaydi" — 3 qadam va telefon,
         o'ngda oq kartada forma; ikkala blok bir xil balandlikda */}
-      <div className="flex flex-col gap-10 max-lap:hidden">
-        <div className="flex flex-col gap-3">
-          <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
-            {t('admission.applyTag')}
-          </span>
-          <h2 className="h2">{t('about.applyTitle')}</h2>
-          <p className="m-0 max-w-[62ch] text-[17px] leading-relaxed text-pretty text-[#4B5563]">
-            {t('about.applyLead')}
-          </p>
-        </div>
-        <div className="grid grid-cols-[360px_minmax(0,1fr)] items-stretch gap-6 nav:grid-cols-[400px_minmax(0,1fr)]">
-          <div className="flex flex-col gap-7 rounded-2xl bg-[#F3F4F7] p-8">
-            <span className="text-[13px] font-bold tracking-[.1em] text-[#6B7280] uppercase">
-              {t('admission.howTitle')}
+      <div className="grid grid-cols-[400px_minmax(0,1fr)] overflow-hidden rounded-3xl border border-[#E4E7EC] bg-white max-lap:hidden nav:grid-cols-[460px_minmax(0,1fr)]">
+        {/* Qizil panel: tepada sarlavha, o'rtada qadamlar (bo'sh joyni teng to'ldiradi, chiziq bilan bog'langan),
+          pastda telefon kartasi */}
+        <div className="flex flex-col gap-8 bg-accent px-9 py-14 text-white nav:px-12">
+          <div className="flex flex-col gap-3.5">
+            <span className="text-sm font-extrabold tracking-[.12em] text-[#FFC9D1] uppercase">
+              {t('admission.applyTag')}
             </span>
-            <ol className="m-0 flex list-none flex-col gap-5 p-0">
+            <h2 className="m-0 text-[48px] leading-[1.06] font-extrabold tracking-[-0.025em]">
+              {t('about.applyTitle')}
+            </h2>
+          </div>
+          <div className="relative flex flex-1">
+            <span
+              aria-hidden="true"
+              className="absolute top-[22px] bottom-[30px] left-[21px] w-0.5 bg-white/28"
+            />
+            <ol className="m-0 flex flex-1 list-none flex-col justify-between gap-7 p-0">
               {[1, 2, 3].map((n) => (
-                <li key={n} className="grid grid-cols-[36px_minmax(0,1fr)] items-start gap-3.5">
-                  <span className="flex size-9 items-center justify-center rounded-[10px] border border-[#E4E7EC] bg-white text-[15px] font-extrabold text-accent">
+                <li
+                  key={n}
+                  className="relative grid grid-cols-[44px_minmax(0,1fr)] items-start gap-[18px]"
+                >
+                  <span className="relative z-[1] flex size-11 items-center justify-center rounded-full border-[1.5px] border-white/55 bg-accent text-[17px] font-extrabold">
                     {n}
                   </span>
-                  <span className="flex flex-col gap-0.5 pt-1.5">
-                    <span className="text-base font-bold text-ink">
-                      {t(`admission.step${n}Title`)}
-                    </span>
-                    <span className="text-sm leading-normal text-[#6B7280]">
+                  <span className="flex flex-col gap-1 pt-[9px]">
+                    <span className="text-[19px] font-bold">{t(`admission.step${n}Title`)}</span>
+                    <span className="text-base leading-normal text-white/85">
                       {t(`admission.step${n}Text`)}
                     </span>
                   </span>
                 </li>
               ))}
             </ol>
-            {site.phone && (
-              <a
-                href={telHref(site.phone)}
-                className="group mt-auto flex items-center gap-3.5 border-t border-[#E1E4E9] pt-6"
-              >
-                <span className="flex size-11 flex-none items-center justify-center rounded-xl bg-[#FDF0F2] text-accent">
-                  <PhoneIcon size={20} />
-                </span>
-                <span className="flex flex-col gap-0.5">
-                  <span className="text-[13px] text-[#6B7280]">{t('admission.phoneLabel')}</span>
-                  <span className="text-xl font-bold text-ink tabular-nums transition-colors duration-150 group-hover:text-accent">
-                    {site.phone}
-                  </span>
-                </span>
-              </a>
-            )}
           </div>
+          {site.phone && (
+            <a
+              href={telHref(site.phone)}
+              className="flex items-center gap-4 rounded-2xl bg-white/12 px-4 py-[18px] nav:px-5 transition-colors duration-150 ease-out hover:bg-white/20"
+            >
+              <span className="flex size-12 flex-none items-center justify-center rounded-xl bg-white text-accent">
+                <PhoneIcon size={20} />
+              </span>
+              <span className="flex flex-col gap-0.5">
+                <span className="text-[15px] text-white/85">{t('admission.phoneLabel')}</span>
+                <span className="text-xl font-bold tracking-[-0.01em] whitespace-nowrap tabular-nums nav:text-2xl">
+                  {site.phone}
+                </span>
+              </span>
+            </a>
+          )}
+        </div>
+        <div className="flex flex-col justify-center p-14">
           <AdmissionForm programs={options} desktop />
         </div>
       </div>

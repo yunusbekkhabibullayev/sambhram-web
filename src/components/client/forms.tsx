@@ -92,7 +92,8 @@ export function AdmissionForm({
 
 // Kompyuter ko'rinishidagi maydon va yorliq uslubi
 const dInput =
-  'h-14 rounded-xl border-[#D9DDE3] px-4 text-base transition-[border-color,box-shadow] duration-150 ease-out focus:border-accent focus:shadow-[0_0_0_4px_rgba(179,19,43,.12)] placeholder:text-[#9CA3AF]'
+  'h-16 rounded-[14px] border-[#D9DDE3] px-5 text-lg transition-[border-color,box-shadow] duration-150 ease-out focus:border-accent focus:shadow-[0_0_0_4px_rgba(179,19,43,.12)] placeholder:text-[#9CA3AF]'
+const dLabel = 'field gap-2.5 text-base text-[#374151]'
 const Req = () => (
   <span aria-hidden="true" className="text-accent">
     {' '}
@@ -124,9 +125,7 @@ function AdmissionFormInner({
     return (
       <Success
         className={
-          desktop
-            ? 'h-full rounded-2xl border border-[#E4E7EC] bg-white p-10'
-            : 'min-h-[280px] flex-[2_1_400px] rounded-[20px] card p-8'
+          desktop ? 'min-h-[400px]' : 'min-h-[280px] flex-[2_1_400px] rounded-[20px] card p-8'
         }
         title={t('admission.successTitle')}
         text={t('admission.successText')}
@@ -144,7 +143,7 @@ function AdmissionFormInner({
       noValidate
       className={
         desktop
-          ? 'relative grid h-full grid-cols-6 content-start gap-x-5 gap-y-[22px] rounded-2xl border border-[#E4E7EC] bg-white p-10'
+          ? 'relative grid grid-cols-2 gap-x-5 gap-y-7'
           : 'relative grid flex-[2_1_400px] grid-cols-1 gap-x-5 gap-y-6 tab:grid-cols-2'
       }
     >
@@ -152,7 +151,7 @@ function AdmissionFormInner({
       <input type="hidden" name="locale" value={locale} />
       {/* Ariza yuborilishi rozilik sifatida qabul qilinadi (tugma yonidagi izoh) */}
       <input type="hidden" name="consent" value="on" />
-      <label className={desktop ? 'field col-span-3 gap-2 text-sm text-[#374151]' : 'field'}>
+      <label className={desktop ? dLabel : 'field'}>
         <span>
           {t('admission.fullName')}
           {desktop && <Req />}
@@ -169,7 +168,7 @@ function AdmissionFormInner({
         />
         <FieldError id={`${idp}e-fullName`} msg={err('fullName')} />
       </label>
-      <label className={desktop ? 'field col-span-3 gap-2 text-sm text-[#374151]' : 'field'}>
+      <label className={desktop ? dLabel : 'field'}>
         <span>
           {t('admission.phone')}
           {desktop && <Req />}
@@ -188,29 +187,54 @@ function AdmissionFormInner({
         />
         <FieldError id={`${idp}e-phone`} msg={err('phone')} />
       </label>
-      <label className={desktop ? 'field col-span-2 gap-2 text-sm text-[#374151]' : 'field'}>
-        <span>
-          {t('admission.level')}
-          {desktop && <Req />}
-        </span>
-        <select
-          className={desktop ? `input select ${dInput} pr-11` : 'input select'}
-          name="level"
-          value={level}
-          onChange={(e) => setLevel(e.target.value as 'bachelor' | 'master')}
-        >
-          <option value="bachelor">{t('common.bachelor')}</option>
-          <option value="master">{t('common.master')}</option>
-        </select>
-      </label>
-      <label className={desktop ? 'field col-span-4 gap-2 text-sm text-[#374151]' : 'field'}>
+      {desktop ? (
+        // Daraja: ikkita katta tugma (radio) — bitta bosish bilan tanlanadi
+        <fieldset className="col-span-full m-0 flex flex-col gap-2.5 border-0 p-0">
+          <legend className="mb-2.5 p-0 text-base font-semibold text-[#374151]">
+            {t('admission.level')}
+            <Req />
+          </legend>
+          <div className="grid h-16 grid-cols-2 gap-1.5 rounded-[14px] bg-[#F3F4F7] p-1.5">
+            {(['bachelor', 'master'] as const).map((l) => (
+              <label
+                key={l}
+                className="flex cursor-pointer items-center justify-center rounded-[10px] text-lg font-semibold text-[#4B5563] transition-[background-color,color,box-shadow] duration-150 ease-out hover:text-ink has-[:checked]:bg-white has-[:checked]:font-bold has-[:checked]:text-accent has-[:checked]:shadow-[0_1px_3px_rgba(16,24,40,.12)] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent"
+              >
+                <input
+                  type="radio"
+                  name="level"
+                  value={l}
+                  checked={level === l}
+                  onChange={() => setLevel(l)}
+                  className="sr-only"
+                />
+                {t(l === 'bachelor' ? 'common.bachelor' : 'common.master')}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ) : (
+        <label className="field">
+          <span>{t('admission.level')}</span>
+          <select
+            className="input select"
+            name="level"
+            value={level}
+            onChange={(e) => setLevel(e.target.value as 'bachelor' | 'master')}
+          >
+            <option value="bachelor">{t('common.bachelor')}</option>
+            <option value="master">{t('common.master')}</option>
+          </select>
+        </label>
+      )}
+      <label className={desktop ? `${dLabel} col-span-full` : 'field'}>
         <span>
           {t('admission.program')}
           {desktop && <Req />}
         </span>
         <select
           key={level}
-          className={desktop ? `input select ${dInput} truncate pr-11` : 'input select'}
+          className={desktop ? `input select ${dInput} truncate pr-12` : 'input select'}
           name="program"
           value={
             program && options.some((o) => String(o.id) === program)
@@ -232,11 +256,11 @@ function AdmissionFormInner({
       </label>
       <FormError state={state} />
       {desktop ? (
-        <div className="col-span-full mt-1.5 flex flex-col gap-3">
+        <div className="col-span-full mt-1 flex flex-col gap-3.5">
           <button
             type="submit"
             disabled={pending}
-            className="flex h-14 w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-accent text-base font-bold text-white transition-colors duration-150 ease-out hover:bg-[#8F0F22] disabled:opacity-60"
+            className="flex h-16 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[14px] bg-accent text-lg font-bold text-white transition-colors duration-150 ease-out hover:bg-[#8F0F22] disabled:opacity-60"
           >
             {pending ? t('admission.sending') : t('admission.submit')}
             {!pending && (
@@ -255,7 +279,7 @@ function AdmissionFormInner({
               </svg>
             )}
           </button>
-          <p className="m-0 text-center text-[13px] leading-normal text-[#6B7280]">
+          <p className="m-0 text-center text-[15px] leading-normal text-[#6B7280]">
             {t('admission.consentNote')}
           </p>
         </div>
