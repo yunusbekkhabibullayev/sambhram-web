@@ -277,7 +277,7 @@ function DesktopLeader({
           />
           <div className="absolute inset-x-9 bottom-[34px] flex flex-col gap-2.5 text-white">
             {l.position && (
-              <span className="text-[13px] font-extrabold tracking-[.12em] text-[#ff8fa3] uppercase">
+              <span className="mb-1 max-w-[440px] border-l-[3px] border-accent-bright pl-3 text-[17px] leading-snug font-semibold text-white">
                 {l.position}
               </span>
             )}
