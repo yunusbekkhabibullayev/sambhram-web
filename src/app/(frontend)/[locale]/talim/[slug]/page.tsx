@@ -55,7 +55,7 @@ export default async function ProgramPage({ params }: Props) {
   }))
   const pdf = mediaUrl(p.curriculumPdf)
   const others = all.docs.filter((x) => x.id !== p.id)
-  // Kompyuter: sarlavha ichidagi faktlar qatori (kontrakt oxirida, qizil)
+  // Kompyuter: sarlavha ichidagi faktlar qatori; kontrakt tugma bilan alohida oq blokda
   const quota = p.quota?.trim()
   const bandFacts = [
     facts[0],
@@ -69,8 +69,11 @@ export default async function ProgramPage({ params }: Props) {
           : quota
         : t('common.tbd'),
     },
-    facts[3],
   ]
+  const priceNum = p.price
+    ?.trim()
+    .match(/^([\d\s  .,]+)\s*so[‘’'`ʻ]?m\s*\/\s*yil$/i)?.[1]
+    .trim()
   const tabs = [
     { id: 'd-about', label: t('program.about') },
     ...(p.skills?.length ? [{ id: 'd-learn', label: t('program.learn') }] : []),
@@ -132,20 +135,16 @@ export default async function ProgramPage({ params }: Props) {
                 </p>
               )}
             </div>
-            <div className="mt-7 flex items-center justify-between gap-8">
-              <dl className="m-0 flex flex-wrap gap-x-9 gap-y-4">
-                {bandFacts.map((f, i) => (
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
+              <dl className="m-0 flex flex-wrap gap-x-10 gap-y-4">
+                {bandFacts.map((f) => (
                   <div key={f.k} className="flex flex-col gap-1">
                     <dt className="text-[13px] text-subtle">{f.k}</dt>
-                    <dd
-                      className={`m-0 text-[17px] font-bold whitespace-nowrap ${i === bandFacts.length - 1 ? 'text-accent' : 'text-ink'}`}
-                    >
-                      {f.v}
-                    </dd>
+                    <dd className="m-0 text-[17px] font-bold whitespace-nowrap text-ink">{f.v}</dd>
                   </div>
                 ))}
               </dl>
-              <div className="flex flex-none gap-3">
+              <div className="flex flex-none items-center gap-3">
                 {pdf && (
                   <a
                     href={pdf}
@@ -157,10 +156,34 @@ export default async function ProgramPage({ params }: Props) {
                     {t('program.downloadPlan')}
                   </a>
                 )}
-                <Link href="/qabul#ariza" className="btn btn-md btn-accent gap-2.5">
-                  {t('home.applyNow')}
-                  <ArrowRight width={18} height={18} aria-hidden="true" />
-                </Link>
+                <div className="flex items-center gap-7 rounded-[20px] bg-white py-3 pr-3 pl-[26px] shadow-[0_1px_2px_rgba(10,10,11,.04),0_14px_32px_-22px_rgba(10,10,11,.35)]">
+                  <div className="flex flex-col gap-1">
+                    <span className="text-[13px] text-subtle">{t('program.tuition')}</span>
+                    {priceNum ? (
+                      <span className="flex items-baseline gap-1.5 whitespace-nowrap">
+                        <span className="text-[22px] leading-none font-extrabold text-ink tabular-nums">
+                          {priceNum}
+                        </span>
+                        <span className="text-sm font-semibold text-muted">
+                          {t('common.pricePerYear')}
+                        </span>
+                      </span>
+                    ) : (
+                      <span className="text-lg font-extrabold text-ink">
+                        {p.price || t('common.tbd')}
+                      </span>
+                    )}
+                  </div>
+                  <Link href="/qabul#ariza" className="group btn btn-accent gap-3 px-6 text-base">
+                    {t('home.applyNow')}
+                    <ArrowRight
+                      width={18}
+                      height={18}
+                      aria-hidden="true"
+                      className="transition-transform duration-150 ease-out group-hover:translate-x-[3px]"
+                    />
+                  </Link>
+                </div>
               </div>
             </div>
             <nav aria-label={t('program.onPage')} className="mt-7 flex gap-8 border-t border-line">
@@ -257,21 +280,46 @@ export default async function ProgramPage({ params }: Props) {
                   gridTemplateColumns: `repeat(${Math.min(others.length, 4)}, minmax(0, 1fr))`,
                 }}
               >
-                {others.map((x) => (
-                  <li key={x.id}>
-                    <Link
-                      href={`/talim/${x.slug}`}
-                      className="flex h-full flex-col gap-2 rounded-[18px] border border-line p-5 transition-colors duration-150 ease-out hover:border-ink/40"
-                    >
-                      <span className="text-sm font-extrabold text-accent">{x.degree}</span>
-                      <span className="text-base leading-[1.3] font-bold text-ink">{x.title}</span>
-                      <span className="text-[13px] text-subtle">
-                        {x.level === 'master' ? t('common.master') : t('common.bachelor')} ·{' '}
-                        {t('program.yearsValue', { n: x.years })}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
+                {others.map((x) => {
+                  const master = x.level === 'master'
+                  return (
+                    <li key={x.id}>
+                      <Link
+                        href={`/talim/${x.slug}`}
+                        className="group flex h-full flex-col gap-3.5 rounded-[20px] border border-line bg-white p-[22px] transition-[border-color,transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-accent/35 hover:shadow-[0_18px_36px_-24px_rgba(10,10,11,.4)] focus-visible:-translate-y-0.5 focus-visible:border-accent/35"
+                      >
+                        <span className="flex items-center justify-between gap-2.5">
+                          <span className="text-[26px] leading-none font-extrabold tracking-[-.02em] text-ink">
+                            {x.degree}
+                          </span>
+                          <span
+                            className={`rounded-full px-2.5 py-[5px] text-xs font-extrabold ${master ? 'bg-accent/8 text-accent' : 'bg-[#F1F2F5] text-muted'}`}
+                          >
+                            {master ? t('common.master') : t('common.bachelor')}
+                          </span>
+                        </span>
+                        <span className="min-h-[2.7em] text-base leading-[1.35] font-semibold text-muted">
+                          {x.title}
+                        </span>
+                        <span className="mt-auto flex items-center justify-between gap-2.5 border-t border-[#EEF0F3] pt-3.5">
+                          <span className="flex flex-col gap-0.5">
+                            <span className="text-sm font-bold text-ink">
+                              {t('program.yearsValue', { n: x.years })}
+                            </span>
+                            {x.price && (
+                              <span className="text-[13px] text-subtle">
+                                {localizePrice(x.price, t('common.pricePerYear'))}
+                              </span>
+                            )}
+                          </span>
+                          <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-soft text-ink transition-colors duration-200 ease-out group-hover:bg-accent group-hover:text-white group-focus-visible:bg-accent group-focus-visible:text-white">
+                            <ArrowRight width={18} height={18} aria-hidden="true" />
+                          </span>
+                        </span>
+                      </Link>
+                    </li>
+                  )
+                })}
               </ul>
             </div>
           </section>
