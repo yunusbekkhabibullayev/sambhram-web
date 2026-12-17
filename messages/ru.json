@@ -232,7 +232,6 @@
     "otherTitle": "Другие направления",
     "allPrograms": "Все направления",
     "seats": "{n, plural, one {# место} few {# места} many {# мест} other {# места}}",
-    "questions": "Вопросы",
     "onPage": "На странице"
   },
   "admission": {

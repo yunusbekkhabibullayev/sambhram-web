@@ -232,7 +232,6 @@
     "otherTitle": "Other programmes",
     "allPrograms": "All programmes",
     "seats": "{n, plural, one {# place} other {# places}}",
-    "questions": "Questions",
     "onPage": "On this page"
   },
   "admission": {

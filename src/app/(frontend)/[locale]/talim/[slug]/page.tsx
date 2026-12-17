@@ -3,23 +3,14 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 
 import { Curriculum } from '@/components/client/Curriculum'
-import {
-  ArrowRight,
-  BookIcon,
-  CheckIcon,
-  ClockIcon,
-  DocIcon,
-  GlobeIcon,
-  PeopleIcon,
-  PhoneIcon,
-} from '@/components/icons'
+import { ArrowRight, CheckIcon, DocIcon } from '@/components/icons'
 import { MobileProgram } from '@/components/MobileProgram'
 import { RichText } from '@/components/RichText'
 import { CmsImage, Crumbs } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { findBySlug, getGlobal, list, mediaUrl } from '@/lib/cms'
-import { filled, localizePrice, telHref } from '@/lib/format'
+import { filled, localizePrice } from '@/lib/format'
 import { alternates } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> }
@@ -64,16 +55,12 @@ export default async function ProgramPage({ params }: Props) {
   }))
   const pdf = mediaUrl(p.curriculumPdf)
   const others = all.docs.filter((x) => x.id !== p.id)
-  // Kompyuter: ma'lumot kartasi — narx alohida katta, qolgan faktlar 2×2
-  const priceNum = p.price
-    ?.trim()
-    .match(/^([\d\s  .,]+)\s*so[‘’'`ʻ]?m\s*\/\s*yil$/i)?.[1]
-    .trim()
+  // Kompyuter: sarlavha ichidagi faktlar qatori (kontrakt oxirida, qizil)
   const quota = p.quota?.trim()
-  const cardFacts = [
-    { k: t('program.duration'), v: t('program.yearsValue', { n: p.years }), Icon: ClockIcon },
-    { k: t('program.form'), v: t('program.fullTime'), Icon: BookIcon },
-    { k: t('program.language'), v: p.language || t('common.tbd'), Icon: GlobeIcon },
+  const bandFacts = [
+    facts[0],
+    facts[1],
+    facts[2],
     {
       k: t('program.quota'),
       v: quota
@@ -81,8 +68,8 @@ export default async function ProgramPage({ params }: Props) {
           ? t('program.seats', { n: Number(quota) })
           : quota
         : t('common.tbd'),
-      Icon: PeopleIcon,
     },
+    facts[3],
   ]
   const tabs = [
     { id: 'd-about', label: t('program.about') },
@@ -135,20 +122,48 @@ export default async function ProgramPage({ params }: Props) {
                   {levelLabel} · {t('program.yearsValue', { n: p.years })}
                 </span>
               </span>
-              <h1
-                className={`m-0 max-w-[880px] text-[48px] leading-[1.08] font-extrabold tracking-[-.025em] text-ink ${p.summary ? '' : 'pr-[416px]'}`}
-              >
+              <h1 className="m-0 max-w-[880px] text-[48px] leading-[1.08] font-extrabold tracking-[-.025em] text-ink">
                 <span className="sr-only">{p.degree} — </span>
                 {p.title}
               </h1>
               {p.summary && (
-                <p className="m-0 mr-[416px] text-[19px] leading-[1.6] text-muted">{p.summary}</p>
+                <p className="m-0 max-w-[760px] text-[19px] leading-[1.6] text-muted">
+                  {p.summary}
+                </p>
               )}
             </div>
-            <nav
-              aria-label={t('program.onPage')}
-              className="mt-[26px] mr-[416px] flex gap-5 border-t border-line"
-            >
+            <div className="mt-7 flex items-center justify-between gap-8">
+              <dl className="m-0 flex flex-wrap gap-x-9 gap-y-4">
+                {bandFacts.map((f, i) => (
+                  <div key={f.k} className="flex flex-col gap-1">
+                    <dt className="text-[13px] text-subtle">{f.k}</dt>
+                    <dd
+                      className={`m-0 text-[17px] font-bold whitespace-nowrap ${i === bandFacts.length - 1 ? 'text-accent' : 'text-ink'}`}
+                    >
+                      {f.v}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="flex flex-none gap-3">
+                {pdf && (
+                  <a
+                    href={pdf}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-md btn-line gap-2.5"
+                  >
+                    <DocIcon size={18} />
+                    {t('program.downloadPlan')}
+                  </a>
+                )}
+                <Link href="/qabul#ariza" className="btn btn-md btn-accent gap-2.5">
+                  {t('home.applyNow')}
+                  <ArrowRight width={18} height={18} aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+            <nav aria-label={t('program.onPage')} className="mt-7 flex gap-8 border-t border-line">
               {tabs.map((x) => (
                 <a
                   key={x.id}
@@ -161,8 +176,8 @@ export default async function ProgramPage({ params }: Props) {
             </nav>
           </section>
 
-          <div className="grid grid-cols-[minmax(0,1fr)_360px] items-start gap-12 px-14">
-            <div className="flex min-w-0 flex-col gap-12 pt-12">
+          <div className="px-14">
+            <div className="flex max-w-[880px] min-w-0 flex-col gap-12 pt-12">
               <section id="d-about" className="flex scroll-mt-6 flex-col gap-4">
                 <h2 className="m-0 text-[28px] font-extrabold tracking-[-.015em] text-ink">
                   {t('program.about')}
@@ -219,69 +234,6 @@ export default async function ProgramPage({ params }: Props) {
                 </section>
               )}
             </div>
-
-            <aside className="sticky top-6 -mt-[140px]">
-              <div className="flex flex-col gap-5 rounded-[22px] border border-line bg-white p-7 shadow-[0_1px_2px_rgba(10,10,11,.04),0_24px_48px_-28px_rgba(10,10,11,.35)]">
-                <div className="flex flex-col gap-1.5">
-                  <span className="text-sm font-semibold text-subtle">{t('program.tuition')}</span>
-                  {priceNum ? (
-                    <span className="flex flex-wrap items-baseline gap-x-2">
-                      <span className="text-[34px] leading-none font-extrabold tracking-[-.02em] text-ink tabular-nums">
-                        {priceNum}
-                      </span>
-                      <span className="text-base font-semibold text-muted">
-                        {t('common.pricePerYear')}
-                      </span>
-                    </span>
-                  ) : (
-                    <span className="text-2xl font-extrabold text-ink">
-                      {p.price || t('common.tbd')}
-                    </span>
-                  )}
-                </div>
-                <dl className="m-0 grid grid-cols-2 gap-2.5">
-                  {cardFacts.map((f) => (
-                    <div
-                      key={f.k}
-                      className="flex items-start gap-3 rounded-[14px] bg-[#F6F7F9] p-3.5"
-                    >
-                      <f.Icon size={20} className="flex-none text-accent" />
-                      <div className="flex min-w-0 flex-col gap-[3px]">
-                        <dt className="text-[13px] leading-snug text-subtle">{f.k}</dt>
-                        <dd className="m-0 text-base font-bold text-ink">{f.v}</dd>
-                      </div>
-                    </div>
-                  ))}
-                </dl>
-                <div className="flex flex-col gap-2.5">
-                  <Link href="/qabul#ariza" className="btn btn-accent w-full gap-2.5 text-base">
-                    {t('home.applyNow')}
-                    <ArrowRight width={18} height={18} aria-hidden="true" />
-                  </Link>
-                  {pdf && (
-                    <a
-                      href={pdf}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-md btn-line w-full gap-2.5"
-                    >
-                      <DocIcon size={18} />
-                      {t('program.downloadPlan')}
-                    </a>
-                  )}
-                </div>
-                {site.phone && (
-                  <a
-                    href={telHref(site.phone)}
-                    className="flex items-center justify-center gap-2 border-t border-line pt-4 text-sm text-subtle"
-                  >
-                    <PhoneIcon size={16} />
-                    {t('program.questions')}:{' '}
-                    <b className="font-bold whitespace-nowrap text-ink">{site.phone}</b>
-                  </a>
-                )}
-              </div>
-            </aside>
           </div>
         </div>
 
