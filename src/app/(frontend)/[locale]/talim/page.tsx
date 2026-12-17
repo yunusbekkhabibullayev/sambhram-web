@@ -2,8 +2,9 @@ import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { MobilePrograms } from '@/components/client/MobilePrograms'
+import { ProgramsCatalog } from '@/components/client/ProgramsCatalog'
 import { ProgramsGrid } from '@/components/client/ProgramsGrid'
-import { PageHero } from '@/components/ui'
+import { AccentTitle, Crumbs, PageHero } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal, list } from '@/lib/cms'
@@ -33,6 +34,28 @@ export default async function ProgramsPage({ params }: Props) {
     getGlobal('site', locale),
   ])
   const items = programs.docs.map((p) => ({ ...toProgramItem(p, t), level: p.level }))
+  const rows = programs.docs.map((p) => ({
+    id: p.id,
+    slug: p.slug ?? '',
+    title: p.title,
+    degree: p.degree,
+    summary: p.summary,
+    years: p.years,
+    language: p.language || t('common.tbd'),
+    price: p.price ? localizePrice(p.price, t('common.pricePerYear')) : t('common.tbd'),
+    level: p.level,
+  }))
+  const grants = filled(admission.grantNote) && (
+    <div className="mt-6 flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-accent p-7 text-white tab:p-8">
+      <div>
+        <div className="text-[22px] font-extrabold">{t('programs.grantsTitle')}</div>
+        <div className="mt-1.5 text-[15px] text-white/90">{admission.grantNote}</div>
+      </div>
+      <Link href="/qabul" className="btn btn-white">
+        {t('programs.conditions')}
+      </Link>
+    </div>
+  )
 
   return (
     <>
@@ -51,7 +74,23 @@ export default async function ProgramsPage({ params }: Props) {
         }))}
         phone={site.phone}
       />
-      <div className="max-tab:hidden">
+      {/* Kompyuter (≥1101px): sarlavha va katalog-jadval (kartalar + narxlar bitta ro'yxatda) */}
+      <div className="max-lap:hidden">
+        <section className="wrap pt-6">
+          <div className="flex max-w-[760px] flex-col gap-[18px]">
+            <Crumbs
+              items={[{ label: t('common.home'), href: '/' }, { label: t('nav.programs') }]}
+            />
+            <AccentTitle parts={t.raw('titles.programs')} />
+            <p className="lead m-0">{t('programs.lead')}</p>
+          </div>
+        </section>
+        <ProgramsCatalog rows={rows} note={t('programs.tuitionLead')} />
+        {grants && <section className="wrap section">{grants}</section>}
+      </div>
+
+      {/* Planshet (721–1100px) */}
+      <div className="max-tab:hidden lap:hidden">
         <PageHero
           crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.programs') }]}
           parts={t.raw('titles.programs')}
@@ -60,15 +99,7 @@ export default async function ProgramsPage({ params }: Props) {
 
         <ProgramsGrid
           items={items}
-          rows={programs.docs.map((p) => ({
-            id: p.id,
-            slug: p.slug ?? '',
-            title: p.title,
-            degree: p.degree,
-            language: p.language || t('common.tbd'),
-            price: p.price ? localizePrice(p.price, t('common.pricePerYear')) : t('common.tbd'),
-            level: p.level,
-          }))}
+          rows={rows}
           tuitionHead={
             <>
               <h2 className="h2 mb-2.5">{t('programs.tuitionTitle')}</h2>
@@ -78,17 +109,7 @@ export default async function ProgramsPage({ params }: Props) {
             </>
           }
         >
-          {filled(admission.grantNote) && (
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-accent p-7 text-white tab:p-8">
-              <div>
-                <div className="text-[22px] font-extrabold">{t('programs.grantsTitle')}</div>
-                <div className="mt-1.5 text-[15px] text-white/90">{admission.grantNote}</div>
-              </div>
-              <Link href="/qabul" className="btn btn-white">
-                {t('programs.conditions')}
-              </Link>
-            </div>
-          )}
+          {grants}
         </ProgramsGrid>
       </div>
     </>
