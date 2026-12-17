@@ -367,7 +367,9 @@
     "dDocDate": "Date",
     "dDocSource": "Source",
     "dDocOpen": "Open",
-    "dDocPending": "Not yet published"
+    "dDocPending": "Not yet published",
+    "dPresent": "present",
+    "dOnPage": "On this page"
   },
   "science": {
     "mCenters": "{count, plural, one {# centre} other {# centres}}",

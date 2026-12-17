@@ -367,7 +367,9 @@
     "dDocDate": "Sana",
     "dDocSource": "Manba",
     "dDocOpen": "Ochish",
-    "dDocPending": "Hali joylanmagan"
+    "dDocPending": "Hali joylanmagan",
+    "dPresent": "hozirgacha",
+    "dOnPage": "Sahifada"
   },
   "science": {
     "mCenters": "{count} ta markaz",
