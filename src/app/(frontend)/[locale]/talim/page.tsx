@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { MobilePrograms } from '@/components/client/MobilePrograms'
 import { ProgramsCatalog } from '@/components/client/ProgramsCatalog'
 import { ProgramsGrid } from '@/components/client/ProgramsGrid'
+import { ArrowRight, CheckIcon, DocIcon } from '@/components/icons'
 import { AccentTitle, Crumbs, PageHero } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
@@ -57,6 +58,59 @@ export default async function ProgramsPage({ params }: Props) {
     </div>
   )
 
+  // Kompyuter: grant bloki — katta foiz (grantNote ichidan olinadi), shartlar, ikki tugma
+  const grantPct = filled(admission.grantNote)?.match(/(\d+)\s*%/)?.[1]
+  const desktopGrants = filled(admission.grantNote) && (
+    <div
+      className={`grid items-center gap-8 rounded-[28px] bg-accent px-8 py-8 text-white min-[1280px]:gap-12 min-[1280px]:px-10 min-[1280px]:py-9 ${grantPct ? 'grid-cols-[auto_minmax(0,1fr)_auto]' : 'grid-cols-[minmax(0,1fr)_auto]'}`}
+    >
+      {grantPct && (
+        <div className="flex flex-col gap-1.5 border-r border-white/25 pr-8 min-[1280px]:pr-12">
+          <span className="text-[72px] leading-[.9] font-black tracking-[-.04em] min-[1280px]:text-[88px]">
+            {grantPct}%
+          </span>
+          <span className="text-[15px] font-bold text-white/85">{t('programs.grantUpTo')}</span>
+        </div>
+      )}
+      <div className="flex flex-col gap-3.5">
+        <span className="text-[13px] font-extrabold tracking-[.12em] text-white/75 uppercase">
+          {t('programs.grantsTitle')}
+        </span>
+        <p className="m-0 text-[22px] leading-[1.25] font-extrabold min-[1280px]:text-[26px]">
+          {admission.grantNote}
+        </p>
+        <ul className="m-0 flex list-none flex-wrap gap-x-7 gap-y-2 p-0">
+          {[t('programs.grantCond1'), t('programs.grantCond2')].map((c) => (
+            <li key={c} className="flex items-center gap-2.5 text-[15px] font-semibold">
+              <span className="flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full bg-white/20">
+                <CheckIcon width={13} height={13} />
+              </span>
+              {c}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="flex flex-col gap-2.5">
+        <Link href="/qabul" className="group btn btn-white gap-2.5">
+          {t('programs.conditions')}
+          <ArrowRight
+            width={18}
+            height={18}
+            aria-hidden="true"
+            className="transition-transform duration-150 ease-out group-hover:translate-x-[3px]"
+          />
+        </Link>
+        <Link
+          href="/ochiq-malumotlar?bolim=tuition"
+          className="btn btn-md gap-2.5 border-[1.5px] border-white/40 text-white transition-colors duration-150 ease-out hover:bg-white/10"
+        >
+          <DocIcon size={18} />
+          {t('programs.grantRegs')}
+        </Link>
+      </div>
+    </div>
+  )
+
   return (
     <>
       {/* Telefon (≤720px): alohida, ixcham ko'rinish */}
@@ -86,7 +140,7 @@ export default async function ProgramsPage({ params }: Props) {
           </div>
         </section>
         <ProgramsCatalog rows={rows} note={t('programs.tuitionLead')} />
-        {grants && <section className="wrap section">{grants}</section>}
+        {desktopGrants && <section className="wrap section">{desktopGrants}</section>}
       </div>
 
       {/* Planshet (721–1100px) */}
