@@ -360,7 +360,8 @@
     "dEraUz": "Uzbekistan",
     "dEraUzCity": "Jizzakh",
     "dHistGap": "{n} years",
-    "dNumbersKicker": "In numbers"
+    "dNumbersKicker": "In numbers",
+    "dLeadersTitle": "University leadership"
   },
   "science": {
     "mCenters": "{count, plural, one {# centre} other {# centres}}",

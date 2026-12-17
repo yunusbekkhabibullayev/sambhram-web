@@ -360,7 +360,8 @@
     "dEraUz": "Узбекистан",
     "dEraUzCity": "Джизак",
     "dHistGap": "{n, plural, one {# год} few {# года} other {# лет}}",
-    "dNumbersKicker": "В цифрах"
+    "dNumbersKicker": "В цифрах",
+    "dLeadersTitle": "Руководство университета"
   },
   "science": {
     "mCenters": "{count, plural, one {# центр} few {# центра} other {# центров}}",

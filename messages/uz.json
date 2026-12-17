@@ -360,7 +360,8 @@
     "dEraUz": "O‘zbekiston",
     "dEraUzCity": "Jizzax",
     "dHistGap": "{n} yil",
-    "dNumbersKicker": "Raqamlarda"
+    "dNumbersKicker": "Raqamlarda",
+    "dLeadersTitle": "Universitet rahbariyati"
   },
   "science": {
     "mCenters": "{count} ta markaz",
