@@ -278,7 +278,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   <ArrowRight size={18} />
                 </Link>
                 <Link
-                  href="/universitet/rahbariyat"
+                  href="/universitet#rahbariyat"
                   className="flex min-h-11 items-center text-[15px] font-bold text-accent transition-colors duration-150 ease-out hover:text-[#8F0F22]"
                 >
                   {t('home.aboutLeadership')} ›
@@ -323,7 +323,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   <ArrowRight size={18} />
                 </Link>
                 <Link
-                  href="/universitet/rahbariyat"
+                  href="/universitet#rahbariyat"
                   className="flex min-h-11 items-center text-[15px] font-bold text-[#374151] transition-colors duration-150 ease-out hover:text-accent"
                 >
                   {t('home.aboutLeadership')} ›
@@ -610,7 +610,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                       <span className="text-[15px] text-[#6B7280]">{t('home.rectorRole')}</span>
                     </span>
                     <Link
-                      href="/universitet/rahbariyat"
+                      href="/universitet#rahbariyat"
                       className="flex min-h-11 flex-none items-center text-[15px] font-bold text-accent transition-colors duration-150 ease-out hover:text-[#8F0F22]"
                     >
                       {t('home.aboutLeadership')} ›
