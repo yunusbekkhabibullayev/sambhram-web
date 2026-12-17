@@ -230,7 +230,10 @@
     "ctaExams": "Entrance exam subjects: {exams}.",
     "downloadPlan": "Download curriculum",
     "otherTitle": "Other programmes",
-    "allPrograms": "All programmes"
+    "allPrograms": "All programmes",
+    "seats": "{n, plural, one {# place} other {# places}}",
+    "questions": "Questions",
+    "onPage": "On this page"
   },
   "admission": {
     "steps": "Admission steps",

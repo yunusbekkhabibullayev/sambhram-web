@@ -230,7 +230,10 @@
     "ctaExams": "Kirish imtihoni fanlari: {exams}.",
     "downloadPlan": "O'quv rejani yuklab olish",
     "otherTitle": "Boshqa yo'nalishlar",
-    "allPrograms": "Barcha yo'nalishlar"
+    "allPrograms": "Barcha yo'nalishlar",
+    "seats": "{n} o'rin",
+    "questions": "Savollar",
+    "onPage": "Sahifada"
   },
   "admission": {
     "steps": "Qabul bosqichlari",

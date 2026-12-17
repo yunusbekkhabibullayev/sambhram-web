@@ -230,7 +230,10 @@
     "ctaExams": "Вступительные экзамены: {exams}.",
     "downloadPlan": "Скачать учебный план",
     "otherTitle": "Другие направления",
-    "allPrograms": "Все направления"
+    "allPrograms": "Все направления",
+    "seats": "{n, plural, one {# место} few {# места} many {# мест} other {# места}}",
+    "questions": "Вопросы",
+    "onPage": "На странице"
   },
   "admission": {
     "steps": "Этапы поступления",
