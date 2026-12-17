@@ -475,9 +475,52 @@ export default async function AboutPage({ params }: Props) {
           </section>
         )}
 
-        {/* Qadriyatlar: tartib raqami, nomi va izohi */}
+        {/* Kompyuter: qadriyatlar — shior sarlavha, kartasiz ustunlar (tepada chiziq) */}
         {values.length > 0 && (
-          <section className="wrap section">
+          <section className="wrap section flex flex-col gap-12 max-lap:hidden">
+            <div className="flex flex-col gap-3.5">
+              {a.values && (
+                <span className="flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-accent uppercase">
+                  <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
+                  {t('about.ourValues')}
+                </span>
+              )}
+              <h2 className="m-0 text-[40px] leading-[1.15] font-extrabold tracking-[-.02em] text-ink">
+                {a.values || t('about.ourValues')}
+              </h2>
+            </div>
+            <ul
+              className="m-0 grid list-none gap-12 p-0"
+              style={{
+                gridTemplateColumns: `repeat(${Math.min(values.length, 4)}, minmax(0, 1fr))`,
+              }}
+            >
+              {values.map((v, i) => (
+                <li
+                  key={v.id ?? i}
+                  className="relative flex flex-col gap-3.5 border-t-2 border-line pt-7"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute -top-0.5 left-0 h-0.5 w-12 bg-accent"
+                  />
+                  <h3 className="m-0 text-[26px] leading-[1.2] font-extrabold tracking-[-.015em] text-ink">
+                    {v.title}
+                  </h3>
+                  {v.text && (
+                    <p className="m-0 max-w-[36ch] text-[17px] leading-[1.65] text-muted">
+                      {v.text}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {/* Planshet: qadriyatlar — tartib raqami, nomi va izohi */}
+        {values.length > 0 && (
+          <section className="wrap section lap:hidden">
             <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
               <h2 className="h2">{t('about.ourValues')}</h2>
               {a.values && (
