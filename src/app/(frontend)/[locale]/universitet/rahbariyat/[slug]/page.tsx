@@ -301,7 +301,7 @@ function DesktopLeader({
               {bio.map((x, i) => (
                 <p
                   key={i}
-                  className={`m-0 leading-[1.7] ${i === 0 ? 'text-[19px] text-ink' : 'text-[17px] text-muted'}`}
+                  className={`m-0 text-[19px] leading-[1.7] ${i === 0 ? 'text-ink' : 'text-muted'}`}
                 >
                   {x}
                 </p>
@@ -311,12 +311,12 @@ function DesktopLeader({
           {!!l.responsibilities?.length && (
             <section className="flex flex-col gap-[18px]">
               <Eyebrow>{t('about.responsibilities')}</Eyebrow>
-              <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
+              <ul className="m-0 flex list-none flex-col gap-4 p-0">
                 {l.responsibilities.map((r, i) => (
-                  <li key={r.id ?? i} className="flex gap-3 text-base leading-[1.55] text-ink">
+                  <li key={r.id ?? i} className="flex gap-3.5 text-[19px] leading-[1.6] text-ink">
                     <span
                       aria-hidden="true"
-                      className="mt-[9px] size-1.5 flex-none rounded-full bg-accent"
+                      className="mt-[13px] size-1.5 flex-none rounded-full bg-accent"
                     />
                     {r.text}
                   </li>
