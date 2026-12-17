@@ -782,6 +782,9 @@ export default async function AboutPage({ params }: Props) {
           steps={admission.steps ?? []}
           title={t('admission.steps')}
           lead={t('about.stepsLead')}
+          kicker={t('admission.applyTag')}
+          applyLabel={t('home.applyNow')}
+          optionalLabel={t('admission.stepOptional')}
         />
 
         <ApplySection locale={locale} />

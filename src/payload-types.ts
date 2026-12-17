@@ -59,516 +59,518 @@ export type SupportedTimezones =
   | 'Pacific/Guam'
   | 'Pacific/Noumea'
   | 'Pacific/Auckland'
-  | 'Pacific/Fiji';
+  | 'Pacific/Fiji'
 
 export interface Config {
   auth: {
-    users: UserAuthOperations;
-  };
-  blocks: {};
+    users: UserAuthOperations
+  }
+  blocks: {}
   collections: {
-    users: User;
-    media: Media;
-    news: News;
-    programs: Program;
-    leaders: Leader;
-    documents: Document;
-    partners: Partner;
-    events: Event;
-    'research-centers': ResearchCenter;
-    grants: Grant;
-    clubs: Club;
-    faq: Faq;
-    applications: Application;
-    messages: Message;
-    search: Search;
-    'payload-kv': PayloadKv;
-    'payload-locked-documents': PayloadLockedDocument;
-    'payload-preferences': PayloadPreference;
-    'payload-migrations': PayloadMigration;
-  };
-  collectionsJoins: {};
+    users: User
+    media: Media
+    news: News
+    programs: Program
+    leaders: Leader
+    documents: Document
+    partners: Partner
+    events: Event
+    'research-centers': ResearchCenter
+    grants: Grant
+    clubs: Club
+    faq: Faq
+    applications: Application
+    messages: Message
+    search: Search
+    'payload-kv': PayloadKv
+    'payload-locked-documents': PayloadLockedDocument
+    'payload-preferences': PayloadPreference
+    'payload-migrations': PayloadMigration
+  }
+  collectionsJoins: {}
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
-    media: MediaSelect<false> | MediaSelect<true>;
-    news: NewsSelect<false> | NewsSelect<true>;
-    programs: ProgramsSelect<false> | ProgramsSelect<true>;
-    leaders: LeadersSelect<false> | LeadersSelect<true>;
-    documents: DocumentsSelect<false> | DocumentsSelect<true>;
-    partners: PartnersSelect<false> | PartnersSelect<true>;
-    events: EventsSelect<false> | EventsSelect<true>;
-    'research-centers': ResearchCentersSelect<false> | ResearchCentersSelect<true>;
-    grants: GrantsSelect<false> | GrantsSelect<true>;
-    clubs: ClubsSelect<false> | ClubsSelect<true>;
-    faq: FaqSelect<false> | FaqSelect<true>;
-    applications: ApplicationsSelect<false> | ApplicationsSelect<true>;
-    messages: MessagesSelect<false> | MessagesSelect<true>;
-    search: SearchSelect<false> | SearchSelect<true>;
-    'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
-    'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
-    'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
-    'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
-  };
+    users: UsersSelect<false> | UsersSelect<true>
+    media: MediaSelect<false> | MediaSelect<true>
+    news: NewsSelect<false> | NewsSelect<true>
+    programs: ProgramsSelect<false> | ProgramsSelect<true>
+    leaders: LeadersSelect<false> | LeadersSelect<true>
+    documents: DocumentsSelect<false> | DocumentsSelect<true>
+    partners: PartnersSelect<false> | PartnersSelect<true>
+    events: EventsSelect<false> | EventsSelect<true>
+    'research-centers': ResearchCentersSelect<false> | ResearchCentersSelect<true>
+    grants: GrantsSelect<false> | GrantsSelect<true>
+    clubs: ClubsSelect<false> | ClubsSelect<true>
+    faq: FaqSelect<false> | FaqSelect<true>
+    applications: ApplicationsSelect<false> | ApplicationsSelect<true>
+    messages: MessagesSelect<false> | MessagesSelect<true>
+    search: SearchSelect<false> | SearchSelect<true>
+    'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>
+    'payload-locked-documents':
+      PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>
+    'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>
+    'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>
+  }
   db: {
-    defaultIDType: number;
-  };
-  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('uz' | 'en' | 'ru') | ('uz' | 'en' | 'ru')[];
+    defaultIDType: number
+  }
+  fallbackLocale:
+    ('false' | 'none' | 'null') | false | null | ('uz' | 'en' | 'ru') | ('uz' | 'en' | 'ru')[]
   globals: {
-    site: Site;
-    admission: Admission;
-    about: About;
-    science: Science;
-    international: International;
-    'student-life': StudentLife;
-    'open-data': OpenDatum;
-    contact: Contact;
-  };
+    site: Site
+    admission: Admission
+    about: About
+    science: Science
+    international: International
+    'student-life': StudentLife
+    'open-data': OpenDatum
+    contact: Contact
+  }
   globalsSelect: {
-    site: SiteSelect<false> | SiteSelect<true>;
-    admission: AdmissionSelect<false> | AdmissionSelect<true>;
-    about: AboutSelect<false> | AboutSelect<true>;
-    science: ScienceSelect<false> | ScienceSelect<true>;
-    international: InternationalSelect<false> | InternationalSelect<true>;
-    'student-life': StudentLifeSelect<false> | StudentLifeSelect<true>;
-    'open-data': OpenDataSelect<false> | OpenDataSelect<true>;
-    contact: ContactSelect<false> | ContactSelect<true>;
-  };
-  locale: 'uz' | 'en' | 'ru';
+    site: SiteSelect<false> | SiteSelect<true>
+    admission: AdmissionSelect<false> | AdmissionSelect<true>
+    about: AboutSelect<false> | AboutSelect<true>
+    science: ScienceSelect<false> | ScienceSelect<true>
+    international: InternationalSelect<false> | InternationalSelect<true>
+    'student-life': StudentLifeSelect<false> | StudentLifeSelect<true>
+    'open-data': OpenDataSelect<false> | OpenDataSelect<true>
+    contact: ContactSelect<false> | ContactSelect<true>
+  }
+  locale: 'uz' | 'en' | 'ru'
   widgets: {
-    collections: CollectionsWidget;
-  };
-  user: User;
+    collections: CollectionsWidget
+  }
+  user: User
   jobs: {
-    tasks: unknown;
-    workflows: unknown;
-  };
+    tasks: unknown
+    workflows: unknown
+  }
 }
 export interface UserAuthOperations {
   forgotPassword: {
-    email: string;
-    password: string;
-  };
+    email: string
+    password: string
+  }
   login: {
-    email: string;
-    password: string;
-  };
+    email: string
+    password: string
+  }
   registerFirstUser: {
-    email: string;
-    password: string;
-  };
+    email: string
+    password: string
+  }
   unlock: {
-    email: string;
-    password: string;
-  };
+    email: string
+    password: string
+  }
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
-  id: number;
-  name?: string | null;
-  roles: ('admin' | 'editor' | 'admissions')[];
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
+  id: number
+  name?: string | null
+  roles: ('admin' | 'editor' | 'admissions')[]
+  updatedAt: string
+  createdAt: string
+  email: string
+  resetPasswordToken?: string | null
+  resetPasswordExpiration?: string | null
+  salt?: string | null
+  hash?: string | null
+  resetPasswordRequestedAt?: string | null
+  loginAttempts?: number | null
+  lockUntil?: string | null
   sessions?:
     | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
+        id: string
+        createdAt?: string | null
+        expiresAt: string
       }[]
-    | null;
-  password?: string | null;
-  collection: 'users';
+    | null
+  password?: string | null
+  collection: 'users'
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
 export interface Media {
-  id: number;
+  id: number
   /**
    * Ko'zi ojizlar va qidiruv tizimlari uchun. PDF uchun hujjat nomini yozing.
    */
-  alt?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
+  alt?: string | null
+  updatedAt: string
+  createdAt: string
+  url?: string | null
+  thumbnailURL?: string | null
+  filename?: string | null
+  mimeType?: string | null
+  filesize?: number | null
+  width?: number | null
+  height?: number | null
+  focalX?: number | null
+  focalY?: number | null
   sizes?: {
     thumb?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
+      url?: string | null
+      width?: number | null
+      height?: number | null
+      mimeType?: string | null
+      filesize?: number | null
+      filename?: string | null
+    }
     card?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
+      url?: string | null
+      width?: number | null
+      height?: number | null
+      mimeType?: string | null
+      filesize?: number | null
+      filename?: string | null
+    }
     hero?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-  };
+      url?: string | null
+      width?: number | null
+      height?: number | null
+      mimeType?: string | null
+      filesize?: number | null
+      filename?: string | null
+    }
+  }
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news".
  */
 export interface News {
-  id: number;
-  title: string;
+  id: number
+  title: string
   /**
    * Bo'sh qoldirilsa sarlavhadan avtomatik yasaladi.
    */
-  slug?: string | null;
-  category: 'universitet' | 'ilm-fan' | 'xalqaro' | 'qabul' | 'sport';
-  publishedAt: string;
+  slug?: string | null
+  category: 'universitet' | 'ilm-fan' | 'xalqaro' | 'qabul' | 'sport'
+  publishedAt: string
   /**
    * Belgilansa, "Muhim e'lonlar" blokida chiqadi.
    */
-  isNotice?: boolean | null;
-  cover?: (number | null) | Media;
-  excerpt?: string | null;
+  isNotice?: boolean | null
+  cover?: (number | null) | Media
+  excerpt?: string | null
   content?: {
     root: {
-      type: string;
+      type: string
       children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
+        type: any
+        version: number
+        [k: string]: unknown
+      }[]
+      direction: ('ltr' | 'rtl') | null
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
+      indent: number
+      version: number
+    }
+    [k: string]: unknown
+  } | null
   gallery?:
     | {
-        image: number | Media;
-        id?: string | null;
+        image: number | Media
+        id?: string | null
       }[]
-    | null;
+    | null
   meta?: {
-    title?: string | null;
-    description?: string | null;
+    title?: string | null
+    description?: string | null
     /**
      * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
      */
-    image?: (number | null) | Media;
-  };
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
+    image?: (number | null) | Media
+  }
+  updatedAt: string
+  createdAt: string
+  _status?: ('draft' | 'published') | null
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "programs".
  */
 export interface Program {
-  id: number;
-  title: string;
+  id: number
+  title: string
   /**
    * Masalan: B.Tech IT, MBA
    */
-  degree: string;
+  degree: string
   /**
    * Bo'sh qoldirilsa sarlavhadan avtomatik yasaladi.
    */
-  slug?: string | null;
-  level: 'bachelor' | 'master';
-  years: number;
-  summary?: string | null;
+  slug?: string | null
+  level: 'bachelor' | 'master'
+  years: number
+  summary?: string | null
   description?: {
     root: {
-      type: string;
+      type: string
       children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  language?: string | null;
-  price?: string | null;
-  quota?: string | null;
-  exams?: string | null;
+        type: any
+        version: number
+        [k: string]: unknown
+      }[]
+      direction: ('ltr' | 'rtl') | null
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
+      indent: number
+      version: number
+    }
+    [k: string]: unknown
+  } | null
+  language?: string | null
+  price?: string | null
+  quota?: string | null
+  exams?: string | null
   skills?:
     | {
-        text: string;
-        id?: string | null;
+        text: string
+        id?: string | null
       }[]
-    | null;
+    | null
   careers?:
     | {
-        text: string;
-        id?: string | null;
+        text: string
+        id?: string | null
       }[]
-    | null;
+    | null
   /**
    * Har bir kurs uchun alohida qator.
    */
   curriculum?:
     | {
-        year: number;
+        year: number
         courses?:
           | {
-              name: string;
-              credits?: string | null;
-              id?: string | null;
+              name: string
+              credits?: string | null
+              id?: string | null
             }[]
-          | null;
-        id?: string | null;
+          | null
+        id?: string | null
       }[]
-    | null;
-  curriculumPdf?: (number | null) | Media;
-  cover?: (number | null) | Media;
+    | null
+  curriculumPdf?: (number | null) | Media
+  cover?: (number | null) | Media
   /**
    * Kichik raqam oldinda chiqadi.
    */
-  order?: number | null;
+  order?: number | null
   meta?: {
-    title?: string | null;
-    description?: string | null;
+    title?: string | null
+    description?: string | null
     /**
      * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
      */
-    image?: (number | null) | Media;
-  };
-  updatedAt: string;
-  createdAt: string;
+    image?: (number | null) | Media
+  }
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "leaders".
  */
 export interface Leader {
-  id: number;
-  name: string;
+  id: number
+  name: string
   /**
    * Bo'sh qoldirilsa sarlavhadan avtomatik yasaladi.
    */
-  slug?: string | null;
-  position: string;
-  degree?: string | null;
-  receptionHours?: string | null;
-  photo?: (number | null) | Media;
+  slug?: string | null
+  position: string
+  degree?: string | null
+  receptionHours?: string | null
+  photo?: (number | null) | Media
   /**
    * Xatboshilarni bo'sh qator bilan ajrating.
    */
-  bio?: string | null;
+  bio?: string | null
   career?:
     | {
-        period: string;
-        text: string;
-        id?: string | null;
+        period: string
+        text: string
+        id?: string | null
       }[]
-    | null;
+    | null
   responsibilities?:
     | {
-        text: string;
-        id?: string | null;
+        text: string
+        id?: string | null
       }[]
-    | null;
-  isRector?: boolean | null;
+    | null
+  isRector?: boolean | null
   /**
    * Kichik raqam oldinda chiqadi.
    */
-  order?: number | null;
-  updatedAt: string;
-  createdAt: string;
+  order?: number | null
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "documents".
  */
 export interface Document {
-  id: number;
-  title: string;
-  category: 'legal' | 'finance' | 'tuition' | 'admission' | 'study' | 'requisites';
-  file?: (number | null) | Media;
+  id: number
+  title: string
+  category: 'legal' | 'finance' | 'tuition' | 'admission' | 'study' | 'requisites'
+  file?: (number | null) | Media
   /**
    * Fayl yuklanmagan bo'lsa ishlatiladi, masalan lex.uz yoki license.gov.uz sahifasi.
    */
-  url?: string | null;
-  publishedAt?: string | null;
-  showOnAbout?: boolean | null;
+  url?: string | null
+  publishedAt?: string | null
+  showOnAbout?: boolean | null
   /**
    * Kichik raqam oldinda chiqadi.
    */
-  order?: number | null;
-  updatedAt: string;
-  createdAt: string;
+  order?: number | null
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "partners".
  */
 export interface Partner {
-  id: number;
-  name: string;
-  country?: string | null;
+  id: number
+  name: string
+  country?: string | null
   /**
    * Masalan: Memorandum, Qo'shma dastur
    */
-  kind?: string | null;
-  logo?: (number | null) | Media;
-  url?: string | null;
-  showOnHome?: boolean | null;
+  kind?: string | null
+  logo?: (number | null) | Media
+  url?: string | null
+  showOnHome?: boolean | null
   /**
    * Kichik raqam oldinda chiqadi.
    */
-  order?: number | null;
-  updatedAt: string;
-  createdAt: string;
+  order?: number | null
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "events".
  */
 export interface Event {
-  id: number;
-  title: string;
+  id: number
+  title: string
   /**
    * Masalan: Xalqaro konferensiya, Sport
    */
-  kind?: string | null;
-  date?: string | null;
-  section: 'science' | 'life';
-  link?: string | null;
-  updatedAt: string;
-  createdAt: string;
+  kind?: string | null
+  date?: string | null
+  section: 'science' | 'life'
+  link?: string | null
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "research-centers".
  */
 export interface ResearchCenter {
-  id: number;
-  title: string;
-  description?: string | null;
-  head?: string | null;
-  photo?: (number | null) | Media;
+  id: number
+  title: string
+  description?: string | null
+  head?: string | null
+  photo?: (number | null) | Media
   /**
    * Kichik raqam oldinda chiqadi.
    */
-  order?: number | null;
-  updatedAt: string;
-  createdAt: string;
+  order?: number | null
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "grants".
  */
 export interface Grant {
-  id: number;
-  title: string;
-  funder?: string | null;
-  period?: string | null;
-  status?: ('active' | 'done') | null;
+  id: number
+  title: string
+  funder?: string | null
+  period?: string | null
+  status?: ('active' | 'done') | null
   /**
    * Kichik raqam oldinda chiqadi.
    */
-  order?: number | null;
-  updatedAt: string;
-  createdAt: string;
+  order?: number | null
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "clubs".
  */
 export interface Club {
-  id: number;
-  title: string;
-  description?: string | null;
+  id: number
+  title: string
+  description?: string | null
   /**
    * Kichik raqam oldinda chiqadi.
    */
-  order?: number | null;
-  updatedAt: string;
-  createdAt: string;
+  order?: number | null
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "faq".
  */
 export interface Faq {
-  id: number;
-  question: string;
-  answer: string;
+  id: number
+  question: string
+  answer: string
   /**
    * Kichik raqam oldinda chiqadi.
    */
-  order?: number | null;
-  updatedAt: string;
-  createdAt: string;
+  order?: number | null
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "applications".
  */
 export interface Application {
-  id: number;
-  fullName: string;
-  phone: string;
-  level: 'bachelor' | 'master';
-  program: number | Program;
-  consent: boolean;
-  status?: ('new' | 'contacted' | 'closed') | null;
-  note?: string | null;
-  locale?: string | null;
-  ipHash?: string | null;
-  updatedAt: string;
-  createdAt: string;
+  id: number
+  fullName: string
+  phone: string
+  level: 'bachelor' | 'master'
+  program: number | Program
+  consent: boolean
+  status?: ('new' | 'contacted' | 'closed') | null
+  note?: string | null
+  locale?: string | null
+  ipHash?: string | null
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "messages".
  */
 export interface Message {
-  id: number;
-  name: string;
-  contact: string;
-  department: 'admission' | 'rector' | 'registrar' | 'accounting';
-  body: string;
-  status?: ('new' | 'contacted' | 'closed') | null;
-  locale?: string | null;
-  ipHash?: string | null;
-  updatedAt: string;
-  createdAt: string;
+  id: number
+  name: string
+  contact: string
+  department: 'admission' | 'rector' | 'registrar' | 'accounting'
+  body: string
+  status?: ('new' | 'contacted' | 'closed') | null
+  locale?: string | null
+  ipHash?: string | null
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This is a collection of automatically created search results. These results are used by the global site search and will be updated automatically as documents in the CMS are created or updated.
@@ -577,1007 +579,1009 @@ export interface Message {
  * via the `definition` "search".
  */
 export interface Search {
-  id: number;
-  title?: string | null;
-  priority?: number | null;
+  id: number
+  title?: string | null
+  priority?: number | null
   doc:
     | {
-        relationTo: 'news';
-        value: number | News;
+        relationTo: 'news'
+        value: number | News
       }
     | {
-        relationTo: 'programs';
-        value: number | Program;
+        relationTo: 'programs'
+        value: number | Program
       }
     | {
-        relationTo: 'documents';
-        value: number | Document;
-      };
-  slug?: string | null;
-  updatedAt: string;
-  createdAt: string;
+        relationTo: 'documents'
+        value: number | Document
+      }
+  slug?: string | null
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
-  id: number;
-  key: string;
+  id: number
+  key: string
   data:
     | {
-        [k: string]: unknown;
+        [k: string]: unknown
       }
     | unknown[]
     | string
     | number
     | boolean
-    | null;
+    | null
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
-  id: number;
+  id: number
   document?:
     | ({
-        relationTo: 'users';
-        value: number | User;
+        relationTo: 'users'
+        value: number | User
       } | null)
     | ({
-        relationTo: 'media';
-        value: number | Media;
+        relationTo: 'media'
+        value: number | Media
       } | null)
     | ({
-        relationTo: 'news';
-        value: number | News;
+        relationTo: 'news'
+        value: number | News
       } | null)
     | ({
-        relationTo: 'programs';
-        value: number | Program;
+        relationTo: 'programs'
+        value: number | Program
       } | null)
     | ({
-        relationTo: 'leaders';
-        value: number | Leader;
+        relationTo: 'leaders'
+        value: number | Leader
       } | null)
     | ({
-        relationTo: 'documents';
-        value: number | Document;
+        relationTo: 'documents'
+        value: number | Document
       } | null)
     | ({
-        relationTo: 'partners';
-        value: number | Partner;
+        relationTo: 'partners'
+        value: number | Partner
       } | null)
     | ({
-        relationTo: 'events';
-        value: number | Event;
+        relationTo: 'events'
+        value: number | Event
       } | null)
     | ({
-        relationTo: 'research-centers';
-        value: number | ResearchCenter;
+        relationTo: 'research-centers'
+        value: number | ResearchCenter
       } | null)
     | ({
-        relationTo: 'grants';
-        value: number | Grant;
+        relationTo: 'grants'
+        value: number | Grant
       } | null)
     | ({
-        relationTo: 'clubs';
-        value: number | Club;
+        relationTo: 'clubs'
+        value: number | Club
       } | null)
     | ({
-        relationTo: 'faq';
-        value: number | Faq;
+        relationTo: 'faq'
+        value: number | Faq
       } | null)
     | ({
-        relationTo: 'applications';
-        value: number | Application;
+        relationTo: 'applications'
+        value: number | Application
       } | null)
     | ({
-        relationTo: 'messages';
-        value: number | Message;
+        relationTo: 'messages'
+        value: number | Message
       } | null)
     | ({
-        relationTo: 'search';
-        value: number | Search;
-      } | null);
-  globalSlug?: string | null;
+        relationTo: 'search'
+        value: number | Search
+      } | null)
+  globalSlug?: string | null
   user: {
-    relationTo: 'users';
-    value: number | User;
-  };
-  updatedAt: string;
-  createdAt: string;
+    relationTo: 'users'
+    value: number | User
+  }
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-preferences".
  */
 export interface PayloadPreference {
-  id: number;
+  id: number
   user: {
-    relationTo: 'users';
-    value: number | User;
-  };
-  key?: string | null;
+    relationTo: 'users'
+    value: number | User
+  }
+  key?: string | null
   value?:
     | {
-        [k: string]: unknown;
+        [k: string]: unknown
       }
     | unknown[]
     | string
     | number
     | boolean
-    | null;
-  updatedAt: string;
-  createdAt: string;
+    | null
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-migrations".
  */
 export interface PayloadMigration {
-  id: number;
-  name?: string | null;
-  batch?: number | null;
-  updatedAt: string;
-  createdAt: string;
+  id: number
+  name?: string | null
+  batch?: number | null
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
-  name?: T;
-  roles?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  resetPasswordRequestedAt?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
+  name?: T
+  roles?: T
+  updatedAt?: T
+  createdAt?: T
+  email?: T
+  resetPasswordToken?: T
+  resetPasswordExpiration?: T
+  salt?: T
+  hash?: T
+  resetPasswordRequestedAt?: T
+  loginAttempts?: T
+  lockUntil?: T
   sessions?:
     | T
     | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
-      };
+        id?: T
+        createdAt?: T
+        expiresAt?: T
+      }
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
-  alt?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
+  alt?: T
+  updatedAt?: T
+  createdAt?: T
+  url?: T
+  thumbnailURL?: T
+  filename?: T
+  mimeType?: T
+  filesize?: T
+  width?: T
+  height?: T
+  focalX?: T
+  focalY?: T
   sizes?:
     | T
     | {
         thumb?:
           | T
           | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
+              url?: T
+              width?: T
+              height?: T
+              mimeType?: T
+              filesize?: T
+              filename?: T
+            }
         card?:
           | T
           | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
+              url?: T
+              width?: T
+              height?: T
+              mimeType?: T
+              filesize?: T
+              filename?: T
+            }
         hero?:
           | T
           | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
-      };
+              url?: T
+              width?: T
+              height?: T
+              mimeType?: T
+              filesize?: T
+              filename?: T
+            }
+      }
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news_select".
  */
 export interface NewsSelect<T extends boolean = true> {
-  title?: T;
-  slug?: T;
-  category?: T;
-  publishedAt?: T;
-  isNotice?: T;
-  cover?: T;
-  excerpt?: T;
-  content?: T;
+  title?: T
+  slug?: T
+  category?: T
+  publishedAt?: T
+  isNotice?: T
+  cover?: T
+  excerpt?: T
+  content?: T
   gallery?:
     | T
     | {
-        image?: T;
-        id?: T;
-      };
+        image?: T
+        id?: T
+      }
   meta?:
     | T
     | {
-        title?: T;
-        description?: T;
-        image?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
+        title?: T
+        description?: T
+        image?: T
+      }
+  updatedAt?: T
+  createdAt?: T
+  _status?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "programs_select".
  */
 export interface ProgramsSelect<T extends boolean = true> {
-  title?: T;
-  degree?: T;
-  slug?: T;
-  level?: T;
-  years?: T;
-  summary?: T;
-  description?: T;
-  language?: T;
-  price?: T;
-  quota?: T;
-  exams?: T;
+  title?: T
+  degree?: T
+  slug?: T
+  level?: T
+  years?: T
+  summary?: T
+  description?: T
+  language?: T
+  price?: T
+  quota?: T
+  exams?: T
   skills?:
     | T
     | {
-        text?: T;
-        id?: T;
-      };
+        text?: T
+        id?: T
+      }
   careers?:
     | T
     | {
-        text?: T;
-        id?: T;
-      };
+        text?: T
+        id?: T
+      }
   curriculum?:
     | T
     | {
-        year?: T;
+        year?: T
         courses?:
           | T
           | {
-              name?: T;
-              credits?: T;
-              id?: T;
-            };
-        id?: T;
-      };
-  curriculumPdf?: T;
-  cover?: T;
-  order?: T;
+              name?: T
+              credits?: T
+              id?: T
+            }
+        id?: T
+      }
+  curriculumPdf?: T
+  cover?: T
+  order?: T
   meta?:
     | T
     | {
-        title?: T;
-        description?: T;
-        image?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
+        title?: T
+        description?: T
+        image?: T
+      }
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "leaders_select".
  */
 export interface LeadersSelect<T extends boolean = true> {
-  name?: T;
-  slug?: T;
-  position?: T;
-  degree?: T;
-  receptionHours?: T;
-  photo?: T;
-  bio?: T;
+  name?: T
+  slug?: T
+  position?: T
+  degree?: T
+  receptionHours?: T
+  photo?: T
+  bio?: T
   career?:
     | T
     | {
-        period?: T;
-        text?: T;
-        id?: T;
-      };
+        period?: T
+        text?: T
+        id?: T
+      }
   responsibilities?:
     | T
     | {
-        text?: T;
-        id?: T;
-      };
-  isRector?: T;
-  order?: T;
-  updatedAt?: T;
-  createdAt?: T;
+        text?: T
+        id?: T
+      }
+  isRector?: T
+  order?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "documents_select".
  */
 export interface DocumentsSelect<T extends boolean = true> {
-  title?: T;
-  category?: T;
-  file?: T;
-  url?: T;
-  publishedAt?: T;
-  showOnAbout?: T;
-  order?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  title?: T
+  category?: T
+  file?: T
+  url?: T
+  publishedAt?: T
+  showOnAbout?: T
+  order?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "partners_select".
  */
 export interface PartnersSelect<T extends boolean = true> {
-  name?: T;
-  country?: T;
-  kind?: T;
-  logo?: T;
-  url?: T;
-  showOnHome?: T;
-  order?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  name?: T
+  country?: T
+  kind?: T
+  logo?: T
+  url?: T
+  showOnHome?: T
+  order?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "events_select".
  */
 export interface EventsSelect<T extends boolean = true> {
-  title?: T;
-  kind?: T;
-  date?: T;
-  section?: T;
-  link?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  title?: T
+  kind?: T
+  date?: T
+  section?: T
+  link?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "research-centers_select".
  */
 export interface ResearchCentersSelect<T extends boolean = true> {
-  title?: T;
-  description?: T;
-  head?: T;
-  photo?: T;
-  order?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  title?: T
+  description?: T
+  head?: T
+  photo?: T
+  order?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "grants_select".
  */
 export interface GrantsSelect<T extends boolean = true> {
-  title?: T;
-  funder?: T;
-  period?: T;
-  status?: T;
-  order?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  title?: T
+  funder?: T
+  period?: T
+  status?: T
+  order?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "clubs_select".
  */
 export interface ClubsSelect<T extends boolean = true> {
-  title?: T;
-  description?: T;
-  order?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  title?: T
+  description?: T
+  order?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "faq_select".
  */
 export interface FaqSelect<T extends boolean = true> {
-  question?: T;
-  answer?: T;
-  order?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  question?: T
+  answer?: T
+  order?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "applications_select".
  */
 export interface ApplicationsSelect<T extends boolean = true> {
-  fullName?: T;
-  phone?: T;
-  level?: T;
-  program?: T;
-  consent?: T;
-  status?: T;
-  note?: T;
-  locale?: T;
-  ipHash?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  fullName?: T
+  phone?: T
+  level?: T
+  program?: T
+  consent?: T
+  status?: T
+  note?: T
+  locale?: T
+  ipHash?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "messages_select".
  */
 export interface MessagesSelect<T extends boolean = true> {
-  name?: T;
-  contact?: T;
-  department?: T;
-  body?: T;
-  status?: T;
-  locale?: T;
-  ipHash?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  name?: T
+  contact?: T
+  department?: T
+  body?: T
+  status?: T
+  locale?: T
+  ipHash?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "search_select".
  */
 export interface SearchSelect<T extends boolean = true> {
-  title?: T;
-  priority?: T;
-  doc?: T;
-  slug?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  title?: T
+  priority?: T
+  doc?: T
+  slug?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
-  key?: T;
-  data?: T;
+  key?: T
+  data?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-locked-documents_select".
  */
 export interface PayloadLockedDocumentsSelect<T extends boolean = true> {
-  document?: T;
-  globalSlug?: T;
-  user?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  document?: T
+  globalSlug?: T
+  user?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-preferences_select".
  */
 export interface PayloadPreferencesSelect<T extends boolean = true> {
-  user?: T;
-  key?: T;
-  value?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  user?: T
+  key?: T
+  value?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-migrations_select".
  */
 export interface PayloadMigrationsSelect<T extends boolean = true> {
-  name?: T;
-  batch?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  name?: T
+  batch?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site".
  */
 export interface Site {
-  id: number;
-  phone?: string | null;
-  email?: string | null;
-  address?: string | null;
-  workHours?: string | null;
+  id: number
+  phone?: string | null
+  email?: string | null
+  address?: string | null
+  workHours?: string | null
   socials?: {
-    telegram?: string | null;
-    instagram?: string | null;
-    youtube?: string | null;
-    facebook?: string | null;
-  };
-  accent?: ('#B3132B' | '#0B4FA8' | '#0F6B5C' | '#1E2A44') | null;
-  hemisUrl?: string | null;
-  lmsUrl?: string | null;
-  scheduleUrl?: string | null;
-  applicationStatusUrl?: string | null;
+    telegram?: string | null
+    instagram?: string | null
+    youtube?: string | null
+    facebook?: string | null
+  }
+  accent?: ('#B3132B' | '#0B4FA8' | '#0F6B5C' | '#1E2A44') | null
+  hemisUrl?: string | null
+  lmsUrl?: string | null
+  scheduleUrl?: string | null
+  applicationStatusUrl?: string | null
   services?:
     | {
-        title: string;
-        description?: string | null;
+        title: string
+        description?: string | null
         /**
          * Ichki sahifa uchun: /aloqa, /qabul
          */
-        url?: string | null;
-        id?: string | null;
+        url?: string | null
+        id?: string | null
       }[]
-    | null;
+    | null
   usefulLinks?:
     | {
-        label: string;
-        url?: string | null;
-        logo?: (number | null) | Media;
-        id?: string | null;
+        label: string
+        url?: string | null
+        logo?: (number | null) | Media
+        id?: string | null
       }[]
-    | null;
+    | null
   /**
    * Sarlavha 3 qismdan: boshi + ajratilgan (rangli) qism + oxiri.
    */
   heroSlides?:
     | {
-        tag?: string | null;
-        titleA?: string | null;
-        titleB?: string | null;
-        titleC?: string | null;
-        text?: string | null;
-        image?: (number | null) | Media;
-        id?: string | null;
+        tag?: string | null
+        titleA?: string | null
+        titleB?: string | null
+        titleC?: string | null
+        text?: string | null
+        image?: (number | null) | Media
+        id?: string | null
       }[]
-    | null;
+    | null
   stats?:
     | {
-        value: string;
-        label?: string | null;
-        id?: string | null;
+        value: string
+        label?: string | null
+        id?: string | null
       }[]
-    | null;
-  rectorQuote?: string | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
+    | null
+  rectorQuote?: string | null
+  updatedAt?: string | null
+  createdAt?: string | null
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "admission".
  */
 export interface Admission {
-  id: number;
-  isOpen?: boolean | null;
-  title?: string | null;
-  lead?: string | null;
+  id: number
+  isOpen?: boolean | null
+  title?: string | null
+  lead?: string | null
   steps?:
     | {
-        title: string;
-        text?: string | null;
-        id?: string | null;
+        title: string
+        text?: string | null
+        optional?: boolean | null
+        id?: string | null
       }[]
-    | null;
+    | null
   dates?:
     | {
-        label: string;
-        date?: string | null;
-        id?: string | null;
+        label: string
+        date?: string | null
+        id?: string | null
       }[]
-    | null;
+    | null
   documents?:
     | {
-        text: string;
-        id?: string | null;
+        text: string
+        id?: string | null
       }[]
-    | null;
-  grantNote?: string | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
+    | null
+  grantNote?: string | null
+  updatedAt?: string | null
+  createdAt?: string | null
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "about".
  */
 export interface About {
-  id: number;
+  id: number
   /**
    * Xatboshilarni bo'sh qator bilan ajrating.
    */
-  intro?: string | null;
-  image?: (number | null) | Media;
-  mission?: string | null;
-  vision?: string | null;
-  values?: string | null;
-  missionImage?: (number | null) | Media;
+  intro?: string | null
+  image?: (number | null) | Media
+  mission?: string | null
+  vision?: string | null
+  values?: string | null
+  missionImage?: (number | null) | Media
   facts?:
     | {
-        value: string;
-        label?: string | null;
-        id?: string | null;
+        value: string
+        label?: string | null
+        id?: string | null
       }[]
-    | null;
+    | null
   valuesList?:
     | {
-        title: string;
-        text?: string | null;
-        id?: string | null;
+        title: string
+        text?: string | null
+        id?: string | null
       }[]
-    | null;
+    | null
   history?:
     | {
-        year?: string | null;
-        text: string;
-        id?: string | null;
+        year?: string | null
+        text: string
+        id?: string | null
       }[]
-    | null;
+    | null
   faculties?:
     | {
-        name: string;
-        id?: string | null;
+        name: string
+        id?: string | null
       }[]
-    | null;
+    | null
   departments?:
     | {
-        name: string;
-        id?: string | null;
+        name: string
+        id?: string | null
       }[]
-    | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
+    | null
+  updatedAt?: string | null
+  createdAt?: string | null
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "science".
  */
 export interface Science {
-  id: number;
-  intro?: string | null;
+  id: number
+  intro?: string | null
   stats?:
     | {
-        value: string;
-        label?: string | null;
-        id?: string | null;
+        value: string
+        label?: string | null
+        id?: string | null
       }[]
-    | null;
+    | null
   journal?: {
-    name?: string | null;
-    description?: string | null;
-    latestUrl?: string | null;
-    submitUrl?: string | null;
-  };
-  updatedAt?: string | null;
-  createdAt?: string | null;
+    name?: string | null
+    description?: string | null
+    latestUrl?: string | null
+    submitUrl?: string | null
+  }
+  updatedAt?: string | null
+  createdAt?: string | null
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "international".
  */
 export interface International {
-  id: number;
-  intro?: string | null;
+  id: number
+  intro?: string | null
   stats?:
     | {
-        value: string;
-        label?: string | null;
-        id?: string | null;
+        value: string
+        label?: string | null
+        id?: string | null
       }[]
-    | null;
+    | null
   programs?:
     | {
-        title: string;
-        text?: string | null;
-        image?: (number | null) | Media;
-        id?: string | null;
+        title: string
+        text?: string | null
+        image?: (number | null) | Media
+        id?: string | null
       }[]
-    | null;
-  foreignNote?: string | null;
-  englishUrl?: string | null;
+    | null
+  foreignNote?: string | null
+  englishUrl?: string | null
   office?: {
-    head?: string | null;
-    phone?: string | null;
-    email?: string | null;
-    room?: string | null;
-  };
-  updatedAt?: string | null;
-  createdAt?: string | null;
+    head?: string | null
+    phone?: string | null
+    email?: string | null
+    room?: string | null
+  }
+  updatedAt?: string | null
+  createdAt?: string | null
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "student-life".
  */
 export interface StudentLife {
-  id: number;
-  intro?: string | null;
-  image?: (number | null) | Media;
+  id: number
+  intro?: string | null
+  image?: (number | null) | Media
   facilities?:
     | {
-        title: string;
-        text?: string | null;
-        image?: (number | null) | Media;
-        id?: string | null;
+        title: string
+        text?: string | null
+        image?: (number | null) | Media
+        id?: string | null
       }[]
-    | null;
-  supportTitle?: string | null;
-  supportText?: string | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
+    | null
+  supportTitle?: string | null
+  supportText?: string | null
+  updatedAt?: string | null
+  createdAt?: string | null
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "open-data".
  */
 export interface OpenDatum {
-  id: number;
-  intro?: string | null;
-  surveyUrl?: string | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
+  id: number
+  intro?: string | null
+  surveyUrl?: string | null
+  updatedAt?: string | null
+  createdAt?: string | null
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "contact".
  */
 export interface Contact {
-  id: number;
+  id: number
   departments?:
     | {
-        name: string;
-        phone?: string | null;
-        email?: string | null;
-        id?: string | null;
+        name: string
+        phone?: string | null
+        email?: string | null
+        id?: string | null
       }[]
-    | null;
-  mapUrl?: string | null;
-  mapEmbedUrl?: string | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
+    | null
+  mapUrl?: string | null
+  mapEmbedUrl?: string | null
+  updatedAt?: string | null
+  createdAt?: string | null
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site_select".
  */
 export interface SiteSelect<T extends boolean = true> {
-  phone?: T;
-  email?: T;
-  address?: T;
-  workHours?: T;
+  phone?: T
+  email?: T
+  address?: T
+  workHours?: T
   socials?:
     | T
     | {
-        telegram?: T;
-        instagram?: T;
-        youtube?: T;
-        facebook?: T;
-      };
-  accent?: T;
-  hemisUrl?: T;
-  lmsUrl?: T;
-  scheduleUrl?: T;
-  applicationStatusUrl?: T;
+        telegram?: T
+        instagram?: T
+        youtube?: T
+        facebook?: T
+      }
+  accent?: T
+  hemisUrl?: T
+  lmsUrl?: T
+  scheduleUrl?: T
+  applicationStatusUrl?: T
   services?:
     | T
     | {
-        title?: T;
-        description?: T;
-        url?: T;
-        id?: T;
-      };
+        title?: T
+        description?: T
+        url?: T
+        id?: T
+      }
   usefulLinks?:
     | T
     | {
-        label?: T;
-        url?: T;
-        logo?: T;
-        id?: T;
-      };
+        label?: T
+        url?: T
+        logo?: T
+        id?: T
+      }
   heroSlides?:
     | T
     | {
-        tag?: T;
-        titleA?: T;
-        titleB?: T;
-        titleC?: T;
-        text?: T;
-        image?: T;
-        id?: T;
-      };
+        tag?: T
+        titleA?: T
+        titleB?: T
+        titleC?: T
+        text?: T
+        image?: T
+        id?: T
+      }
   stats?:
     | T
     | {
-        value?: T;
-        label?: T;
-        id?: T;
-      };
-  rectorQuote?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
+        value?: T
+        label?: T
+        id?: T
+      }
+  rectorQuote?: T
+  updatedAt?: T
+  createdAt?: T
+  globalType?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "admission_select".
  */
 export interface AdmissionSelect<T extends boolean = true> {
-  isOpen?: T;
-  title?: T;
-  lead?: T;
+  isOpen?: T
+  title?: T
+  lead?: T
   steps?:
     | T
     | {
-        title?: T;
-        text?: T;
-        id?: T;
-      };
+        title?: T
+        text?: T
+        optional?: T
+        id?: T
+      }
   dates?:
     | T
     | {
-        label?: T;
-        date?: T;
-        id?: T;
-      };
+        label?: T
+        date?: T
+        id?: T
+      }
   documents?:
     | T
     | {
-        text?: T;
-        id?: T;
-      };
-  grantNote?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
+        text?: T
+        id?: T
+      }
+  grantNote?: T
+  updatedAt?: T
+  createdAt?: T
+  globalType?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "about_select".
  */
 export interface AboutSelect<T extends boolean = true> {
-  intro?: T;
-  image?: T;
-  mission?: T;
-  vision?: T;
-  values?: T;
-  missionImage?: T;
+  intro?: T
+  image?: T
+  mission?: T
+  vision?: T
+  values?: T
+  missionImage?: T
   facts?:
     | T
     | {
-        value?: T;
-        label?: T;
-        id?: T;
-      };
+        value?: T
+        label?: T
+        id?: T
+      }
   valuesList?:
     | T
     | {
-        title?: T;
-        text?: T;
-        id?: T;
-      };
+        title?: T
+        text?: T
+        id?: T
+      }
   history?:
     | T
     | {
-        year?: T;
-        text?: T;
-        id?: T;
-      };
+        year?: T
+        text?: T
+        id?: T
+      }
   faculties?:
     | T
     | {
-        name?: T;
-        id?: T;
-      };
+        name?: T
+        id?: T
+      }
   departments?:
     | T
     | {
-        name?: T;
-        id?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
+        name?: T
+        id?: T
+      }
+  updatedAt?: T
+  createdAt?: T
+  globalType?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "science_select".
  */
 export interface ScienceSelect<T extends boolean = true> {
-  intro?: T;
+  intro?: T
   stats?:
     | T
     | {
-        value?: T;
-        label?: T;
-        id?: T;
-      };
+        value?: T
+        label?: T
+        id?: T
+      }
   journal?:
     | T
     | {
-        name?: T;
-        description?: T;
-        latestUrl?: T;
-        submitUrl?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
+        name?: T
+        description?: T
+        latestUrl?: T
+        submitUrl?: T
+      }
+  updatedAt?: T
+  createdAt?: T
+  globalType?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "international_select".
  */
 export interface InternationalSelect<T extends boolean = true> {
-  intro?: T;
+  intro?: T
   stats?:
     | T
     | {
-        value?: T;
-        label?: T;
-        id?: T;
-      };
+        value?: T
+        label?: T
+        id?: T
+      }
   programs?:
     | T
     | {
-        title?: T;
-        text?: T;
-        image?: T;
-        id?: T;
-      };
-  foreignNote?: T;
-  englishUrl?: T;
+        title?: T
+        text?: T
+        image?: T
+        id?: T
+      }
+  foreignNote?: T
+  englishUrl?: T
   office?:
     | T
     | {
-        head?: T;
-        phone?: T;
-        email?: T;
-        room?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
+        head?: T
+        phone?: T
+        email?: T
+        room?: T
+      }
+  updatedAt?: T
+  createdAt?: T
+  globalType?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "student-life_select".
  */
 export interface StudentLifeSelect<T extends boolean = true> {
-  intro?: T;
-  image?: T;
+  intro?: T
+  image?: T
   facilities?:
     | T
     | {
-        title?: T;
-        text?: T;
-        image?: T;
-        id?: T;
-      };
-  supportTitle?: T;
-  supportText?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
+        title?: T
+        text?: T
+        image?: T
+        id?: T
+      }
+  supportTitle?: T
+  supportText?: T
+  updatedAt?: T
+  createdAt?: T
+  globalType?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "open-data_select".
  */
 export interface OpenDataSelect<T extends boolean = true> {
-  intro?: T;
-  surveyUrl?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
+  intro?: T
+  surveyUrl?: T
+  updatedAt?: T
+  createdAt?: T
+  globalType?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1587,16 +1591,16 @@ export interface ContactSelect<T extends boolean = true> {
   departments?:
     | T
     | {
-        name?: T;
-        phone?: T;
-        email?: T;
-        id?: T;
-      };
-  mapUrl?: T;
-  mapEmbedUrl?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
+        name?: T
+        phone?: T
+        email?: T
+        id?: T
+      }
+  mapUrl?: T
+  mapEmbedUrl?: T
+  updatedAt?: T
+  createdAt?: T
+  globalType?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1604,18 +1608,17 @@ export interface ContactSelect<T extends boolean = true> {
  */
 export interface CollectionsWidget {
   data?: {
-    [k: string]: unknown;
-  };
-  width: 'full';
+    [k: string]: unknown
+  }
+  width: 'full'
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "auth".
  */
 export interface Auth {
-  [k: string]: unknown;
+  [k: string]: unknown
 }
-
 
 declare module 'payload' {
   export interface GeneratedTypes extends Config {}

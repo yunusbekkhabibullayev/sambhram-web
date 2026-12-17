@@ -260,7 +260,8 @@
     "step2Text": "Savollaringizga javob beradi.",
     "step3Title": "Yo‘nalish tanlaysiz",
     "step3Text": "Qabul bo‘limi tanlashga yordam beradi.",
-    "phoneLabel": "Savollar bo‘yicha"
+    "phoneLabel": "Savollar bo‘yicha",
+    "stepOptional": "Zarur hollarda"
   },
   "errors": {
     "required": "Bu maydonni to'ldiring",

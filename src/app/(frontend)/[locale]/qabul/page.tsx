@@ -86,7 +86,13 @@ export default async function AdmissionPage({ params }: Props) {
           </div>
         </PageHero>
 
-        <AdmissionSteps steps={a.steps ?? []} title={t('admission.steps')} />
+        <AdmissionSteps
+          steps={a.steps ?? []}
+          title={t('admission.steps')}
+          kicker={t('admission.applyTag')}
+          applyLabel={t('home.applyNow')}
+          optionalLabel={t('admission.stepOptional')}
+        />
 
         {(dates.length > 0 || documents.length > 0) && (
           <section

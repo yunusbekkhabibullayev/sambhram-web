@@ -260,7 +260,8 @@
     "step2Text": "We answer your questions.",
     "step3Title": "You choose a programme",
     "step3Text": "Admissions helps you decide.",
-    "phoneLabel": "Questions"
+    "phoneLabel": "Questions",
+    "stepOptional": "If required"
   },
   "errors": {
     "required": "Please fill in this field",

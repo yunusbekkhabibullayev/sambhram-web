@@ -15,7 +15,13 @@ const stats = (name = 'stats', label = 'Raqamlar'): Field => ({
   label,
   type: 'array',
   fields: [
-    { type: 'row', fields: [{ name: 'value', label: 'Qiymat', type: 'text', required: true }, text('label', 'Izoh')] },
+    {
+      type: 'row',
+      fields: [
+        { name: 'value', label: 'Qiymat', type: 'text', required: true },
+        text('label', 'Izoh'),
+      ],
+    },
   ],
 })
 
@@ -39,7 +45,13 @@ export const Site: GlobalConfig = {
         {
           label: 'Aloqa',
           fields: [
-            { type: 'row', fields: [{ name: 'phone', label: 'Telefon', type: 'text' }, { name: 'email', label: 'Email', type: 'text' }] },
+            {
+              type: 'row',
+              fields: [
+                { name: 'phone', label: 'Telefon', type: 'text' },
+                { name: 'email', label: 'Email', type: 'text' },
+              ],
+            },
             text('address', 'Manzil'),
             text('workHours', 'Ish vaqti'),
             {
@@ -63,22 +75,48 @@ export const Site: GlobalConfig = {
         {
           label: 'Ko‘rinish',
           fields: [
-            { name: 'accent', label: 'Asosiy rang', type: 'select', defaultValue: '#B3132B', options: ACCENTS },
+            {
+              name: 'accent',
+              label: 'Asosiy rang',
+              type: 'select',
+              defaultValue: '#B3132B',
+              options: ACCENTS,
+            },
           ],
         },
         {
           label: 'Tizimlar',
           description: 'Tashqi tizimlarga havolalar (HEMIS, LMS va boshqalar).',
           fields: [
-            { type: 'row', fields: [{ name: 'hemisUrl', label: 'HEMIS', type: 'text' }, { name: 'lmsUrl', label: 'Masofaviy ta’lim (LMS)', type: 'text' }] },
-            { type: 'row', fields: [{ name: 'scheduleUrl', label: 'Dars jadvali', type: 'text' }, { name: 'applicationStatusUrl', label: 'Ariza holatini tekshirish', type: 'text' }] },
+            {
+              type: 'row',
+              fields: [
+                { name: 'hemisUrl', label: 'HEMIS', type: 'text' },
+                { name: 'lmsUrl', label: 'Masofaviy ta’lim (LMS)', type: 'text' },
+              ],
+            },
+            {
+              type: 'row',
+              fields: [
+                { name: 'scheduleUrl', label: 'Dars jadvali', type: 'text' },
+                { name: 'applicationStatusUrl', label: 'Ariza holatini tekshirish', type: 'text' },
+              ],
+            },
             {
               name: 'services',
               label: 'Interaktiv xizmatlar (bosh sahifa)',
               type: 'array',
               fields: [
-                { type: 'row', fields: [text('title', 'Nomi', { required: true }), text('description', 'Izoh')] },
-                { name: 'url', label: 'Havola', type: 'text', admin: { description: 'Ichki sahifa uchun: /aloqa, /qabul' } },
+                {
+                  type: 'row',
+                  fields: [text('title', 'Nomi', { required: true }), text('description', 'Izoh')],
+                },
+                {
+                  name: 'url',
+                  label: 'Havola',
+                  type: 'text',
+                  admin: { description: 'Ichki sahifa uchun: /aloqa, /qabul' },
+                },
               ],
             },
             {
@@ -86,8 +124,19 @@ export const Site: GlobalConfig = {
               label: 'Foydali havolalar',
               type: 'array',
               fields: [
-                { type: 'row', fields: [text('label', 'Nomi', { required: true }), { name: 'url', label: 'Havola', type: 'text' }] },
-                { name: 'logo', label: 'Logotip (kvadrat, shaffof fon tavsiya etiladi)', type: 'upload', relationTo: 'media' },
+                {
+                  type: 'row',
+                  fields: [
+                    text('label', 'Nomi', { required: true }),
+                    { name: 'url', label: 'Havola', type: 'text' },
+                  ],
+                },
+                {
+                  name: 'logo',
+                  label: 'Logotip (kvadrat, shaffof fon tavsiya etiladi)',
+                  type: 'upload',
+                  relationTo: 'media',
+                },
               ],
             },
           ],
@@ -99,10 +148,19 @@ export const Site: GlobalConfig = {
               name: 'heroSlides',
               label: 'Hero slaydlari',
               type: 'array',
-              admin: { description: 'Sarlavha 3 qismdan: boshi + ajratilgan (rangli) qism + oxiri.' },
+              admin: {
+                description: 'Sarlavha 3 qismdan: boshi + ajratilgan (rangli) qism + oxiri.',
+              },
               fields: [
                 text('tag', 'Yorliq'),
-                { type: 'row', fields: [text('titleA', 'Sarlavha boshi'), text('titleB', 'Rangli qism'), text('titleC', 'Sarlavha oxiri')] },
+                {
+                  type: 'row',
+                  fields: [
+                    text('titleA', 'Sarlavha boshi'),
+                    text('titleB', 'Rangli qism'),
+                    text('titleC', 'Sarlavha oxiri'),
+                  ],
+                },
                 area('text', 'Matn'),
                 { name: 'image', label: 'Rasm (1920×1080)', type: 'upload', relationTo: 'media' },
               ],
@@ -130,15 +188,34 @@ export const Admission: GlobalConfig = {
       name: 'steps',
       label: 'Qabul bosqichlari',
       type: 'array',
-      fields: [text('title', 'Bosqich', { required: true }), area('text', 'Izoh')],
+      fields: [
+        text('title', 'Bosqich', { required: true }),
+        area('text', 'Izoh'),
+        {
+          name: 'optional',
+          label: 'Zarur hollarda (majburiy emas)',
+          type: 'checkbox',
+          defaultValue: false,
+          admin: {
+            description: 'Belgilansa, saytda bosqich ostida "Zarur hollarda" yorlig\'i chiqadi.',
+          },
+        },
+      ],
     },
     {
       name: 'dates',
       label: 'Muhim sanalar',
       type: 'array',
-      fields: [{ type: 'row', fields: [text('label', 'Nomi', { required: true }), text('date', 'Sana')] }],
+      fields: [
+        { type: 'row', fields: [text('label', 'Nomi', { required: true }), text('date', 'Sana')] },
+      ],
     },
-    { name: 'documents', label: 'Kerakli hujjatlar', type: 'array', fields: [text('text', 'Hujjat', { required: true })] },
+    {
+      name: 'documents',
+      label: 'Kerakli hujjatlar',
+      type: 'array',
+      fields: [text('text', 'Hujjat', { required: true })],
+    },
     area('grantNote', 'Rektorat grantlari haqida'),
   ],
 }
@@ -150,25 +227,59 @@ export const About: GlobalConfig = {
   access,
   hooks,
   fields: [
-    area('intro', 'Universitet haqida matni', { admin: { description: "Xatboshilarni bo'sh qator bilan ajrating." } }),
-    { name: 'image', label: 'Bosh bino rasmi (sahifa boshida)', type: 'upload', relationTo: 'media' },
-    { type: 'row', fields: [area('mission', 'Missiya'), area('vision', 'Vizyon'), area('values', 'Qadriyatlar (shior)')] },
+    area('intro', 'Universitet haqida matni', {
+      admin: { description: "Xatboshilarni bo'sh qator bilan ajrating." },
+    }),
+    {
+      name: 'image',
+      label: 'Bosh bino rasmi (sahifa boshida)',
+      type: 'upload',
+      relationTo: 'media',
+    },
+    {
+      type: 'row',
+      fields: [
+        area('mission', 'Missiya'),
+        area('vision', 'Vizyon'),
+        area('values', 'Qadriyatlar (shior)'),
+      ],
+    },
     { name: 'missionImage', label: 'Missiya yonidagi rasm', type: 'upload', relationTo: 'media' },
     stats('facts', 'Raqamlar (qizil blok)'),
     {
       name: 'valuesList',
       label: 'Qadriyatlar (kartalar)',
       type: 'array',
-      fields: [{ type: 'row', fields: [text('title', 'Nomi', { required: true }), area('text', 'Izoh')] }],
+      fields: [
+        { type: 'row', fields: [text('title', 'Nomi', { required: true }), area('text', 'Izoh')] },
+      ],
     },
     {
       name: 'history',
       label: 'Tarix',
       type: 'array',
-      fields: [{ type: 'row', fields: [{ name: 'year', label: 'Yil', type: 'text' }, text('text', 'Voqea', { required: true })] }],
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'year', label: 'Yil', type: 'text' },
+            text('text', 'Voqea', { required: true }),
+          ],
+        },
+      ],
     },
-    { name: 'faculties', label: 'Fakultetlar', type: 'array', fields: [text('name', 'Nomi', { required: true })] },
-    { name: 'departments', label: "Bo'lim va markazlar", type: 'array', fields: [text('name', 'Nomi', { required: true })] },
+    {
+      name: 'faculties',
+      label: 'Fakultetlar',
+      type: 'array',
+      fields: [text('name', 'Nomi', { required: true })],
+    },
+    {
+      name: 'departments',
+      label: "Bo'lim va markazlar",
+      type: 'array',
+      fields: [text('name', 'Nomi', { required: true })],
+    },
   ],
 }
 
@@ -188,7 +299,13 @@ export const Science: GlobalConfig = {
       fields: [
         { name: 'name', label: 'Nomi', type: 'text' },
         area('description', 'Tavsif'),
-        { type: 'row', fields: [{ name: 'latestUrl', label: "So'nggi son havolasi", type: 'text' }, { name: 'submitUrl', label: 'Maqola yuborish havolasi', type: 'text' }] },
+        {
+          type: 'row',
+          fields: [
+            { name: 'latestUrl', label: "So'nggi son havolasi", type: 'text' },
+            { name: 'submitUrl', label: 'Maqola yuborish havolasi', type: 'text' },
+          ],
+        },
       ],
     },
   ],
@@ -203,7 +320,16 @@ export const International: GlobalConfig = {
   fields: [
     area('intro', 'Kirish matni'),
     stats(),
-    { name: 'programs', label: 'Dasturlar', type: 'array', fields: [text('title', 'Nomi', { required: true }), area('text', 'Tavsif'), { name: 'image', label: 'Rasm', type: 'upload', relationTo: 'media' }] },
+    {
+      name: 'programs',
+      label: 'Dasturlar',
+      type: 'array',
+      fields: [
+        text('title', 'Nomi', { required: true }),
+        area('text', 'Tavsif'),
+        { name: 'image', label: 'Rasm', type: 'upload', relationTo: 'media' },
+      ],
+    },
     area('foreignNote', 'Xorijiy fuqarolar uchun matn'),
     { name: 'englishUrl', label: 'Inglizcha versiya havolasi', type: 'text' },
     {
@@ -211,7 +337,14 @@ export const International: GlobalConfig = {
       label: "Xalqaro aloqalar bo'limi",
       type: 'group',
       fields: [
-        { type: 'row', fields: [{ name: 'head', label: "Bo'lim boshlig'i", type: 'text' }, { name: 'phone', label: 'Telefon', type: 'text' }, { name: 'email', label: 'Email', type: 'text' }] },
+        {
+          type: 'row',
+          fields: [
+            { name: 'head', label: "Bo'lim boshlig'i", type: 'text' },
+            { name: 'phone', label: 'Telefon', type: 'text' },
+            { name: 'email', label: 'Email', type: 'text' },
+          ],
+        },
         text('room', 'Xona va qabul vaqti'),
       ],
     },
@@ -231,7 +364,11 @@ export const StudentLife: GlobalConfig = {
       name: 'facilities',
       label: 'Kampus',
       type: 'array',
-      fields: [text('title', 'Nomi', { required: true }), text('text', 'Izoh'), { name: 'image', type: 'upload', relationTo: 'media' }],
+      fields: [
+        text('title', 'Nomi', { required: true }),
+        text('text', 'Izoh'),
+        { name: 'image', type: 'upload', relationTo: 'media' },
+      ],
     },
     text('supportTitle', 'Yordam bloki sarlavhasi'),
     area('supportText', 'Yordam bloki matni'),
@@ -244,7 +381,10 @@ export const OpenData: GlobalConfig = {
   admin: { group: 'Sahifalar' },
   access,
   hooks,
-  fields: [area('intro', 'Kirish matni'), { name: 'surveyUrl', label: "So'rovnoma havolasi", type: 'text' }],
+  fields: [
+    area('intro', 'Kirish matni'),
+    { name: 'surveyUrl', label: "So'rovnoma havolasi", type: 'text' },
+  ],
 }
 
 export const Contact: GlobalConfig = {
@@ -258,11 +398,29 @@ export const Contact: GlobalConfig = {
       name: 'departments',
       label: "Bo'limlar telefonlari",
       type: 'array',
-      fields: [{ type: 'row', fields: [text('name', "Bo'lim", { required: true }), { name: 'phone', label: 'Telefon', type: 'text' }, { name: 'email', label: 'Email', type: 'text' }] }],
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            text('name', "Bo'lim", { required: true }),
+            { name: 'phone', label: 'Telefon', type: 'text' },
+            { name: 'email', label: 'Email', type: 'text' },
+          ],
+        },
+      ],
     },
     { name: 'mapUrl', label: 'Xarita havolasi (Google/Yandex)', type: 'text' },
-    { name: 'mapEmbedUrl', label: "Xarita embed manzili (iframe src)", type: 'text' },
+    { name: 'mapEmbedUrl', label: 'Xarita embed manzili (iframe src)', type: 'text' },
   ],
 }
 
-export const globals = [Site, Admission, About, Science, International, StudentLife, OpenData, Contact]
+export const globals = [
+  Site,
+  Admission,
+  About,
+  Science,
+  International,
+  StudentLife,
+  OpenData,
+  Contact,
+]
