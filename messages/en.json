@@ -228,7 +228,9 @@
     "careers": "Career opportunities",
     "ctaTitle": "Apply for this programme",
     "ctaExams": "Entrance exam subjects: {exams}.",
-    "downloadPlan": "Download curriculum"
+    "downloadPlan": "Download curriculum",
+    "otherTitle": "Other programmes",
+    "allPrograms": "All programmes"
   },
   "admission": {
     "steps": "Admission steps",

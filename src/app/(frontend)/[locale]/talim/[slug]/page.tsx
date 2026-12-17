@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 
 import { Curriculum } from '@/components/client/Curriculum'
-import { CheckIcon } from '@/components/icons'
+import { ArrowRight, CheckIcon } from '@/components/icons'
 import { MobileProgram } from '@/components/MobileProgram'
 import { RichText } from '@/components/RichText'
 import { CmsImage, Crumbs } from '@/components/ui'
@@ -54,6 +54,9 @@ export default async function ProgramPage({ params }: Props) {
     courses: (y.courses ?? []).map((c) => ({ name: c.name, credits: c.credits })),
   }))
   const pdf = mediaUrl(p.curriculumPdf)
+  // Kompyuter: faktlar lentasida kontrakt oxirida (qizil) turadi
+  const stripFacts = [facts[0], facts[1], facts[2], facts[4], facts[3]]
+  const others = all.docs.filter((x) => x.id !== p.id)
 
   return (
     <>
@@ -80,7 +83,192 @@ export default async function ProgramPage({ params }: Props) {
         pdf={pdf}
         phone={site.phone}
       />
-      <div className="max-tab:hidden">
+      {/* Kompyuter (≥1101px): katta daraja kodi, faktlar lentasi, matn + raqamli ro'yxatlar */}
+      <div className="max-lap:hidden">
+        <section className="wrap pt-8" data-no-reveal>
+          <div className="grid grid-cols-[auto_minmax(0,1fr)] items-end gap-12">
+            <span
+              aria-hidden="true"
+              className="flex flex-col text-[150px] leading-[.85] font-black tracking-[-.05em] text-accent"
+            >
+              {p.degree.split(/\s+/).map((w, i) => (
+                <span key={i}>{w}</span>
+              ))}
+            </span>
+            <div className="flex min-w-0 flex-col gap-4 pb-2">
+              <Crumbs
+                items={[
+                  { label: t('common.home'), href: '/' },
+                  { label: t('nav.programs'), href: '/talim' },
+                  { label: p.degree },
+                ]}
+              />
+              <span className="text-sm font-extrabold tracking-[.12em] text-subtle uppercase">
+                {levelLabel}
+              </span>
+              <h1 className="m-0 text-[48px] leading-[1.08] font-extrabold tracking-[-.025em] text-ink">
+                <span className="sr-only">{p.degree} — </span>
+                {p.title}
+              </h1>
+              {p.summary && (
+                <p className="m-0 max-w-[720px] text-[19px] leading-[1.6] text-muted">
+                  {p.summary}
+                </p>
+              )}
+              <div className="flex flex-wrap gap-3 pt-1">
+                <Link href="/qabul#ariza" className="btn btn-md btn-accent gap-2.5">
+                  {t('home.applyNow')}
+                  <ArrowRight width={18} height={18} aria-hidden="true" />
+                </Link>
+                {pdf && (
+                  <a
+                    href={pdf}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-md btn-line"
+                  >
+                    {t('program.downloadPlan')}
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <dl className="m-0 mt-14 grid grid-cols-[1fr_1fr_1fr_.8fr_1.5fr] border-t-2 border-b border-t-ink border-b-line">
+            {stripFacts.map((f, i) => (
+              <div
+                key={f.k}
+                className={`flex flex-col gap-2 py-[22px] pr-5 ${i > 0 ? 'border-l border-line pl-6' : ''}`}
+              >
+                <dt className="text-[13px] font-bold tracking-[.04em] text-subtle uppercase">
+                  {f.k}
+                </dt>
+                <dd
+                  className={`m-0 font-extrabold tabular-nums whitespace-nowrap ${i === stripFacts.length - 1 ? 'text-lg text-accent' : 'text-xl text-ink'}`}
+                >
+                  {f.v}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section className="wrap section">
+          <div className="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] items-start gap-[72px]">
+            <div className="flex flex-col gap-4">
+              <h2 className="m-0 text-[28px] font-extrabold tracking-[-.015em] text-ink">
+                {t('program.about')}
+              </h2>
+              <RichText data={p.description} className="prose-uz [&_p]:text-[17px] [&_p+p]:mt-4" />
+            </div>
+            <div className="flex flex-col gap-11">
+              {!!p.skills?.length && (
+                <div className="flex flex-col gap-2">
+                  <h2 className="m-0 text-2xl font-extrabold text-ink">{t('program.learn')}</h2>
+                  <ol className="m-0 mt-2 list-none p-0">
+                    {p.skills.map((s, i) => (
+                      <li
+                        key={s.id ?? i}
+                        className="flex items-baseline gap-4 border-t border-line py-4"
+                      >
+                        <span className="text-sm font-extrabold text-accent tabular-nums">
+                          {String(i + 1).padStart(2, '0')}
+                        </span>
+                        <span className="text-[17px] font-semibold text-ink">{s.text}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+              {!!p.careers?.length && (
+                <div className="flex flex-col gap-2">
+                  <h2 className="m-0 text-2xl font-extrabold text-ink">{t('program.careers')}</h2>
+                  <ul className="m-0 mt-2 list-none columns-2 gap-6 p-0">
+                    {p.careers.map((c, i) => (
+                      <li
+                        key={c.id ?? i}
+                        className="break-inside-avoid border-t border-line py-3.5 text-[17px] font-semibold text-ink"
+                      >
+                        {c.text}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {years.length > 0 && (
+          <section className="wrap section">
+            <h2 className="h2s mb-2">{t('program.curriculum')}</h2>
+            <p className="mt-0 mb-5 text-base text-subtle">{t('program.sampleNote')}</p>
+            <Curriculum years={years} />
+          </section>
+        )}
+
+        <section className="wrap">
+          <div className="flex items-center justify-between gap-8 border-t-2 border-ink py-8">
+            <div className="flex flex-col gap-2">
+              <span className="text-[28px] leading-[1.2] font-extrabold text-ink">
+                {t('program.ctaTitle')}
+              </span>
+              {p.exams && (
+                <span className="text-[15px] text-muted">
+                  {t('program.ctaExams', { exams: p.exams })}
+                </span>
+              )}
+            </div>
+            <Link href="/qabul#ariza" className="btn btn-md btn-accent flex-none gap-2.5">
+              {t('home.applyNow')}
+              <ArrowRight width={18} height={18} aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+
+        {others.length > 0 && (
+          <section className="wrap section">
+            <div className="flex flex-col gap-5 border-t border-line pt-12">
+              <div className="flex items-end justify-between gap-6">
+                <h2 className="m-0 text-[28px] font-extrabold tracking-[-.015em] text-ink">
+                  {t('program.otherTitle')}
+                </h2>
+                <Link
+                  href="/talim"
+                  className="text-[15px] font-bold text-accent underline-offset-4 hover:underline"
+                >
+                  {t('program.allPrograms')} →
+                </Link>
+              </div>
+              <ul
+                className="m-0 grid list-none gap-4 p-0"
+                style={{
+                  gridTemplateColumns: `repeat(${Math.min(others.length, 4)}, minmax(0, 1fr))`,
+                }}
+              >
+                {others.map((x) => (
+                  <li key={x.id}>
+                    <Link
+                      href={`/talim/${x.slug}`}
+                      className="flex h-full flex-col gap-2 rounded-[18px] border border-line p-5 transition-colors duration-150 ease-out hover:border-ink/40"
+                    >
+                      <span className="text-sm font-extrabold text-accent">{x.degree}</span>
+                      <span className="text-base leading-[1.3] font-bold text-ink">{x.title}</span>
+                      <span className="text-[13px] text-subtle">
+                        {x.level === 'master' ? t('common.master') : t('common.bachelor')} ·{' '}
+                        {t('program.yearsValue', { n: x.years })}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+      </div>
+
+      {/* Planshet (721–1100px) */}
+      <div className="max-tab:hidden lap:hidden">
         <section className="wrap pt-6" data-no-reveal>
           <div className="phd relative flex min-h-[300px] flex-col justify-end gap-[18px] overflow-hidden rounded-[28px] text-white tab:min-h-[380px]">
             {mediaUrl(p.cover) && (

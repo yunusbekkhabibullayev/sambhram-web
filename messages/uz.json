@@ -228,7 +228,9 @@
     "careers": "Karyera imkoniyatlari",
     "ctaTitle": "Shu yo'nalishga hujjat topshiring",
     "ctaExams": "Kirish imtihoni fanlari: {exams}.",
-    "downloadPlan": "O'quv rejani yuklab olish"
+    "downloadPlan": "O'quv rejani yuklab olish",
+    "otherTitle": "Boshqa yo'nalishlar",
+    "allPrograms": "Barcha yo'nalishlar"
   },
   "admission": {
     "steps": "Qabul bosqichlari",
