@@ -359,7 +359,8 @@
     "dEraIndiaCity": "Бенгалуру",
     "dEraUz": "Узбекистан",
     "dEraUzCity": "Джизак",
-    "dHistGap": "{n, plural, one {# год} few {# года} other {# лет}}"
+    "dHistGap": "{n, plural, one {# год} few {# года} other {# лет}}",
+    "dNumbersKicker": "В цифрах"
   },
   "science": {
     "mCenters": "{count, plural, one {# центр} few {# центра} other {# центров}}",

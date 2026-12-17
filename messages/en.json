@@ -359,7 +359,8 @@
     "dEraIndiaCity": "Bengaluru",
     "dEraUz": "Uzbekistan",
     "dEraUzCity": "Jizzakh",
-    "dHistGap": "{n} years"
+    "dHistGap": "{n} years",
+    "dNumbersKicker": "In numbers"
   },
   "science": {
     "mCenters": "{count, plural, one {# centre} other {# centres}}",

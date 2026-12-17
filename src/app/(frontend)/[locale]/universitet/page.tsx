@@ -400,9 +400,50 @@ export default async function AboutPage({ params }: Props) {
           </section>
         )}
 
-        {/* Qizil blok: universitet raqamlarda (misoldagi "Thompson in numbers" kabi): logo, raqam, izoh */}
+        {/* Kompyuter: raqamlar tasmasi — qizil blokda kartasiz, 5 ta teng ustun, raqam va izoh */}
         {!!a.facts?.length && (
-          <section className="wrap section">
+          <section className="wrap section max-lap:hidden">
+            <div className="relative overflow-hidden rounded-[28px] bg-accent px-10 pt-14 pb-[60px] text-white">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-[200px] -right-40 size-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,.12),rgba(255,255,255,0))]"
+              />
+              <div className="relative flex flex-col gap-3.5 px-6 pb-11">
+                <span className="flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-white/75 uppercase">
+                  <span aria-hidden="true" className="h-0.5 w-7 bg-white/60" />
+                  {t('about.dNumbersKicker')}
+                </span>
+                <h2 className="m-0 text-[40px] leading-[1.15] font-extrabold tracking-[-.02em] text-white">
+                  {t('about.inNumbers')}
+                </h2>
+              </div>
+              <ul
+                className="relative m-0 grid list-none p-0"
+                style={{ gridTemplateColumns: `repeat(${a.facts.length}, minmax(0, 1fr))` }}
+              >
+                {a.facts.map((f, i) => {
+                  const m = (f.value ?? '').match(/^(.*?)(\+?)$/)
+                  return (
+                    <li
+                      key={f.id ?? i}
+                      className={`flex flex-col gap-3 px-6 ${i > 0 ? 'border-l border-white/[.18]' : ''}`}
+                    >
+                      <span className="text-[clamp(38px,3vw,48px)] leading-none font-extrabold tracking-[-.035em] whitespace-nowrap tabular-nums">
+                        <span data-countup>{m?.[1] ?? f.value}</span>
+                        {m?.[2] && <span className="text-accent-light">{m[2]}</span>}
+                      </span>
+                      <span className="text-base leading-[1.4] text-white/80">{f.label}</span>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          </section>
+        )}
+
+        {/* Planshet: qizil blok — logo, raqam, izoh kartalarda */}
+        {!!a.facts?.length && (
+          <section className="wrap section lap:hidden">
             <div className="rounded-[28px] bg-[linear-gradient(120deg,color-mix(in_srgb,var(--accent)_80%,#000)_0%,var(--accent)_55%,color-mix(in_srgb,var(--accent)_75%,#ff3b5c)_100%)] p-5 tab:p-8 lap:p-12">
               <h2 className="m-0 mb-6 text-2xl font-bold text-white tab:mb-8 tab:text-[32px]">
                 {t('about.inNumbers')}

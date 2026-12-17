@@ -359,7 +359,8 @@
     "dEraIndiaCity": "Bengaluru",
     "dEraUz": "O‘zbekiston",
     "dEraUzCity": "Jizzax",
-    "dHistGap": "{n} yil"
+    "dHistGap": "{n} yil",
+    "dNumbersKicker": "Raqamlarda"
   },
   "science": {
     "mCenters": "{count} ta markaz",
