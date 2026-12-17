@@ -52,9 +52,8 @@ export default async function AboutPage({ params }: Props) {
     .map((x) => x.trim())
     .filter(Boolean)
   const values = a.valuesList ?? []
-  // Rahbariyat (kompyuter): rektor alohida, qolganlar ro'yxatda
+  // Rahbariyat (kompyuter): rektor rasmida lavozim yorlig'i
   const rector = leaders.docs.find((l) => l.isRector) ?? leaders.docs[0]
-  const otherLeaders = leaders.docs.filter((l) => l !== rector)
   // "1 450" kabi raqamlar qatorga bo'linmasin
   // Tarix: 2021-yilgacha Hindiston (Bengaluru), 2021-yildan Jizzax
   const history = a.history ?? []
@@ -564,7 +563,7 @@ export default async function AboutPage({ params }: Props) {
 
         {leaders.docs.length > 0 && (
           <section id="rahbariyat" className="wrap section scroll-mt-6">
-            {/* Kompyuter: rektor alohida katta kartada, qolganlar 2×2 ro'yxatda */}
+            {/* Kompyuter: bir qatorda teng kartalar, rektor rasmida yorliq */}
             <div className="flex flex-col gap-10 max-lap:hidden">
               <div className="flex flex-col gap-3.5">
                 <span className="flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-accent uppercase">
@@ -575,69 +574,42 @@ export default async function AboutPage({ params }: Props) {
                   {t('about.dLeadersTitle')}
                 </h2>
               </div>
-              <div className="grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start gap-14">
-                <Link
-                  href={`/universitet/rahbariyat/${rector.slug}`}
-                  className="group flex flex-col gap-[22px]"
-                >
-                  <CmsImage
-                    media={rector.photo}
-                    label={t('common.photo')}
-                    className="aspect-[3/2] rounded-3xl"
-                    sizes="(max-width: 1280px) 40vw, 520px"
-                    zoom
-                  />
-                  <span className="flex flex-col gap-2.5">
-                    <span className="text-[13px] font-extrabold tracking-[.12em] text-accent uppercase">
-                      {rector.position}
-                    </span>
-                    <b className="text-[30px] leading-[1.2] font-extrabold tracking-[-.02em] text-ink transition-colors group-hover:text-accent">
-                      {rector.name}
-                    </b>
-                    {rector.degree && (
-                      <span className="text-base leading-[1.55] text-subtle">{rector.degree}</span>
-                    )}
-                    <span className="mt-1.5 flex items-center gap-2 text-[15px] font-bold text-accent">
-                      {t('common.more')}
-                      <ArrowRight
-                        size={16}
-                        className="transition-transform group-hover:translate-x-1"
-                      />
-                    </span>
-                  </span>
-                </Link>
-                {otherLeaders.length > 0 && (
-                  <ul className="m-0 grid list-none grid-cols-1 gap-x-10 border-b border-line p-0 min-[1280px]:grid-cols-2">
-                    {otherLeaders.map((l) => (
-                      <li key={l.id} className="border-t border-line">
-                        <Link
-                          href={`/universitet/rahbariyat/${l.slug}`}
-                          className="group grid grid-cols-[112px_minmax(0,1fr)] items-start gap-5 py-6"
-                        >
-                          <CmsImage
-                            media={l.photo}
-                            label={t('common.photo')}
-                            className="h-[140px] w-28 rounded-2xl [&_img]:object-[50%_20%]"
-                            sizes="112px"
-                            zoom
-                          />
-                          <span className="flex min-w-0 flex-col gap-2">
-                            <span className="text-[13px] leading-[1.45] font-bold text-accent">
-                              {l.position}
-                            </span>
-                            <b className="text-[19px] leading-[1.3] font-extrabold text-ink transition-colors group-hover:text-accent">
-                              {l.name}
-                            </b>
-                            {l.degree && (
-                              <span className="text-sm leading-normal text-subtle">{l.degree}</span>
-                            )}
+              <ul
+                className="m-0 grid list-none items-start gap-6 p-0"
+                style={{
+                  gridTemplateColumns: `repeat(${Math.min(leaders.docs.length, 5)}, minmax(0, 1fr))`,
+                }}
+              >
+                {leaders.docs.map((l) => (
+                  <li key={l.id}>
+                    <Link
+                      href={`/universitet/rahbariyat/${l.slug}`}
+                      className="group flex flex-col gap-4"
+                    >
+                      <span className="relative block">
+                        <CmsImage
+                          media={l.photo}
+                          label={t('common.photo')}
+                          className={`aspect-[4/5] rounded-[20px] ${l === rector ? '[&_img]:object-[45%_30%]' : '[&_img]:object-[50%_22%]'}`}
+                          sizes="(max-width: 1280px) 20vw, 250px"
+                          zoom
+                        />
+                        {l === rector && (
+                          <span className="absolute top-3.5 left-3.5 rounded-full bg-white px-3 py-1.5 text-xs font-extrabold tracking-[.08em] text-accent uppercase">
+                            {l.position}
                           </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
+                        )}
+                      </span>
+                      <span className="flex flex-col gap-1.5">
+                        <b className="text-lg leading-[1.3] font-extrabold text-ink decoration-2 underline-offset-4 group-hover:underline">
+                          {l.name}
+                        </b>
+                        <span className="text-[15px] leading-[1.45] text-muted">{l.position}</span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
             {/* Planshet: 5 ta teng karta */}
             <div className="lap:hidden">
