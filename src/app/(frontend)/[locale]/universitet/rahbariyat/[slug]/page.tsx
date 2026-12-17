@@ -197,16 +197,14 @@ function DesktopCareerRows({
         return (
           <li
             key={c.id ?? i}
-            className={`${className} grid-cols-[176px_minmax(0,1fr)] gap-6 border-t border-line py-4`}
+            className={`${className} grid-cols-[150px_minmax(0,1fr)] gap-5 border-t border-line py-[13px]`}
           >
             <span
-              className={`text-base font-extrabold whitespace-nowrap tabular-nums ${isCurrent ? 'text-accent' : 'text-ink'}`}
+              className={`text-[15px] font-extrabold whitespace-nowrap tabular-nums ${isCurrent ? 'text-accent' : 'text-subtle'}`}
             >
               {periodText(c.period, t)}
             </span>
-            <span
-              className={`text-[17px] leading-[1.55] ${isCurrent ? 'font-bold text-ink' : 'text-muted'}`}
-            >
+            <span className={`text-base leading-normal text-ink ${isCurrent ? 'font-bold' : ''}`}>
               {c.text}
             </span>
           </li>
@@ -216,9 +214,19 @@ function DesktopCareerRows({
   )
 }
 
+/** Bo'lim belgisi: qizil chiziq va katta harfli nom */
+function Eyebrow({ children }: { children: React.ReactNode }) {
+  return (
+    <h2 className="m-0 flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-accent uppercase">
+      <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
+      {children}
+    </h2>
+  )
+}
+
 /**
- * Kompyuterdagi rahbar sahifasi (≥1101px): kulrang hero (chapda ism va qabul kunlari, o'ngda rasm),
- * pastda chapda sticky "Sahifada" menyusi, o'ngda biografiya, vazifalar va mehnat faoliyati.
+ * Kompyuterdagi rahbar sahifasi (≥1101px): chapda baland rasm (ustida lavozim, ism, daraja va
+ * qabul kunlari), sahifa aylanganda joyida qoladi; o'ngda biografiya, vazifalar, mehnat faoliyati.
  */
 function DesktopLeader({
   t,
@@ -239,12 +247,6 @@ function DesktopLeader({
   const current = recentCareer[recentCareer.length - 1]?.id
   const photo = typeof l.photo === 'object' ? l.photo : null
   const portrait = !!photo?.width && !!photo?.height && photo.width < photo.height
-  const sections = [
-    bio.length > 0 && { id: 'biografiya', label: t('about.biography') },
-    !!l.responsibilities?.length && { id: 'vazifalari', label: t('about.responsibilities') },
-    total > 0 && { id: 'mehnat-faoliyati', label: t('about.career') },
-  ].filter((x): x is { id: string; label: string } => !!x)
-  const h2 = 'm-0 text-[28px] leading-[1.2] font-extrabold tracking-[-.015em] text-ink'
 
   return (
     <div className="flex flex-col max-lap:hidden">
@@ -259,140 +261,104 @@ function DesktopLeader({
         />
       </section>
 
-      {/* Hero: chapda lavozim, ism, daraja va qabul kunlari; o'ngda rasm */}
-      <section className="wrap pt-7">
-        <div className="grid min-h-[400px] grid-cols-[minmax(0,1fr)_560px] overflow-hidden rounded-[28px] bg-soft">
-          <div className="flex flex-col justify-center gap-[18px] p-14">
-            {l.position && (
-              <span className="text-[13px] font-extrabold tracking-[.12em] text-accent uppercase">
-                {l.position}
-              </span>
-            )}
-            <h1 className="m-0 text-[52px] leading-[1.08] font-extrabold tracking-[-.025em] text-ink">
-              {l.name}
-            </h1>
-            {l.degree && <p className="m-0 text-xl leading-normal text-muted">{l.degree}</p>}
-            {l.receptionHours && (
-              <div className="mt-3 flex items-center gap-3.5 self-start rounded-2xl border border-line bg-white px-[18px] py-3.5">
-                <span className="flex size-9 flex-none items-center justify-center rounded-[10px] bg-accent/[.07] text-accent">
-                  <svg
-                    aria-hidden="true"
-                    width={20}
-                    height={20}
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <circle cx="12" cy="12" r="9" />
-                    <path d="M12 7v5l3 2" />
-                  </svg>
-                </span>
-                <span className="flex flex-col gap-0.5">
-                  <span className="text-xs font-bold text-subtle">
-                    {t('about.reception').replace(/:\s*$/, '')}
-                  </span>
-                  <span className="text-[15px] font-bold text-ink tabular-nums">
-                    {l.receptionHours}
-                  </span>
-                </span>
-              </div>
-            )}
-          </div>
+      <section className="wrap grid grid-cols-[540px_minmax(0,1fr)] items-start gap-16 pt-7">
+        {/* Chap: baland rasm, pastida qorong'i o'tish va ma'lumot; aylanganda joyida qoladi */}
+        <div className="sticky top-6 h-[min(820px,calc(100vh-48px))] min-h-[560px] overflow-hidden rounded-[28px] bg-soft">
           <CmsImage
             media={l.photo}
             label={t('common.photo')}
-            className={`h-full min-h-[400px] ${portrait ? '[&_img]:object-[50%_20%]' : ''}`}
-            sizes="560px"
+            className={`absolute inset-0 ${portrait ? '[&_img]:object-[50%_20%]' : '[&_img]:object-[46%_40%]'}`}
+            sizes="540px"
             priority
           />
-        </div>
-      </section>
-
-      {/* Pastda: chapda sticky menyu, o'ngda bo'limlar */}
-      {sections.length > 0 && (
-        <section className="wrap grid grid-cols-[220px_minmax(0,1fr)] items-start gap-[72px] pt-14">
-          <nav aria-label={t('about.dOnPage')} className="sticky top-6 flex flex-col">
-            <span className="pb-3 pl-[18px] text-xs font-extrabold tracking-[.1em] text-subtle uppercase">
-              {t('about.dOnPage')}
-            </span>
-            {sections.map((x) => (
-              <a
-                key={x.id}
-                href={`#${x.id}`}
-                className="border-l-2 border-line py-2.5 pl-4 text-[15px] font-semibold text-subtle transition-colors hover:border-accent hover:text-ink"
-              >
-                {x.label}
-              </a>
-            ))}
-          </nav>
-          <div className="flex max-w-[820px] min-w-0 flex-col gap-14">
-            {bio.length > 0 && (
-              <section id="biografiya" className="flex scroll-mt-6 flex-col gap-[18px]">
-                <h2 className={h2}>{t('about.biography')}</h2>
-                {bio.map((x, i) => (
-                  <p
-                    key={i}
-                    className={`m-0 leading-[1.7] ${i === 0 ? 'text-[19px] text-ink' : 'text-[17px] text-muted'}`}
-                  >
-                    {x}
-                  </p>
-                ))}
-              </section>
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-[58%] bg-linear-to-b from-transparent to-ink/90"
+          />
+          <div className="absolute inset-x-9 bottom-[34px] flex flex-col gap-2.5 text-white">
+            {l.position && (
+              <span className="text-[13px] font-extrabold tracking-[.12em] text-[#ff8fa3] uppercase">
+                {l.position}
+              </span>
             )}
-            {!!l.responsibilities?.length && (
-              <section id="vazifalari" className="flex scroll-mt-6 flex-col gap-[22px]">
-                <h2 className={h2}>{t('about.responsibilities')}</h2>
-                <ul className="m-0 grid list-none grid-cols-2 gap-x-10 gap-y-6 p-0">
-                  {l.responsibilities.map((r, i) => (
-                    <li key={r.id ?? i} className="flex items-start gap-4">
-                      <span className="flex-none pt-[3px] text-sm font-extrabold text-accent tabular-nums">
-                        {String(i + 1).padStart(2, '0')}
-                      </span>
-                      <span className="text-[17px] leading-normal text-ink">{r.text}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-            {total > 0 && (
-              <section id="mehnat-faoliyati" className="flex scroll-mt-6 flex-col gap-3.5">
-                <h2 className={h2}>{t('about.career')}</h2>
-                {olderCareer.length > 0 && (
-                  <input
-                    id="d-career-all"
-                    type="checkbox"
-                    className="peer sr-only"
-                    aria-label={t('about.mShowAll', { count: total })}
-                  />
-                )}
-                <ol className="m-0 flex list-none flex-col border-b border-line p-0 peer-checked:[&>.older]:grid">
-                  {olderCareer.length > 0 && (
-                    <DesktopCareerRows items={olderCareer} t={t} className="older hidden" />
-                  )}
-                  <DesktopCareerRows items={recentCareer} current={current} t={t} />
-                </ol>
-                {olderCareer.length > 0 && (
-                  <label
-                    htmlFor="d-career-all"
-                    aria-hidden="true"
-                    className="flex cursor-pointer items-center gap-2 self-start rounded-full border border-line px-[18px] py-[11px] text-[15px] font-bold text-ink transition-colors hover:border-ink peer-checked:[&_.less]:inline peer-checked:[&_.more]:hidden peer-checked:[&_svg]:-rotate-90 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent"
-                  >
-                    <span className="more">{t('about.mShowAll', { count: total })}</span>
-                    <span className="less hidden">{t('about.mLess')}</span>
-                    <ChevronRight
-                      size={16}
-                      className="rotate-90 transition-transform duration-[250ms] ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none"
-                    />
-                  </label>
-                )}
-              </section>
+            <h1 className="m-0 text-[40px] leading-[1.1] font-extrabold tracking-[-.02em] text-balance">
+              {l.name}
+            </h1>
+            {l.degree && <p className="m-0 text-[17px] leading-normal text-white/80">{l.degree}</p>}
+            {l.receptionHours && (
+              <p className="m-0 mt-2 text-[15px] leading-normal tabular-nums">
+                <b className="font-bold">{t('about.reception')}</b> {l.receptionHours}
+              </p>
             )}
           </div>
-        </section>
-      )}
+        </div>
+
+        {/* O'ng: bo'limlar */}
+        <div className="flex min-w-0 flex-col gap-12 pt-2">
+          {bio.length > 0 && (
+            <section className="flex flex-col gap-4">
+              <Eyebrow>{t('about.biography')}</Eyebrow>
+              {bio.map((x, i) => (
+                <p
+                  key={i}
+                  className={`m-0 leading-[1.7] ${i === 0 ? 'text-[19px] text-ink' : 'text-[17px] text-muted'}`}
+                >
+                  {x}
+                </p>
+              ))}
+            </section>
+          )}
+          {!!l.responsibilities?.length && (
+            <section className="flex flex-col gap-[18px]">
+              <Eyebrow>{t('about.responsibilities')}</Eyebrow>
+              <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
+                {l.responsibilities.map((r, i) => (
+                  <li key={r.id ?? i} className="flex gap-3 text-base leading-[1.55] text-ink">
+                    <span
+                      aria-hidden="true"
+                      className="mt-[9px] size-1.5 flex-none rounded-full bg-accent"
+                    />
+                    {r.text}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {total > 0 && (
+            <section className="flex flex-col gap-3">
+              <Eyebrow>{t('about.career')}</Eyebrow>
+              {olderCareer.length > 0 && (
+                <input
+                  id="d-career-all"
+                  type="checkbox"
+                  className="peer sr-only"
+                  aria-label={t('about.mShowAll', { count: total })}
+                />
+              )}
+              <ol className="m-0 flex list-none flex-col p-0 peer-checked:[&>.older]:grid">
+                {olderCareer.length > 0 && (
+                  <DesktopCareerRows items={olderCareer} t={t} className="older hidden" />
+                )}
+                <DesktopCareerRows items={recentCareer} current={current} t={t} />
+              </ol>
+              {olderCareer.length > 0 && (
+                <label
+                  htmlFor="d-career-all"
+                  aria-hidden="true"
+                  className="group/more flex cursor-pointer items-center gap-1.5 self-start pt-1 text-[15px] font-bold text-accent peer-checked:[&_.less]:inline peer-checked:[&_.more]:hidden peer-checked:[&_svg]:-rotate-90 peer-focus-visible:rounded-md peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-accent"
+                >
+                  <span className="more">{t('about.mShowAll', { count: total })}</span>
+                  <span className="less hidden">{t('about.mLess')}</span>
+                  <ChevronRight
+                    size={16}
+                    className="rotate-90 transition-transform duration-[250ms] ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none"
+                  />
+                </label>
+              )}
+            </section>
+          )}
+        </div>
+      </section>
 
       {/* Boshqa rahbarlar: kichik portret, ism, lavozim */}
       {others.length > 0 && (

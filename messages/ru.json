@@ -368,8 +368,7 @@
     "dDocSource": "Источник",
     "dDocOpen": "Открыть",
     "dDocPending": "Ещё не опубликовано",
-    "dPresent": "н.в.",
-    "dOnPage": "На странице"
+    "dPresent": "н.в."
   },
   "science": {
     "mCenters": "{count, plural, one {# центр} few {# центра} other {# центров}}",
