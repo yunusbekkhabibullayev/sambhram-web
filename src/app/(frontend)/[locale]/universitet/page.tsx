@@ -52,7 +52,7 @@ export default async function AboutPage({ params }: Props) {
     .map((x) => x.trim())
     .filter(Boolean)
   const values = a.valuesList ?? []
-  // Rahbariyat (kompyuter): rektor rasmida lavozim yorlig'i
+  // Rahbariyat (kompyuter): rektor rasmi gorizontal — boshqacha qirqiladi
   const rector = leaders.docs.find((l) => l.isRector) ?? leaders.docs[0]
   // "1 450" kabi raqamlar qatorga bo'linmasin
   // Tarix: 2021-yilgacha Hindiston (Bengaluru), 2021-yildan Jizzax
@@ -563,7 +563,7 @@ export default async function AboutPage({ params }: Props) {
 
         {leaders.docs.length > 0 && (
           <section id="rahbariyat" className="wrap section scroll-mt-6">
-            {/* Kompyuter: bir qatorda teng kartalar, rektor rasmida yorliq */}
+            {/* Kompyuter: bir qatorda teng kartalar */}
             <div className="flex flex-col gap-10 max-lap:hidden">
               <div className="flex flex-col gap-3.5">
                 <span className="flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-accent uppercase">
@@ -586,20 +586,13 @@ export default async function AboutPage({ params }: Props) {
                       href={`/universitet/rahbariyat/${l.slug}`}
                       className="group flex flex-col gap-4"
                     >
-                      <span className="relative block">
-                        <CmsImage
-                          media={l.photo}
-                          label={t('common.photo')}
-                          className={`aspect-[4/5] rounded-[20px] ${l === rector ? '[&_img]:object-[45%_30%]' : '[&_img]:object-[50%_22%]'}`}
-                          sizes="(max-width: 1280px) 20vw, 250px"
-                          zoom
-                        />
-                        {l === rector && (
-                          <span className="absolute top-3.5 left-3.5 rounded-full bg-white px-3 py-1.5 text-xs font-extrabold tracking-[.08em] text-accent uppercase">
-                            {l.position}
-                          </span>
-                        )}
-                      </span>
+                      <CmsImage
+                        media={l.photo}
+                        label={t('common.photo')}
+                        className={`aspect-[4/5] rounded-[20px] ${l === rector ? '[&_img]:object-[45%_30%]' : '[&_img]:object-[50%_22%]'}`}
+                        sizes="(max-width: 1280px) 20vw, 250px"
+                        zoom
+                      />
                       <span className="flex flex-col gap-1.5">
                         <b className="text-lg leading-[1.3] font-extrabold text-ink decoration-2 underline-offset-4 group-hover:underline">
                           {l.name}
