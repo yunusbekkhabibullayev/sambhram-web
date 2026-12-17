@@ -361,7 +361,13 @@
     "dEraUzCity": "Джизак",
     "dHistGap": "{n, plural, one {# год} few {# года} other {# лет}}",
     "dNumbersKicker": "В цифрах",
-    "dLeadersTitle": "Руководство университета"
+    "dLeadersTitle": "Руководство университета",
+    "dDocsKicker": "Документы",
+    "dDocTitle": "Документ",
+    "dDocDate": "Дата",
+    "dDocSource": "Источник",
+    "dDocOpen": "Открыть",
+    "dDocPending": "Ещё не опубликовано"
   },
   "science": {
     "mCenters": "{count, plural, one {# центр} few {# центра} other {# центров}}",

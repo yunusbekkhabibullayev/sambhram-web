@@ -7,7 +7,7 @@ import { DocRow } from '@/components/cards'
 import { MobileAbout } from '@/components/MobileAbout'
 import { AdmissionSteps } from '@/components/AdmissionSteps'
 import { ApplySection } from '@/components/ApplySection'
-import { ArrowRight } from '@/components/icons'
+import { ArrowRight, ArrowUpRight } from '@/components/icons'
 import { CmsImage, Crumbs, PageBanner } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
@@ -16,6 +16,15 @@ import { formatDate } from '@/lib/format'
 import { alternates } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
+
+// Havoladan sayt nomini oladi: https://www.lex.uz/... -> lex.uz
+const hostOf = (url: string) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '')
+  } catch {
+    return null
+  }
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
@@ -673,8 +682,118 @@ export default async function AboutPage({ params }: Props) {
           </section>
         )}
 
+        {/* Kompyuter: hujjatlar rasmiy reyestr (jadval) ko'rinishida — №, hujjat, sana, manba */}
         {docs.docs.length > 0 && (
-          <section className="wrap section">
+          <section className="wrap section flex flex-col gap-9 max-lap:hidden">
+            <div className="flex items-end justify-between gap-12">
+              <div className="flex flex-col gap-3.5">
+                <span className="flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-accent uppercase">
+                  <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
+                  {t('about.dDocsKicker')}
+                </span>
+                <h2 className="m-0 text-[40px] leading-[1.15] font-extrabold tracking-[-.02em] text-ink">
+                  {t('about.documents')}
+                </h2>
+              </div>
+              <Link
+                href="/ochiq-malumotlar"
+                className="group flex items-center gap-2 pb-1.5 text-[15px] font-bold text-accent"
+              >
+                {t('nav.openData')}
+                <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
+            <table className="w-full border-collapse border-b border-line">
+              <thead>
+                <tr className="text-left text-xs font-extrabold tracking-[.1em] text-subtle uppercase">
+                  <th scope="col" className="w-14 pb-3.5 font-extrabold">
+                    №
+                  </th>
+                  <th scope="col" className="pb-3.5 font-extrabold">
+                    {t('about.dDocTitle')}
+                  </th>
+                  <th scope="col" className="w-[150px] pb-3.5 font-extrabold">
+                    {t('about.dDocDate')}
+                  </th>
+                  <th scope="col" className="w-[170px] pb-3.5 font-extrabold">
+                    {t('about.dDocSource')}
+                  </th>
+                  <th scope="col" className="w-[190px] pb-3.5">
+                    <span className="sr-only">{t('about.dDocOpen')}</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {docs.docs.map((d, i) => {
+                  const file = mediaUrl(d.file)
+                  const href = file || d.url || null
+                  const source = file
+                    ? (file.split('?')[0].split('.').pop() || '').toUpperCase()
+                    : d.url
+                      ? hostOf(d.url)
+                      : null
+                  const date = d.publishedAt ? formatDate(d.publishedAt, locale) : ''
+                  return (
+                    <tr
+                      key={d.id}
+                      className={`border-t border-line ${href ? 'group transition-colors hover:bg-soft' : ''}`}
+                    >
+                      <td
+                        className={`py-[22px] align-top text-[15px] font-extrabold tabular-nums ${href ? 'text-accent' : 'text-subtle'}`}
+                      >
+                        {String(i + 1).padStart(2, '0')}
+                      </td>
+                      <td className="py-[22px] pr-8 text-[17px] leading-[1.4] font-bold">
+                        {href ? (
+                          <a
+                            href={href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-ink transition-colors group-hover:text-accent"
+                          >
+                            {d.title}
+                          </a>
+                        ) : (
+                          <span className="text-muted">{d.title}</span>
+                        )}
+                      </td>
+                      <td className="py-[22px] pr-6 text-[15px] whitespace-nowrap text-muted tabular-nums">
+                        {date || '—'}
+                      </td>
+                      <td className="py-[22px] pr-6 text-[15px] whitespace-nowrap text-muted">
+                        {source || '—'}
+                      </td>
+                      <td className="py-[22px] text-right whitespace-nowrap">
+                        {href ? (
+                          <a
+                            href={href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${file ? t('openData.download') : t('about.dDocOpen')}: ${d.title}`}
+                            className="inline-flex items-center gap-1.5 text-[15px] font-bold text-accent"
+                          >
+                            {file ? t('openData.download') : t('about.dDocOpen')}
+                            <ArrowUpRight
+                              size={16}
+                              className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            />
+                          </a>
+                        ) : (
+                          <span className="rounded-full bg-soft px-3 py-1.5 text-xs font-bold text-subtle">
+                            {t('about.dDocPending')}
+                          </span>
+                        )}
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </section>
+        )}
+        {/* Planshet: hujjatlar qatorlari */}
+        {docs.docs.length > 0 && (
+          <section className="wrap section lap:hidden">
             <h2 className="h2 mb-4">{t('about.documents')}</h2>
             <div>
               {docs.docs.map((d) => (

@@ -361,7 +361,13 @@
     "dEraUzCity": "Jizzax",
     "dHistGap": "{n} yil",
     "dNumbersKicker": "Raqamlarda",
-    "dLeadersTitle": "Universitet rahbariyati"
+    "dLeadersTitle": "Universitet rahbariyati",
+    "dDocsKicker": "Hujjatlar",
+    "dDocTitle": "Hujjat",
+    "dDocDate": "Sana",
+    "dDocSource": "Manba",
+    "dDocOpen": "Ochish",
+    "dDocPending": "Hali joylanmagan"
   },
   "science": {
     "mCenters": "{count} ta markaz",

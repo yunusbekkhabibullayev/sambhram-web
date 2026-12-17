@@ -361,7 +361,13 @@
     "dEraUzCity": "Jizzakh",
     "dHistGap": "{n} years",
     "dNumbersKicker": "In numbers",
-    "dLeadersTitle": "University leadership"
+    "dLeadersTitle": "University leadership",
+    "dDocsKicker": "Documents",
+    "dDocTitle": "Document",
+    "dDocDate": "Date",
+    "dDocSource": "Source",
+    "dDocOpen": "Open",
+    "dDocPending": "Not yet published"
   },
   "science": {
     "mCenters": "{count, plural, one {# centre} other {# centres}}",
