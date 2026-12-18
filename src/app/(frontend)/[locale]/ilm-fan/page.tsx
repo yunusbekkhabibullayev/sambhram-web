@@ -6,7 +6,7 @@ import { EventRow, NewsCard } from '@/components/cards'
 import { ArrowRight } from '@/components/icons'
 import { type MobileEvent, MobileScience } from '@/components/MobileScience'
 import { NumbersBlock, RED_GRADIENT } from '@/components/NumbersBlock'
-import { CmsImage, PageHero, SmartLink } from '@/components/ui'
+import { AccentTitle, CmsImage, Crumbs, PageHero, SmartLink } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { cmsHref, getGlobal, list, mediaUrl } from '@/lib/cms'
@@ -61,6 +61,29 @@ export default async function SciencePage({ params }: Props) {
 
   const realGrants = grants.docs.filter((g) => filled(g.title))
 
+  // Kompyuter sarlavhasi: o'ngda sahifa mundarijasi (faqat mazmuni bor bo'limlar, CMS'dagi soni bilan)
+  const index = [
+    centers.docs.length > 0 && {
+      id: 'markazlar',
+      title: t('science.centers'),
+      sub: t('science.mCenters', { count: centers.docs.length }),
+    },
+    events.docs.length > 0 && {
+      id: 'tadbirlar',
+      title: t('science.events'),
+      sub: t('science.mEvents', { count: events.docs.length }),
+    },
+    journalName && { id: 'jurnal', title: t('science.journalTitle'), sub: journalName },
+    realGrants.length > 0 && {
+      id: 'grantlar',
+      title: t('science.grants'),
+      sub: t('science.grantsCount', {
+        count: realGrants.length,
+        active: realGrants.filter((g) => g.status !== 'done').length,
+      }),
+    },
+  ].filter((x): x is { id: string; title: string; sub: string } => !!x)
+
   const eventList = (items: typeof events.docs) =>
     items.map((e) => (
       <EventRow
@@ -114,16 +137,84 @@ export default async function SciencePage({ params }: Props) {
         }))}
       />
       <div className="max-tab:hidden">
-        <PageHero
-          crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.science') }]}
-          parts={t.raw('titles.science')}
-          lead={s.intro}
-        />
+        {/* Planshet (721–1100px): umumiy sarlavha */}
+        <div className="lap:hidden">
+          <PageHero
+            crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.science') }]}
+            parts={t.raw('titles.science')}
+            lead={s.intro}
+          />
+        </div>
+        {/* Kompyuter (≥1101px): chapda sarlavha va tugmalar, o'ngda "Sahifada" mundarijasi */}
+        <section className="wrap pt-6 max-lap:hidden" data-no-reveal>
+          <div
+            className={`grid items-center gap-14 rounded-[28px] bg-soft px-11 py-12 ${index.length ? 'grid-cols-[minmax(0,1fr)_380px] min-[1280px]:grid-cols-[minmax(0,1fr)_400px]' : ''}`}
+          >
+            <div className="flex flex-col gap-[18px]">
+              <Crumbs
+                items={[{ label: t('common.home'), href: '/' }, { label: t('nav.science') }]}
+              />
+              <AccentTitle
+                parts={t.raw('titles.science')}
+                className="m-0 text-[52px] leading-[1.05] font-extrabold tracking-[-.03em] min-[1280px]:text-[60px]"
+              />
+              {s.intro && (
+                <p className="m-0 max-w-[720px] text-[19px] leading-[1.6] text-muted">{s.intro}</p>
+              )}
+              {(submit || events.docs.length > 0) && (
+                <div className="mt-1.5 flex flex-wrap gap-3">
+                  {submit && (
+                    <SmartLink href={submit} className="group btn btn-accent gap-2.5">
+                      {t('science.submit')}
+                      <ArrowRight
+                        size={18}
+                        className="transition-transform duration-150 ease-out group-hover:translate-x-[3px]"
+                      />
+                    </SmartLink>
+                  )}
+                  {events.docs.length > 0 && (
+                    <a href="#tadbirlar" className="btn btn-line">
+                      {t('science.conferences')}
+                    </a>
+                  )}
+                </div>
+              )}
+            </div>
+            {index.length > 0 && (
+              <nav
+                aria-label={t('program.onPage')}
+                className="rounded-[22px] bg-white px-6 py-2.5 shadow-[0_1px_2px_rgba(10,10,11,.04),0_20px_40px_-28px_rgba(10,10,11,.35)]"
+              >
+                <span className="block pt-3.5 pb-1.5 text-[13px] font-extrabold tracking-[.12em] text-subtle uppercase">
+                  {t('program.onPage')}
+                </span>
+                <ul className="m-0 list-none p-0">
+                  {index.map((x, i) => (
+                    <li key={x.id} className={i ? 'border-t border-[#EEF0F3]' : ''}>
+                      <a
+                        href={`#${x.id}`}
+                        className="group flex items-center justify-between gap-4 py-4"
+                      >
+                        <span className="flex min-w-0 flex-col gap-[3px]">
+                          <span className="text-base font-bold text-ink">{x.title}</span>
+                          <span className="truncate text-[13px] text-subtle">{x.sub}</span>
+                        </span>
+                        <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-soft text-ink transition-colors duration-200 ease-out group-hover:bg-accent group-hover:text-white group-focus-visible:bg-accent group-focus-visible:text-white">
+                          <ArrowRight size={18} />
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+          </div>
+        </section>
 
         <NumbersBlock title={t('science.inNumbers')} stats={s.stats ?? []} />
 
         {centers.docs.length > 0 && (
-          <section className="wrap section">
+          <section id="markazlar" className="wrap section scroll-mt-6">
             <h2 className="h2 mb-6">{t('science.centers')}</h2>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-5">
               {centers.docs.map((c, i) => {
@@ -191,7 +282,8 @@ export default async function SciencePage({ params }: Props) {
 
         {(events.docs.length > 0 || journalName) && (
           <section
-            className={`wrap section grid gap-8 ${events.docs.length > 0 && journalName ? 'lap:grid-cols-[2fr_1fr]' : ''}`}
+            id="tadbirlar"
+            className={`wrap section grid scroll-mt-6 gap-8 ${events.docs.length > 0 && journalName ? 'lap:grid-cols-[2fr_1fr]' : ''}`}
           >
             {events.docs.length > 0 && (
               <div className="flex flex-col gap-10">
@@ -211,8 +303,9 @@ export default async function SciencePage({ params }: Props) {
             )}
             {journalName && (
               <div
+                id="jurnal"
                 data-reveal
-                className={`flex flex-col gap-4 self-start rounded-3xl p-7 text-white tab:p-8 ${RED_GRADIENT}`}
+                className={`flex scroll-mt-6 flex-col gap-4 self-start rounded-3xl p-7 text-white tab:p-8 ${RED_GRADIENT}`}
               >
                 <span className="text-[13px] font-bold tracking-[.08em] text-white/80">
                   {t('science.journal')}
@@ -241,7 +334,7 @@ export default async function SciencePage({ params }: Props) {
         )}
 
         {realGrants.length > 0 && (
-          <section className="wrap section">
+          <section id="grantlar" className="wrap section scroll-mt-6">
             <h2 className="h2 mb-6">{t('science.grants')}</h2>
             <div className="overflow-x-auto rounded-[20px] border border-line">
               <table className="w-full min-w-[640px] border-collapse text-base tab:text-lg">

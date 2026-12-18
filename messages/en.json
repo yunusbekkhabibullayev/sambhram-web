@@ -401,7 +401,10 @@
     "colPeriod": "Period",
     "colStatus": "Status",
     "active": "Ongoing",
-    "done": "Completed"
+    "done": "Completed",
+    "journalTitle": "Scientific journal",
+    "grantsCount": "{count} projects · {active} ongoing",
+    "conferences": "Conferences"
   },
   "international": {
     "inNumbers": "International activity in numbers",

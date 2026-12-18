@@ -401,7 +401,10 @@
     "colPeriod": "Срок",
     "colStatus": "Статус",
     "active": "В процессе",
-    "done": "Завершён"
+    "done": "Завершён",
+    "journalTitle": "Научный журнал",
+    "grantsCount": "{count} · {active} в работе",
+    "conferences": "Конференции"
   },
   "international": {
     "inNumbers": "Международная деятельность в цифрах",

@@ -401,7 +401,10 @@
     "colPeriod": "Muddat",
     "colStatus": "Holati",
     "active": "Davom etmoqda",
-    "done": "Yakunlangan"
+    "done": "Yakunlangan",
+    "journalTitle": "Ilmiy jurnal",
+    "grantsCount": "{count} ta · {active} tasi davom etmoqda",
+    "conferences": "Konferensiyalar"
   },
   "international": {
     "inNumbers": "Xalqaro faoliyat raqamlarda",
