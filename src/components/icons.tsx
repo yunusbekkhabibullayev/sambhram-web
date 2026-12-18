@@ -100,6 +100,12 @@ export const PinIcon = (p: P) => (
   </Svg>
 )
 
+export const NavigationIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="m3 11 18-8-8 18-2-8-8-2Z" />
+  </Svg>
+)
+
 export const ClockIcon = (p: P) => (
   <Svg {...p}>
     <circle cx="12" cy="12" r="9" />

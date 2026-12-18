@@ -2,7 +2,14 @@ import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { ApplySection } from '@/components/ApplySection'
-import { ArrowUpRight, ClockIcon, MailIcon, PhoneIcon, PinIcon } from '@/components/icons'
+import {
+  ArrowUpRight,
+  ClockIcon,
+  MailIcon,
+  NavigationIcon,
+  PhoneIcon,
+  PinIcon,
+} from '@/components/icons'
 import { MobileContact } from '@/components/MobileContact'
 import { SOCIAL_ITEMS, SocialLinks } from '@/components/SocialLinks'
 import { PageHero } from '@/components/ui'
@@ -58,6 +65,7 @@ export default async function ContactPage({ params }: Props) {
       : null
   const googleUrl = c.mapUrl || (q ? `https://www.google.com/maps/search/?api=1&query=${q}` : null)
   const yandexUrl = q ? `https://yandex.uz/maps/?text=${q}` : null
+  const directionsUrl = q ? `https://www.google.com/maps/dir/?api=1&destination=${q}` : null
 
   return (
     <>
@@ -225,8 +233,95 @@ export default async function ContactPage({ params }: Props) {
           </div>
         </section>
 
+        {/* Kompyuter (≥1101px): xarita to'liq kenglikda, o'ng yuqorida manzil kartasi */}
         {address && (
-          <section className="wrap section">
+          <section className="wrap section flex flex-col gap-8 max-lap:hidden">
+            <div className="flex flex-col gap-2.5">
+              <h2 className="h2">{t('contact.addressTitle')}</h2>
+              <p className="m-0 text-xl leading-[1.5] font-medium text-subtle">
+                {t('contact.addressLead')}
+              </p>
+            </div>
+            <div className="relative">
+              {embed ? (
+                <iframe
+                  src={embed}
+                  title={t('contact.map')}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="block h-[480px] w-full rounded-2xl border-0 bg-soft"
+                />
+              ) : (
+                <div className="h-[480px] rounded-2xl bg-soft" />
+              )}
+              <div
+                data-reveal
+                className="absolute top-6 right-6 flex w-[340px] flex-col gap-4 rounded-2xl bg-white p-7 shadow-[0_1px_2px_rgba(10,10,11,.06),0_16px_40px_-16px_rgba(10,10,11,.3)]"
+              >
+                <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+                  {t('contact.address')}
+                </span>
+                <span className="text-xl leading-[1.4] font-bold text-pretty">{address}</span>
+                <div className="flex flex-col gap-2.5 text-base">
+                  {filled(main.hours) && (
+                    <span className="flex items-center gap-2.5 font-medium text-muted">
+                      <ClockIcon size={16} className="flex-none text-subtle" />
+                      {main.hours}
+                    </span>
+                  )}
+                  {main.phone && (
+                    <a
+                      href={telHref(main.phone)}
+                      className="flex items-center gap-2.5 self-start font-semibold whitespace-nowrap transition-colors hover:text-accent"
+                    >
+                      <PhoneIcon size={16} className="flex-none text-subtle" />
+                      {main.phone}
+                    </a>
+                  )}
+                </div>
+                <div className="mt-1 flex flex-col gap-2.5">
+                  {directionsUrl && (
+                    <a
+                      href={directionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-accent w-full"
+                    >
+                      <NavigationIcon size={18} />
+                      {t('contact.directions')}
+                    </a>
+                  )}
+                  <div className="flex gap-2">
+                    {[
+                      { href: yandexUrl, label: 'Yandex' },
+                      { href: googleUrl, label: 'Google' },
+                    ].map(
+                      (l) =>
+                        l.href && (
+                          <a
+                            key={l.label}
+                            href={l.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={t(
+                              l.label === 'Yandex' ? 'contact.yandex' : 'contact.google',
+                            )}
+                            className="chip flex-1 justify-center gap-1.5 font-bold"
+                          >
+                            {l.label}
+                            <ArrowUpRight size={14} />
+                          </a>
+                        ),
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {address && (
+          <section className="wrap section lap:hidden">
             <h2 className="h2 mb-2.5">{t('contact.addressTitle')}</h2>
             <p className="mt-0 mb-8 text-lg leading-[1.5] font-medium text-subtle lap:text-xl">
               {t('contact.addressLead')}
