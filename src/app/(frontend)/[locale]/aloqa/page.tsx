@@ -80,12 +80,9 @@ export default async function ContactPage({ params }: Props) {
           lead={t('contact.lead')}
         />
 
-        {/* Kompyuter (≥1101px): chapda asosiy aloqa kartasi, o'ngda bo'limlar ro'yxati (kulrang qutisiz) */}
-        <section className="wrap section grid grid-cols-[minmax(0,360px)_minmax(0,1fr)] items-start gap-10 max-lap:hidden">
-          <div
-            data-reveal
-            className="flex flex-col gap-5 rounded-2xl border border-line bg-white p-9 shadow-[0_1px_2px_rgba(10,10,11,.04),0_12px_32px_-20px_rgba(10,10,11,.18)]"
-          >
+        {/* Kompyuter (≥1101px): chapda asosiy aloqa (ramkasiz), o'ngda bo'limlar ro'yxati (kulrang qutisiz) */}
+        <section className="wrap section grid grid-cols-[minmax(0,300px)_minmax(0,1fr)] items-start gap-14 min-[1280px]:gap-16 max-lap:hidden">
+          <div data-reveal className="flex flex-col gap-5">
             <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
               {main.name}
             </span>
@@ -142,11 +139,11 @@ export default async function ContactPage({ params }: Props) {
               <h2 className="m-0 pb-3.5 text-xs font-bold tracking-[.12em] text-accent uppercase">
                 {t('contact.mDeptsTitle')}
               </h2>
-              <ul className="m-0 list-none border-b border-line p-0">
+              <ul className="m-0 list-none border-b border-line p-0 min-[1280px]:grid min-[1280px]:grid-cols-[minmax(0,1fr)_auto_auto]">
                 {depts.map((o, i) => (
                   <li
                     key={i}
-                    className="group -mx-3 grid grid-cols-[minmax(0,1fr)_minmax(0,355px)] items-center gap-4 min-[1280px]:grid-cols-[minmax(0,1fr)_190px_355px] rounded-xl border-t border-line px-3 py-[18px] transition-colors duration-150 ease-out hover:border-transparent hover:bg-soft hover:[&+li]:border-transparent"
+                    className="group -mx-3 grid grid-cols-[minmax(0,1fr)_minmax(0,355px)] items-center gap-x-8 gap-y-4 min-[1280px]:col-span-3 min-[1280px]:grid-cols-subgrid min-[1280px]:gap-x-10 rounded-xl border-t border-line px-3 py-[18px] transition-colors duration-150 ease-out hover:border-transparent hover:bg-soft hover:[&+li]:border-transparent"
                   >
                     <span className="text-lg leading-[1.4] font-bold">{o.name}</span>
                     {/* 1280px dan tor ekranda telefon va email bitta ustunda, ustma-ust */}
