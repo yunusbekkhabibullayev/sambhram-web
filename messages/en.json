@@ -404,7 +404,8 @@
     "done": "Completed",
     "journalTitle": "Scientific journal",
     "conferences": "Conferences",
-    "centersShort": "Research centres"
+    "centersShort": "Research centres",
+    "numbersLead": "Conferences, international partners and foreign faculty at a glance."
   },
   "international": {
     "inNumbers": "International activity in numbers",
@@ -423,7 +424,8 @@
     "office": "International Relations Office",
     "head": "Head of office:",
     "mEmail": "Email",
-    "mPhone": "Phone"
+    "mPhone": "Phone",
+    "numbersLead": "Partners, countries and foreign faculty at a glance."
   },
   "life": {
     "sportTitle": "Sports and student events",

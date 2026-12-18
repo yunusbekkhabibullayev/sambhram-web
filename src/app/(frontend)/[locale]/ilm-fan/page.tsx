@@ -161,7 +161,12 @@ export default async function SciencePage({ params }: Props) {
           </div>
         </section>
 
-        <NumbersBlock title={t('science.inNumbers')} stats={s.stats ?? []} />
+        <NumbersBlock
+          title={t('science.inNumbers')}
+          stats={s.stats ?? []}
+          eyebrow={t('home.statsEyebrow')}
+          lead={t('science.numbersLead')}
+        />
 
         {centers.docs.length > 0 && (
           <section id="markazlar" className="wrap section scroll-mt-6">

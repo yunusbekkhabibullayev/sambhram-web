@@ -14,34 +14,107 @@ const COLS: Record<number, string> = {
  * Qizil "... raqamlarda" bloki: oq kartalarda katta raqam (0 dan sanaladi) va izoh.
  * Ustunlar soni raqamlar soniga moslanadi — bo'sh joy qolmaydi.
  */
-export function NumbersBlock({ title, stats }: { title: string; stats: Stat[] }) {
+export function NumbersBlock({
+  title,
+  stats,
+  eyebrow,
+  lead,
+}: {
+  title: string
+  stats: Stat[]
+  eyebrow?: string
+  lead?: string
+}) {
   if (!stats.length) return null
+  const [main, ...rest] = stats
   return (
-    <section className="wrap section">
-      <div className={`rounded-[28px] p-5 tab:p-8 lap:p-12 ${RED_GRADIENT}`}>
-        <h2 className="m-0 mb-6 text-2xl font-bold text-white tab:mb-8 tab:text-[32px]">{title}</h2>
-        <div
-          className={`grid gap-4 tab:gap-5 ${stats.length === 1 ? '' : 'grid-cols-2'} ${COLS[Math.min(stats.length, 4)]}`}
-        >
-          {stats.map((x, i) => (
-            <div
-              key={x.id ?? i}
-              data-reveal
-              className={`flex flex-col items-center justify-center gap-3 rounded-3xl bg-[#fafafa] px-4 py-8 text-center transition-transform duration-300 hover:-translate-y-1.5 motion-reduce:transition-none tab:py-10 ${stats.length > 1 && stats.length % 2 === 1 && i === stats.length - 1 ? 'col-span-2 lap:col-span-1' : ''}`}
-            >
-              <span
-                data-countup
-                className="text-[44px] leading-none font-extrabold whitespace-nowrap text-accent tab:text-[56px]"
-              >
-                {x.value}
-              </span>
-              {x.label && (
-                <span className="text-[17px] leading-snug text-body tab:text-xl">{x.label}</span>
-              )}
-            </div>
-          ))}
+    <>
+      {/* Kompyuter (≥1101px): bosh sahifadagi "Universitet raqamlarda" tuzilishi —
+        sarlavha oq fonda, birinchi raqam katta qizil kartada, qolganlari o'ngda oq kartalarda */}
+      <section className="wrap section flex flex-col gap-10 max-lap:hidden">
+        <div className="flex flex-col gap-3">
+          {eyebrow && (
+            <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+              {eyebrow}
+            </span>
+          )}
+          <h2 className="h2">{title}</h2>
+          {lead && (
+            <p className="m-0 max-w-[60ch] text-[17px] leading-relaxed text-pretty text-[#4B5563]">
+              {lead}
+            </p>
+          )}
         </div>
-      </div>
-    </section>
+        <div className={`grid gap-5 ${rest.length ? 'grid-cols-[7fr_5fr]' : ''}`}>
+          <div
+            data-reveal
+            className="flex flex-col justify-between gap-6 rounded-2xl bg-accent p-11 text-white"
+          >
+            <span
+              data-countup
+              className="inline-block text-[96px] leading-[.9] font-extrabold tracking-[-0.04em] tabular-nums"
+            >
+              {main.value}
+            </span>
+            {main.label && (
+              <span className="max-w-[44ch] text-[19px] leading-[1.55] text-white/90">
+                {main.label}
+              </span>
+            )}
+          </div>
+          {rest.length > 0 && (
+            <div className="flex flex-col gap-5 [&>*]:flex-1">
+              {rest.map((x, i) => (
+                <div
+                  key={x.id ?? i}
+                  data-reveal
+                  className="flex flex-col justify-center gap-2.5 rounded-2xl border border-line bg-white px-8 py-7"
+                >
+                  <span
+                    data-countup
+                    className="inline-block text-5xl leading-none font-extrabold tracking-[-0.03em] text-accent tabular-nums"
+                  >
+                    {x.value}
+                  </span>
+                  {x.label && (
+                    <span className="text-base leading-normal text-muted">{x.label}</span>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Telefon va planshet: qizil blok */}
+      <section className="wrap section lap:hidden">
+        <div className={`rounded-[28px] p-5 tab:p-8 lap:p-12 ${RED_GRADIENT}`}>
+          <h2 className="m-0 mb-6 text-2xl font-bold text-white tab:mb-8 tab:text-[32px]">
+            {title}
+          </h2>
+          <div
+            className={`grid gap-4 tab:gap-5 ${stats.length === 1 ? '' : 'grid-cols-2'} ${COLS[Math.min(stats.length, 4)]}`}
+          >
+            {stats.map((x, i) => (
+              <div
+                key={x.id ?? i}
+                data-reveal
+                className={`flex flex-col items-center justify-center gap-3 rounded-3xl bg-[#fafafa] px-4 py-8 text-center transition-transform duration-300 hover:-translate-y-1.5 motion-reduce:transition-none tab:py-10 ${stats.length > 1 && stats.length % 2 === 1 && i === stats.length - 1 ? 'col-span-2 lap:col-span-1' : ''}`}
+              >
+                <span
+                  data-countup
+                  className="text-[44px] leading-none font-extrabold whitespace-nowrap text-accent tab:text-[56px]"
+                >
+                  {x.value}
+                </span>
+                {x.label && (
+                  <span className="text-[17px] leading-snug text-body tab:text-xl">{x.label}</span>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   )
 }

@@ -99,7 +99,12 @@ export default async function InternationalPage({ params }: Props) {
           lead={g.intro}
         />
 
-        <NumbersBlock title={t('international.inNumbers')} stats={stats} />
+        <NumbersBlock
+          title={t('international.inNumbers')}
+          stats={stats}
+          eyebrow={t('home.statsEyebrow')}
+          lead={t('international.numbersLead')}
+        />
 
         {partners.docs.length > 0 && (
           <section className="wrap section">

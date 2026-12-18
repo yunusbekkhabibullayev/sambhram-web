@@ -404,7 +404,8 @@
     "done": "Yakunlangan",
     "journalTitle": "Ilmiy jurnal",
     "conferences": "Konferensiyalar",
-    "centersShort": "Ilmiy markazlar"
+    "centersShort": "Ilmiy markazlar",
+    "numbersLead": "Anjumanlar, xalqaro hamkorlar va xorijiy o‘qituvchilar — bir qarashda."
   },
   "international": {
     "inNumbers": "Xalqaro faoliyat raqamlarda",
@@ -423,7 +424,8 @@
     "office": "Xalqaro aloqalar bo'limi",
     "head": "Bo'lim boshlig'i:",
     "mEmail": "Elektron pochta",
-    "mPhone": "Telefon"
+    "mPhone": "Telefon",
+    "numbersLead": "Hamkorlar, davlatlar va xorijiy o‘qituvchilar — bir qarashda."
   },
   "life": {
     "sportTitle": "Sport va talabalar tadbirlari",
