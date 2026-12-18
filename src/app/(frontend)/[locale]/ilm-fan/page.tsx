@@ -61,28 +61,21 @@ export default async function SciencePage({ params }: Props) {
 
   const realGrants = grants.docs.filter((g) => filled(g.title))
 
-  // Kompyuter sarlavhasi: o'ngda sahifa mundarijasi (faqat mazmuni bor bo'limlar, CMS'dagi soni bilan)
+  // Kompyuter sarlavhasi: matn ostida bo'lim tugmachalari (faqat mazmuni bor bo'limlar, CMS'dagi soni bilan)
   const index = [
     centers.docs.length > 0 && {
       id: 'markazlar',
-      title: t('science.centers'),
-      sub: t('science.mCenters', { count: centers.docs.length }),
+      title: t('science.centersShort'),
+      n: centers.docs.length,
     },
     events.docs.length > 0 && {
       id: 'tadbirlar',
-      title: t('science.events'),
-      sub: t('science.mEvents', { count: events.docs.length }),
+      title: t('science.conferences'),
+      n: events.docs.length,
     },
-    journalName && { id: 'jurnal', title: t('science.journalTitle'), sub: journalName },
-    realGrants.length > 0 && {
-      id: 'grantlar',
-      title: t('science.grants'),
-      sub: t('science.grantsCount', {
-        count: realGrants.length,
-        active: realGrants.filter((g) => g.status !== 'done').length,
-      }),
-    },
-  ].filter((x): x is { id: string; title: string; sub: string } => !!x)
+    journalName && { id: 'jurnal', title: t('science.journalTitle'), n: 0 },
+    realGrants.length > 0 && { id: 'grantlar', title: t('science.grants'), n: realGrants.length },
+  ].filter((x): x is { id: string; title: string; n: number } => !!x)
 
   const eventList = (items: typeof events.docs) =>
     items.map((e) => (
@@ -145,62 +138,24 @@ export default async function SciencePage({ params }: Props) {
             lead={s.intro}
           />
         </div>
-        {/* Kompyuter (≥1101px): chapda sarlavha va tugmalar, o'ngda "Sahifada" mundarijasi */}
+        {/* Kompyuter (≥1101px): Ta'lim sahifasi uslubida sarlavha, ostida bo'lim tugmachalari */}
         <section className="wrap pt-6 max-lap:hidden" data-no-reveal>
-          <div
-            className={`grid items-center gap-14 ${index.length ? 'grid-cols-[minmax(0,1fr)_380px] min-[1280px]:grid-cols-[minmax(0,1fr)_400px]' : ''}`}
-          >
-            <div className="flex flex-col gap-[18px]">
-              <Crumbs
-                items={[{ label: t('common.home'), href: '/' }, { label: t('nav.science') }]}
-              />
-              <AccentTitle parts={t.raw('titles.science')} />
-              {s.intro && <p className="lead m-0 max-w-[760px]">{s.intro}</p>}
-              {(submit || events.docs.length > 0) && (
-                <div className="mt-1.5 flex flex-wrap gap-3">
-                  {submit && (
-                    <SmartLink href={submit} className="group btn btn-accent gap-2.5">
-                      {t('science.submit')}
-                      <ArrowRight
-                        size={18}
-                        className="transition-transform duration-150 ease-out group-hover:translate-x-[3px]"
-                      />
-                    </SmartLink>
-                  )}
-                  {events.docs.length > 0 && (
-                    <a href="#tadbirlar" className="btn btn-line">
-                      {t('science.conferences')}
-                    </a>
-                  )}
-                </div>
-              )}
-            </div>
+          <div className="flex flex-col gap-[18px]">
+            <Crumbs items={[{ label: t('common.home'), href: '/' }, { label: t('nav.science') }]} />
+            <AccentTitle parts={t.raw('titles.science')} />
+            {s.intro && <p className="lead m-0 max-w-[760px]">{s.intro}</p>}
             {index.length > 0 && (
-              <nav
-                aria-label={t('program.onPage')}
-                className="rounded-[22px] bg-white px-6 py-2.5 shadow-[0_1px_2px_rgba(10,10,11,.04),0_20px_40px_-28px_rgba(10,10,11,.35)]"
-              >
-                <span className="block pt-3.5 pb-1.5 text-[13px] font-extrabold tracking-[.12em] text-subtle uppercase">
-                  {t('program.onPage')}
-                </span>
-                <ul className="m-0 list-none p-0">
-                  {index.map((x, i) => (
-                    <li key={x.id} className={i ? 'border-t border-[#EEF0F3]' : ''}>
-                      <a
-                        href={`#${x.id}`}
-                        className="group flex items-center justify-between gap-4 py-4"
-                      >
-                        <span className="flex min-w-0 flex-col gap-[3px]">
-                          <span className="text-base font-bold text-ink">{x.title}</span>
-                          <span className="truncate text-[13px] text-subtle">{x.sub}</span>
-                        </span>
-                        <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-soft text-ink transition-colors duration-200 ease-out group-hover:bg-accent group-hover:text-white group-focus-visible:bg-accent group-focus-visible:text-white">
-                          <ArrowRight size={18} />
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+              <nav aria-label={t('program.onPage')} className="mt-1.5 flex flex-wrap gap-2.5">
+                {index.map((x) => (
+                  <a key={x.id} href={`#${x.id}`} className="chip gap-2 font-bold">
+                    {x.title}
+                    {x.n > 0 && (
+                      <span className="inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-full bg-soft px-1.5 text-xs font-bold text-muted">
+                        {x.n}
+                      </span>
+                    )}
+                  </a>
+                ))}
               </nav>
             )}
           </div>

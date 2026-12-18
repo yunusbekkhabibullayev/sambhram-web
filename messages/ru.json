@@ -403,8 +403,8 @@
     "active": "В процессе",
     "done": "Завершён",
     "journalTitle": "Научный журнал",
-    "grantsCount": "{count} · {active} в работе",
-    "conferences": "Конференции"
+    "conferences": "Конференции",
+    "centersShort": "Научные центры"
   },
   "international": {
     "inNumbers": "Международная деятельность в цифрах",

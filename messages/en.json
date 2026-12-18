@@ -403,8 +403,8 @@
     "active": "Ongoing",
     "done": "Completed",
     "journalTitle": "Scientific journal",
-    "grantsCount": "{count} projects · {active} ongoing",
-    "conferences": "Conferences"
+    "conferences": "Conferences",
+    "centersShort": "Research centres"
   },
   "international": {
     "inNumbers": "International activity in numbers",

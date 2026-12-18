@@ -403,8 +403,8 @@
     "active": "Davom etmoqda",
     "done": "Yakunlangan",
     "journalTitle": "Ilmiy jurnal",
-    "grantsCount": "{count} ta · {active} tasi davom etmoqda",
-    "conferences": "Konferensiyalar"
+    "conferences": "Konferensiyalar",
+    "centersShort": "Ilmiy markazlar"
   },
   "international": {
     "inNumbers": "Xalqaro faoliyat raqamlarda",
