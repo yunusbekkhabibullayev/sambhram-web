@@ -30,7 +30,8 @@ export function NumbersBlock({
   return (
     <>
       {/* Kompyuter (≥1101px): bosh sahifadagi "Universitet raqamlarda" tuzilishi —
-        sarlavha oq fonda, birinchi raqam katta qizil kartada, qolganlari o'ngda oq kartalarda */}
+        sarlavha oq fonda, birinchi raqam torroq qizil kartada (raqam va izoh yonma-yon),
+        qolganlari o'ngda oq kartalarda — raqam va izoh bir qatorda */}
       <section className="wrap section flex flex-col gap-10 max-lap:hidden">
         <div className="flex flex-col gap-3">
           {eyebrow && (
@@ -45,19 +46,19 @@ export function NumbersBlock({
             </p>
           )}
         </div>
-        <div className={`grid gap-5 ${rest.length ? 'grid-cols-[7fr_5fr]' : ''}`}>
+        <div className={`grid gap-5 ${rest.length ? 'grid-cols-[5fr_7fr]' : ''}`}>
           <div
             data-reveal
-            className="flex flex-col justify-between gap-6 rounded-2xl bg-accent p-11 text-white"
+            className="flex items-center gap-6 rounded-2xl bg-accent px-10 py-8 text-white"
           >
             <span
               data-countup
-              className="inline-block text-[96px] leading-[.9] font-extrabold tracking-[-0.04em] tabular-nums"
+              className="inline-block flex-none text-[96px] leading-[.9] font-extrabold tracking-[-0.04em] tabular-nums"
             >
               {main.value}
             </span>
             {main.label && (
-              <span className="max-w-[44ch] text-[19px] leading-[1.55] text-white/90">
+              <span className="text-[17px] leading-normal text-pretty text-white/90">
                 {main.label}
               </span>
             )}
@@ -68,16 +69,18 @@ export function NumbersBlock({
                 <div
                   key={x.id ?? i}
                   data-reveal
-                  className="flex flex-col justify-center gap-2.5 rounded-2xl border border-line bg-white px-8 py-7"
+                  className="flex items-center gap-5 rounded-2xl border border-line bg-white px-8 py-6"
                 >
                   <span
                     data-countup
-                    className="inline-block text-5xl leading-none font-extrabold tracking-[-0.03em] text-accent tabular-nums"
+                    className="inline-block min-w-[72px] flex-none text-5xl leading-none font-extrabold tracking-[-0.03em] text-accent tabular-nums"
                   >
                     {x.value}
                   </span>
                   {x.label && (
-                    <span className="text-base leading-normal text-muted">{x.label}</span>
+                    <span className="text-base leading-normal text-pretty text-muted">
+                      {x.label}
+                    </span>
                   )}
                 </div>
               ))}
