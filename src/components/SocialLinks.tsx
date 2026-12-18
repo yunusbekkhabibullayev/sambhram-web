@@ -7,7 +7,7 @@ export type Socials = {
   facebook?: string | null
 }
 
-const ITEMS = [
+export const SOCIAL_ITEMS = [
   { key: 'telegram', label: 'Telegram', Icon: TelegramIcon },
   { key: 'instagram', label: 'Instagram', Icon: InstagramIcon },
   { key: 'facebook', label: 'Facebook', Icon: FacebookIcon },
@@ -31,7 +31,7 @@ export function SocialLinks({
   showAll?: boolean
   className?: string
 }) {
-  const items = showAll ? ITEMS : ITEMS.filter((i) => socials?.[i.key])
+  const items = showAll ? SOCIAL_ITEMS : SOCIAL_ITEMS.filter((i) => socials?.[i.key])
   if (!items.length) return null
   const box = { width: Math.max(size, 32), height: Math.max(size, 32) }
   const cls = `flex items-center justify-center rounded-full border-[1.5px] ${light ? 'border-white/60 text-white' : 'border-accent text-accent'}`
@@ -52,7 +52,14 @@ export function SocialLinks({
             <Icon size={size > 36 ? 16 : 14} />
           </a>
         ) : (
-          <span key={key} role="img" aria-label={label} title={label} style={box} className={`${cls} cursor-default`}>
+          <span
+            key={key}
+            role="img"
+            aria-label={label}
+            title={label}
+            style={box}
+            className={`${cls} cursor-default`}
+          >
             <Icon size={size > 36 ? 16 : 14} />
           </span>
         )

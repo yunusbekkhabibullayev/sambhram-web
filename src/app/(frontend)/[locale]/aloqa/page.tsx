@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { ApplySection } from '@/components/ApplySection'
 import { ArrowUpRight, ClockIcon, MailIcon, PhoneIcon, PinIcon } from '@/components/icons'
 import { MobileContact } from '@/components/MobileContact'
-import { SocialLinks } from '@/components/SocialLinks'
+import { SOCIAL_ITEMS, SocialLinks } from '@/components/SocialLinks'
 import { PageHero } from '@/components/ui'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal } from '@/lib/cms'
@@ -45,6 +45,9 @@ export default async function ContactPage({ params }: Props) {
     ...(c.departments ?? []).map((d) => ({ name: d.name, phone: d.phone, email: d.email })),
   ]
 
+  const [main, ...depts] = offices
+  const socials = SOCIAL_ITEMS.filter((x) => site.socials?.[x.key])
+
   // Xarita: CMS'dagi embed bo'lmasa, manzil bo'yicha Google xaritasi
   const address = site.address?.trim() || null
   const q = address ? encodeURIComponent(`Sambhram University, ${address}`) : null
@@ -77,7 +80,114 @@ export default async function ContactPage({ params }: Props) {
           lead={t('contact.lead')}
         />
 
-        <section className="wrap section">
+        {/* Kompyuter (≥1101px): chapda asosiy aloqa kartasi, o'ngda bo'limlar ro'yxati (kulrang qutisiz) */}
+        <section className="wrap section grid grid-cols-[4fr_8fr] items-start gap-12 max-lap:hidden">
+          <div
+            data-reveal
+            className="flex flex-col gap-5 rounded-2xl border border-line bg-white p-9 shadow-[0_1px_2px_rgba(10,10,11,.04),0_12px_32px_-20px_rgba(10,10,11,.18)]"
+          >
+            <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+              {main.name}
+            </span>
+            {main.phone && (
+              <a
+                href={telHref(main.phone)}
+                className="self-start text-[32px] leading-[1.1] font-extrabold tracking-[-.01em] whitespace-nowrap transition-colors hover:text-accent"
+              >
+                {main.phone}
+              </a>
+            )}
+            <div className="flex flex-col gap-3 text-base">
+              {main.email && (
+                <a
+                  href={mailHref(main.email)}
+                  className="flex items-center gap-2.5 self-start font-semibold transition-colors hover:text-accent"
+                >
+                  <MailIcon size={16} className="flex-none text-subtle" />
+                  {main.email}
+                </a>
+              )}
+              {filled(main.hours) && (
+                <span className="flex items-center gap-2.5 font-medium text-muted">
+                  <ClockIcon size={16} className="flex-none text-subtle" />
+                  {t('contact.workHours')}: {main.hours}
+                </span>
+              )}
+              {address && (
+                <span className="flex items-start gap-2.5 font-medium text-muted">
+                  <PinIcon size={16} className="mt-1 flex-none text-subtle" />
+                  {address}
+                </span>
+              )}
+            </div>
+            {socials.length > 0 && (
+              <div className="mt-1 flex flex-wrap gap-2">
+                {socials.map((x) => (
+                  <a
+                    key={x.key}
+                    href={site.socials![x.key]!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="chip gap-2 font-bold"
+                  >
+                    <x.Icon size={16} />
+                    {x.label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+          {depts.length > 0 && (
+            <div className="flex flex-col">
+              <h2 className="m-0 pb-3.5 text-xs font-bold tracking-[.12em] text-accent uppercase">
+                {t('contact.mDeptsTitle')}
+              </h2>
+              <ul className="m-0 list-none border-b border-line p-0">
+                {depts.map((o, i) => (
+                  <li
+                    key={i}
+                    className="group -mx-3 grid grid-cols-[minmax(0,1fr)_minmax(0,320px)] items-center gap-4 min-[1280px]:grid-cols-[minmax(0,1fr)_190px_330px] rounded-xl border-t border-line px-3 py-[18px] transition-colors duration-150 ease-out hover:border-transparent hover:bg-soft hover:[&+li]:border-transparent"
+                  >
+                    <span className="text-base leading-[1.4] font-bold">{o.name}</span>
+                    {/* 1280px dan tor ekranda telefon va email bitta ustunda, ustma-ust */}
+                    <div className="flex min-w-0 flex-col gap-1.5 min-[1280px]:contents">
+                      {o.phone ? (
+                        <a
+                          href={telHref(o.phone)}
+                          className="flex items-center gap-2.5 self-start font-semibold whitespace-nowrap min-[1280px]:self-center transition-colors group-hover:text-accent hover:text-accent"
+                        >
+                          <PhoneIcon size={16} className="flex-none text-subtle" />
+                          {o.phone}
+                        </a>
+                      ) : (
+                        <span aria-hidden="true" className="text-[#9CA3AF] max-[1279px]:hidden">
+                          —
+                        </span>
+                      )}
+                      {o.email ? (
+                        <a
+                          href={mailHref(o.email)}
+                          className="flex min-w-0 items-center gap-2.5 text-[15px] font-semibold transition-colors hover:text-accent"
+                        >
+                          <MailIcon size={16} className="flex-none text-subtle" />
+                          <span className="truncate" title={o.email}>
+                            {o.email}
+                          </span>
+                        </a>
+                      ) : (
+                        <span aria-hidden="true" className="text-[#9CA3AF]">
+                          —
+                        </span>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </section>
+
+        <section className="wrap section lap:hidden">
           <div className="rounded-3xl bg-soft p-6 tab:p-10 tab:pb-[50px] lap:max-w-[920px]">
             <div className="grid gap-x-6 gap-y-8 tab:grid-cols-2">
               {offices.map((o, i) => (
