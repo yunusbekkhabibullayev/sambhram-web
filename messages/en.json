@@ -207,10 +207,12 @@
     "colPrice": "Fee (UZS)",
     "grantsTitle": "Rector's scholarships",
     "conditions": "Admission requirements",
-    "grantUpTo": "maximum discount",
     "grantCond1": "Based on exam score",
     "grantCond2": "Reviewed every academic year",
-    "grantRegs": "Regulations on benefits and discounts"
+    "grantRegs": "Regulations on benefits and discounts",
+    "grantHead": "<b>Up to {pct}%</b> off tuition",
+    "grantTableHead": "Annual tuition — with a {pct}% grant",
+    "grantNoteSmall": "The discount depends on the exam score; {pct}% is the maximum."
   },
   "program": {
     "choose": "Choose a programme",

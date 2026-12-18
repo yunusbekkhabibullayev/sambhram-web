@@ -207,10 +207,12 @@
     "colPrice": "Narx (so'm)",
     "grantsTitle": "Rektorat grantlari",
     "conditions": "Qabul shartlari",
-    "grantUpTo": "gacha chegirma",
     "grantCond1": "Imtihondagi ball asosida",
     "grantCond2": "Har o'quv yili qayta ko'rib chiqiladi",
-    "grantRegs": "Imtiyoz va chegirmalar nizomi"
+    "grantRegs": "Imtiyoz va chegirmalar nizomi",
+    "grantHead": "Kontraktdan <b>{pct}% gacha</b> chegirma",
+    "grantTableHead": "Yillik kontrakt — {pct}% grant bilan",
+    "grantNoteSmall": "Chegirma miqdori imtihondagi ballga qarab belgilanadi; {pct}% — eng yuqori daraja."
   },
   "program": {
     "choose": "Yo'nalishni tanlash",

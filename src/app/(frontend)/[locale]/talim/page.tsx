@@ -58,56 +58,93 @@ export default async function ProgramsPage({ params }: Props) {
     </div>
   )
 
-  // Kompyuter: grant bloki — katta foiz (grantNote ichidan olinadi), shartlar, ikki tugma
-  const grantPct = filled(admission.grantNote)?.match(/(\d+)\s*%/)?.[1]
+  // Kompyuter: grant bloki (C variant) — chapda matn va tugmalar, o'ngda chegirma pulda.
+  // Foiz grantNote ichidan olinadi; narx har daraja bo'yicha birinchi yo'nalishdan hisoblanadi.
+  const grantPct = Number(filled(admission.grantNote)?.match(/(\d+)\s*%/)?.[1] ?? 0)
+  const fmt = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
+  const grantRows = grantPct
+    ? (['bachelor', 'master'] as const).flatMap((lv) => {
+        const raw = programs.docs.find((x) => x.level === lv && x.price)?.price
+        const n = raw ? Number(raw.replace(/[^\d]/g, '')) : 0
+        if (!n) return []
+        return [
+          {
+            lv,
+            label: lv === 'master' ? t('common.master') : t('common.bachelor'),
+            full: fmt(n),
+            withGrant: fmt((n * (100 - grantPct)) / 100),
+          },
+        ]
+      })
+    : []
   const desktopGrants = filled(admission.grantNote) && (
     <div
-      className={`grid items-center gap-8 rounded-[28px] bg-accent px-8 py-8 text-white min-[1280px]:gap-12 min-[1280px]:px-10 min-[1280px]:py-9 ${grantPct ? 'grid-cols-[auto_minmax(0,1fr)_auto]' : 'grid-cols-[minmax(0,1fr)_auto]'}`}
+      className={`grid gap-10 rounded-[28px] border border-line bg-white p-8 shadow-[0_24px_48px_-32px_rgba(10,10,11,.3)] min-[1280px]:gap-14 min-[1280px]:p-10 ${grantRows.length ? 'grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]' : ''}`}
     >
-      {grantPct && (
-        <div className="flex flex-col gap-1.5 border-r border-white/25 pr-8 min-[1280px]:pr-12">
-          <span className="text-[72px] leading-[.9] font-black tracking-[-.04em] min-[1280px]:text-[88px]">
-            {grantPct}%
-          </span>
-          <span className="text-[15px] font-bold text-white/85">{t('programs.grantUpTo')}</span>
-        </div>
-      )}
-      <div className="flex flex-col gap-3.5">
-        <span className="text-[13px] font-extrabold tracking-[.12em] text-white/75 uppercase">
+      <div className="flex flex-col gap-4">
+        <span className="text-[13px] font-extrabold tracking-[.12em] text-accent uppercase">
           {t('programs.grantsTitle')}
         </span>
-        <p className="m-0 text-[22px] leading-[1.25] font-extrabold min-[1280px]:text-[26px]">
-          {admission.grantNote}
-        </p>
-        <ul className="m-0 flex list-none flex-wrap gap-x-7 gap-y-2 p-0">
+        <h2 className="m-0 text-[30px] leading-[1.15] font-extrabold text-ink min-[1280px]:text-[34px]">
+          {grantPct
+            ? t.rich('programs.grantHead', {
+                pct: grantPct,
+                b: (c) => <span className="text-accent">{c}</span>,
+              })
+            : t('programs.grantsTitle')}
+        </h2>
+        <p className="m-0 text-[17px] leading-[1.6] text-muted">{admission.grantNote}</p>
+        <ul className="m-0 flex list-none flex-col gap-2 p-0">
           {[t('programs.grantCond1'), t('programs.grantCond2')].map((c) => (
-            <li key={c} className="flex items-center gap-2.5 text-[15px] font-semibold">
-              <span className="flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full bg-white/20">
+            <li key={c} className="flex items-center gap-2.5 text-[15px] font-semibold text-ink">
+              <span className="flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full bg-accent/8 text-accent">
                 <CheckIcon width={13} height={13} />
               </span>
               {c}
             </li>
           ))}
         </ul>
+        <div className="mt-1.5 flex flex-wrap gap-2.5">
+          <Link href="/qabul" className="group btn btn-md btn-accent gap-2.5">
+            {t('programs.conditions')}
+            <ArrowRight
+              width={18}
+              height={18}
+              aria-hidden="true"
+              className="transition-transform duration-150 ease-out group-hover:translate-x-[3px]"
+            />
+          </Link>
+          <Link href="/ochiq-malumotlar?bolim=tuition" className="btn btn-md btn-line gap-2.5">
+            <DocIcon size={18} />
+            {t('programs.grantRegs')}
+          </Link>
+        </div>
       </div>
-      <div className="flex flex-col gap-2.5">
-        <Link href="/qabul" className="group btn btn-white gap-2.5">
-          {t('programs.conditions')}
-          <ArrowRight
-            width={18}
-            height={18}
-            aria-hidden="true"
-            className="transition-transform duration-150 ease-out group-hover:translate-x-[3px]"
-          />
-        </Link>
-        <Link
-          href="/ochiq-malumotlar?bolim=tuition"
-          className="btn btn-md gap-2.5 border-[1.5px] border-white/40 text-white transition-colors duration-150 ease-out hover:bg-white/10"
-        >
-          <DocIcon size={18} />
-          {t('programs.grantRegs')}
-        </Link>
-      </div>
+      {grantRows.length > 0 && (
+        <div className="flex flex-col self-center">
+          <span className="pb-3 text-[13px] font-extrabold tracking-[.08em] text-subtle uppercase">
+            {t('programs.grantTableHead', { pct: grantPct })}
+          </span>
+          {grantRows.map((r) => (
+            <div
+              key={r.lv}
+              className="grid grid-cols-[minmax(0,.8fr)_minmax(0,1fr)_minmax(0,1.1fr)] items-center gap-5 border-t border-line py-4"
+            >
+              <span className="text-[15px] font-bold text-ink">{r.label}</span>
+              <s className="text-[15px] whitespace-nowrap text-subtle tabular-nums">{r.full}</s>
+              <span className="flex flex-col">
+                <span className="text-[20px] leading-tight font-extrabold whitespace-nowrap text-accent tabular-nums">
+                  {r.withGrant}
+                </span>
+                <span className="text-[13px] text-subtle">{t('common.pricePerYear')}</span>
+              </span>
+            </div>
+          ))}
+          <span className="border-t border-line pt-3 text-[13px] text-subtle">
+            {t('programs.grantNoteSmall', { pct: grantPct })}
+          </span>
+        </div>
+      )}
     </div>
   )
 
