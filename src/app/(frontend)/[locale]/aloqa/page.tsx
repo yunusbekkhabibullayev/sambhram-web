@@ -81,7 +81,7 @@ export default async function ContactPage({ params }: Props) {
         />
 
         {/* Kompyuter (≥1101px): chapda asosiy aloqa kartasi, o'ngda bo'limlar ro'yxati (kulrang qutisiz) */}
-        <section className="wrap section grid grid-cols-[4fr_8fr] items-start gap-12 max-lap:hidden">
+        <section className="wrap section grid grid-cols-[minmax(0,360px)_minmax(0,1fr)] items-start gap-10 max-lap:hidden">
           <div
             data-reveal
             className="flex flex-col gap-5 rounded-2xl border border-line bg-white p-9 shadow-[0_1px_2px_rgba(10,10,11,.04),0_12px_32px_-20px_rgba(10,10,11,.18)]"
@@ -97,7 +97,7 @@ export default async function ContactPage({ params }: Props) {
                 {main.phone}
               </a>
             )}
-            <div className="flex flex-col gap-3 text-base">
+            <div className="flex flex-col gap-3 text-[17px]">
               {main.email && (
                 <a
                   href={mailHref(main.email)}
@@ -146,15 +146,15 @@ export default async function ContactPage({ params }: Props) {
                 {depts.map((o, i) => (
                   <li
                     key={i}
-                    className="group -mx-3 grid grid-cols-[minmax(0,1fr)_minmax(0,320px)] items-center gap-4 min-[1280px]:grid-cols-[minmax(0,1fr)_190px_330px] rounded-xl border-t border-line px-3 py-[18px] transition-colors duration-150 ease-out hover:border-transparent hover:bg-soft hover:[&+li]:border-transparent"
+                    className="group -mx-3 grid grid-cols-[minmax(0,1fr)_minmax(0,355px)] items-center gap-4 min-[1280px]:grid-cols-[minmax(0,1fr)_190px_355px] rounded-xl border-t border-line px-3 py-[18px] transition-colors duration-150 ease-out hover:border-transparent hover:bg-soft hover:[&+li]:border-transparent"
                   >
-                    <span className="text-base leading-[1.4] font-bold">{o.name}</span>
+                    <span className="text-lg leading-[1.4] font-bold">{o.name}</span>
                     {/* 1280px dan tor ekranda telefon va email bitta ustunda, ustma-ust */}
                     <div className="flex min-w-0 flex-col gap-1.5 min-[1280px]:contents">
                       {o.phone ? (
                         <a
                           href={telHref(o.phone)}
-                          className="flex items-center gap-2.5 self-start font-semibold whitespace-nowrap min-[1280px]:self-center transition-colors group-hover:text-accent hover:text-accent"
+                          className="flex items-center gap-2.5 self-start text-[17px] font-semibold whitespace-nowrap min-[1280px]:self-center transition-colors group-hover:text-accent hover:text-accent"
                         >
                           <PhoneIcon size={16} className="flex-none text-subtle" />
                           {o.phone}
@@ -167,7 +167,7 @@ export default async function ContactPage({ params }: Props) {
                       {o.email ? (
                         <a
                           href={mailHref(o.email)}
-                          className="flex min-w-0 items-center gap-2.5 text-[15px] font-semibold transition-colors hover:text-accent"
+                          className="flex min-w-0 items-center gap-2.5 text-[17px] font-semibold transition-colors hover:text-accent"
                         >
                           <MailIcon size={16} className="flex-none text-subtle" />
                           <span className="truncate" title={o.email}>
