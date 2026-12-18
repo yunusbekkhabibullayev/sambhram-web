@@ -153,7 +153,15 @@ export const PageBanner = ({
   lead?: string | null
 }) => (
   <section className="wrap pt-6" data-no-reveal>
-    <div className="phd relative flex min-h-[260px] flex-col justify-end overflow-hidden rounded-[28px] text-white tab:min-h-[360px] lap:min-h-[440px]">
+    {/* Kompyuter: sarlavha boshqa sahifalardagi kabi oq fonda, rasm ostida */}
+    <div className="flex max-w-[760px] flex-col gap-[18px] max-lap:hidden">
+      <Crumbs items={crumbs} />
+      <AccentTitle parts={parts} />
+      {lead && <p className="lead m-0">{lead}</p>}
+    </div>
+    <div
+      className={`phd relative flex min-h-[260px] flex-col justify-end overflow-hidden rounded-[28px] text-white tab:min-h-[360px] lap:mt-10 lap:h-[clamp(300px,calc(100svh-390px),480px)] lap:min-h-0 ${mediaUrl(media, 'hero') ? '' : 'lap:hidden'}`}
+    >
       {mediaUrl(media, 'hero') && (
         <>
           <CmsImage
@@ -165,11 +173,11 @@ export const PageBanner = ({
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(0deg,rgba(10,6,8,.78)_0%,rgba(10,6,8,.35)_45%,rgba(10,6,8,0)_75%)]"
+            className="absolute inset-0 bg-[linear-gradient(0deg,rgba(10,6,8,.78)_0%,rgba(10,6,8,.35)_45%,rgba(10,6,8,0)_75%)] lap:hidden"
           />
         </>
       )}
-      <div className="relative flex flex-col gap-3 p-6 tab:p-10 lap:px-12 lap:pb-12">
+      <div className="relative flex flex-col gap-3 p-6 tab:p-10 lap:hidden">
         <Crumbs light items={crumbs} />
         <h1 className="h1 text-white">{parts.join('')}</h1>
         {lead && (
@@ -195,8 +203,8 @@ export const PageHero = ({
   children?: ReactNode
 }) => (
   <section className="wrap pt-6">
-    <div className="box flex flex-wrap items-end justify-between gap-6 rounded-[28px] bg-soft">
-      <div className="flex max-w-[760px] flex-col gap-4">
+    <div className="box flex flex-wrap items-end justify-between gap-6 rounded-[28px] bg-soft lap:rounded-none lap:bg-transparent lap:p-0">
+      <div className="flex max-w-[760px] flex-col gap-4 lap:gap-[18px]">
         <Crumbs items={crumbs} />
         <AccentTitle parts={parts} />
         {lead && <p className="lead">{lead}</p>}

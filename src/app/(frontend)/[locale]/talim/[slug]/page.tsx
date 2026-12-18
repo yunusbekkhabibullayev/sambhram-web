@@ -108,7 +108,7 @@ export default async function ProgramPage({ params }: Props) {
       {/* Kompyuter (≥1101px): kulrang sarlavha, o'ngda yopishib turuvchi ma'lumot kartasi (D variant) */}
       <div className="max-lap:hidden">
         <div className="wrap pt-6" data-no-reveal>
-          <section className="rounded-t-[28px] bg-soft px-14 pt-12">
+          <section>
             <div className="flex flex-col gap-[18px]">
               <Crumbs
                 items={[
@@ -125,15 +125,11 @@ export default async function ProgramPage({ params }: Props) {
                   {levelLabel} · {t('program.yearsValue', { n: p.years })}
                 </span>
               </span>
-              <h1 className="m-0 max-w-[880px] text-[48px] leading-[1.08] font-extrabold tracking-[-.025em] text-ink">
+              <h1 className="h1 max-w-[880px] text-ink">
                 <span className="sr-only">{p.degree} — </span>
                 {p.title}
               </h1>
-              {p.summary && (
-                <p className="m-0 max-w-[760px] text-[19px] leading-[1.6] text-muted">
-                  {p.summary}
-                </p>
-              )}
+              {p.summary && <p className="lead m-0 max-w-[760px]">{p.summary}</p>}
             </div>
             <div className="mt-7 flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
               <dl className="m-0 flex flex-wrap gap-x-10 gap-y-4">
@@ -199,7 +195,7 @@ export default async function ProgramPage({ params }: Props) {
             </nav>
           </section>
 
-          <div className="px-14">
+          <div>
             <div className="flex max-w-[880px] min-w-0 flex-col gap-12 pt-12">
               <section id="d-about" className="flex scroll-mt-6 flex-col gap-4">
                 <h2 className="m-0 text-[28px] font-extrabold tracking-[-.015em] text-ink">

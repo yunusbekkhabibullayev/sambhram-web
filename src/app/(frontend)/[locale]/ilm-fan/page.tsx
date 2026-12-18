@@ -148,19 +148,14 @@ export default async function SciencePage({ params }: Props) {
         {/* Kompyuter (≥1101px): chapda sarlavha va tugmalar, o'ngda "Sahifada" mundarijasi */}
         <section className="wrap pt-6 max-lap:hidden" data-no-reveal>
           <div
-            className={`grid items-center gap-14 rounded-[28px] bg-soft px-11 py-12 ${index.length ? 'grid-cols-[minmax(0,1fr)_380px] min-[1280px]:grid-cols-[minmax(0,1fr)_400px]' : ''}`}
+            className={`grid items-center gap-14 ${index.length ? 'grid-cols-[minmax(0,1fr)_380px] min-[1280px]:grid-cols-[minmax(0,1fr)_400px]' : ''}`}
           >
             <div className="flex flex-col gap-[18px]">
               <Crumbs
                 items={[{ label: t('common.home'), href: '/' }, { label: t('nav.science') }]}
               />
-              <AccentTitle
-                parts={t.raw('titles.science')}
-                className="m-0 text-[52px] leading-[1.05] font-extrabold tracking-[-.03em] min-[1280px]:text-[60px]"
-              />
-              {s.intro && (
-                <p className="m-0 max-w-[720px] text-[19px] leading-[1.6] text-muted">{s.intro}</p>
-              )}
+              <AccentTitle parts={t.raw('titles.science')} />
+              {s.intro && <p className="lead m-0 max-w-[760px]">{s.intro}</p>}
               {(submit || events.docs.length > 0) && (
                 <div className="mt-1.5 flex flex-wrap gap-3">
                   {submit && (
