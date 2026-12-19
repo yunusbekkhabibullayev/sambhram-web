@@ -6,7 +6,7 @@ import { NewsCard } from '@/components/cards'
 import { MobileInternational } from '@/components/MobileInternational'
 import { NumbersBlock, RED_GRADIENT } from '@/components/NumbersBlock'
 import { ArrowRight, ArrowUpRight, DocIcon, MailIcon, PhoneIcon, PinIcon } from '@/components/icons'
-import { CmsImage, PageHero, SmartLink } from '@/components/ui'
+import { CmsImage, Crumbs, AccentTitle, PageHero, SmartLink } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { cmsHref, getGlobal, list, mediaUrl } from '@/lib/cms'
@@ -62,6 +62,36 @@ export default async function InternationalPage({ params }: Props) {
   const office = g.office
   const stats = g.stats ?? []
   const programs = g.programs ?? []
+  const newsItems = news.docs.map((n) => toNewsItem(n, locale, t))
+  const heroNews = newsItems.find((n) => mediaUrl(n.cover, 'hero'))
+  // Hamkorlar davlatlari: "Xitoy, Wuxi" → "Xitoy", takrorlarsiz
+  const countries = [
+    ...new Set(partners.docs.map((p) => (p.country ?? '').split(',')[0].trim()).filter(Boolean)),
+  ]
+  const isPdfUrl = (url?: string | null) => !!url && /\.pdf($|\?)/i.test(url)
+
+  // Kompyuter bo'limlari sarlavhasi: qizil yorliq, 40px sarlavha, 20px izoh
+  const secHead = (eyebrow: string, title: string, lead?: string | null) => (
+    <div className="flex flex-col gap-2.5">
+      <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">{eyebrow}</span>
+      <h2 className="m-0 text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">{title}</h2>
+      {lead && <p className="m-0 text-xl leading-[1.6] font-medium text-subtle">{lead}</p>}
+    </div>
+  )
+  const officeRows = [
+    filled(office?.head) && { k: t('international.officeHead'), v: office!.head! },
+    filled(office?.phone) && {
+      k: t('international.mPhone'),
+      v: office!.phone!,
+      href: telHref(office!.phone!),
+    },
+    filled(office?.email) && {
+      k: t('international.mEmail'),
+      v: office!.email!,
+      href: mailHref(office!.email!),
+    },
+    filled(office?.room) && { k: t('international.officeRoom'), v: office!.room! },
+  ].filter((x): x is { k: string; v: string; href?: string } => !!x)
 
   return (
     <>
@@ -82,7 +112,7 @@ export default async function InternationalPage({ params }: Props) {
           logo: p.logo,
         }))}
         programs={programs.map((p) => ({ id: p.id, title: p.title, text: p.text, image: p.image }))}
-        news={news.docs.map((n) => toNewsItem(n, locale, t))}
+        news={newsItems}
         foreignNote={g.foreignNote}
         english={english}
         office={{
@@ -93,21 +123,365 @@ export default async function InternationalPage({ params }: Props) {
         }}
       />
       <div className="max-tab:hidden">
-        <PageHero
-          crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.international') }]}
-          parts={t.raw('titles.international')}
-          lead={g.intro}
-        />
+        {/* Planshet (721–1100px): eski ko'rinish */}
+        <div className="lap:hidden">
+          <PageHero
+            crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.international') }]}
+            parts={t.raw('titles.international')}
+            lead={g.intro}
+          />
+          <NumbersBlock
+            title={t('international.inNumbers')}
+            stats={stats}
+            eyebrow={t('home.statsEyebrow')}
+            lead={t('international.numbersLead')}
+          />
+        </div>
 
-        <NumbersBlock
-          title={t('international.inNumbers')}
-          stats={stats}
-          eyebrow={t('home.statsEyebrow')}
-          lead={t('international.numbersLead')}
-        />
+        {/* Kompyuter (≥1101px, S variant — Ilm-fan sahifasi bilan bir xil tuzilish): chapda sarlavha,
+            o'ngda eng so'nggi xalqaro yangilik rasm bilan */}
+        <section
+          className={`wrap grid items-center gap-14 pt-6 max-lap:hidden ${heroNews ? 'grid-cols-2' : ''}`}
+          data-no-reveal
+        >
+          <div className="flex flex-col gap-[18px]">
+            <Crumbs
+              items={[{ label: t('common.home'), href: '/' }, { label: t('nav.international') }]}
+            />
+            <AccentTitle parts={t.raw('titles.international')} />
+            {g.intro && <p className="lead m-0 max-w-[760px]">{g.intro}</p>}
+          </div>
+          {heroNews && (
+            <Link
+              href={`/yangiliklar/${heroNews.slug}`}
+              className="group relative h-[440px] overflow-hidden"
+            >
+              <CmsImage
+                media={heroNews.cover}
+                size="hero"
+                zoom
+                priority
+                className="h-full"
+                sizes="(max-width: 1280px) 50vw, 620px"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgba(10,10,11,.8),rgba(10,10,11,.25)_55%,rgba(10,10,11,0))]"
+              />
+              <span className="absolute inset-x-7 bottom-6 flex flex-col gap-2.5 text-white">
+                <span className="text-[13px] font-bold text-white/85">
+                  {t('science.latest')} · {heroNews.date}
+                </span>
+                <span className="line-clamp-3 text-2xl leading-[1.3] font-extrabold">
+                  {heroNews.title}
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-[15px] font-bold text-white/90">
+                  {t('common.more')}
+                  <ArrowRight
+                    size={15}
+                    className="transition-transform duration-150 ease-out group-hover:translate-x-[3px]"
+                  />
+                </span>
+              </span>
+            </Link>
+          )}
+        </section>
+
+        {/* Kompyuter: raqamlar teng — bir qatorda, chiziq bilan ajratilgan (qizil karta o'rniga) */}
+        {stats.length > 0 && (
+          <section className="wrap section flex flex-col gap-10 max-lap:hidden">
+            {secHead(
+              t('home.statsEyebrow'),
+              t('international.inNumbers'),
+              t('international.numbersLead'),
+            )}
+            <div
+              className="grid"
+              style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}
+            >
+              {stats.map((x, i) => (
+                <div
+                  key={x.id ?? i}
+                  data-reveal
+                  className={`flex min-w-0 flex-col gap-2.5 ${i ? 'border-l border-line pl-7' : ''} ${i < stats.length - 1 ? 'pr-7' : ''}`}
+                >
+                  <span
+                    data-countup
+                    className="text-[64px] leading-none font-extrabold tracking-[-.02em] text-accent tabular-nums"
+                  >
+                    {x.value}
+                  </span>
+                  {x.label && (
+                    <span className="text-[17px] leading-[1.5] break-words hyphens-auto text-muted">
+                      {x.label}
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Kompyuter: hamkorlar — chapda sarlavha va davlatlar, o'ngda logotipli qatorlar, PDF o'ngda */}
+        {partners.docs.length > 0 && (
+          <section className="wrap section grid grid-cols-[5fr_7fr] items-start gap-16 max-lap:hidden">
+            <div className="flex flex-col gap-6">
+              {secHead(
+                t('nav.international'),
+                t('international.partners'),
+                t('international.partnersLead'),
+              )}
+              {countries.length > 0 && (
+                <div className="flex flex-col gap-3 border-t border-line pt-6">
+                  <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+                    {t('international.countries', { count: countries.length })}
+                  </span>
+                  <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+                    {countries.map((c) => (
+                      <li
+                        key={c}
+                        className="inline-flex h-[34px] items-center rounded-full bg-soft px-3.5 text-sm font-semibold text-muted"
+                      >
+                        {c}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+            <ul className="m-0 list-none border-b border-line p-0">
+              {partners.docs.map((p) => {
+                const meta = [filled(p.country), filled(p.kind)].filter(Boolean).join(' · ')
+                const inner = (
+                  <>
+                    {mediaUrl(p.logo) ? (
+                      <CmsImage
+                        media={p.logo}
+                        size="thumb"
+                        className="size-[52px] rounded-[10px] border border-line bg-white [&_img]:object-contain [&_img]:p-1.5"
+                        sizes="60px"
+                      />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="flex size-[52px] items-center justify-center rounded-[10px] border border-line bg-white text-sm font-extrabold text-accent"
+                      >
+                        {monogram(p.name)}
+                      </span>
+                    )}
+                    <span className="flex min-w-0 flex-col gap-1">
+                      <span
+                        className={`text-[19px] leading-[1.3] font-extrabold ${p.url ? 'transition-colors duration-150 ease-out group-hover:text-accent' : ''}`}
+                      >
+                        {p.name}
+                      </span>
+                      {meta && (
+                        <span className="text-[15px] font-semibold text-subtle">{meta}</span>
+                      )}
+                    </span>
+                    {p.url ? (
+                      <span className="flex items-center gap-1.5 text-sm font-bold whitespace-nowrap text-accent">
+                        {isPdfUrl(p.url) ? t('international.mou') : t('international.website')}
+                        <ArrowUpRight
+                          size={14}
+                          className="transition-transform duration-150 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        />
+                      </span>
+                    ) : (
+                      <span />
+                    )}
+                  </>
+                )
+                const cls =
+                  'group grid grid-cols-[52px_minmax(0,1fr)_auto] items-center gap-5 border-t border-line py-5'
+                return (
+                  <li key={p.id} data-reveal>
+                    {p.url ? (
+                      <SmartLink href={p.url} className={cls}>
+                        {inner}
+                      </SmartLink>
+                    ) : (
+                      <div className={cls}>{inner}</div>
+                    )}
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        )}
+
+        {/* Kompyuter: dasturlar — kulrang 01–03 raqamli ro'yxat, rasm bo'lsa o'ngda;
+            "Bo'limga murojaat" bitta, chapda */}
+        {programs.length > 0 && (
+          <section className="wrap section grid grid-cols-[5fr_7fr] items-start gap-16 max-lap:hidden">
+            <div className="flex flex-col gap-6">
+              {secHead(
+                t('nav.international'),
+                t('international.programs'),
+                t('international.programsLead'),
+              )}
+              <a href="#xalqaro-bolim" className="btn btn-line self-start">
+                {t('international.contactOffice')}
+              </a>
+            </div>
+            <ol className="m-0 list-none border-b border-line p-0">
+              {programs.map((p, i) => (
+                <li
+                  key={p.id ?? i}
+                  data-reveal
+                  className={`grid items-start gap-4 border-t border-line py-[22px] ${mediaUrl(p.image) ? 'grid-cols-[56px_minmax(0,1fr)_200px]' : 'grid-cols-[56px_minmax(0,1fr)]'}`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="text-2xl font-extrabold text-[#c9ccd2] tabular-nums"
+                  >
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <div className="flex flex-col gap-1.5">
+                    <h3 className="m-0 text-xl font-extrabold">{p.title}</h3>
+                    {p.text && <p className="m-0 text-base leading-[1.6] text-muted">{p.text}</p>}
+                  </div>
+                  {mediaUrl(p.image) && (
+                    <CmsImage
+                      media={p.image}
+                      label={p.title}
+                      className="aspect-[4/3] rounded-[10px]"
+                      sizes="200px"
+                      zoom
+                    />
+                  )}
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        {/* Kompyuter: yangiliklar — eng so'nggisi katta, qolganlari rasmli qatorlar; belgisiz */}
+        {newsItems.length > 0 &&
+          (() => {
+            const [lead, ...rest] = newsItems
+            return (
+              <section className="wrap section max-lap:hidden">
+                <div className="mb-10 flex items-end justify-between gap-10">
+                  {secHead(
+                    t('nav.international'),
+                    t('international.newsTitle'),
+                    t('international.newsLead'),
+                  )}
+                  <Link
+                    href="/yangiliklar?turkum=xalqaro"
+                    className="flex flex-none items-center gap-2 text-base font-bold text-accent"
+                  >
+                    {t('international.allNews')} <ArrowRight size={18} />
+                  </Link>
+                </div>
+                <div
+                  className={`grid items-start gap-10 ${rest.length ? 'grid-cols-[7fr_5fr]' : ''}`}
+                >
+                  <Link
+                    href={`/yangiliklar/${lead.slug}`}
+                    data-reveal
+                    className="group flex flex-col gap-[18px]"
+                  >
+                    <CmsImage
+                      media={lead.cover}
+                      size="hero"
+                      zoom
+                      className="aspect-video rounded-[10px]"
+                      sizes="(max-width: 1280px) 58vw, 720px"
+                    />
+                    <div className="flex flex-col gap-2.5">
+                      <span className="text-sm font-semibold text-subtle">{lead.date}</span>
+                      <h3 className="m-0 line-clamp-3 text-[28px] leading-[1.25] font-extrabold tracking-[-.01em] transition-colors duration-150 ease-out group-hover:text-accent">
+                        {lead.title}
+                      </h3>
+                      {lead.excerpt && (
+                        <p className="m-0 line-clamp-2 text-[17px] leading-[1.6] text-muted">
+                          {lead.excerpt}
+                        </p>
+                      )}
+                    </div>
+                  </Link>
+                  {rest.length > 0 && (
+                    <div className="border-b border-line">
+                      {rest.map((n) => (
+                        <Link
+                          key={n.slug}
+                          href={`/yangiliklar/${n.slug}`}
+                          data-reveal
+                          className="group grid grid-cols-[160px_minmax(0,1fr)] items-start gap-5 border-t border-line py-[22px] min-[1280px]:grid-cols-[200px_minmax(0,1fr)]"
+                        >
+                          <CmsImage
+                            media={n.cover}
+                            zoom
+                            className="aspect-[4/3] rounded-[10px]"
+                            sizes="200px"
+                          />
+                          <div className="flex flex-col gap-2">
+                            <span className="text-sm font-semibold text-subtle">{n.date}</span>
+                            <h3 className="m-0 line-clamp-3 text-[19px] leading-[1.35] font-extrabold [overflow-wrap:anywhere] transition-colors duration-150 ease-out group-hover:text-accent">
+                              {n.title}
+                            </h3>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </section>
+            )
+          })()}
+
+        {/* Kompyuter: bo'lim bilan bog'lanish — chapda nom, matn va tugmalar, o'ngda aloqa qatorlari
+            (gradient karta o'rniga) */}
+        <section
+          id="xalqaro-bolim"
+          className="wrap section grid scroll-mt-6 grid-cols-[5fr_7fr] items-start gap-16 max-lap:hidden"
+        >
+          <div className="flex flex-col gap-6">
+            {secHead(t('international.contactEyebrow'), t('international.office'), g.foreignNote)}
+            <div className="flex flex-wrap gap-3">
+              <Link href="/qabul" className="btn btn-line">
+                {t('international.admissionRules')} <ArrowRight size={18} />
+              </Link>
+              {english && (
+                <SmartLink href={english} className="btn btn-line">
+                  {t('international.english')}
+                </SmartLink>
+              )}
+            </div>
+          </div>
+          {officeRows.length > 0 && (
+            <dl className="m-0 border-b border-line">
+              {officeRows.map((r) => (
+                <div
+                  key={r.k}
+                  data-reveal
+                  className="grid grid-cols-[180px_minmax(0,1fr)] items-baseline gap-6 border-t border-line py-5"
+                >
+                  <dt className="text-[13px] font-bold tracking-[.06em] text-subtle uppercase">
+                    {r.k}
+                  </dt>
+                  <dd className="m-0 text-xl font-extrabold [overflow-wrap:anywhere]">
+                    {r.href ? (
+                      <a
+                        href={r.href}
+                        className="transition-colors duration-150 ease-out hover:text-accent"
+                      >
+                        {r.v}
+                      </a>
+                    ) : (
+                      r.v
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </section>
 
         {partners.docs.length > 0 && (
-          <section className="wrap section">
+          <section className="wrap section lap:hidden">
             <h2 className="h2 mb-6">{t('international.partners')}</h2>
             <div className="grid grid-cols-[repeat(auto-fill,minmax(min(280px,100%),1fr))] gap-4">
               {partners.docs.map((p) => {
@@ -168,7 +542,7 @@ export default async function InternationalPage({ params }: Props) {
         )}
 
         {programs.length > 0 && (
-          <section className="wrap section">
+          <section className="wrap section lap:hidden">
             <h2 className="h2 mb-6">{t('international.programs')}</h2>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-5">
               {programs.map((p, i) => (
@@ -212,7 +586,7 @@ export default async function InternationalPage({ params }: Props) {
         )}
 
         {news.docs.length > 0 && (
-          <section className="wrap section">
+          <section className="wrap section lap:hidden">
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
               <div className="flex max-w-[720px] flex-col gap-2.5">
                 <h2 className="h2">{t('international.newsTitle')}</h2>
@@ -225,14 +599,14 @@ export default async function InternationalPage({ params }: Props) {
               </Link>
             </div>
             <div className="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-x-6 gap-y-3 tab:gap-y-10">
-              {news.docs.map((n) => (
-                <NewsCard key={n.id} n={toNewsItem(n, locale, t)} />
+              {newsItems.map((n) => (
+                <NewsCard key={n.slug} n={n} />
               ))}
             </div>
           </section>
         )}
 
-        <section className="wrap section grid gap-6 lap:grid-cols-[3fr_2fr]">
+        <section className="wrap section grid gap-6 lap:hidden">
           <div
             data-reveal
             className={`flex flex-col gap-4 rounded-3xl p-7 text-white tab:p-10 ${RED_GRADIENT}`}
