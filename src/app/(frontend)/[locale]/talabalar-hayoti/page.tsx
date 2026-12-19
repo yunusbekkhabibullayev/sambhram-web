@@ -130,14 +130,6 @@ export default async function LifePage({ params }: Props) {
                             aria-hidden="true"
                             className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgba(10,10,11,.78),rgba(10,10,11,.25)_50%,rgba(10,10,11,0))]"
                           />
-                          <span className="absolute inset-x-5 top-5 flex items-center justify-between gap-3">
-                            <span className="inline-flex h-7 items-center rounded-full bg-white px-3 text-[13px] font-extrabold text-ink tabular-nums">
-                              {hero.date}
-                            </span>
-                            <span className="inline-flex h-7 items-center rounded-full bg-accent px-3 text-xs font-extrabold tracking-[.06em] text-white uppercase">
-                              {hero.categoryLabel}
-                            </span>
-                          </span>
                           <span className="absolute inset-x-8 bottom-7 flex flex-col gap-2.5 text-white">
                             <span className="line-clamp-2 text-[32px] leading-[1.2] font-extrabold tracking-[-.015em]">
                               {hero.title}
@@ -154,7 +146,7 @@ export default async function LifePage({ params }: Props) {
                       )}
                     </>
                   )
-                  const cls = 'group relative h-[440px] overflow-hidden rounded-3xl'
+                  const cls = 'group relative h-[440px] overflow-hidden'
                   return hero ? (
                     <Link href={`/yangiliklar/${hero.slug}`} className={cls}>
                       {card}
@@ -166,7 +158,7 @@ export default async function LifePage({ params }: Props) {
               {lifeEvents.length > 0 && (
                 <div className="flex flex-col gap-3">
                   <div className="mb-1 flex items-center justify-between gap-3">
-                    <span className="inline-flex h-[30px] items-center gap-1.5 rounded-full bg-[#FBEFF1] px-3 text-[13px] font-bold text-accent">
+                    <span className="inline-flex h-[30px] items-center gap-1.5 rounded-[10px] border border-accent/25 px-3 text-[13px] font-bold text-accent">
                       <CalendarIcon size={14} />
                       {t('life.events')}
                     </span>
