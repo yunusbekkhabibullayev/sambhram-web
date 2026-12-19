@@ -120,6 +120,20 @@ export const CalendarIcon = (p: P) => (
   </Svg>
 )
 
+export const MonitorIcon = (p: P) => (
+  <Svg {...p}>
+    <rect x="3" y="4" width="18" height="12" rx="2" />
+    <path d="M8 20h8M12 16v4" />
+  </Svg>
+)
+
+export const RobotIcon = (p: P) => (
+  <Svg {...p}>
+    <rect x="5" y="8" width="14" height="11" rx="3" />
+    <path d="M12 4v4M9 13h.01M15 13h.01M3 13v2M21 13v2" />
+  </Svg>
+)
+
 export const LinkIcon = (p: P) => (
   <Svg {...p}>
     <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />

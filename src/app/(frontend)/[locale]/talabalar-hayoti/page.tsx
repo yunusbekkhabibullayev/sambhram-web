@@ -3,7 +3,15 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { ApplySection } from '@/components/ApplySection'
 import { EventRow, NewsCard } from '@/components/cards'
-import { ArrowRight, CalendarIcon } from '@/components/icons'
+import {
+  ArrowRight,
+  BookIcon,
+  BuildingIcon,
+  CalendarIcon,
+  HomeIcon,
+  MonitorIcon,
+  RobotIcon,
+} from '@/components/icons'
 import { MobileLife } from '@/components/MobileLife'
 import { AccentTitle, CmsImage, Crumbs, PageBanner, SmartLink } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
@@ -228,8 +236,103 @@ export default async function LifePage({ params }: Props) {
 
         {/* Kampus: rasm bo'lsa rasm (hoverda kattalashadi), bo'lmasa kulrang kartada tartib raqami;
           izoh raqam bilan boshlansa ("180 o'rin") raqam katta qilib, sanab chiqiladi */}
+        {/* Kompyuter (B variant): chapda raqamli obyekt (yotoqxona "180 o'rin") katta kartada,
+            o'ngda qolganlari belgili qatorlar. Kartalar bosilmaydi — hover animatsiyasi yo'q */}
+        {facilities.length > 0 &&
+          (() => {
+            const items = facilities.map((f, i) => {
+              const num = leadNumber(f.text)
+              // "180 o'rin: 90 o'rin ..." → birlik ("o'rin") va izoh ("90 o'rin ...")
+              const m = num?.rest.match(/^([^:]{1,20}):\s*(.+)$/s)
+              return {
+                f,
+                Icon: [HomeIcon, BookIcon, MonitorIcon, RobotIcon][i] ?? BuildingIcon,
+                num: num && {
+                  value: num.value,
+                  unit: m ? m[1] : '',
+                  text: m ? m[2] : num.rest,
+                },
+              }
+            })
+            const main = items.find((x) => x.num)
+            const rest = items.filter((x) => x !== main)
+            const row = ({ f, Icon }: (typeof items)[number]) => (
+              <div
+                key={f.id ?? f.title}
+                data-reveal
+                className="grid grid-cols-[52px_minmax(0,1fr)] items-center gap-5 rounded-[10px] border border-line px-6 py-[22px]"
+              >
+                {mediaUrl(f.image) ? (
+                  <CmsImage
+                    media={f.image}
+                    label={f.title}
+                    className="size-[52px] rounded-xl"
+                    sizes="52px"
+                  />
+                ) : (
+                  <span className="flex size-[52px] items-center justify-center rounded-xl bg-soft text-accent">
+                    <Icon size={22} />
+                  </span>
+                )}
+                <div className="flex min-w-0 flex-col gap-1">
+                  <h3 className="m-0 text-[19px] leading-[1.3] font-extrabold">{f.title}</h3>
+                  {f.text && <p className="m-0 text-base leading-[1.55] text-muted">{f.text}</p>}
+                </div>
+              </div>
+            )
+            return (
+              <section className="wrap section max-lap:hidden">
+                <div className="mb-10 flex flex-col gap-2.5">
+                  <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+                    {t('nav.life')}
+                  </span>
+                  <h2 className="m-0 text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
+                    {t('life.campus')}
+                  </h2>
+                  <p className="m-0 text-xl leading-[1.6] font-medium text-subtle">
+                    {t('life.campusLead')}
+                  </p>
+                </div>
+                {main?.num ? (
+                  <div
+                    className="grid grid-cols-[5fr_7fr] gap-4"
+                    style={{ gridTemplateRows: `repeat(${Math.max(rest.length, 1)}, auto)` }}
+                  >
+                    <div
+                      data-reveal
+                      className="flex flex-col justify-between gap-6 rounded-[10px] bg-soft p-9"
+                      style={{ gridRow: `span ${Math.max(rest.length, 1)}` }}
+                    >
+                      <span className="flex size-14 items-center justify-center rounded-xl bg-white text-accent">
+                        <main.Icon size={26} />
+                      </span>
+                      <div className="flex flex-col gap-3">
+                        <span className="flex items-baseline gap-2.5">
+                          <span
+                            data-countup
+                            className="text-[72px] leading-none font-extrabold tracking-[-.03em] text-accent"
+                          >
+                            {main.num.value}
+                          </span>
+                          {main.num.unit && (
+                            <span className="text-2xl font-extrabold">{main.num.unit}</span>
+                          )}
+                        </span>
+                        <h3 className="m-0 text-2xl font-extrabold">{main.f.title}</h3>
+                        <p className="m-0 text-[17px] leading-[1.6] text-muted">{main.num.text}</p>
+                      </div>
+                    </div>
+                    {rest.map(row)}
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-2 gap-4">{items.map(row)}</div>
+                )}
+              </section>
+            )
+          })()}
+
         {facilities.length > 0 && (
-          <section className="wrap section">
+          <section className="wrap section lap:hidden">
             <h2 className="h2 mb-6">{t('life.campus')}</h2>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-5">
               {facilities.map((f, i) => {
