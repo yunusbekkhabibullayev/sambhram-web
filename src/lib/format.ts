@@ -45,6 +45,23 @@ export const dayMonth = (
   return { day, month }
 }
 
+/** Tadbir sanasi uchun: yil va hafta kuni (bosh harf bilan), masalan { year: '2027', weekday: 'Payshanba' }. */
+export const yearWeekday = (
+  iso: string | null | undefined,
+  locale: Locale,
+): { year: string; weekday: string } | null => {
+  if (!iso) return null
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return null
+  const fmt = (o: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat(intlLocale[locale], { ...o, timeZone: 'Asia/Tashkent' }).format(d)
+  const weekday = fmt({ weekday: 'long' })
+  return {
+    year: fmt({ year: 'numeric' }),
+    weekday: weekday.charAt(0).toUpperCase() + weekday.slice(1),
+  }
+}
+
 /** Kamida 7 raqam bo'lsa tel: havola, aks holda (masalan "[Telefon]" placeholder) undefined. */
 export const telHref = (phone: string | null | undefined) => {
   const v = phone?.replace(/[^\d+]/g, '') ?? ''

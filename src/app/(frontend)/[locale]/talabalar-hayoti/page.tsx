@@ -17,7 +17,7 @@ import { AccentTitle, CmsImage, Crumbs, PageBanner, SmartLink } from '@/componen
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { cmsHref, getGlobal, list, mediaUrl } from '@/lib/cms'
-import { dayMonth, filled } from '@/lib/format'
+import { dayMonth, filled, yearWeekday } from '@/lib/format'
 import { toNewsItem } from '@/lib/mappers'
 import { alternates } from '@/lib/seo'
 
@@ -552,10 +552,99 @@ export default async function LifePage({ params }: Props) {
           </section>
         )}
 
-        {(hasEvents || hasSupport) && (
+        {/* Kompyuter (R variant): chapda sarlavha va yengil "Talabalarga yordam" bloki, o'ngda
+            barcha tadbirlar — katta qizil kun, oy va yil, turkum va hafta kuni. Tepadagi
+            "Barchasi" (#tadbirlar) shu yerga olib keladi */}
+        {(lifeEvents.length > 0 || hasSupport) && (
           <section
             id="tadbirlar"
-            className={`wrap section grid scroll-mt-6 gap-6 ${hasEvents && hasSupport ? 'lap:grid-cols-[2fr_1fr]' : ''}`}
+            className={`wrap section grid scroll-mt-6 items-start gap-16 max-lap:hidden ${lifeEvents.length > 0 ? 'grid-cols-[5fr_7fr]' : ''}`}
+          >
+            <div className="flex flex-col gap-2.5">
+              {lifeEvents.length > 0 && (
+                <>
+                  <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+                    {t('nav.life')}
+                  </span>
+                  <h2 className="m-0 text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
+                    {t('life.events')}
+                  </h2>
+                  <p className="m-0 text-xl leading-[1.6] font-medium text-subtle">
+                    {t('life.eventsLead')}
+                  </p>
+                </>
+              )}
+              {hasSupport && (
+                <div
+                  className={`flex flex-col gap-3 ${lifeEvents.length > 0 ? 'mt-6 border-t border-line pt-6' : ''}`}
+                >
+                  <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+                    {t('life.support')}
+                  </span>
+                  {g.supportTitle && (
+                    <h3 className="m-0 text-[22px] leading-[1.3] font-extrabold">
+                      {g.supportTitle}
+                    </h3>
+                  )}
+                  {g.supportText && (
+                    <p className="m-0 text-base leading-[1.6] text-muted">{g.supportText}</p>
+                  )}
+                  <Link href="/aloqa" className="btn btn-line mt-1 self-start">
+                    {t('life.contactUs')} <ArrowRight size={18} />
+                  </Link>
+                </div>
+              )}
+            </div>
+            {lifeEvents.length > 0 && (
+              <div className="border-b border-line">
+                {lifeEvents.map((e) => {
+                  const dm = dayMonth(e.date, locale)
+                  const yw = yearWeekday(e.date, locale)
+                  const href = cmsHref(e.link, locale)
+                  const inner = (
+                    <>
+                      <span className="flex flex-col items-center gap-1">
+                        <span className="text-[40px] leading-none font-extrabold tracking-[-.02em] text-accent">
+                          {dm?.day ?? '—'}
+                        </span>
+                        <span className="text-[13px] font-bold tracking-[.06em] whitespace-nowrap text-subtle uppercase">
+                          {dm?.month} {yw?.year}
+                        </span>
+                      </span>
+                      <span className="flex min-w-0 flex-col gap-1.5">
+                        <span className="text-[13px] font-bold tracking-[.06em]">
+                          {e.kind && <span className="text-accent uppercase">{e.kind}</span>}
+                          {e.kind && yw && <span className="text-subtle"> · </span>}
+                          {yw && <span className="text-subtle">{yw.weekday}</span>}
+                        </span>
+                        <span
+                          className={`text-xl leading-[1.35] font-extrabold ${href ? 'transition-colors duration-150 ease-out group-hover:text-accent' : ''}`}
+                        >
+                          {e.title}
+                        </span>
+                      </span>
+                    </>
+                  )
+                  const cls =
+                    'group grid grid-cols-[96px_minmax(0,1fr)] items-center gap-6 border-t border-line py-[22px]'
+                  return href ? (
+                    <SmartLink key={e.id} href={href} data-reveal className={cls}>
+                      {inner}
+                    </SmartLink>
+                  ) : (
+                    <div key={e.id} data-reveal className={cls}>
+                      {inner}
+                    </div>
+                  )
+                })}
+              </div>
+            )}
+          </section>
+        )}
+
+        {(hasEvents || hasSupport) && (
+          <section
+            className={`wrap section grid gap-6 lap:hidden ${hasEvents && hasSupport ? 'lap:grid-cols-[2fr_1fr]' : ''}`}
           >
             {hasEvents && (
               <div className="flex flex-col">
