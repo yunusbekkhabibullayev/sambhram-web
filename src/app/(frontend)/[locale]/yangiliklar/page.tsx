@@ -180,7 +180,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
             <>
               {lead && <NewsLead n={lead} more={t('common.more')} />}
               {rest.length > 0 && (
-                <div className="grid grid-cols-3 gap-x-7 gap-y-12">
+                <div className={`grid grid-cols-4 gap-x-6 gap-y-11 ${lead ? 'mt-5' : ''}`}>
                   {rest.map((n) => (
                     <NewsCardFlat key={n.slug} n={n} />
                   ))}

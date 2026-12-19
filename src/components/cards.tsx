@@ -58,45 +58,45 @@ export const NewsCard = ({ n }: { n: NewsItem }) => (
 
 /** Kompyuter (≥1101px): ramkasiz yangilik kartasi — rasm, ostida turkum, sarlavha va sana (Ta'lim uslubida). */
 export const NewsCardFlat = ({ n }: { n: NewsItem }) => (
-  <Link href={`/yangiliklar/${n.slug}`} data-reveal className="group flex flex-col gap-[18px]">
+  <Link href={`/yangiliklar/${n.slug}`} data-reveal className="group flex flex-col gap-4">
     <CmsImage
       media={n.cover}
       zoom
-      className="aspect-[16/10] rounded-[18px]"
-      sizes="(max-width: 1280px) 33vw, 420px"
+      className="aspect-[16/10] rounded-2xl"
+      sizes="(max-width: 1280px) 25vw, 300px"
     />
-    <div className="flex flex-col gap-2.5">
+    <div className="flex flex-col gap-2">
       <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
         {n.categoryLabel}
       </span>
-      <h3 className="m-0 line-clamp-3 text-xl leading-[1.35] font-extrabold tracking-[-.01em] transition-colors duration-150 ease-out group-hover:text-accent">
+      <h3 className="m-0 line-clamp-3 text-lg leading-[1.35] font-extrabold tracking-[-.01em] transition-colors duration-150 ease-out group-hover:text-accent">
         {n.title}
       </h3>
-      <span className="text-[15px] font-medium text-subtle">{n.date}</span>
+      <span className="text-sm font-medium text-subtle">{n.date}</span>
     </div>
   </Link>
 )
 
-/** Kompyuter: bosh xabar — chapda katta rasm, o'ngda turkum, sarlavha, izoh, sana va "Batafsil". */
+/** Kompyuter: bosh xabar — rasm va matn teng ikki ustunda: chapda rasm (3:2), o'ngda turkum, sarlavha, izoh, sana va "Batafsil". */
 export const NewsLead = ({ n, more }: { n: NewsItem; more: string }) => (
   <Link
     href={`/yangiliklar/${n.slug}`}
     data-reveal
-    className="group grid grid-cols-[7fr_5fr] items-center gap-10 border-b border-line pb-12"
+    className="group grid grid-cols-2 items-center gap-12"
   >
     <CmsImage
       media={n.cover}
       size="hero"
       zoom
       priority
-      className="aspect-[16/10] rounded-[18px]"
-      sizes="(max-width: 1280px) 58vw, 740px"
+      className="aspect-[3/2] rounded-[18px]"
+      sizes="(max-width: 1280px) 50vw, 620px"
     />
     <div className="flex flex-col gap-4">
       <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
         {n.categoryLabel}
       </span>
-      <h2 className="m-0 text-[34px] leading-[1.2] font-extrabold tracking-[-.02em] transition-colors duration-150 ease-out group-hover:text-accent">
+      <h2 className="m-0 text-[32px] leading-[1.2] font-extrabold tracking-[-.02em] transition-colors duration-150 ease-out group-hover:text-accent">
         {n.title}
       </h2>
       {n.excerpt && (
