@@ -6,6 +6,7 @@ type Flake = { x: number; y: number; r: number; vy: number; sway: number; phase:
 
 /**
  * Qor yog'ishi: butun ekran ustida qotirilgan shaffof canvas (bosishlarga xalaqit bermaydi).
+ * Faqat qishda (dekabr, yanvar, fevral — Toshkent vaqti bilan) ko'rinadi.
  * Uchqunlar oq va och havorang — oq fonda ham ko'rinadi. "Harakatni kamaytirish" yoqilgan
  * qurilmalarda ko'rsatilmaydi; sahifa ko'rinmayotganda (boshqa tab) to'xtaydi.
  */
@@ -15,6 +16,12 @@ export function Snow() {
   useEffect(() => {
     const canvas = ref.current
     if (!canvas) return
+    const month = Number(
+      new Intl.DateTimeFormat('en-US', { month: 'numeric', timeZone: 'Asia/Tashkent' }).format(
+        new Date(),
+      ),
+    )
+    if (![12, 1, 2].includes(month)) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const ctx = canvas.getContext('2d')
     if (!ctx) return
