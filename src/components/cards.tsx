@@ -77,42 +77,42 @@ export const NewsCardFlat = ({ n }: { n: NewsItem }) => (
   </Link>
 )
 
-/** Kompyuter: bosh xabar — rasm va matn teng ikki ustunda: chapda rasm (3:2), o'ngda turkum, sarlavha, izoh, sana va "Batafsil". */
+/** Kompyuter: bosh xabar — kulrang kartada: chapda turkum, katta sarlavha, izoh, qizil "Batafsil" va sana; o'ngda rasm. */
 export const NewsLead = ({ n, more }: { n: NewsItem; more: string }) => (
   <Link
     href={`/yangiliklar/${n.slug}`}
     data-reveal
-    className="group grid grid-cols-2 items-center gap-12"
+    className="group grid grid-cols-[7fr_5fr] items-center gap-12 rounded-3xl bg-soft p-8"
   >
-    <CmsImage
-      media={n.cover}
-      size="hero"
-      zoom
-      priority
-      className="aspect-[3/2] rounded-[18px]"
-      sizes="(max-width: 1280px) 50vw, 620px"
-    />
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 pl-2">
       <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
         {n.categoryLabel}
       </span>
-      <h2 className="m-0 text-[32px] leading-[1.2] font-extrabold tracking-[-.02em] transition-colors duration-150 ease-out group-hover:text-accent">
+      <h2 className="m-0 text-4xl leading-[1.18] font-extrabold tracking-[-.02em] transition-colors duration-150 ease-out group-hover:text-accent">
         {n.title}
       </h2>
       {n.excerpt && (
         <p className="m-0 line-clamp-3 text-[17px] leading-[1.6] text-muted">{n.excerpt}</p>
       )}
-      <div className="mt-1.5 flex items-center justify-between gap-4">
-        <span className="text-[15px] font-medium text-subtle">{n.date}</span>
-        <span className="inline-flex items-center gap-2 text-base font-bold text-accent">
+      <div className="mt-1.5 flex items-center gap-6">
+        <span className="inline-flex h-12 items-center gap-2 rounded-[14px] bg-accent px-[22px] text-base font-bold text-white">
           {more}
           <ArrowRight
             size={18}
             className="transition-transform duration-200 ease-out group-hover:translate-x-1"
           />
         </span>
+        <span className="text-[15px] font-medium text-subtle">{n.date}</span>
       </div>
     </div>
+    <CmsImage
+      media={n.cover}
+      size="hero"
+      zoom
+      priority
+      className="h-[330px] rounded-[18px]"
+      sizes="(max-width: 1280px) 40vw, 500px"
+    />
   </Link>
 )
 
