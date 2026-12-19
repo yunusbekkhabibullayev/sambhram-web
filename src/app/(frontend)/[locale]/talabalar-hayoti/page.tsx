@@ -375,8 +375,59 @@ export default async function LifePage({ params }: Props) {
           </section>
         )}
 
+        {/* Kompyuter (N variant): chapda sarlavha va "qanday qo'shilish", o'ngda
+            kulrang "01–08" raqamli 2 ustunli ro'yxat (kartasiz, hover'siz) */}
         {clubs.docs.length > 0 && (
-          <section className="wrap section">
+          <section className="wrap section max-lap:hidden">
+            <div className="grid grid-cols-[5fr_7fr] items-start gap-16">
+              <div className="flex flex-col gap-2.5">
+                <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+                  {t('nav.life')}
+                </span>
+                <h2 className="m-0 text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
+                  {t('life.clubs')}
+                </h2>
+                <p className="m-0 text-xl leading-[1.6] font-medium text-subtle">
+                  {t('life.clubsLead', { count: clubs.docs.length })}
+                </p>
+                <div className="mt-6 flex flex-col gap-3 border-t border-line pt-6">
+                  <h3 className="m-0 text-lg font-extrabold">{t('life.clubsJoinTitle')}</h3>
+                  <p className="m-0 text-base leading-[1.55] text-muted">
+                    {t('life.clubsJoinText')}
+                  </p>
+                  <Link href="/aloqa" className="btn btn-line mt-1 self-start">
+                    {t('life.contactUs')} <ArrowRight size={18} />
+                  </Link>
+                </div>
+              </div>
+              <ol className="m-0 grid list-none grid-cols-2 gap-x-10 border-b border-line p-0">
+                {clubs.docs.map((c, i) => (
+                  <li
+                    key={c.id}
+                    data-reveal
+                    className="grid grid-cols-[56px_minmax(0,1fr)] items-baseline gap-3 border-t border-line py-[22px]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="text-2xl font-extrabold text-[#c9ccd2] tabular-nums"
+                    >
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <div className="flex min-w-0 flex-col gap-1">
+                      <h3 className="m-0 text-xl leading-[1.3] font-extrabold">{c.title}</h3>
+                      {c.description && (
+                        <p className="m-0 text-base leading-[1.55] text-muted">{c.description}</p>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+        )}
+
+        {clubs.docs.length > 0 && (
+          <section className="wrap section lap:hidden">
             <h2 className="h2 mb-6">{t('life.clubs')}</h2>
             <div className="grid grid-cols-[repeat(auto-fill,minmax(min(260px,100%),1fr))] gap-4">
               {clubs.docs.map((c) => (
