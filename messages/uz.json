@@ -271,7 +271,10 @@
     "step3Title": "Yo‘nalish tanlaysiz",
     "step3Text": "Qabul bo‘limi tanlashga yordam beradi.",
     "phoneLabel": "Savollar bo‘yicha",
-    "stepOptional": "Zarur hollarda"
+    "stepOptional": "Zarur hollarda",
+    "statusOpen": "Qabul ochiq",
+    "statusClosed": "Qabul hozir yopiq",
+    "programsLink": "Ta’lim dasturlari"
   },
   "errors": {
     "required": "Bu maydonni to'ldiring",

@@ -271,7 +271,10 @@
     "step3Title": "You choose a programme",
     "step3Text": "Admissions helps you decide.",
     "phoneLabel": "Questions",
-    "stepOptional": "If required"
+    "stepOptional": "If required",
+    "statusOpen": "Admissions open",
+    "statusClosed": "Admissions closed",
+    "programsLink": "Study programmes"
   },
   "errors": {
     "required": "Please fill in this field",

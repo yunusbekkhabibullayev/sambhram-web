@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { AdmissionSteps } from '@/components/AdmissionSteps'
 import { ApplySection } from '@/components/ApplySection'
 import { FaqAccordion } from '@/components/client/FaqAccordion'
-import { CheckIcon } from '@/components/icons'
+import { ArrowRight, CheckIcon } from '@/components/icons'
 import { MobileAdmission } from '@/components/MobileAdmission'
 import { PageHero } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
@@ -68,77 +68,202 @@ export default async function AdmissionPage({ params }: Props) {
         })}
       />
       <div className="max-tab:hidden">
-        <PageHero
-          crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.admission') }]}
-          parts={titleParts}
-          lead={a.lead}
-        >
-          <div className="flex flex-wrap gap-3">
-            {/* Qabul yopiq bo'lsa "Arizani yuborish" ko'rsatilmaydi (matn bilan zid bo'lmasin) */}
-            {a.isOpen && (
-              <a href="#ariza" className="btn btn-accent">
-                {t('admission.submit')}
-              </a>
-            )}
-            <Link href="/talim" className="btn btn-line">
-              {t('nav.programs')}
-            </Link>
-          </div>
-        </PageHero>
-
-        <AdmissionSteps
-          steps={a.steps ?? []}
-          title={t('admission.steps')}
-          kicker={t('admission.applyTag')}
-          applyLabel={t('home.applyNow')}
-          optionalLabel={t('admission.stepOptional')}
-        />
-
-        {(dates.length > 0 || documents.length > 0) && (
-          <section
-            className={`wrap section grid gap-6 ${dates.length > 0 && documents.length > 0 ? 'lap:grid-cols-2' : ''}`}
+        {/* Kompyuter (≥1101px): sarlavha, bosqichlar, sanalar va hujjatlar — Ta'lim uslubida (A variant).
+            Planshet uchun pastdagi eski bloklar (lap:hidden) o'zgarmagan */}
+        <div className="max-lap:hidden">
+          <PageHero
+            crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.admission') }]}
+            parts={titleParts}
+            lead={a.lead}
           >
-            {dates.length > 0 && (
-              <div data-reveal className="rounded-3xl border border-line p-6 tab:p-8">
-                <h2 className="h2s mb-4">{t('admission.dates')}</h2>
-                <dl className="m-0">
-                  {dates.map((d, i) => (
-                    <div
-                      key={d.id ?? i}
-                      className="flex items-baseline justify-between gap-4 border-b border-line py-4 last:border-0"
-                    >
-                      <dt className="text-lg font-semibold lap:text-xl">{d.label}</dt>
-                      <dd className="m-0 flex-none text-lg font-bold text-accent lap:text-xl">
-                        {d.date || t('common.tbd')}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
+            <div className="flex flex-col items-start gap-3.5 min-[1280px]:items-end">
+              <span className="inline-flex h-9 items-center gap-2 rounded-full bg-soft px-3.5 text-sm font-bold text-ink">
+                <span
+                  aria-hidden="true"
+                  className={`size-2 rounded-full ${a.isOpen ? 'bg-[#16a34a]' : 'bg-subtle'}`}
+                />
+                {a.isOpen ? t('admission.statusOpen') : t('admission.statusClosed')}
+              </span>
+              <div className="flex gap-3">
+                {a.isOpen && (
+                  <a href="#ariza" className="btn btn-accent">
+                    {t('admission.submit')}
+                  </a>
+                )}
+                <Link href="/talim" className="btn btn-line gap-2">
+                  {t('admission.programsLink')}
+                  <ArrowRight size={18} aria-hidden="true" />
+                </Link>
               </div>
-            )}
-            {documents.length > 0 && (
-              <div className="rounded-3xl border border-line p-6 tab:p-8">
-                <h2 className="h2s mb-5">{t('admission.documents')}</h2>
-                <ul
-                  className={`m-0 grid list-none gap-3 p-0 ${dates.length === 0 ? 'tab:grid-cols-2' : ''}`}
-                >
-                  {documents.map((d, i) => (
-                    <li
-                      key={d.id ?? i}
-                      data-reveal
-                      className="flex gap-3 rounded-2xl bg-soft p-4 text-lg leading-[1.55] lap:text-xl"
-                    >
-                      <span className="mt-0.5 flex size-7 flex-none items-center justify-center rounded-full bg-accent text-white">
-                        <CheckIcon size={15} />
-                      </span>
-                      {d.text}
-                    </li>
-                  ))}
-                </ul>
+            </div>
+          </PageHero>
+
+          {(a.steps ?? []).length > 0 && (
+            <section className="wrap section">
+              <div className="flex items-end justify-between gap-10">
+                <div className="flex flex-col gap-2.5">
+                  <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+                    {t('admission.applyTag')}
+                  </span>
+                  <h2 className="m-0 text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
+                    {t('admission.steps')}
+                  </h2>
+                </div>
+                {a.isOpen && (
+                  <a href="#ariza" className="btn btn-md btn-accent flex-none gap-2.5">
+                    {t('home.applyNow')}
+                    <ArrowRight size={18} aria-hidden="true" />
+                  </a>
+                )}
               </div>
-            )}
-          </section>
-        )}
+              <ol className="m-0 mt-10 grid list-none grid-cols-4 gap-8 p-0">
+                {(a.steps ?? []).map((s, i) => (
+                  <li
+                    key={s.id ?? i}
+                    data-reveal
+                    className={`flex flex-col gap-3 border-t-2 pt-6 ${i === 0 ? 'border-accent' : 'border-line'}`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`text-[44px] leading-none font-extrabold tracking-[-.03em] tabular-nums ${i === 0 ? 'text-accent' : 'text-[#c9ccd2]'}`}
+                    >
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span className="mt-1 text-xl leading-[1.3] font-extrabold hyphens-auto">
+                      {s.title}
+                    </span>
+                    {s.text && (
+                      <span className="text-base leading-[1.55] text-muted">{s.text}</span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
+
+          {(dates.length > 0 || documents.length > 0) && (
+            <section
+              className={`wrap section grid items-start gap-16 ${dates.length > 0 && documents.length > 0 ? 'grid-cols-2' : ''}`}
+            >
+              {dates.length > 0 && (
+                <div data-reveal className="flex flex-col gap-5">
+                  <h2 className="m-0 text-[28px] leading-[1.2] font-extrabold tracking-[-.015em]">
+                    {t('admission.dates')}
+                  </h2>
+                  <dl className="m-0 border-b border-line">
+                    {dates.map((d, i) => (
+                      <div
+                        key={d.id ?? i}
+                        className="flex items-baseline justify-between gap-4 border-t border-line py-[18px] text-[17px]"
+                      >
+                        <dt className="font-medium text-muted">{d.label}</dt>
+                        <dd className="m-0 flex-none font-bold text-ink">
+                          {d.date || t('common.tbd')}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              )}
+              {documents.length > 0 && (
+                <div data-reveal className="flex flex-col gap-5">
+                  <h2 className="m-0 text-[28px] leading-[1.2] font-extrabold tracking-[-.015em]">
+                    {t('admission.documents')}
+                  </h2>
+                  <ul
+                    className={`m-0 list-none border-b border-line p-0 ${dates.length === 0 ? 'grid grid-cols-2 gap-x-16' : ''}`}
+                  >
+                    {documents.map((d, i) => (
+                      <li
+                        key={d.id ?? i}
+                        className="flex gap-3.5 border-t border-line py-[18px] text-[17px] leading-[1.5] font-medium"
+                      >
+                        <span className="mt-0.5 flex size-5 flex-none items-center justify-center rounded-full bg-accent text-white">
+                          <CheckIcon size={12} />
+                        </span>
+                        {d.text}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </section>
+          )}
+        </div>
+
+        <div className="lap:hidden">
+          <PageHero
+            crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.admission') }]}
+            parts={titleParts}
+            lead={a.lead}
+          >
+            <div className="flex flex-wrap gap-3">
+              {/* Qabul yopiq bo'lsa "Arizani yuborish" ko'rsatilmaydi (matn bilan zid bo'lmasin) */}
+              {a.isOpen && (
+                <a href="#ariza" className="btn btn-accent">
+                  {t('admission.submit')}
+                </a>
+              )}
+              <Link href="/talim" className="btn btn-line">
+                {t('nav.programs')}
+              </Link>
+            </div>
+          </PageHero>
+
+          <AdmissionSteps
+            steps={a.steps ?? []}
+            title={t('admission.steps')}
+            kicker={t('admission.applyTag')}
+            applyLabel={t('home.applyNow')}
+            optionalLabel={t('admission.stepOptional')}
+          />
+
+          {(dates.length > 0 || documents.length > 0) && (
+            <section
+              className={`wrap section grid gap-6 ${dates.length > 0 && documents.length > 0 ? 'lap:grid-cols-2' : ''}`}
+            >
+              {dates.length > 0 && (
+                <div data-reveal className="rounded-3xl border border-line p-6 tab:p-8">
+                  <h2 className="h2s mb-4">{t('admission.dates')}</h2>
+                  <dl className="m-0">
+                    {dates.map((d, i) => (
+                      <div
+                        key={d.id ?? i}
+                        className="flex items-baseline justify-between gap-4 border-b border-line py-4 last:border-0"
+                      >
+                        <dt className="text-lg font-semibold lap:text-xl">{d.label}</dt>
+                        <dd className="m-0 flex-none text-lg font-bold text-accent lap:text-xl">
+                          {d.date || t('common.tbd')}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              )}
+              {documents.length > 0 && (
+                <div className="rounded-3xl border border-line p-6 tab:p-8">
+                  <h2 className="h2s mb-5">{t('admission.documents')}</h2>
+                  <ul
+                    className={`m-0 grid list-none gap-3 p-0 ${dates.length === 0 ? 'tab:grid-cols-2' : ''}`}
+                  >
+                    {documents.map((d, i) => (
+                      <li
+                        key={d.id ?? i}
+                        data-reveal
+                        className="flex gap-3 rounded-2xl bg-soft p-4 text-lg leading-[1.55] lap:text-xl"
+                      >
+                        <span className="mt-0.5 flex size-7 flex-none items-center justify-center rounded-full bg-accent text-white">
+                          <CheckIcon size={15} />
+                        </span>
+                        {d.text}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </section>
+          )}
+        </div>
 
         {grant && (
           <section className="wrap section">
