@@ -448,8 +448,91 @@ export default async function LifePage({ params }: Props) {
           </section>
         )}
 
+        {/* Kompyuter (P variant): eng so'nggi sport xabari chapda katta (izohi bilan),
+            qolganlari o'ngda kichik rasmli qatorlar; "Sport" belgisi va o'qish vaqti yo'q */}
+        {sport.docs.length > 0 &&
+          (() => {
+            const [lead, ...rest] = sport.docs.map((n) => toNewsItem(n, locale, t))
+            return (
+              <section className="wrap section max-lap:hidden">
+                <div className="mb-10 flex items-end justify-between gap-10">
+                  <div className="flex flex-col gap-2.5">
+                    <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+                      {t('nav.life')}
+                    </span>
+                    <h2 className="m-0 text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
+                      {t('life.sportTitle')}
+                    </h2>
+                    <p className="m-0 text-xl leading-[1.6] font-medium text-subtle">
+                      {t('life.sportLead')}
+                    </p>
+                  </div>
+                  <Link
+                    href="/yangiliklar?turkum=sport"
+                    className="flex flex-none items-center gap-2 text-base font-bold text-accent"
+                  >
+                    {t('life.allSport')} <ArrowRight size={18} />
+                  </Link>
+                </div>
+                <div
+                  className={`grid items-start gap-10 ${rest.length ? 'grid-cols-[7fr_5fr]' : ''}`}
+                >
+                  <Link
+                    href={`/yangiliklar/${lead.slug}`}
+                    data-reveal
+                    className="group flex flex-col gap-[18px]"
+                  >
+                    <CmsImage
+                      media={lead.cover}
+                      size="hero"
+                      zoom
+                      className="aspect-video rounded-[10px]"
+                      sizes="(max-width: 1280px) 58vw, 720px"
+                    />
+                    <div className="flex flex-col gap-2.5">
+                      <span className="text-sm font-semibold text-subtle">{lead.date}</span>
+                      <h3 className="m-0 line-clamp-3 text-[28px] leading-[1.25] font-extrabold tracking-[-.01em] transition-colors duration-150 ease-out group-hover:text-accent">
+                        {lead.title}
+                      </h3>
+                      {lead.excerpt && (
+                        <p className="m-0 line-clamp-2 text-[17px] leading-[1.6] text-muted">
+                          {lead.excerpt}
+                        </p>
+                      )}
+                    </div>
+                  </Link>
+                  {rest.length > 0 && (
+                    <div className="border-b border-line">
+                      {rest.map((n) => (
+                        <Link
+                          key={n.slug}
+                          href={`/yangiliklar/${n.slug}`}
+                          data-reveal
+                          className="group grid grid-cols-[160px_minmax(0,1fr)] items-start gap-5 border-t border-line py-[22px] min-[1280px]:grid-cols-[200px_minmax(0,1fr)]"
+                        >
+                          <CmsImage
+                            media={n.cover}
+                            zoom
+                            className="aspect-[4/3] rounded-[10px]"
+                            sizes="200px"
+                          />
+                          <div className="flex flex-col gap-2">
+                            <span className="text-sm font-semibold text-subtle">{n.date}</span>
+                            <h3 className="m-0 line-clamp-3 text-[19px] leading-[1.35] font-extrabold [overflow-wrap:anywhere] transition-colors duration-150 ease-out group-hover:text-accent">
+                              {n.title}
+                            </h3>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </section>
+            )
+          })()}
+
         {sport.docs.length > 0 && (
-          <section className="wrap section">
+          <section className="wrap section lap:hidden">
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
               <div className="flex max-w-[720px] flex-col gap-2.5">
                 <h2 className="h2">{t('life.sportTitle')}</h2>
