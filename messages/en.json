@@ -457,6 +457,8 @@
   },
   "contact": {
     "lead": "All the details for reaching the admissions office, administration and departments.",
+    "listTitle": "Contacts",
+    "listLead": "Main line and department phone numbers.",
     "mDepts": "{count, plural, one {# department} other {# departments}}",
     "mDeptsTitle": "Contact departments",
     "mSocialEyebrow": "Social media",

@@ -457,6 +457,8 @@
   },
   "contact": {
     "lead": "Qabul komissiyasi, ma'muriyat va bo'limlar bilan bog'lanish uchun barcha ma'lumotlar.",
+    "listTitle": "Aloqa ma’lumotlari",
+    "listLead": "Asosiy raqam va bo‘limlar telefonlari.",
     "mDepts": "{count} ta bo‘lim",
     "mDeptsTitle": "Bo‘limlar bilan aloqa",
     "mSocialEyebrow": "Ijtimoiy tarmoqlar",
