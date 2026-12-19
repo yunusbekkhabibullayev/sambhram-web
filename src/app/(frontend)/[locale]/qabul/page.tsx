@@ -3,14 +3,14 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { AdmissionSteps } from '@/components/AdmissionSteps'
 import { ApplySection } from '@/components/ApplySection'
-import { FaqAccordion } from '@/components/client/FaqAccordion'
-import { ArrowRight, CheckIcon } from '@/components/icons'
+import { FaqAccordion, FaqAccordionDesktop } from '@/components/client/FaqAccordion'
+import { ArrowRight, CheckIcon, PhoneIcon } from '@/components/icons'
 import { MobileAdmission } from '@/components/MobileAdmission'
 import { PageHero } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal, list } from '@/lib/cms'
-import { filled } from '@/lib/format'
+import { filled, telHref } from '@/lib/format'
 import { alternates } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
@@ -33,10 +33,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function AdmissionPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
-  const [t, a, faq] = await Promise.all([
+  const [t, a, faq, site] = await Promise.all([
     getTranslations({ locale }),
     getGlobal('admission', locale),
     list('faq', locale, { sort: 'order' }),
+    getGlobal('site', locale),
   ])
   const dates = a.dates ?? []
   const documents = a.documents ?? []
@@ -286,8 +287,44 @@ export default async function AdmissionPage({ params }: Props) {
 
         {faq.docs.length > 0 && (
           <section id="faq" className="wrap section scroll-mt-6">
-            <div className="grid items-start gap-10 lap:grid-cols-[5fr_7fr] lap:gap-16">
-              <div className="flex flex-col lap:sticky lap:top-6">
+            {/* Kompyuter: A variant — 40px sarlavha, chapda "Savolingizni topmadingizmi?" va telefon,
+                o'ngda bosh sahifadagi kulrang "01" raqamli ro'yxat */}
+            <div className="grid grid-cols-[5fr_7fr] items-start gap-16 max-lap:hidden">
+              <div className="sticky top-6 flex flex-col">
+                <span className="mb-3 text-xs font-bold tracking-[.12em] text-accent uppercase">
+                  {t('home.faqEyebrow')}
+                </span>
+                <h2 className="m-0 mb-3 text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
+                  {t('admission.faq')}
+                </h2>
+                <p className="m-0 text-xl leading-[1.6] font-medium text-subtle">
+                  {t('home.faqLead')}
+                </p>
+                {site.phone && (
+                  <div className="mt-8 flex flex-col gap-2 border-t border-line pt-6">
+                    <span className="text-[15px] font-semibold text-subtle">
+                      {t('home.faqAskTitle')}
+                    </span>
+                    <a
+                      href={telHref(site.phone)}
+                      className="inline-flex items-center gap-2.5 self-start text-2xl font-extrabold tabular-nums transition-colors duration-150 ease-out hover:text-accent"
+                    >
+                      <PhoneIcon size={20} />
+                      {site.phone}
+                    </a>
+                  </div>
+                )}
+              </div>
+              <FaqAccordionDesktop
+                items={faq.docs.map((f) => ({
+                  id: f.id,
+                  question: f.question,
+                  answer: f.answer ?? '',
+                }))}
+              />
+            </div>
+            <div className="grid items-start gap-10 lap:hidden">
+              <div className="flex flex-col">
                 <span className="mb-3 text-xs font-bold tracking-[.12em] text-accent uppercase">
                   {t('home.faqEyebrow')}
                 </span>
