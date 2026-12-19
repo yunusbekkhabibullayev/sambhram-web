@@ -3,9 +3,9 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { ApplySection } from '@/components/ApplySection'
 import { EventRow, NewsCard } from '@/components/cards'
-import { ArrowRight } from '@/components/icons'
+import { ArrowRight, CalendarIcon } from '@/components/icons'
 import { MobileLife } from '@/components/MobileLife'
-import { CmsImage, PageBanner } from '@/components/ui'
+import { AccentTitle, CmsImage, Crumbs, PageBanner, SmartLink } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { cmsHref, getGlobal, list, mediaUrl } from '@/lib/cms'
@@ -50,9 +50,25 @@ export default async function LifePage({ params }: Props) {
       limit: 3,
     }),
   ])
+  // Kompyuter: bosh rasm qaysi yangilikning muqovasi bo'lsa, karta o'sha yangilikka olib boradi
+  const imageId = typeof g.image === 'object' ? g.image?.id : g.image
+  const heroNews = imageId
+    ? (
+        await list('news', locale, {
+          where: {
+            and: [{ _status: { equals: 'published' } }, { cover: { equals: imageId } }],
+          },
+          sort: '-publishedAt',
+          limit: 1,
+        })
+      ).docs[0]
+    : undefined
+  const hero = heroNews ? toNewsItem(heroNews, locale, t) : undefined
   const facilities = g.facilities ?? []
   const hasSupport = !!(g.supportTitle || g.supportText)
   const hasEvents = events.docs.length > 0
+  // Namunaviy ("[Tadbir nomi]") tadbirlar kompyuterdagi yuqori ro'yxatda ko'rsatilmaydi
+  const lifeEvents = events.docs.filter((e) => filled(e.title))
 
   return (
     <>
@@ -84,12 +100,139 @@ export default async function LifePage({ params }: Props) {
         support={{ title: g.supportTitle, text: g.supportText }}
       />
       <div className="max-tab:hidden">
-        <PageBanner
-          crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.life') }]}
-          parts={t.raw('titles.life')}
-          media={g.image}
-          lead={g.intro}
-        />
+        {/* Kompyuter (≥1101px): sarlavha, ostida chapda rasm-karta (sarlavha rasm ustida),
+            o'ngda yaqin tadbirlar. Planshetda eski banner (lap:hidden) */}
+        <section className="wrap pt-6 max-lap:hidden" data-no-reveal>
+          <div className="flex max-w-[820px] flex-col gap-[18px]">
+            <Crumbs items={[{ label: t('common.home'), href: '/' }, { label: t('nav.life') }]} />
+            <AccentTitle parts={t.raw('titles.life')} />
+            {g.intro && <p className="lead m-0">{g.intro}</p>}
+          </div>
+          {(mediaUrl(g.image, 'hero') || lifeEvents.length > 0) && (
+            <div
+              className={`mt-9 grid gap-7 ${mediaUrl(g.image, 'hero') && lifeEvents.length > 0 ? 'grid-cols-[minmax(0,1fr)_380px]' : ''}`}
+            >
+              {mediaUrl(g.image, 'hero') &&
+                (() => {
+                  const card = (
+                    <>
+                      <CmsImage
+                        media={g.image}
+                        size="hero"
+                        zoom
+                        priority
+                        className="h-full"
+                        sizes="(max-width: 1280px) 60vw, 820px"
+                      />
+                      {hero && (
+                        <>
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgba(10,10,11,.78),rgba(10,10,11,.25)_50%,rgba(10,10,11,0))]"
+                          />
+                          <span className="absolute inset-x-5 top-5 flex items-center justify-between gap-3">
+                            <span className="inline-flex h-7 items-center rounded-full bg-white px-3 text-[13px] font-extrabold text-ink tabular-nums">
+                              {hero.date}
+                            </span>
+                            <span className="inline-flex h-7 items-center rounded-full bg-accent px-3 text-xs font-extrabold tracking-[.06em] text-white uppercase">
+                              {hero.categoryLabel}
+                            </span>
+                          </span>
+                          <span className="absolute inset-x-8 bottom-7 flex flex-col gap-2.5 text-white">
+                            <span className="line-clamp-2 text-[32px] leading-[1.2] font-extrabold tracking-[-.015em]">
+                              {hero.title}
+                            </span>
+                            <span className="inline-flex items-center gap-1.5 text-[15px] font-bold text-white/90">
+                              {t('common.more')}
+                              <ArrowRight
+                                size={15}
+                                className="transition-transform duration-150 ease-out group-hover:translate-x-[3px]"
+                              />
+                            </span>
+                          </span>
+                        </>
+                      )}
+                    </>
+                  )
+                  const cls = 'group relative h-[440px] overflow-hidden rounded-3xl'
+                  return hero ? (
+                    <Link href={`/yangiliklar/${hero.slug}`} className={cls}>
+                      {card}
+                    </Link>
+                  ) : (
+                    <div className={cls}>{card}</div>
+                  )
+                })()}
+              {lifeEvents.length > 0 && (
+                <div className="flex flex-col gap-3">
+                  <div className="mb-1 flex items-center justify-between gap-3">
+                    <span className="inline-flex h-[30px] items-center gap-1.5 rounded-full bg-[#FBEFF1] px-3 text-[13px] font-bold text-accent">
+                      <CalendarIcon size={14} />
+                      {t('life.events')}
+                    </span>
+                    <a
+                      href="#tadbirlar"
+                      className="inline-flex items-center gap-1.5 text-sm font-bold text-accent"
+                    >
+                      {t('common.all')}
+                      <ArrowRight size={14} />
+                    </a>
+                  </div>
+                  {lifeEvents.slice(0, 4).map((e) => {
+                    const dm = dayMonth(e.date, locale)
+                    const inner = (
+                      <>
+                        <span className="flex size-[60px] flex-none flex-col items-center justify-center rounded-[14px] bg-accent text-white">
+                          <span className="text-[22px] leading-none font-extrabold">
+                            {dm?.day ?? '—'}
+                          </span>
+                          <span className="mt-0.5 text-[11px] font-bold tracking-[.06em] uppercase opacity-85">
+                            {dm?.month ?? ''}
+                          </span>
+                        </span>
+                        <span className="flex min-w-0 flex-col gap-1">
+                          {e.kind && (
+                            <span className="text-xs font-extrabold tracking-[.08em] text-accent uppercase">
+                              {e.kind}
+                            </span>
+                          )}
+                          <span className="line-clamp-2 text-base leading-[1.35] font-extrabold">
+                            {e.title}
+                          </span>
+                        </span>
+                      </>
+                    )
+                    const href = cmsHref(e.link, locale)
+                    const cls =
+                      'flex items-center gap-4 rounded-2xl border border-line bg-white p-3.5'
+                    return href ? (
+                      <SmartLink
+                        key={e.id}
+                        href={href}
+                        className={`${cls} transition-colors duration-150 ease-out hover:border-accent`}
+                      >
+                        {inner}
+                      </SmartLink>
+                    ) : (
+                      <div key={e.id} className={cls}>
+                        {inner}
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+        </section>
+
+        <div className="lap:hidden">
+          <PageBanner
+            crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.life') }]}
+            parts={t.raw('titles.life')}
+            media={g.image}
+            lead={g.intro}
+          />
+        </div>
 
         {/* Kampus: rasm bo'lsa rasm (hoverda kattalashadi), bo'lmasa kulrang kartada tartib raqami;
           izoh raqam bilan boshlansa ("180 o'rin") raqam katta qilib, sanab chiqiladi */}
@@ -192,7 +335,8 @@ export default async function LifePage({ params }: Props) {
 
         {(hasEvents || hasSupport) && (
           <section
-            className={`wrap section grid gap-6 ${hasEvents && hasSupport ? 'lap:grid-cols-[2fr_1fr]' : ''}`}
+            id="tadbirlar"
+            className={`wrap section grid scroll-mt-6 gap-6 ${hasEvents && hasSupport ? 'lap:grid-cols-[2fr_1fr]' : ''}`}
           >
             {hasEvents && (
               <div className="flex flex-col">

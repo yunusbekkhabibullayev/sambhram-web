@@ -113,6 +113,13 @@ export const ClockIcon = (p: P) => (
   </Svg>
 )
 
+export const CalendarIcon = (p: P) => (
+  <Svg {...p}>
+    <rect x="3" y="5" width="18" height="16" rx="2" />
+    <path d="M16 3v4M8 3v4M3 11h18" />
+  </Svg>
+)
+
 export const LinkIcon = (p: P) => (
   <Svg {...p}>
     <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
