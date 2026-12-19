@@ -38,6 +38,9 @@ type Office = { name: string; phone?: string | null; email?: string | null; hour
  * 2) "Bizning manzilimiz" — chapda xarita, o'ngda manzil kartasi va Yandex/Google havolalari;
  * 3) ariza qoldirish bo'limi.
  */
+// Kompyuter: aloqa jadvali ustunlari (Ta'lim katalogi kabi)
+const ROW = 'grid grid-cols-[minmax(0,1fr)_220px_320px] items-center gap-7'
+
 export default async function ContactPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
@@ -88,52 +91,37 @@ export default async function ContactPage({ params }: Props) {
           lead={t('contact.lead')}
         />
 
-        {/* Kompyuter (≥1101px): chapda asosiy aloqa (ramkasiz), o'ngda bo'limlar ro'yxati (kulrang qutisiz) */}
-        <section className="wrap section grid grid-cols-[minmax(0,300px)_minmax(0,1fr)] items-start gap-14 min-[1280px]:gap-16 max-lap:hidden">
-          <div data-reveal className="flex flex-col gap-5">
-            <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
-              {main.name}
-            </span>
-            {main.phone && (
-              <a
-                href={telHref(main.phone)}
-                className="self-start text-[32px] leading-[1.1] font-extrabold tracking-[-.01em] whitespace-nowrap transition-colors hover:text-accent"
-              >
-                {main.phone}
-              </a>
-            )}
-            <div className="flex flex-col gap-3 text-[17px]">
-              {main.email && (
+        {/* Kompyuter (≥1101px): Ta'lim katalogi uslubida — tugmachalar qatori, kulrang sarlavha tasmasi, guruhlangan qatorlar */}
+        <section className="wrap flex flex-col gap-9 pt-9 max-lap:hidden">
+          <div className="flex items-center justify-between gap-6">
+            <nav aria-label={t('program.onPage')} className="flex gap-2.5">
+              {[
+                { id: 'bolimlar', label: t('contact.mDeptsTitle'), n: depts.length },
+                ...(address ? [{ id: 'manzil', label: t('contact.addressTitle'), n: 0 }] : []),
+              ].map((c) => (
                 <a
-                  href={mailHref(main.email)}
-                  className="flex items-center gap-2.5 self-start font-semibold transition-colors hover:text-accent"
+                  key={c.id}
+                  href={`#${c.id}`}
+                  className="inline-flex h-11 items-center gap-2.5 rounded-full border border-line bg-white px-[18px] text-[15px] font-bold text-ink transition-colors duration-150 ease-out hover:border-ink/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  <MailIcon size={16} className="flex-none text-subtle" />
-                  {main.email}
+                  {c.label}
+                  {c.n > 0 && (
+                    <span className="min-w-[22px] rounded-full bg-soft px-[7px] py-0.5 text-center text-[13px] text-muted tabular-nums">
+                      {c.n}
+                    </span>
+                  )}
                 </a>
-              )}
-              {filled(main.hours) && (
-                <span className="flex items-center gap-2.5 font-medium text-muted">
-                  <ClockIcon size={16} className="flex-none text-subtle" />
-                  {t('contact.workHours')}: {main.hours}
-                </span>
-              )}
-              {address && (
-                <span className="flex items-start gap-2.5 font-medium text-muted">
-                  <PinIcon size={16} className="mt-1 flex-none text-subtle" />
-                  {address}
-                </span>
-              )}
-            </div>
+              ))}
+            </nav>
             {socials.length > 0 && (
-              <div className="mt-1 flex flex-wrap gap-2">
+              <div className="flex gap-2.5">
                 {socials.map((x) => (
                   <a
                     key={x.key}
                     href={site.socials![x.key]!}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="chip gap-2 font-bold"
+                    className="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-white px-[18px] text-[15px] font-bold text-ink transition-colors duration-150 ease-out hover:border-ink/40"
                   >
                     <x.Icon size={16} />
                     {x.label}
@@ -142,54 +130,77 @@ export default async function ContactPage({ params }: Props) {
               </div>
             )}
           </div>
-          {depts.length > 0 && (
-            <div className="flex flex-col">
-              <h2 className="m-0 pb-3.5 text-xs font-bold tracking-[.12em] text-accent uppercase">
-                {t('contact.mDeptsTitle')}
-              </h2>
-              <ul className="m-0 list-none border-b border-line p-0 min-[1280px]:grid min-[1280px]:grid-cols-[minmax(0,1fr)_auto_auto]">
-                {depts.map((o, i) => (
-                  <li
-                    key={i}
-                    className="group -mx-3 grid grid-cols-[minmax(0,1fr)_minmax(0,355px)] items-center gap-x-8 gap-y-4 min-[1280px]:col-span-3 min-[1280px]:grid-cols-subgrid min-[1280px]:gap-x-10 rounded-xl border-t border-line px-3 py-[18px] transition-colors duration-150 ease-out hover:border-transparent hover:bg-soft hover:[&+li]:border-transparent"
-                  >
-                    <span className="text-lg leading-[1.4] font-bold">{o.name}</span>
-                    {/* 1280px dan tor ekranda telefon va email bitta ustunda, ustma-ust */}
-                    <div className="flex min-w-0 flex-col gap-1.5 min-[1280px]:contents">
-                      {o.phone ? (
-                        <a
-                          href={telHref(o.phone)}
-                          className="flex items-center gap-2.5 self-start text-[17px] font-semibold whitespace-nowrap min-[1280px]:self-center transition-colors group-hover:text-accent hover:text-accent"
-                        >
-                          <PhoneIcon size={16} className="flex-none text-subtle" />
-                          {o.phone}
-                        </a>
-                      ) : (
-                        <span aria-hidden="true" className="text-[#9CA3AF] max-[1279px]:hidden">
-                          —
-                        </span>
-                      )}
-                      {o.email ? (
-                        <a
-                          href={mailHref(o.email)}
-                          className="flex min-w-0 items-center gap-2.5 text-[17px] font-semibold transition-colors hover:text-accent"
-                        >
-                          <MailIcon size={16} className="flex-none text-subtle" />
-                          <span className="truncate" title={o.email}>
-                            {o.email}
-                          </span>
-                        </a>
-                      ) : (
-                        <span aria-hidden="true" className="text-[#9CA3AF]">
-                          —
-                        </span>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ul>
+
+          <div className="flex flex-col gap-10">
+            <div
+              aria-hidden="true"
+              className={`${ROW} rounded-[14px] bg-soft px-7 py-3.5 text-[13px] font-bold tracking-[.04em] text-subtle uppercase`}
+            >
+              <span>{t('contact.colDept')}</span>
+              <span>{t('contact.colPhone')}</span>
+              <span>{t('contact.colEmail')}</span>
             </div>
-          )}
+            {[
+              { id: 'asosiy', title: null, items: [main] },
+              { id: 'bolimlar', title: t('contact.mDeptsTitle'), items: depts },
+            ]
+              .filter((g) => g.items.length > 0)
+              .map((g) => (
+                <section key={g.id} id={g.id} className="flex scroll-mt-6 flex-col">
+                  {g.title && (
+                    <div className="flex items-baseline gap-3.5 px-7 pb-3.5">
+                      <h2 className="m-0 text-[28px] font-extrabold tracking-[-.015em] text-ink">
+                        {g.title}
+                      </h2>
+                      <span className="text-[15px] font-semibold text-subtle">
+                        {t('contact.mDepts', { count: g.items.length })}
+                      </span>
+                    </div>
+                  )}
+                  <ul className="m-0 list-none p-0">
+                    {g.items.map((o, i) => (
+                      <li key={i} className="border-t border-line">
+                        <div
+                          className={`${ROW} rounded-[18px] px-7 py-[26px] transition-colors duration-150 ease-out hover:bg-soft`}
+                        >
+                          <span className="flex min-w-0 flex-col gap-1.5">
+                            <span className="text-[21px] leading-[1.25] font-extrabold text-ink">
+                              {o === main ? t('contact.general') : o.name}
+                            </span>
+                            {o === main && filled(main.hours) && (
+                              <span className="text-[15px] leading-[1.55] text-muted">
+                                {t('contact.workHours')}: {main.hours}
+                              </span>
+                            )}
+                          </span>
+                          {o.phone ? (
+                            <a
+                              href={telHref(o.phone)}
+                              className="justify-self-start text-base font-bold whitespace-nowrap text-ink tabular-nums transition-colors hover:text-accent"
+                            >
+                              {o.phone}
+                            </a>
+                          ) : (
+                            <span className="text-base font-bold text-subtle">—</span>
+                          )}
+                          {o.email ? (
+                            <a
+                              href={mailHref(o.email)}
+                              title={o.email}
+                              className="min-w-0 justify-self-start truncate text-base font-bold text-ink transition-colors hover:text-accent"
+                            >
+                              {o.email}
+                            </a>
+                          ) : (
+                            <span className="text-base font-bold text-subtle">—</span>
+                          )}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+          </div>
         </section>
 
         <section className="wrap section lap:hidden">
@@ -233,53 +244,39 @@ export default async function ContactPage({ params }: Props) {
           </div>
         </section>
 
-        {/* Kompyuter (≥1101px): xarita to'liq kenglikda, o'ng yuqorida manzil kartasi */}
+        {/* Kompyuter (≥1101px): manzil — Ta'lim katalogi uslubida guruh sarlavhasi, chapda xarita, o'ngda manzil */}
         {address && (
-          <section className="wrap section flex flex-col gap-8 max-lap:hidden">
-            <div className="flex flex-col gap-2.5">
-              <h2 className="h2">{t('contact.addressTitle')}</h2>
-              <p className="m-0 text-xl leading-[1.5] font-medium text-subtle">
+          <section id="manzil" className="wrap flex scroll-mt-6 flex-col pt-[72px] max-lap:hidden">
+            <div className="flex items-baseline gap-3.5 px-7 pb-3.5">
+              <h2 className="m-0 text-[28px] font-extrabold tracking-[-.015em] text-ink">
+                {t('contact.addressTitle')}
+              </h2>
+              <span className="text-[15px] font-semibold text-subtle">
                 {t('contact.addressLead')}
-              </p>
+              </span>
             </div>
-            <div className="relative">
+            <div className="grid grid-cols-[minmax(0,1fr)_340px] gap-x-7 border-t border-line pt-7">
               {embed ? (
                 <iframe
                   src={embed}
                   title={t('contact.map')}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  className="block h-[480px] w-full rounded-2xl border-0 bg-soft"
+                  className="block h-[400px] w-full rounded-[18px] border-0 bg-soft"
                 />
               ) : (
-                <div className="h-[480px] rounded-2xl bg-soft" />
+                <div className="h-[400px] rounded-[18px] bg-soft" />
               )}
-              <div
-                data-reveal
-                className="absolute top-6 right-6 flex w-[340px] flex-col gap-4 rounded-2xl bg-white p-7 shadow-[0_1px_2px_rgba(10,10,11,.06),0_16px_40px_-16px_rgba(10,10,11,.3)]"
-              >
-                <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
-                  {t('contact.address')}
-                </span>
-                <span className="text-xl leading-[1.4] font-bold text-pretty">{address}</span>
-                <div className="flex flex-col gap-2.5 text-base">
-                  {filled(main.hours) && (
-                    <span className="flex items-center gap-2.5 font-medium text-muted">
-                      <ClockIcon size={16} className="flex-none text-subtle" />
-                      {main.hours}
-                    </span>
-                  )}
-                  {main.phone && (
-                    <a
-                      href={telHref(main.phone)}
-                      className="flex items-center gap-2.5 self-start font-semibold whitespace-nowrap transition-colors hover:text-accent"
-                    >
-                      <PhoneIcon size={16} className="flex-none text-subtle" />
-                      {main.phone}
-                    </a>
-                  )}
+              <div data-reveal className="flex flex-col gap-6 px-7 py-[26px]">
+                <div className="flex flex-col gap-2">
+                  <span className="text-[13px] font-bold tracking-[.04em] text-subtle uppercase">
+                    {t('contact.address')}
+                  </span>
+                  <span className="text-[21px] leading-[1.35] font-extrabold text-pretty text-ink">
+                    {address}
+                  </span>
                 </div>
-                <div className="mt-1 flex flex-col gap-2.5">
+                <div className="flex flex-col gap-2.5">
                   {directionsUrl && (
                     <a
                       href={directionsUrl}
@@ -293,8 +290,8 @@ export default async function ContactPage({ params }: Props) {
                   )}
                   <div className="flex gap-2">
                     {[
-                      { href: yandexUrl, label: 'Yandex' },
-                      { href: googleUrl, label: 'Google' },
+                      { href: yandexUrl, label: 'Yandex', aria: t('contact.yandex') },
+                      { href: googleUrl, label: 'Google', aria: t('contact.google') },
                     ].map(
                       (l) =>
                         l.href && (
@@ -303,10 +300,8 @@ export default async function ContactPage({ params }: Props) {
                             href={l.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            aria-label={t(
-                              l.label === 'Yandex' ? 'contact.yandex' : 'contact.google',
-                            )}
-                            className="chip flex-1 justify-center gap-1.5 font-bold"
+                            aria-label={l.aria}
+                            className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-full border border-line bg-white px-[18px] text-[15px] font-bold text-ink transition-colors duration-150 ease-out hover:border-ink/40"
                           >
                             {l.label}
                             <ArrowUpRight size={14} />
