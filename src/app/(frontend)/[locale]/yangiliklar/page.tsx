@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
-import { NewsCard } from '@/components/cards'
+import { NewsCard, NewsCardFlat, NewsLead } from '@/components/cards'
 import { MobileNewsList } from '@/components/MobileNewsList'
 import { PageHero } from '@/components/ui'
 import { NEWS_CATEGORIES } from '@/collections/content'
@@ -59,6 +59,38 @@ export default async function NewsListPage({ params, searchParams }: Props) {
   }
 
   const items = news.docs.map((n) => toNewsItem(n, locale, t))
+  // Kompyuter: 1-sahifada (turkum tanlanmaganda) eng so'nggi yangilik bosh xabar bo'ladi
+  const lead = page === 1 && !cat ? items[0] : undefined
+  const rest = lead ? items.slice(1) : items
+
+  const crumbs = [{ label: t('common.home'), href: '/' }, { label: t('nav.news') }]
+  const pager = news.totalPages > 1 && (
+    <nav
+      aria-label={t('news.pages')}
+      className="mt-12 flex flex-wrap items-center justify-center gap-2"
+    >
+      {news.hasPrevPage && (
+        <Link href={href(cat, page - 1)} className="chip" aria-label={t('news.prevPage')}>
+          ←
+        </Link>
+      )}
+      {Array.from({ length: news.totalPages }, (_, i) => i + 1).map((p) => (
+        <Link
+          key={p}
+          href={href(cat, p)}
+          className="chip min-w-11 justify-center"
+          aria-current={p === page ? 'page' : undefined}
+        >
+          {p}
+        </Link>
+      ))}
+      {news.hasNextPage && (
+        <Link href={href(cat, page + 1)} className="chip" aria-label={t('news.nextPage')}>
+          →
+        </Link>
+      )}
+    </nav>
+  )
 
   return (
     <>
@@ -75,11 +107,9 @@ export default async function NewsListPage({ params, searchParams }: Props) {
         totalPages={news.totalPages}
         pageHref={(p) => href(cat, p)}
       />
-      <div className="max-tab:hidden">
-        <PageHero
-          crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.news') }]}
-          parts={t.raw('titles.news')}
-        />
+      {/* Planshet (721–1100px): eski ko'rinish */}
+      <div className="max-tab:hidden lap:hidden">
+        <PageHero crumbs={crumbs} parts={t.raw('titles.news')} />
 
         <section className="wrap pt-8">
           <nav
@@ -115,33 +145,50 @@ export default async function NewsListPage({ params, searchParams }: Props) {
             </div>
           )}
 
-          {news.totalPages > 1 && (
-            <nav
-              aria-label={t('news.pages')}
-              className="mt-12 flex flex-wrap items-center justify-center gap-2"
-            >
-              {news.hasPrevPage && (
-                <Link href={href(cat, page - 1)} className="chip" aria-label={t('news.prevPage')}>
-                  ←
-                </Link>
-              )}
-              {Array.from({ length: news.totalPages }, (_, i) => i + 1).map((p) => (
+          {pager}
+        </section>
+      </div>
+
+      {/* Kompyuter (≥1101px): Ta'lim uslubida tugmachalar, bosh xabar va ramkasiz kartalar */}
+      <div className="max-lap:hidden">
+        <PageHero crumbs={crumbs} parts={t.raw('titles.news')} lead={t('news.lead')} />
+        <section className="wrap flex flex-col gap-9 pt-9">
+          <nav aria-label={t('news.filterLabel')} className="flex flex-wrap gap-2.5">
+            {[
+              { c: undefined, label: t('common.all') },
+              ...CATS.map((c) => ({ c, label: t(`news.categories.${c}`) })),
+            ].map(({ c, label }) => {
+              const on = cat === c
+              return (
                 <Link
-                  key={p}
-                  href={href(cat, p)}
-                  className="chip min-w-11 justify-center"
-                  aria-current={p === page ? 'page' : undefined}
+                  key={c ?? 'all'}
+                  href={href(c)}
+                  aria-current={on ? 'page' : undefined}
+                  className={`inline-flex h-11 items-center rounded-full px-[18px] text-[15px] font-bold transition-colors duration-150 ease-out ${on ? 'bg-ink text-white' : 'border border-line bg-white text-ink hover:border-ink/40'}`}
                 >
-                  {p}
+                  {label}
                 </Link>
-              ))}
-              {news.hasNextPage && (
-                <Link href={href(cat, page + 1)} className="chip" aria-label={t('news.nextPage')}>
-                  →
-                </Link>
+              )
+            })}
+          </nav>
+
+          {items.length === 0 ? (
+            <p className="m-0 rounded-[20px] bg-soft p-8 text-center text-xl text-muted">
+              {t('news.empty')}
+            </p>
+          ) : (
+            <>
+              {lead && <NewsLead n={lead} more={t('common.more')} />}
+              {rest.length > 0 && (
+                <div className="grid grid-cols-3 gap-x-7 gap-y-12">
+                  {rest.map((n) => (
+                    <NewsCardFlat key={n.slug} n={n} />
+                  ))}
+                </div>
               )}
-            </nav>
+            </>
           )}
+          {pager}
         </section>
       </div>
     </>

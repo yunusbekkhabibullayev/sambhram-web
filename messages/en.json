@@ -284,6 +284,7 @@
   "news": {
     "searchPlaceholder": "Search news",
     "filterLabel": "Filter by category",
+    "lead": "The latest from university life, research, admissions and sport.",
     "categories": {
       "universitet": "University life",
       "ilm-fan": "Research",
