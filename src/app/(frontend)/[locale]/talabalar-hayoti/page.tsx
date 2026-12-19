@@ -5,10 +5,10 @@ import { ApplySection } from '@/components/ApplySection'
 import { EventRow, NewsCard } from '@/components/cards'
 import {
   ArrowRight,
-  BookIcon,
+  BedIcon,
+  BookOpenIcon,
   BuildingIcon,
   CalendarIcon,
-  HomeIcon,
   MonitorIcon,
   RobotIcon,
 } from '@/components/icons'
@@ -246,7 +246,7 @@ export default async function LifePage({ params }: Props) {
               const m = num?.rest.match(/^([^:]{1,20}):\s*(.+)$/s)
               return {
                 f,
-                Icon: [HomeIcon, BookIcon, MonitorIcon, RobotIcon][i] ?? BuildingIcon,
+                Icon: [BedIcon, BookOpenIcon, MonitorIcon, RobotIcon][i] ?? BuildingIcon,
                 num: num && {
                   value: num.value,
                   unit: m ? m[1] : '',
@@ -303,7 +303,7 @@ export default async function LifePage({ params }: Props) {
                             />
                           ) : (
                             <span className="flex size-[52px] items-center justify-center rounded-xl bg-soft text-accent">
-                              <Icon size={22} />
+                              <Icon size={24} strokeWidth={1.75} />
                             </span>
                           )}
                           <div className="flex min-w-0 flex-col gap-1">

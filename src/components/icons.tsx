@@ -120,17 +120,34 @@ export const CalendarIcon = (p: P) => (
   </Svg>
 )
 
+/* Kampus obyektlari belgilari (yotoqxona, kutubxona, kompyuter sinfi, laboratoriya) */
+export const BedIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" />
+    <path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" />
+    <path d="M12 4v6M2 18h20" />
+  </Svg>
+)
+
+export const BookOpenIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M12 7v14" />
+    <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+  </Svg>
+)
+
 export const MonitorIcon = (p: P) => (
   <Svg {...p}>
-    <rect x="3" y="4" width="18" height="12" rx="2" />
-    <path d="M8 20h8M12 16v4" />
+    <rect x="2" y="3" width="20" height="14" rx="2" />
+    <path d="M8 21h8M12 17v4" />
   </Svg>
 )
 
 export const RobotIcon = (p: P) => (
   <Svg {...p}>
-    <rect x="5" y="8" width="14" height="11" rx="3" />
-    <path d="M12 4v4M9 13h.01M15 13h.01M3 13v2M21 13v2" />
+    <path d="M12 8V4H8" />
+    <rect x="4" y="8" width="16" height="12" rx="2" />
+    <path d="M2 14h2M20 14h2M15 13v2M9 13v2" />
   </Svg>
 )
 
