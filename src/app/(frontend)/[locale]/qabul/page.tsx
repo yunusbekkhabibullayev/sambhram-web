@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { AdmissionSteps } from '@/components/AdmissionSteps'
 import { ApplySection } from '@/components/ApplySection'
 import { FaqAccordion, FaqAccordionDesktop } from '@/components/client/FaqAccordion'
+import { GrantCard } from '@/components/GrantCard'
 import { ArrowRight, CheckIcon, PhoneIcon } from '@/components/icons'
 import { MobileAdmission } from '@/components/MobileAdmission'
 import { PageHero } from '@/components/ui'
@@ -33,11 +34,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function AdmissionPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
-  const [t, a, faq, site] = await Promise.all([
+  const [t, a, faq, site, programs] = await Promise.all([
     getTranslations({ locale }),
     getGlobal('admission', locale),
     list('faq', locale, { sort: 'order' }),
     getGlobal('site', locale),
+    list('programs', locale, { sort: 'order' }),
   ])
   const dates = a.dates ?? []
   const documents = a.documents ?? []
@@ -266,8 +268,19 @@ export default async function AdmissionPage({ params }: Props) {
           )}
         </div>
 
+        {/* Kompyuter: Ta'lim sahifasidagi grant kartasi (chegirma pulda); planshetda eski qizil blok */}
         {grant && (
-          <section className="wrap section">
+          <section className="wrap section max-lap:hidden">
+            <GrantCard
+              t={t}
+              grantNote={a.grantNote}
+              programs={programs.docs}
+              primary={{ href: '/talim#narxlar', label: t('programs.tuitionTitle') }}
+            />
+          </section>
+        )}
+        {grant && (
+          <section className="wrap section lap:hidden">
             <div
               data-reveal
               className="flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-[linear-gradient(120deg,color-mix(in_srgb,var(--accent)_80%,#000)_0%,var(--accent)_55%,color-mix(in_srgb,var(--accent)_75%,#ff3b5c)_100%)] p-7 text-white tab:p-10"
@@ -290,7 +303,7 @@ export default async function AdmissionPage({ params }: Props) {
             {/* Kompyuter: A variant — 40px sarlavha, chapda "Savolingizni topmadingizmi?" va telefon,
                 o'ngda bosh sahifadagi kulrang "01" raqamli ro'yxat */}
             <div className="grid grid-cols-[5fr_7fr] items-start gap-16 max-lap:hidden">
-              <div className="sticky top-6 flex flex-col">
+              <div className="flex flex-col">
                 <span className="mb-3 text-xs font-bold tracking-[.12em] text-accent uppercase">
                   {t('home.faqEyebrow')}
                 </span>
