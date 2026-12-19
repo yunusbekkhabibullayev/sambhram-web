@@ -63,7 +63,6 @@ export default async function InternationalPage({ params }: Props) {
   const stats = g.stats ?? []
   const programs = g.programs ?? []
   const newsItems = news.docs.map((n) => toNewsItem(n, locale, t))
-  const heroNews = newsItems.find((n) => mediaUrl(n.cover, 'hero'))
   // Hamkorlar davlatlari: "Xitoy, Wuxi" → "Xitoy", takrorlarsiz
   const countries = [
     ...new Set(partners.docs.map((p) => (p.country ?? '').split(',')[0].trim()).filter(Boolean)),
@@ -138,10 +137,10 @@ export default async function InternationalPage({ params }: Props) {
           />
         </div>
 
-        {/* Kompyuter (≥1101px, S variant — Ilm-fan sahifasi bilan bir xil tuzilish): chapda sarlavha,
-            o'ngda eng so'nggi xalqaro yangilik rasm bilan */}
+        {/* Kompyuter (≥1101px): chapda sarlavha, o'ngda hamkor universitetlar logotiplari devori —
+            Ilm-fan sarlavhasidan (yangilik rasmi) farqli; eng so'nggi yangilik pastdagi bo'limda */}
         <section
-          className={`wrap grid items-center gap-14 pt-6 max-lap:hidden ${heroNews ? 'grid-cols-2' : ''}`}
+          className={`wrap grid items-center gap-14 pt-6 max-lap:hidden ${partners.docs.length ? 'grid-cols-2' : ''}`}
           data-no-reveal
         >
           <div className="flex flex-col gap-[18px]">
@@ -151,39 +150,61 @@ export default async function InternationalPage({ params }: Props) {
             <AccentTitle parts={t.raw('titles.international')} />
             {g.intro && <p className="lead m-0 max-w-[760px]">{g.intro}</p>}
           </div>
-          {heroNews && (
-            <Link
-              href={`/yangiliklar/${heroNews.slug}`}
-              className="group relative h-[440px] overflow-hidden"
-            >
-              <CmsImage
-                media={heroNews.cover}
-                size="hero"
-                zoom
-                priority
-                className="h-full"
-                sizes="(max-width: 1280px) 50vw, 620px"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgba(10,10,11,.8),rgba(10,10,11,.25)_55%,rgba(10,10,11,0))]"
-              />
-              <span className="absolute inset-x-7 bottom-6 flex flex-col gap-2.5 text-white">
-                <span className="text-[13px] font-bold text-white/85">
-                  {t('science.latest')} · {heroNews.date}
+          {partners.docs.length > 0 && (
+            <div className="flex flex-col gap-4">
+              <div className="flex items-baseline justify-between gap-4">
+                <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+                  {t('international.partners')}
                 </span>
-                <span className="line-clamp-3 text-2xl leading-[1.3] font-extrabold">
-                  {heroNews.title}
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-[15px] font-bold text-white/90">
-                  {t('common.more')}
-                  <ArrowRight
-                    size={15}
-                    className="transition-transform duration-150 ease-out group-hover:translate-x-[3px]"
-                  />
-                </span>
-              </span>
-            </Link>
+                {countries.length > 0 && (
+                  <span className="text-sm font-semibold text-subtle">
+                    {t('international.countries', { count: countries.length })}
+                  </span>
+                )}
+              </div>
+              <ul className="m-0 grid list-none grid-cols-4 border-t border-l border-line p-0">
+                {partners.docs.slice(0, 8).map((p) => {
+                  const country = (p.country ?? '').split(',')[0].trim()
+                  const inner = (
+                    <>
+                      {mediaUrl(p.logo) ? (
+                        <CmsImage
+                          media={p.logo}
+                          size="thumb"
+                          label={p.name}
+                          className="h-16 w-full bg-transparent [&_img]:object-contain"
+                          sizes="140px"
+                        />
+                      ) : (
+                        <span className="flex h-16 items-center text-xl font-extrabold text-accent">
+                          {monogram(p.name)}
+                        </span>
+                      )}
+                      {country && (
+                        <span className="text-[13px] font-semibold text-subtle">{country}</span>
+                      )}
+                    </>
+                  )
+                  const cls =
+                    'flex h-[150px] flex-col items-center justify-center gap-3 p-4 text-center'
+                  return (
+                    <li key={p.id} className="border-r border-b border-line" title={p.name}>
+                      {p.url ? (
+                        <SmartLink
+                          href={p.url}
+                          aria-label={p.name}
+                          className={`${cls} transition-colors duration-150 ease-out hover:bg-soft`}
+                        >
+                          {inner}
+                        </SmartLink>
+                      ) : (
+                        <div className={cls}>{inner}</div>
+                      )}
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
           )}
         </section>
 
