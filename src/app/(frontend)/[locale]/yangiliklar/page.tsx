@@ -164,7 +164,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
                   key={c ?? 'all'}
                   href={href(c)}
                   aria-current={on ? 'page' : undefined}
-                  className={`inline-flex h-11 items-center rounded-full px-[18px] text-[15px] font-bold transition-colors duration-150 ease-out ${on ? 'bg-ink text-white' : 'border border-line bg-white text-ink hover:border-ink/40'}`}
+                  className={`inline-flex h-11 items-center rounded-full px-[18px] text-[15px] font-bold transition-colors duration-150 ease-out ${on ? 'bg-accent text-white' : 'border border-line bg-white text-ink hover:border-ink/40'}`}
                 >
                   {label}
                 </Link>
