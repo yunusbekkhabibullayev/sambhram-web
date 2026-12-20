@@ -78,13 +78,6 @@ export default async function AboutPage({ params }: Props) {
               <p className="m-0 text-lg leading-[1.6] text-balance text-muted">
                 {t('about.dLead')}
               </p>
-              <a
-                href="#rahbariyat"
-                className="inline-flex items-center gap-2 self-start font-bold text-accent hover:underline"
-              >
-                {t('about.dLeadersLink')}
-                <ArrowRight width={18} height={18} />
-              </a>
             </div>
           </div>
           <div className="relative h-[clamp(300px,calc(100svh-390px),480px)] overflow-hidden bg-soft">
@@ -99,22 +92,6 @@ export default async function AboutPage({ params }: Props) {
               />
             )}
           </div>
-          <ul className="relative m-0 mt-4 grid list-none gap-3 p-0 tab:mx-6 tab:-mt-16 tab:grid-cols-3 tab:gap-4 lap:mx-10 lap:gap-5">
-            {([1, 2, 3] as const).map((n) => (
-              <li
-                key={n}
-                className="flex flex-col gap-2.5 rounded-[20px] border border-line bg-white px-5 py-6 lap:px-8 lap:py-7 shadow-[0_18px_36px_-22px_rgba(16,24,40,.35)]"
-              >
-                <span className="text-sm font-extrabold tracking-[.08em] text-accent">0{n}</span>
-                <b className="text-xl leading-[1.15] text-ink lap:text-[26px]">
-                  {t(`about.dFact${n}Title`)}
-                </b>
-                <span className="text-[15px] leading-normal text-subtle lap:text-base">
-                  {t(`about.dFact${n}Text`)}
-                </span>
-              </li>
-            ))}
-          </ul>
         </section>
 
         {/* Kompyuter: qisqacha ma'lumot — chapda matn, o'ngda dasturlar ro'yxati */}
@@ -202,8 +179,8 @@ export default async function AboutPage({ params }: Props) {
                 className="absolute inset-0 bg-[linear-gradient(90deg,rgba(20,6,10,.92)_0%,rgba(20,6,10,.8)_42%,rgba(20,6,10,.25)_70%,rgba(20,6,10,.1)_100%)]"
               />
               <div className="absolute top-16 left-16 flex w-[600px] flex-col gap-5">
-                <h2 className="m-0 flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-accent-bright uppercase">
-                  <span aria-hidden="true" className="h-0.5 w-7 bg-accent-bright" />
+                <h2 className="m-0 flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-accent uppercase">
+                  <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                   {t('about.ourMission')}
                 </h2>
                 <p className="m-0 text-[27px] leading-[1.45] font-semibold tracking-[-.015em]">

@@ -134,10 +134,13 @@ export default async function AdmissionPage({ params }: Props) {
                         key={d.id ?? i}
                         className="flex gap-3.5 border-t border-line py-[18px] text-[17px] leading-[1.5] font-medium"
                       >
-                        <span className="mt-0.5 flex size-5 flex-none items-center justify-center rounded-full bg-accent text-white">
-                          <CheckIcon size={12} />
+                        {/* Belgi birinchi qator balandligida markazlanadi — matn bilan bir chiziqda */}
+                        <span className="flex h-[1.5em] flex-none items-center">
+                          <span className="flex size-5 items-center justify-center rounded-full bg-accent text-white">
+                            <CheckIcon size={12} />
+                          </span>
                         </span>
-                        {d.text}
+                        <span className="min-w-0">{d.text}</span>
                       </li>
                     ))}
                   </ul>
