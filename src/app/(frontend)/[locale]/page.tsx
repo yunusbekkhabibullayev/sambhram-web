@@ -573,8 +573,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 </figcaption>
               )}
             </figure>
-            {/* Kompyuter: "Rektor murojaati" belgisi, kichik qizil qo'shtirnoq, yaxlit (gradientsiz,
-              animatsiyasiz) iqtibos; matn bloki rasm balandligiga cho'ziladi va pastda chiziq ustida
+            {/* Kompyuter: "Rektor murojaati" belgisi, kichik qizil qo'shtirnoq, iqtibos ekranga kirganda
+              harfma-harf yoziladi (qizil gradient, miltillovchi kursor — planshetdagidek); matn bloki rasm balandligiga cho'ziladi va pastda chiziq ustida
               imzo hamda "Rahbariyat" havolasi turadi. Portret 16px burchak, rektor ramka markazida */}
             <div className="grid grid-cols-[minmax(0,1fr)_400px] items-stretch gap-14 max-lap:hidden nav:grid-cols-[minmax(0,1fr)_460px] nav:gap-20">
               <div data-reveal className="flex flex-col justify-between gap-10 py-2">
@@ -592,7 +592,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   </svg>
                   {quoteHead && (
                     <blockquote className="m-0 text-4xl leading-[1.22] font-bold tracking-[-0.02em] text-balance text-ink nav:text-[40px] nav:leading-[1.2]">
-                      {quoteHead}
+                      <Typewriter
+                        text={quoteHead}
+                        typedClassName="bg-[linear-gradient(90deg,#e11d3d_0.07%,#7e1022_78.51%)] bg-clip-text text-transparent"
+                      />
                     </blockquote>
                   )}
                   {quoteRest && (
