@@ -390,12 +390,9 @@ export default async function AboutPage({ params }: Props) {
                   {t('about.documents')}
                 </h2>
               </div>
-              <Link
-                href="/ochiq-malumotlar"
-                className="group flex items-center gap-2 pb-1.5 text-[15px] font-bold text-grad"
-              >
+              <Link href="/ochiq-malumotlar" className="link-more pb-1.5">
                 {t('nav.openData')}
-                <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                <ArrowRight size={18} />
               </Link>
             </div>
             <table className="w-full border-collapse border-b border-line max-tab:table-fixed">

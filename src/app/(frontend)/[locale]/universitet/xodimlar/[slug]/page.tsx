@@ -151,7 +151,7 @@ export default async function StaffMemberPage({ params }: Props) {
                         ) : (
                           label
                         )}
-                        <ArrowUpRight width={16} height={16} />
+                        <ArrowUpRight />
                       </a>
                     ),
                 )}
@@ -214,10 +214,10 @@ export default async function StaffMemberPage({ params }: Props) {
                       href={scholar}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[15px] font-bold text-grad max-tab:hidden"
+                      className="link-more max-tab:hidden"
                     >
                       {t('staff.articlesAll')}
-                      <ArrowUpRight width={16} height={16} />
+                      <ArrowUpRight />
                     </a>
                   )}
                 </div>

@@ -358,15 +358,8 @@ export default async function InternationalPage({ params }: Props) {
                 t('international.programs'),
                 t('international.programsLead'),
               )}
-              <a
-                href="#xalqaro-bolim"
-                className="group inline-flex items-center gap-2 text-[15px] font-bold text-grad self-start"
-              >
-                {t('international.contactOffice')}{' '}
-                <ArrowRight
-                  size={18}
-                  className="transition-transform duration-150 ease-out group-hover:translate-x-1"
-                />
+              <a href="#xalqaro-bolim" className="link-more self-start">
+                {t('international.contactOffice')} <ArrowRight size={18} />
               </a>
             </div>
             <ol className="m-0 list-none border-b border-line p-0">
@@ -455,10 +448,7 @@ export default async function InternationalPage({ params }: Props) {
                     t('international.newsTitle'),
                     t('international.newsLead'),
                   )}
-                  <Link
-                    href="/yangiliklar?turkum=xalqaro"
-                    className="flex flex-none items-center gap-2 text-base font-bold text-grad"
-                  >
+                  <Link href="/yangiliklar?turkum=xalqaro" className="link-more">
                     {t('international.allNews')} <ArrowRight size={18} />
                   </Link>
                 </div>
@@ -525,15 +515,8 @@ export default async function InternationalPage({ params }: Props) {
               t('international.facultyTitle'),
               t('international.facultyText'),
             )}
-            <Link
-              href="/universitet/xodimlar"
-              className="group inline-flex items-center gap-2 text-[15px] font-bold text-grad self-start"
-            >
-              {t('international.facultyLink')}{' '}
-              <ArrowRight
-                size={18}
-                className="transition-transform duration-150 ease-out group-hover:translate-x-1"
-              />
+            <Link href="/universitet/xodimlar" className="link-more self-start">
+              {t('international.facultyLink')} <ArrowRight size={18} />
             </Link>
           </div>
           <div className="grid grid-cols-3">
@@ -566,26 +549,13 @@ export default async function InternationalPage({ params }: Props) {
           <div className="flex flex-col gap-6">
             {secHead(t('international.contactEyebrow'), t('international.office'), g.foreignNote)}
             <div className="flex flex-wrap gap-x-8 gap-y-3">
-              <Link
-                href="/qabul"
-                className="group inline-flex items-center gap-2 text-[15px] font-bold text-grad"
-              >
-                {t('international.admissionRules')}{' '}
-                <ArrowRight
-                  size={18}
-                  className="transition-transform duration-150 ease-out group-hover:translate-x-1"
-                />
+              <Link href="/qabul" className="link-more">
+                {t('international.admissionRules')} <ArrowRight size={18} />
               </Link>
               {english && (
-                <SmartLink
-                  href={english}
-                  className="group inline-flex items-center gap-2 text-[15px] font-bold text-grad"
-                >
+                <SmartLink href={english} className="link-more">
                   {t('international.english')}
-                  <ArrowUpRight
-                    size={18}
-                    className="transition-transform duration-150 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
+                  <ArrowUpRight size={18} />
                 </SmartLink>
               )}
             </div>

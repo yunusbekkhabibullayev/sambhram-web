@@ -141,12 +141,9 @@ export default async function LifePage({ params }: Props) {
                       <CalendarIcon size={14} />
                       {t('life.events')}
                     </span>
-                    <a
-                      href="#tadbirlar"
-                      className="inline-flex items-center gap-1.5 text-sm font-bold text-grad"
-                    >
+                    <a href="#tadbirlar" className="link-more">
                       {t('common.all')}
-                      <ArrowRight size={14} />
+                      <ArrowRight />
                     </a>
                   </div>
                   {lifeEvents.slice(0, 4).map((e) => {
@@ -303,15 +300,8 @@ export default async function LifePage({ params }: Props) {
                   <p className="m-0 text-base leading-[1.55] text-muted">
                     {t('life.clubsJoinText')}
                   </p>
-                  <Link
-                    href="/aloqa"
-                    className="group inline-flex items-center gap-2 text-[15px] font-bold text-grad mt-1 self-start"
-                  >
-                    {t('life.contactUs')}{' '}
-                    <ArrowRight
-                      size={18}
-                      className="transition-transform duration-150 ease-out group-hover:translate-x-1"
-                    />
+                  <Link href="/aloqa" className="link-more mt-1 self-start">
+                    {t('life.contactUs')} <ArrowRight size={18} />
                   </Link>
                 </div>
               </div>
@@ -360,10 +350,7 @@ export default async function LifePage({ params }: Props) {
                       {t('life.sportLead')}
                     </p>
                   </div>
-                  <Link
-                    href="/yangiliklar?turkum=sport"
-                    className="flex flex-none items-center gap-2 text-base font-bold text-grad"
-                  >
+                  <Link href="/yangiliklar?turkum=sport" className="link-more">
                     {t('life.allSport')} <ArrowRight size={18} />
                   </Link>
                 </div>
@@ -454,15 +441,8 @@ export default async function LifePage({ params }: Props) {
                   {g.supportText && (
                     <p className="m-0 text-base leading-[1.6] text-muted">{g.supportText}</p>
                   )}
-                  <Link
-                    href="/aloqa"
-                    className="group inline-flex items-center gap-2 text-[15px] font-bold text-grad mt-1 self-start"
-                  >
-                    {t('life.contactUs')}{' '}
-                    <ArrowRight
-                      size={18}
-                      className="transition-transform duration-150 ease-out group-hover:translate-x-1"
-                    />
+                  <Link href="/aloqa" className="link-more mt-1 self-start">
+                    {t('life.contactUs')} <ArrowRight size={18} />
                   </Link>
                 </div>
               )}

@@ -124,6 +124,20 @@ html[data-a11y~='contrast'] .phd {
 }
 
 @layer components {
+  /* "Barchasi →" kabi matnli havola-tugma: butun saytda bir xil o'lcham (15px, 18px strelka) */
+  .link-more {
+    @apply inline-flex flex-none items-center gap-2 text-[15px] font-bold text-grad;
+  }
+  .link-more > svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    transition: transform 150ms ease-out;
+  }
+  .link-more:hover > svg {
+    transform: translateX(4px);
+  }
+
   /* Karta: oq fon, och kulrang ingichka chegara va yumshoq soya */
   .card {
     @apply border border-line bg-white;

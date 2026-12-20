@@ -250,11 +250,8 @@ export default async function ProgramPage({ params }: Props) {
                 <h2 className="m-0 text-[28px] font-extrabold tracking-[-.015em] text-ink">
                   {t('program.otherTitle')}
                 </h2>
-                <Link
-                  href="/talim"
-                  className="text-[15px] font-bold text-grad underline-offset-4 hover:underline"
-                >
-                  {t('program.allPrograms')} →
+                <Link href="/talim" className="link-more">
+                  {t('program.allPrograms')} <ArrowRight />
                 </Link>
               </div>
               <ul

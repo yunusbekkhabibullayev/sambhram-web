@@ -475,10 +475,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   })}
                 </p>
               </div>
-              <Link
-                href="/talim"
-                className="flex min-h-11 flex-none items-center gap-2 text-[15px] font-bold text-grad transition-colors duration-150 ease-out hover:text-[#8F0F22]"
-              >
+              <Link href="/talim" className="link-more min-h-11">
                 {t('home.programsAll')}
                 <ArrowRight size={18} />
               </Link>
@@ -607,10 +604,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     {t('home.newsLead')}
                   </p>
                 </div>
-                <Link
-                  href="/yangiliklar"
-                  className="flex min-h-11 flex-none items-center gap-2 text-[15px] font-bold text-grad transition-colors duration-150 ease-out hover:text-[#8F0F22]"
-                >
+                <Link href="/yangiliklar" className="link-more min-h-11">
                   {t('news.allNews')}
                   <ArrowRight size={18} />
                 </Link>
@@ -709,10 +703,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                       })}
                     </p>
                   </div>
-                  <Link
-                    href="/xalqaro"
-                    className="flex min-h-11 flex-none items-center gap-2 text-[15px] font-bold text-grad transition-colors duration-150 ease-out hover:text-[#8F0F22]"
-                  >
+                  <Link href="/xalqaro" className="link-more min-h-11">
                     {t('home.partnersAll')}
                     <ArrowRight size={18} />
                   </Link>
