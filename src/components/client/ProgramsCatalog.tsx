@@ -58,7 +58,7 @@ export function ProgramsCatalog({ rows, note }: { rows: CatalogRow[]; note?: str
                 aria-pressed={on}
                 aria-controls="talim-katalog"
                 onClick={() => setLevel(o.key)}
-                className={`inline-flex h-11 cursor-pointer items-center gap-2.5 rounded-[10px] px-4 text-[15px] font-bold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${on ? 'bg-accent text-white' : 'bg-[#F3F4F7] text-ink hover:bg-[#E9EBF0]'}`}
+                className={`inline-flex h-11 cursor-pointer items-center gap-2.5 rounded-[10px] px-4 text-[15px] font-bold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${on ? 'bg-grad text-white' : 'bg-[#F3F4F7] text-ink hover:bg-[#E9EBF0]'}`}
               >
                 {o.label}
                 <span
@@ -126,7 +126,7 @@ export function ProgramsCatalog({ rows, note }: { rows: CatalogRow[]; note?: str
                     </span>
                     <span
                       aria-hidden="true"
-                      className="flex size-11 items-center justify-center rounded-full bg-soft text-ink transition-colors duration-150 ease-out group-hover:bg-accent group-hover:text-white"
+                      className="flex size-11 items-center justify-center rounded-full bg-soft text-ink transition-colors duration-150 ease-out group-hover:bg-grad group-hover:text-white"
                     >
                       <ArrowRight width={18} height={18} />
                     </span>

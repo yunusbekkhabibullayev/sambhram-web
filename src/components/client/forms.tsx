@@ -40,7 +40,7 @@ function Success({
 }) {
   return (
     <div role="status" className={`flex flex-col items-start justify-center gap-3.5 ${className}`}>
-      <span className="flex size-14 items-center justify-center rounded-full bg-accent text-white">
+      <span className="flex size-14 items-center justify-center rounded-full bg-grad text-white">
         <CheckIcon size={24} />
       </span>
       <div className="text-2xl font-extrabold">{title}</div>
@@ -265,7 +265,7 @@ function AdmissionFormInner({
           <button
             type="submit"
             disabled={pending}
-            className="flex h-16 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[14px] bg-accent text-lg font-bold text-white transition-colors duration-150 ease-out hover:bg-[#8F0F22] disabled:opacity-60"
+            className="flex h-16 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[14px] bg-grad text-lg font-bold text-white transition-colors duration-150 ease-out hover:bg-grad-dark disabled:opacity-60"
           >
             {pending ? t('admission.sending') : t('admission.submit')}
             {!pending && (

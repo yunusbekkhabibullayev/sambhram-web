@@ -250,7 +250,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
                     <Link
                       href={href(cat, p)}
                       aria-current={p === page ? 'page' : undefined}
-                      className={`sweep sweep-dark flex h-11 min-w-11 items-center justify-center rounded-[10px] px-2 text-[15px] font-bold tabular-nums transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[.97] ${p === page ? 'bg-accent text-white' : 'border border-line hover:border-ink/40'}`}
+                      className={`sweep sweep-dark flex h-11 min-w-11 items-center justify-center rounded-[10px] px-2 text-[15px] font-bold tabular-nums transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[.97] ${p === page ? 'bg-grad text-white' : 'border border-line hover:border-ink/40'}`}
                     >
                       {p}
                     </Link>

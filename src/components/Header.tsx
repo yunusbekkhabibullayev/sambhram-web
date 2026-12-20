@@ -174,7 +174,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
 
   return (
     // Telefonda logotip qatori yuqorida qotib turadi; 41px yuqori panel esa suriladi
-    <div className="bg-white max-lap:sticky max-lap:-top-[41px] max-lap:z-40 max-lap:bg-accent">
+    <div className="bg-white max-lap:sticky max-lap:-top-[41px] max-lap:z-40 max-lap:bg-grad">
       {/* Yuqori panel — desktop */}
       {/* Chiziq kontent kengligida (hero bilan bir xil), padding'ga chiqmaydi */}
       <div className="wrap hidden nav:block">
@@ -272,7 +272,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
             />
             <button
               type="submit"
-              className="sweep press h-12 flex-none cursor-pointer rounded-xl bg-accent px-6 text-[15px] font-bold text-white transition-colors duration-150 ease-out hover:bg-[#8F0F22]"
+              className="sweep press h-12 flex-none cursor-pointer rounded-xl bg-grad px-6 text-[15px] font-bold text-white transition-colors duration-150 ease-out hover:bg-grad-dark"
             >
               {t('header.searchButton')}
             </button>
@@ -312,7 +312,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
           <Link
             href="/qabul#ariza"
             // Sahifadagi asosiy harakat — to'liq qizil
-            className={`sweep press inline-flex h-11 flex-none items-center justify-center rounded-xl bg-accent font-bold whitespace-nowrap text-white shadow-[0_6px_16px_-8px_rgba(179,19,43,.6)] transition-colors duration-150 ease-out hover:bg-[#8F0F22] ${locale === 'ru' ? 'px-3.5 text-[13px]' : 'px-5 text-[15px]'}`}
+            className={`sweep press inline-flex h-11 flex-none items-center justify-center rounded-xl bg-grad font-bold whitespace-nowrap text-white shadow-[0_6px_16px_-8px_rgba(179,19,43,.6)] transition-colors duration-150 ease-out hover:bg-grad-dark ${locale === 'ru' ? 'px-3.5 text-[13px]' : 'px-5 text-[15px]'}`}
           >
             {t('nav.apply')}
           </Link>
@@ -342,7 +342,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
       </header>
 
       {/* Telefon va planshet sarlavhasi (karsu.uz uslubida): yuqori panel 41px va logotip qatori 72px */}
-      <div className="relative bg-accent text-white lap:hidden">
+      <div className="relative bg-grad text-white lap:hidden">
         <div className="flex h-[41px] items-center gap-2 border-b border-white/15 px-3 tab:px-8">
           <button
             type="button"
@@ -564,7 +564,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
                     {m === 'large' ? t('header.a11yLarge') : t('header.a11yContrast')}
                   </span>
                   <span
-                    className={`flex h-6 w-10 flex-none rounded-full p-[3px] transition-colors duration-200 ${on ? 'justify-end bg-accent' : 'justify-start bg-[#D1D5DB]'}`}
+                    className={`flex h-6 w-10 flex-none rounded-full p-[3px] transition-colors duration-200 ${on ? 'justify-end bg-grad' : 'justify-start bg-[#D1D5DB]'}`}
                   >
                     <span className="size-[18px] rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,.2)]" />
                   </span>

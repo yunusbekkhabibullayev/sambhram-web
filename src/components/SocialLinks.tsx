@@ -47,7 +47,7 @@ export function SocialLinks({
             rel="noopener noreferrer"
             aria-label={label}
             style={box}
-            className={`${cls} transition-colors ${light ? 'hover:bg-white hover:text-ink' : 'hover:bg-accent hover:text-white'}`}
+            className={`${cls} transition-colors ${light ? 'hover:bg-white hover:text-ink' : 'hover:bg-grad hover:text-white'}`}
           >
             <Icon size={size > 36 ? 16 : 14} />
           </a>

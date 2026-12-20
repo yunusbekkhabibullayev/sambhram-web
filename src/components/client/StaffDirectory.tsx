@@ -83,7 +83,7 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
                     setGroup(g.id)
                     setPage(1)
                   }}
-                  className={`inline-flex h-12 flex-none cursor-pointer items-center gap-2.5 rounded-[10px] pr-2.5 pl-5 text-base font-bold transition-[background-color,color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] max-tab:h-11 max-tab:pl-4 max-tab:text-[15px] ${on ? 'bg-accent text-white' : 'bg-soft text-ink hover:bg-[#E9EBF0]'}`}
+                  className={`inline-flex h-12 flex-none cursor-pointer items-center gap-2.5 rounded-[10px] pr-2.5 pl-5 text-base font-bold transition-[background-color,color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] max-tab:h-11 max-tab:pl-4 max-tab:text-[15px] ${on ? 'bg-grad text-white' : 'bg-soft text-ink hover:bg-[#E9EBF0]'}`}
                 >
                   {g.label}
                   <span
@@ -167,7 +167,7 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
                   type="button"
                   onClick={() => go(p)}
                   aria-current={p === cur ? 'page' : undefined}
-                  className={`sweep sweep-dark flex h-11 min-w-11 cursor-pointer items-center justify-center rounded-[10px] px-2 text-[15px] font-bold tabular-nums transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[.97] ${p === cur ? 'bg-accent text-white' : 'border border-line hover:border-ink/40'}`}
+                  className={`sweep sweep-dark flex h-11 min-w-11 cursor-pointer items-center justify-center rounded-[10px] px-2 text-[15px] font-bold tabular-nums transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[.97] ${p === cur ? 'bg-grad text-white' : 'border border-line hover:border-ink/40'}`}
                 >
                   {p}
                 </button>

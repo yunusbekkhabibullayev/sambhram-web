@@ -33,7 +33,7 @@ export const NewsLead = ({ n, more }: { n: NewsItem; more: string }) => (
         <p className="m-0 line-clamp-3 text-[17px] leading-[1.6] text-muted">{n.excerpt}</p>
       )}
       <div className="mt-1.5 flex items-center gap-6">
-        <span className="inline-flex h-12 items-center gap-2 rounded-[14px] bg-accent px-[22px] text-base font-bold text-white">
+        <span className="inline-flex h-12 items-center gap-2 rounded-[14px] bg-grad px-[22px] text-base font-bold text-white">
           {more}
           <ArrowRight
             size={18}
@@ -68,7 +68,7 @@ export const DocRow = ({
   const inner = (
     <>
       <div className="flex min-w-0 items-center gap-3.5">
-        <div className="flex size-11 flex-none items-center justify-center rounded-xl bg-soft text-accent transition-colors group-hover:bg-accent group-hover:text-white">
+        <div className="flex size-11 flex-none items-center justify-center rounded-xl bg-soft text-accent transition-colors group-hover:bg-grad group-hover:text-white">
           <DocIcon size={20} />
         </div>
         <div className="min-w-0">

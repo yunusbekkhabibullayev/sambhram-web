@@ -70,7 +70,7 @@ export default async function OpenDataPage({ params, searchParams }: Props) {
                 href={c === CATS[0] ? '/ochiq-malumotlar' : `/ochiq-malumotlar?bolim=${c}`}
                 scroll={false}
                 aria-current={c === cat ? 'page' : undefined}
-                className={`flex min-h-11 items-center justify-between gap-3 rounded-[14px] px-4 py-3 text-[15px] font-semibold ${c === cat ? 'bg-accent text-white' : 'hover:bg-soft'}`}
+                className={`flex min-h-11 items-center justify-between gap-3 rounded-[14px] px-4 py-3 text-[15px] font-semibold ${c === cat ? 'bg-grad text-white' : 'hover:bg-soft'}`}
               >
                 {t(`openData.categories.${c}`)}
                 <span className={`text-[13px] ${c === cat ? 'text-white/80' : 'text-subtle'}`}>

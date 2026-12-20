@@ -99,7 +99,7 @@ export default async function ProgramPage({ params }: Props) {
                 ]}
               />
               <span className="flex items-center gap-2.5">
-                <span className="rounded-[10px] bg-accent px-3 py-1.5 text-sm font-bold text-white">
+                <span className="rounded-[10px] bg-grad px-3 py-1.5 text-sm font-bold text-white">
                   {p.degree}
                 </span>
                 <span className="text-[15px] font-bold text-muted">
@@ -295,7 +295,7 @@ export default async function ProgramPage({ params }: Props) {
                               </span>
                             )}
                           </span>
-                          <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-soft text-ink transition-colors duration-200 ease-out group-hover:bg-accent group-hover:text-white group-focus-visible:bg-accent group-focus-visible:text-white">
+                          <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-soft text-ink transition-colors duration-200 ease-out group-hover:bg-grad group-hover:text-white group-focus-visible:bg-grad group-focus-visible:text-white">
                             <ArrowRight width={18} height={18} aria-hidden="true" />
                           </span>
                         </span>

@@ -146,7 +146,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         {/* Qabul banneri (telefonda ko'rsatilmaydi) */}
         {admission.isOpen && (
           <section className="wrap section">
-            <div className="box flex flex-wrap items-center justify-between gap-7 rounded-[28px] bg-accent text-white">
+            <div className="box flex flex-wrap items-center justify-between gap-7 rounded-[28px] bg-grad text-white">
               <div className="flex flex-[1_1_340px] flex-col gap-3.5">
                 <span className="self-start rounded-full bg-sun px-3 py-1.5 text-xs font-bold text-sun-ink">
                   {t('home.admissionOpen')}
@@ -233,7 +233,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               <div className="flex flex-wrap items-center gap-6">
                 <Link
                   href="/universitet"
-                  className="sweep press flex h-[52px] items-center gap-2.5 rounded-xl bg-accent px-6 text-[15px] font-bold text-white shadow-[0_6px_14px_-6px_rgba(179,19,43,.5)] transition-colors duration-150 ease-out hover:bg-[#8F0F22]"
+                  className="sweep press flex h-[52px] items-center gap-2.5 rounded-xl bg-grad px-6 text-[15px] font-bold text-white shadow-[0_6px_14px_-6px_rgba(179,19,43,.5)] transition-colors duration-150 ease-out hover:bg-grad-dark"
                 >
                   {t('home.aboutMore')}
                   <ArrowRight size={18} />
@@ -267,7 +267,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             <div className="grid gap-5 tab:grid-cols-[7fr_5fr]">
               <div
                 data-reveal
-                className="flex flex-col gap-9 rounded-2xl bg-accent p-8 text-white lap:p-11 lap:pb-10"
+                className="flex flex-col gap-9 rounded-2xl bg-grad p-8 text-white lap:p-11 lap:pb-10"
               >
                 <div className="flex flex-col gap-3">
                   {(() => {
@@ -512,7 +512,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     </span>
                     <span
                       aria-hidden="true"
-                      className="flex size-11 items-center justify-center rounded-xl bg-soft text-ink transition-colors duration-150 group-hover:bg-accent group-hover:text-white group-focus-visible:bg-accent group-focus-visible:text-white"
+                      className="flex size-11 items-center justify-center rounded-xl bg-soft text-ink transition-colors duration-150 group-hover:bg-grad group-hover:text-white group-focus-visible:bg-grad group-focus-visible:text-white"
                     >
                       <ArrowRight size={18} />
                     </span>
@@ -750,7 +750,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     {t('home.faqLead')}
                   </p>
                 </div>
-                <div className="mt-auto flex flex-col gap-5 rounded-2xl bg-accent p-8 text-white">
+                <div className="mt-auto flex flex-col gap-5 rounded-2xl bg-grad p-8 text-white">
                   <div className="flex flex-col gap-2.5">
                     <h3 className="m-0 text-2xl leading-[1.25] font-bold">
                       {t('home.faqAskTitle')}

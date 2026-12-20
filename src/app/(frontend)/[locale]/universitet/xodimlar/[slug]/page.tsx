@@ -128,7 +128,7 @@ export default async function StaffMemberPage({ params }: Props) {
                 {d.email && (
                   <a
                     href={`mailto:${d.email}`}
-                    className="col-span-2 inline-flex h-[52px] items-center justify-center gap-2.5 rounded-[10px] bg-accent px-6 text-base font-bold text-white transition-transform duration-150 active:scale-[0.97]"
+                    className="col-span-2 inline-flex h-[52px] items-center justify-center gap-2.5 rounded-[10px] bg-grad px-6 text-base font-bold text-white transition-transform duration-150 active:scale-[0.97]"
                   >
                     <MailIcon width={18} height={18} />
                     {t('staff.email')}

@@ -153,7 +153,7 @@ export default async function LifePage({ params }: Props) {
                     const dm = dayMonth(e.date, locale)
                     const inner = (
                       <>
-                        <span className="flex size-[60px] flex-none flex-col items-center justify-center rounded-[14px] bg-accent text-white">
+                        <span className="flex size-[60px] flex-none flex-col items-center justify-center rounded-[14px] bg-grad text-white">
                           <span className="text-[22px] leading-none font-bold">
                             {dm?.day ?? '—'}
                           </span>

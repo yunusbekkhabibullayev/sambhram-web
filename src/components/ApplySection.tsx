@@ -32,7 +32,7 @@ export async function ApplySection({ locale }: { locale: Locale }) {
       <div className="grid grid-cols-[minmax(0,1fr)] lap:grid-cols-[400px_minmax(0,1fr)] overflow-hidden rounded-3xl border border-[#E4E7EC] bg-white nav:grid-cols-[460px_minmax(0,1fr)]">
         {/* Qizil panel: tepada sarlavha, o'rtada qadamlar (bo'sh joyni teng to'ldiradi, chiziq bilan bog'langan),
           pastda telefon kartasi */}
-        <div className="flex flex-col gap-8 bg-accent px-5 py-8 text-white tab:px-9 tab:py-14 nav:px-12">
+        <div className="flex flex-col gap-8 bg-grad px-5 py-8 text-white tab:px-9 tab:py-14 nav:px-12">
           <div className="flex flex-col gap-3.5">
             <span className="text-sm font-bold tracking-[.12em] text-[#FFC9D1] uppercase">
               {t('admission.applyTag')}
@@ -55,7 +55,7 @@ export async function ApplySection({ locale }: { locale: Locale }) {
                   key={n}
                   className="relative grid grid-cols-[44px_minmax(0,1fr)] items-start gap-[18px]"
                 >
-                  <span className="relative z-[1] flex size-11 items-center justify-center rounded-full border-[1.5px] border-white/55 bg-accent text-[17px] font-bold">
+                  <span className="relative z-[1] flex size-11 items-center justify-center rounded-full border-[1.5px] border-white/55 bg-grad text-[17px] font-bold">
                     {n}
                   </span>
                   <span className="flex flex-col gap-1 pt-[9px]">

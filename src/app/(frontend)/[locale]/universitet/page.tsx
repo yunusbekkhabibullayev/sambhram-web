@@ -252,7 +252,7 @@ export default async function AboutPage({ params }: Props) {
         {/* Kompyuter: raqamlar tasmasi — qizil blokda kartasiz, 5 ta teng ustun, raqam va izoh */}
         {!!a.facts?.length && (
           <section className="wrap section">
-            <div className="relative overflow-hidden bg-accent px-4 pt-10 pb-10 text-white tab:px-10 tab:pt-14 tab:pb-[60px]">
+            <div className="relative overflow-hidden bg-grad px-4 pt-10 pb-10 text-white tab:px-10 tab:pt-14 tab:pb-[60px]">
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute -top-[200px] -right-40 size-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,.12),rgba(255,255,255,0))]"

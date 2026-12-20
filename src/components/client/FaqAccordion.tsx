@@ -45,8 +45,8 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                   aria-hidden="true"
                   className={`relative size-10 flex-none rounded-full transition-[background-color,box-shadow,transform] duration-[420ms] ease-[cubic-bezier(.22,.61,.36,1)] motion-reduce:transition-none tab:size-11 ${
                     isOpen
-                      ? 'rotate-45 bg-accent shadow-[inset_0_0_0_1px_var(--color-accent)]'
-                      : 'shadow-[inset_0_0_0_1px_var(--color-line)] group-hover:bg-accent group-hover:shadow-[inset_0_0_0_1px_var(--color-accent)]'
+                      ? 'rotate-45 bg-grad shadow-[inset_0_0_0_1px_var(--color-accent)]'
+                      : 'shadow-[inset_0_0_0_1px_var(--color-line)] group-hover:bg-grad group-hover:shadow-[inset_0_0_0_1px_var(--color-accent)]'
                   }`}
                 >
                   <span
@@ -120,7 +120,7 @@ export function FaqAccordionDesktop({ items }: { items: FaqItem[] }) {
                   aria-hidden="true"
                   className={`flex size-10 items-center justify-center rounded-[10px] transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${
                     isOpen
-                      ? 'bg-accent text-white'
+                      ? 'bg-grad text-white'
                       : 'bg-soft text-ink group-hover:text-accent group-focus-visible:text-accent'
                   }`}
                 >

@@ -42,7 +42,7 @@ export async function Footer({ locale }: { locale: Locale }) {
       {/* Telefonda footer butun kenglikda, burchaksiz; telefon va planshetda pastda pastki menyu uchun joy */}
       {/* Kompyuter: header'dagi logotip, yorliqli aloqa (ikonka + yorliq + qiymat), teng to'rli uch menyu,
         pastki qatorda © , ijtimoiy tarmoqlar va "Yuqoriga" */}
-      <div className="rounded-3xl bg-accent px-5 pt-8 tab:px-10 tab:pt-10 lap:px-14 lap:pt-14">
+      <div className="rounded-3xl bg-grad px-5 pt-8 tab:px-10 tab:pt-10 lap:px-14 lap:pt-14">
         <div className="grid grid-cols-1 gap-x-6 gap-y-8 min-[400px]:grid-cols-2 tab:grid-cols-3 tab:gap-x-8 tab:gap-y-10 lap:grid-cols-[340px_repeat(3,minmax(0,1fr))] lap:gap-12 nav:grid-cols-[400px_repeat(3,minmax(0,1fr))]">
           {/* Planshetda logotip va aloqa butun qatorni egallaydi, uch menyu ostida yonma-yon */}
           <div className="flex flex-col gap-7 min-[400px]:col-span-2 tab:col-span-3 lap:col-span-1">
