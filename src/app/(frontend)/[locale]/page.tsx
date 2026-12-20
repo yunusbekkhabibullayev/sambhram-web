@@ -594,7 +594,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     <blockquote className="m-0 text-4xl leading-[1.22] font-bold tracking-[-0.02em] text-balance text-ink nav:text-[40px] nav:leading-[1.2]">
                       <Typewriter
                         text={quoteHead}
-                        typedClassName="bg-[linear-gradient(90deg,#e11d3d_0.07%,#7e1022_78.51%)] bg-clip-text text-transparent"
+                        className="bg-[linear-gradient(90deg,#e11d3d_0.07%,#7e1022_78.51%)] bg-clip-text text-transparent"
                       />
                     </blockquote>
                   )}
@@ -645,7 +645,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   <blockquote className="m-0 mb-5 text-[22px] leading-[1.28] font-semibold tracking-[-0.01em] tab:text-[26px] lap:text-[32px]">
                     <Typewriter
                       text={quoteHead}
-                      typedClassName="bg-[linear-gradient(90deg,#e11d3d_0.07%,#7e1022_78.51%)] bg-clip-text text-transparent"
+                      className="bg-[linear-gradient(90deg,#e11d3d_0.07%,#7e1022_78.51%)] bg-clip-text text-transparent"
                     />
                   </blockquote>
                 )}
