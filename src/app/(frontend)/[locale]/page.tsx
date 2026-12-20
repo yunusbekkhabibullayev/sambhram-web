@@ -490,7 +490,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     href={`/talim/${p.slug}`}
                     className="group grid grid-cols-[minmax(0,1fr)_44px] items-center gap-x-4 gap-y-2 px-4 py-5 tab:grid-cols-[96px_minmax(0,1fr)_44px] tab:gap-6 tab:px-5 tab:py-6 lap:grid-cols-[150px_minmax(0,1fr)_200px_44px] lap:gap-8 transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[#FBF1F3] focus-visible:bg-[#FBF1F3]"
                   >
-                    <span className="text-lg font-bold tracking-[-0.01em] text-accent max-tab:col-span-2 tab:text-[22px]">
+                    <span className="justify-self-start text-lg font-bold tracking-[-0.01em] bg-[linear-gradient(90deg,#e11d3d_0.07%,#7e1022_78.51%)] bg-clip-text text-transparent max-tab:col-span-2 tab:text-[22px]">
                       {p.degree}
                     </span>
                     <span className="flex flex-col gap-1.5">

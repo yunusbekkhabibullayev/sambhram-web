@@ -102,8 +102,10 @@ export function ProgramsCatalog({ rows, note }: { rows: CatalogRow[]; note?: str
                     href={`/talim/${r.slug}`}
                     className={`${COLS} group rounded-[18px] px-7 py-[26px] transition-colors duration-150 ease-out hover:bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
                   >
-                    <span className="justify-self-start rounded-xl bg-accent/8 px-[13px] py-2 text-[15px] font-bold text-accent">
-                      {r.degree}
+                    <span className="justify-self-start rounded-xl bg-accent/8 px-[13px] py-2 text-[15px] font-bold">
+                      <span className="bg-[linear-gradient(90deg,#e11d3d_0.07%,#7e1022_78.51%)] bg-clip-text text-transparent">
+                        {r.degree}
+                      </span>
                     </span>
                     <span className="flex min-w-0 flex-col gap-1.5">
                       <span className="text-[21px] leading-[1.25] font-bold text-ink">
