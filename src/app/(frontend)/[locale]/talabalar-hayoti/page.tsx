@@ -303,8 +303,15 @@ export default async function LifePage({ params }: Props) {
                   <p className="m-0 text-base leading-[1.55] text-muted">
                     {t('life.clubsJoinText')}
                   </p>
-                  <Link href="/aloqa" className="btn btn-line mt-1 self-start">
-                    {t('life.contactUs')} <ArrowRight size={18} />
+                  <Link
+                    href="/aloqa"
+                    className="group inline-flex items-center gap-2 text-[15px] font-bold text-grad mt-1 self-start"
+                  >
+                    {t('life.contactUs')}{' '}
+                    <ArrowRight
+                      size={18}
+                      className="transition-transform duration-150 ease-out group-hover:translate-x-1"
+                    />
                   </Link>
                 </div>
               </div>
@@ -447,8 +454,15 @@ export default async function LifePage({ params }: Props) {
                   {g.supportText && (
                     <p className="m-0 text-base leading-[1.6] text-muted">{g.supportText}</p>
                   )}
-                  <Link href="/aloqa" className="btn btn-line mt-1 self-start">
-                    {t('life.contactUs')} <ArrowRight size={18} />
+                  <Link
+                    href="/aloqa"
+                    className="group inline-flex items-center gap-2 text-[15px] font-bold text-grad mt-1 self-start"
+                  >
+                    {t('life.contactUs')}{' '}
+                    <ArrowRight
+                      size={18}
+                      className="transition-transform duration-150 ease-out group-hover:translate-x-1"
+                    />
                   </Link>
                 </div>
               )}

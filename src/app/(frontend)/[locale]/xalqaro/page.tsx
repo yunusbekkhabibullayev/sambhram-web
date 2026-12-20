@@ -358,8 +358,15 @@ export default async function InternationalPage({ params }: Props) {
                 t('international.programs'),
                 t('international.programsLead'),
               )}
-              <a href="#xalqaro-bolim" className="btn btn-line self-start">
-                {t('international.contactOffice')}
+              <a
+                href="#xalqaro-bolim"
+                className="group inline-flex items-center gap-2 text-[15px] font-bold text-grad self-start"
+              >
+                {t('international.contactOffice')}{' '}
+                <ArrowRight
+                  size={18}
+                  className="transition-transform duration-150 ease-out group-hover:translate-x-1"
+                />
               </a>
             </div>
             <ol className="m-0 list-none border-b border-line p-0">
@@ -518,8 +525,15 @@ export default async function InternationalPage({ params }: Props) {
               t('international.facultyTitle'),
               t('international.facultyText'),
             )}
-            <Link href="/universitet/xodimlar" className="btn btn-line self-start">
-              {t('international.facultyLink')} <ArrowRight size={18} />
+            <Link
+              href="/universitet/xodimlar"
+              className="group inline-flex items-center gap-2 text-[15px] font-bold text-grad self-start"
+            >
+              {t('international.facultyLink')}{' '}
+              <ArrowRight
+                size={18}
+                className="transition-transform duration-150 ease-out group-hover:translate-x-1"
+              />
             </Link>
           </div>
           <div className="grid grid-cols-3">
@@ -551,13 +565,27 @@ export default async function InternationalPage({ params }: Props) {
         >
           <div className="flex flex-col gap-6">
             {secHead(t('international.contactEyebrow'), t('international.office'), g.foreignNote)}
-            <div className="flex flex-wrap gap-3">
-              <Link href="/qabul" className="btn btn-line">
-                {t('international.admissionRules')} <ArrowRight size={18} />
+            <div className="flex flex-wrap gap-x-8 gap-y-3">
+              <Link
+                href="/qabul"
+                className="group inline-flex items-center gap-2 text-[15px] font-bold text-grad"
+              >
+                {t('international.admissionRules')}{' '}
+                <ArrowRight
+                  size={18}
+                  className="transition-transform duration-150 ease-out group-hover:translate-x-1"
+                />
               </Link>
               {english && (
-                <SmartLink href={english} className="btn btn-line">
+                <SmartLink
+                  href={english}
+                  className="group inline-flex items-center gap-2 text-[15px] font-bold text-grad"
+                >
                   {t('international.english')}
+                  <ArrowUpRight
+                    size={18}
+                    className="transition-transform duration-150 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
                 </SmartLink>
               )}
             </div>
