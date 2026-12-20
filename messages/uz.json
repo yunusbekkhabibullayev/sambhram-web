@@ -625,6 +625,11 @@
     "areas": "Ilmiy yo‘nalishlar",
     "faculty": "Fakultet",
     "colleaguesEyebrow": "Hamkasblar",
-    "colleagues": "Boshqa xodimlar"
+    "colleagues": "Boshqa xodimlar",
+    "dept": "Kafedra",
+    "country": "Mamlakat",
+    "office": "Xona",
+    "present": "h.v.",
+    "profiles": "Ilmiy profillar"
   }
 }

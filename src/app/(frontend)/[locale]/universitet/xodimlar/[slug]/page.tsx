@@ -51,11 +51,12 @@ export default async function StaffMemberPage({ params }: Props) {
   const d = s.detail ?? {}
   const role = s.role ? t(`staff.roles.${s.role}`) : ''
   const position = d.position?.[locale] ?? role
-  const unit = d.faculty?.[locale] ?? (s.dept ? t(`staff.depts.${s.dept}`) : '')
+  const unit = d.unit?.[locale] ?? (s.dept ? t(`staff.depts.${s.dept}`) : '')
+  const scholar = d.profiles?.find((p) => p.label === 'Google Scholar')?.url
   const chips = [s.phd && t('staff.phdFull'), d.position && role].filter(Boolean) as string[]
   const career = d.career ?? []
   const shortCareer = 5
-  const hasAside = !!(d.subjects?.length || d.areas?.length || d.faculty)
+  const hasAside = !!(d.subjects?.length || d.areas?.length || d.unit || d.country || d.office)
   const hasBody = !!(d.bio?.length || d.articles?.length || career.length)
   const colleagues = colleaguesOf(s)
 
@@ -122,7 +123,7 @@ export default async function StaffMemberPage({ params }: Props) {
                 {d.field[locale]}
               </p>
             )}
-            {(d.email || d.orcid || d.scholar) && (
+            {(d.email || d.profiles?.length) && (
               <div className="mt-1 grid grid-cols-2 gap-2.5 tab:flex tab:flex-wrap tab:gap-3">
                 {d.email && (
                   <a
@@ -133,15 +134,12 @@ export default async function StaffMemberPage({ params }: Props) {
                     {t('staff.email')}
                   </a>
                 )}
-                {[
-                  ['ORCID', d.orcid],
-                  ['Google Scholar', d.scholar],
-                ].map(
-                  ([label, href]) =>
-                    href && (
+                {d.profiles?.map(
+                  ({ label, url }) =>
+                    url && (
                       <a
                         key={label}
-                        href={href}
+                        href={url}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex h-12 items-center justify-center gap-2 rounded-[10px] bg-soft px-5 text-[15px] font-bold transition-[background-color,transform] duration-150 hover:bg-[#E9EBF0] active:scale-[0.97] tab:h-[52px] tab:text-base"
@@ -162,17 +160,18 @@ export default async function StaffMemberPage({ params }: Props) {
             {d.email && <span className="text-[15px] text-subtle max-tab:hidden">{d.email}</span>}
           </div>
           {d.metrics && (
-            <dl className="m-0 grid grid-cols-3 border-y border-line py-5 lap:py-7">
-              {[
-                [d.metrics.hIndex, t('staff.hIndex')],
-                [d.metrics.papers, t('staff.papers')],
-                [d.metrics.citations, t('staff.citations')],
-              ].map(([v, l], i) => (
+            <dl
+              className="m-0 grid border-y border-line py-5 lap:py-7"
+              style={{
+                gridTemplateColumns: `repeat(${Math.max(d.metrics.length, 3)}, minmax(0, 1fr))`,
+              }}
+            >
+              {d.metrics.map(({ value: v, label }, i) => (
                 <div
-                  key={l}
+                  key={label.uz}
                   className={`flex flex-col-reverse gap-1.5 ${i ? 'border-l border-line pl-3.5 tab:pl-7' : ''}`}
                 >
-                  <dt className="text-sm leading-[1.4] text-subtle">{l}</dt>
+                  <dt className="text-sm leading-[1.4] text-subtle">{label[locale]}</dt>
                   <dd className="m-0 text-[32px] leading-none font-extrabold tracking-[-.02em] text-accent tabular-nums lap:text-[56px]">
                     {v}
                   </dd>
@@ -193,14 +192,7 @@ export default async function StaffMemberPage({ params }: Props) {
                 <h2 className="m-0 text-[22px] leading-[1.2] font-extrabold tracking-[-.02em] lap:text-[28px]">
                   {t('staff.bio')}
                 </h2>
-                {d.bio.map((p, i) => (
-                  <p
-                    key={i}
-                    className="m-0 text-base leading-[1.7] text-ink/85 lap:text-lg lap:leading-[1.75]"
-                  >
-                    {p[locale]}
-                  </p>
-                ))}
+                <BioText lines={d.bio.flatMap((p) => p[locale].split('\n'))} />
               </div>
             ) : null}
 
@@ -217,9 +209,9 @@ export default async function StaffMemberPage({ params }: Props) {
                   <h2 className="m-0 text-[22px] leading-[1.2] font-extrabold tracking-[-.02em] lap:text-[28px]">
                     {t('staff.articles')}
                   </h2>
-                  {d.scholar && (
+                  {scholar && (
                     <a
-                      href={d.scholar}
+                      href={scholar}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-[15px] font-bold text-accent max-tab:hidden"
@@ -244,9 +236,11 @@ export default async function StaffMemberPage({ params }: Props) {
                         </span>
                         <span className="flex flex-wrap items-center gap-2 text-sm text-subtle">
                           {a.source}
-                          <span className="rounded-md bg-soft px-2 py-[3px] text-xs font-semibold">
-                            {a.index}
-                          </span>
+                          {a.index && (
+                            <span className="rounded-md bg-soft px-2 py-[3px] text-xs font-semibold">
+                              {a.index}
+                            </span>
+                          )}
                         </span>
                       </span>
                     </li>
@@ -266,6 +260,7 @@ export default async function StaffMemberPage({ params }: Props) {
                       key={c.period + i}
                       c={c}
                       locale={locale}
+                      present={t('staff.present')}
                       first={i === 0}
                       last={i === career.length - 1}
                       className={i >= shortCareer ? 'max-tab:hidden' : ''}
@@ -285,6 +280,7 @@ export default async function StaffMemberPage({ params }: Props) {
                           key={c.period + i}
                           c={c}
                           locale={locale}
+                          present={t('staff.present')}
                           first={false}
                           last={i === arr.length - 1}
                         />
@@ -375,12 +371,14 @@ type Career = NonNullable<NonNullable<StaffMember['detail']>['career']>[number]
 function CareerRow({
   c,
   locale,
+  present,
   first,
   last,
   className = '',
 }: {
   c: Career
   locale: Locale
+  present: string
   first: boolean
   last: boolean
   className?: string
@@ -399,11 +397,10 @@ function CareerRow({
       <span
         className={`text-[15px] leading-normal font-bold tabular-nums ${first ? 'text-accent' : 'text-subtle'}`}
       >
-        {c.period}
+        {c.period.replace('h.v.', present)}
       </span>
-      <span className="flex flex-col gap-1">
-        <span className="text-base leading-[1.4] font-bold lap:text-[17px]">{c.role[locale]}</span>
-        <span className="text-[15px] leading-normal text-subtle">{c.org[locale]}</span>
+      <span className="text-base leading-[1.45] font-semibold lap:text-[17px]">
+        {c.text[locale]}
       </span>
     </li>
   )
@@ -452,12 +449,70 @@ function AsideBlocks({ s, locale, t }: { s: StaffMember; locale: Locale; t: Tr }
           </ul>
         </div>
       ) : null}
-      {d.faculty && (
-        <div className="flex flex-col gap-1 rounded-[10px] border border-line px-5 py-5 lap:px-7 lap:py-6">
-          <span className="text-[13px] text-subtle">{t('staff.faculty')}</span>
-          <span className="text-base leading-[1.35] font-bold">{d.faculty[locale]}</span>
-        </div>
+      {(d.unit || d.country || d.office) && (
+        <dl className="m-0 flex flex-col gap-4 rounded-[10px] border border-line px-5 py-5 lap:px-7 lap:py-6">
+          {d.unit && (
+            <div className="flex flex-col gap-1">
+              <dt className="text-[13px] text-subtle">
+                {t(d.unitKind === 'dept' ? 'staff.dept' : 'staff.faculty')}
+              </dt>
+              <dd className="m-0 text-base leading-[1.35] font-bold">{d.unit[locale]}</dd>
+            </div>
+          )}
+          {d.country && (
+            <div className="flex flex-col gap-1">
+              <dt className="text-[13px] text-subtle">{t('staff.country')}</dt>
+              <dd className="m-0 inline-flex items-center gap-2 text-base font-bold">
+                {d.flag && (
+                  // eslint-disable-next-line @next/next/no-img-element -- kichik bayroq belgisi
+                  <img src={d.flag} alt="" width={20} height={14} className="block h-3.5 w-5" />
+                )}
+                {d.country[locale]}
+              </dd>
+            </div>
+          )}
+          {d.office && (
+            <div className="flex flex-col gap-1">
+              <dt className="text-[13px] text-subtle">{t('staff.office')}</dt>
+              <dd className="m-0 text-base font-bold">{d.office[locale]}</dd>
+            </div>
+          )}
+        </dl>
       )}
     </>
+  )
+}
+
+/** Qisqacha ma'lumot: "•" bilan boshlangan qatorlar ro'yxat, ":" bilan tugaganlari kichik sarlavha */
+function BioText({ lines }: { lines: string[] }) {
+  const blocks: (string | string[])[] = []
+  for (const l of lines.map((x) => x.trim()).filter(Boolean)) {
+    if (l.startsWith('•')) {
+      const item = l.replace(/^•\s*/, '')
+      const last = blocks[blocks.length - 1]
+      if (Array.isArray(last)) last.push(item)
+      else blocks.push([item])
+    } else blocks.push(l)
+  }
+  const text = 'm-0 text-base leading-[1.7] text-ink/85 lap:text-lg lap:leading-[1.75]'
+  return blocks.map((b, i) =>
+    Array.isArray(b) ? (
+      <ul key={i} className="m-0 flex list-none flex-col gap-2 p-0">
+        {b.map((x) => (
+          <li key={x} className={`flex items-baseline gap-3 ${text}`}>
+            <span aria-hidden="true" className="size-1.5 flex-none -translate-y-0.5 bg-accent" />
+            {x}
+          </li>
+        ))}
+      </ul>
+    ) : b.endsWith(':') && b.length < 60 ? (
+      <p key={i} className="m-0 -mb-2 text-base font-bold lap:text-lg">
+        {b}
+      </p>
+    ) : (
+      <p key={i} className={text}>
+        {b}
+      </p>
+    ),
   )
 }

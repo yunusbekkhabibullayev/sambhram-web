@@ -625,6 +625,11 @@
     "areas": "Research areas",
     "faculty": "Faculty",
     "colleaguesEyebrow": "Colleagues",
-    "colleagues": "Other staff"
+    "colleagues": "Other staff",
+    "dept": "Department",
+    "country": "Country",
+    "office": "Office",
+    "present": "present",
+    "profiles": "Research profiles"
   }
 }
