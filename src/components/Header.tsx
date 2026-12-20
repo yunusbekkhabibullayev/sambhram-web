@@ -268,7 +268,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
               autoFocus
               aria-label={t('header.searchLabel')}
               placeholder={t('header.searchPlaceholder')}
-              className="input h-12 min-w-0 flex-1 rounded-xl px-5 text-base focus:border-accent"
+              className="input h-12 min-w-0 flex-1 rounded-xl px-5 text-base outline-none focus:border-accent"
             />
             <button
               type="submit"

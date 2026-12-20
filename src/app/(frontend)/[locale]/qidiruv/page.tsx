@@ -72,7 +72,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
             type="search"
             defaultValue={q}
             placeholder={t('search.placeholder')}
-            className="input flex-1 bg-white"
+            className="input flex-1 bg-white outline-none"
           />
           <button
             type="submit"
