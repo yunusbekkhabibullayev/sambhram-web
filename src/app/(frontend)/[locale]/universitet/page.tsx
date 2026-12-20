@@ -6,6 +6,7 @@ import logo from '@/assets/sambhram-logo.png'
 import { DocRow } from '@/components/cards'
 import { MobileAbout } from '@/components/MobileAbout'
 import { AdmissionSteps } from '@/components/AdmissionSteps'
+import { Typewriter } from '@/components/client/Typewriter'
 import { ApplySection } from '@/components/ApplySection'
 import { ArrowRight, ArrowUpRight } from '@/components/icons'
 import { CmsImage, Crumbs, PageBanner } from '@/components/ui'
@@ -280,7 +281,7 @@ export default async function AboutPage({ params }: Props) {
                   {t('about.ourMission')}
                 </h2>
                 <p className="m-0 text-[27px] leading-[1.45] font-semibold tracking-[-.015em]">
-                  {a.mission}
+                  <Typewriter text={a.mission} speed={32} />
                 </p>
               </div>
             </div>
