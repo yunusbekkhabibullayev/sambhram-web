@@ -178,15 +178,42 @@
     "faqMore": "Admissions"
   },
   "titles": {
-    "about": ["About the ", "university"],
-    "programs": ["Study ", "programmes"],
-    "news": ["News and ", "announcements"],
-    "science": ["Research and ", "innovation"],
-    "international": ["International ", "relations"],
-    "life": ["Student ", "life"],
-    "openData": ["Open ", "data"],
-    "contact": ["Get in ", "touch"],
-    "search": ["Search ", "results"]
+    "about": [
+      "About the ",
+      "university"
+    ],
+    "programs": [
+      "Study ",
+      "programmes"
+    ],
+    "news": [
+      "News and ",
+      "announcements"
+    ],
+    "science": [
+      "Research and ",
+      "innovation"
+    ],
+    "international": [
+      "International ",
+      "relations"
+    ],
+    "life": [
+      "Student ",
+      "life"
+    ],
+    "openData": [
+      "Open ",
+      "data"
+    ],
+    "contact": [
+      "Get in ",
+      "touch"
+    ],
+    "search": [
+      "Search ",
+      "results"
+    ]
   },
   "programs": {
     "mList": "Programmes",
@@ -522,7 +549,8 @@
       "rector": "Rector's office",
       "registrar": "Registrar's office",
       "accounting": "Accounts"
-    }
+    },
+    "city": "Jizzakh"
   },
   "search": {
     "placeholder": "Enter a search term",

@@ -4,14 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import roundLogo from '@/assets/sambhram-round.webp'
 import { ApplySection } from '@/components/ApplySection'
-import {
-  ArrowUpRight,
-  ClockIcon,
-  MailIcon,
-  NavigationIcon,
-  PhoneIcon,
-  PinIcon,
-} from '@/components/icons'
+import { ArrowUpRight, ClockIcon, MailIcon, NavigationIcon, PinIcon } from '@/components/icons'
 
 import { SOCIAL_ITEMS } from '@/components/SocialLinks'
 import { PageHero } from '@/components/ui'
@@ -72,6 +65,11 @@ export default async function ContactPage({ params }: Props) {
   const googleUrl = c.mapUrl || (q ? `https://www.google.com/maps/search/?api=1&query=${q}` : null)
   const yandexUrl = q ? `https://yandex.uz/maps/?text=${q}` : null
   const directionsUrl = q ? `https://www.google.com/maps/dir/?api=1&destination=${q}` : null
+
+  // Manzilning so'nggi qismlari (ko'cha, uy) qizil rangda ajratiladi
+  const addrParts = (address ?? '').split(', ')
+  const addressHead = addrParts.length > 2 ? addrParts.slice(0, -2).join(', ') + ', ' : ''
+  const addressTail = addrParts.length > 2 ? addrParts.slice(-2).join(', ') : (address ?? '')
 
   return (
     <>
@@ -199,102 +197,118 @@ export default async function ContactPage({ params }: Props) {
         {/* Manzil: sarlavha (yorliq, nom, izoh); kulrang blokda chapda xarita, o'ngda oq kartada
             manzil, ish vaqti va telefon, pastda "Yo'l ko'rsatish" va Yandex/Google havolalari */}
         {address && (
-          <section id="manzil" className="wrap section scroll-mt-6">
-            <div className="flex max-w-[640px] flex-col gap-2.5">
-              <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
-                {t('nav.contact')}
-              </span>
-              <h2 className="m-0 text-[28px] leading-[1.12] font-extrabold tracking-[-.02em] tab:text-[40px]">
-                {t('contact.addressTitle')}
-              </h2>
-              <p className="m-0 text-[17px] leading-[1.6] font-medium text-subtle tab:text-xl">
-                {t('contact.addressLead')}
+          <section
+            id="manzil"
+            className="wrap section grid scroll-mt-6 items-stretch gap-10 lap:grid-cols-[minmax(0,520px)_minmax(0,1fr)] lap:gap-16"
+          >
+            <div className="flex flex-col gap-8">
+              <div className="flex flex-col gap-2.5">
+                <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+                  {t('nav.contact')}
+                </span>
+                <h2 className="m-0 text-[28px] leading-[1.12] font-extrabold tracking-[-.02em] tab:text-[40px]">
+                  {t('contact.addressTitle')}
+                </h2>
+                <p className="m-0 mt-1 text-[17px] leading-[1.6] text-muted">
+                  {t('contact.addressLead')}
+                </p>
+              </div>
+              {/* Manzil katta harfda: ko'cha va uy qizil */}
+              <p className="m-0 text-left text-[24px] leading-[1.3] font-extrabold tracking-[-.015em] text-pretty text-ink [hyphens:none] tab:text-[30px]">
+                <span className="sr-only">{t('contact.address')}: </span>
+                {addressHead}
+                <span className="text-accent">{addressTail}</span>
               </p>
+              <dl className="m-0 flex flex-col border-t border-line">
+                {[
+                  main.hours && { label: t('contact.workHours'), value: main.hours },
+                  main.phone && {
+                    label: t('contact.colPhone'),
+                    value: main.phone,
+                    href: telHref(main.phone),
+                  },
+                  main.email && {
+                    label: t('contact.colEmail'),
+                    value: main.email,
+                    href: mailHref(main.email),
+                  },
+                ]
+                  .filter((r): r is { label: string; value: string; href?: string } => !!r)
+                  .map((r) => (
+                    <div
+                      key={r.label}
+                      className="grid grid-cols-[120px_minmax(0,1fr)] items-center gap-4 border-b border-line py-[18px] tab:grid-cols-[160px_minmax(0,1fr)]"
+                    >
+                      <dt className="text-[15px] font-semibold text-subtle">{r.label}</dt>
+                      <dd className="m-0 text-[17px] font-bold text-ink tabular-nums [overflow-wrap:anywhere] tab:text-lg">
+                        {r.href ? (
+                          <a href={r.href} className="transition-colors hover:text-accent">
+                            {r.value}
+                          </a>
+                        ) : (
+                          r.value
+                        )}
+                      </dd>
+                    </div>
+                  ))}
+              </dl>
+              <div className="mt-auto flex flex-wrap gap-2.5">
+                {directionsUrl && (
+                  <a
+                    href={directionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-accent h-14 gap-2.5 px-7 text-base max-tab:w-full"
+                  >
+                    <NavigationIcon size={18} />
+                    {t('contact.directions')}
+                  </a>
+                )}
+                {[
+                  { href: yandexUrl, label: 'Yandex', aria: t('contact.yandex') },
+                  { href: googleUrl, label: 'Google', aria: t('contact.google') },
+                ].map(
+                  (l) =>
+                    l.href && (
+                      <a
+                        key={l.label}
+                        href={l.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={l.aria}
+                        className="btn btn-line h-14 gap-2 px-6 text-base max-tab:flex-1"
+                      >
+                        {l.label}
+                        <ArrowUpRight size={16} />
+                      </a>
+                    ),
+                )}
+              </div>
             </div>
-            <div className="mt-10 grid gap-3 rounded-[20px] bg-soft p-3 lap:grid-cols-[minmax(0,1fr)_380px]">
-              {embed ? (
+            <div className="relative min-h-[360px] bg-soft tab:min-h-[480px] lap:min-h-[600px]">
+              {embed && (
                 <iframe
                   src={embed}
                   title={t('contact.map')}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  className="block h-[320px] w-full rounded-[14px] border-0 bg-white tab:h-[440px]"
+                  className="absolute inset-0 block size-full border-0"
                 />
-              ) : (
-                <div className="h-[320px] rounded-[14px] bg-white tab:h-[440px]" />
               )}
-              <div data-reveal className="flex flex-col gap-6 rounded-[14px] bg-white p-6 tab:p-7">
-                <div className="flex flex-col gap-2">
-                  <span className="text-xs font-bold tracking-[.12em] text-subtle uppercase">
-                    {t('contact.address')}
+              {/* Xarita ustida universitet belgisi — o'ng yuqorida, Google belgisini yopmaydi */}
+              <div className="pointer-events-none absolute top-4 right-4 flex items-center gap-3 bg-white py-3 pr-5 pl-3 shadow-[0_12px_32px_-16px_rgba(10,10,11,.4)] max-tab:hidden tab:top-6 tab:right-6">
+                <Image
+                  src={roundLogo}
+                  alt=""
+                  unoptimized
+                  className="size-11 flex-none rounded-full object-cover"
+                />
+                <span className="flex flex-col gap-0.5">
+                  <span className="text-[15px] font-extrabold text-ink">
+                    {t('header.brandName')}
                   </span>
-                  <span className="text-xl leading-[1.35] font-extrabold text-pretty text-ink">
-                    {address}
-                  </span>
-                </div>
-                {(main.hours || main.phone) && (
-                  <div className="flex flex-col gap-3 border-t border-line pt-5 text-[15px]">
-                    {main.hours && (
-                      <span className="flex items-center gap-2.5 font-semibold text-ink">
-                        <ClockIcon size={16} className="flex-none text-accent" />
-                        <span className="sr-only">{t('contact.workHours')}: </span>
-                        {main.hours}
-                      </span>
-                    )}
-                    {main.phone && (
-                      <a
-                        href={telHref(main.phone)}
-                        className="flex items-center gap-2.5 font-semibold whitespace-nowrap text-ink tabular-nums transition-colors hover:text-accent"
-                      >
-                        <PhoneIcon size={16} className="flex-none text-accent" />
-                        {main.phone}
-                      </a>
-                    )}
-                  </div>
-                )}
-                {/* Bo'sh joyda universitet logotipi */}
-                <div className="flex flex-1 items-center justify-center py-2">
-                  <Image
-                    src={roundLogo}
-                    alt=""
-                    unoptimized
-                    className="size-28 rounded-full object-cover shadow-[0_6px_24px_-8px_rgba(10,10,11,.25)]"
-                  />
-                </div>
-                <div className="flex flex-col gap-2.5">
-                  {directionsUrl && (
-                    <a
-                      href={directionsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-md btn-accent w-full gap-2.5"
-                    >
-                      <NavigationIcon size={18} />
-                      {t('contact.directions')}
-                    </a>
-                  )}
-                  <div className="grid grid-cols-2 gap-2.5">
-                    {[
-                      { href: yandexUrl, label: 'Yandex', aria: t('contact.yandex') },
-                      { href: googleUrl, label: 'Google', aria: t('contact.google') },
-                    ].map(
-                      (l) =>
-                        l.href && (
-                          <a
-                            key={l.label}
-                            href={l.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={l.aria}
-                            className="sweep sweep-dark inline-flex h-11 items-center justify-center gap-1.5 rounded-[10px] bg-soft px-4 text-[15px] font-bold text-ink transition-colors duration-150 ease-out hover:bg-[#FBEDEF] hover:text-accent"
-                          >
-                            {l.label}
-                            <ArrowUpRight size={14} />
-                          </a>
-                        ),
-                    )}
-                  </div>
-                </div>
+                  <span className="text-[13px] font-semibold text-subtle">{t('contact.city')}</span>
+                </span>
               </div>
             </div>
           </section>
