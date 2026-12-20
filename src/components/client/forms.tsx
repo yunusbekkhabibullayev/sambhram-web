@@ -176,12 +176,13 @@ function AdmissionFormInner({
         <input
           className={desktop ? `input ${dInput}` : 'input'}
           name="phone"
-          defaultValue={v.phone}
+          // +998 oldindan yozilgan: foydalanuvchi faqat raqamni teradi
+          defaultValue={v.phone || '+998 '}
           type="tel"
           inputMode="tel"
           autoComplete="tel"
           required
-          placeholder="+998 __ ___-__-__"
+          placeholder="+998 90 123-45-67"
           aria-invalid={!!fe.phone}
           aria-describedby={`${idp}e-phone`}
         />

@@ -72,7 +72,7 @@ export function GrantCard({
           ))}
         </ul>
         <div className="mt-1.5 flex flex-wrap gap-2.5 max-tab:[&>.btn]:h-auto max-tab:[&>.btn]:min-h-[52px] max-tab:[&>.btn]:w-full max-tab:[&>.btn]:py-3 max-tab:[&>.btn]:whitespace-normal">
-          <Link href={btn.href} className="group btn btn-md btn-accent gap-2.5">
+          <Link href={btn.href} className="group btn btn-accent h-14 gap-2.5 px-7 text-base">
             {btn.label}
             <ArrowRight
               width={18}
@@ -81,7 +81,10 @@ export function GrantCard({
               className="transition-transform duration-150 ease-out group-hover:translate-x-[3px]"
             />
           </Link>
-          <Link href="/ochiq-malumotlar?bolim=tuition" className="btn btn-md btn-line gap-2.5">
+          <Link
+            href="/ochiq-malumotlar?bolim=tuition"
+            className="btn btn-line h-14 gap-2.5 px-7 text-base"
+          >
             <DocIcon size={18} />
             {t('programs.grantRegs')}
           </Link>

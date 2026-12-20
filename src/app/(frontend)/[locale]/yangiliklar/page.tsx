@@ -144,7 +144,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
                       size="hero"
                       priority
                       label={top[0].title}
-                      className="aspect-video rounded-[10px] [&_img]:transition-transform [&_img]:duration-300 [&_img]:ease-[cubic-bezier(.23,1,.32,1)] group-hover:[&_img]:scale-[1.03]"
+                      className="aspect-video [&_img]:transition-transform [&_img]:duration-300 [&_img]:ease-[cubic-bezier(.23,1,.32,1)] group-hover:[&_img]:scale-[1.03]"
                       sizes="(max-width: 1280px) 58vw, 720px"
                     />
                     <span className="text-[13px] font-bold tracking-[.02em] text-subtle uppercase">
@@ -173,7 +173,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
                           <CmsImage
                             media={n.cover}
                             label={n.title}
-                            className="aspect-[4/3] rounded-[10px] [&_img]:transition-transform [&_img]:duration-300 [&_img]:ease-[cubic-bezier(.23,1,.32,1)] group-hover:[&_img]:scale-[1.03]"
+                            className="aspect-[4/3] [&_img]:transition-transform [&_img]:duration-300 [&_img]:ease-[cubic-bezier(.23,1,.32,1)] group-hover:[&_img]:scale-[1.03]"
                             sizes="200px"
                           />
                           <span className="flex min-w-0 flex-col gap-2">
@@ -204,7 +204,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
                       <CmsImage
                         media={n.cover}
                         label={n.title}
-                        className="aspect-[16/10] rounded-[10px] [&_img]:transition-transform [&_img]:duration-300 [&_img]:ease-[cubic-bezier(.23,1,.32,1)] group-hover:[&_img]:scale-[1.03]"
+                        className="aspect-[16/10] [&_img]:transition-transform [&_img]:duration-300 [&_img]:ease-[cubic-bezier(.23,1,.32,1)] group-hover:[&_img]:scale-[1.03]"
                         sizes="(max-width: 1280px) 33vw, 410px"
                       />
                       <span className="text-[13px] font-bold tracking-[.02em] text-subtle uppercase">
@@ -250,7 +250,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
                     <Link
                       href={href(cat, p)}
                       aria-current={p === page ? 'page' : undefined}
-                      className={`flex h-11 min-w-11 items-center justify-center rounded-[10px] px-2 text-[15px] font-bold tabular-nums transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[.97] ${p === page ? 'bg-accent text-white' : 'border border-line hover:border-ink/40'}`}
+                      className={`sweep sweep-dark flex h-11 min-w-11 items-center justify-center rounded-[10px] px-2 text-[15px] font-bold tabular-nums transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[.97] ${p === page ? 'bg-accent text-white' : 'border border-line hover:border-ink/40'}`}
                     >
                       {p}
                     </Link>

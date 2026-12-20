@@ -135,7 +135,7 @@ export default async function ContactPage({ params }: Props) {
                       href={site.socials![x.key]!}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-11 items-center gap-2 rounded-[10px] bg-soft px-4 text-[15px] font-bold text-ink transition-colors duration-150 ease-out hover:bg-[#FBEDEF] hover:text-accent"
+                      className="sweep sweep-dark inline-flex h-11 items-center gap-2 rounded-[10px] bg-soft px-4 text-[15px] font-bold text-ink transition-colors duration-150 ease-out hover:bg-[#FBEDEF] hover:text-accent"
                     >
                       <x.Icon size={16} />
                       {x.label}
@@ -286,7 +286,7 @@ export default async function ContactPage({ params }: Props) {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={l.aria}
-                            className="inline-flex h-11 items-center justify-center gap-1.5 rounded-[10px] bg-soft px-4 text-[15px] font-bold text-ink transition-colors duration-150 ease-out hover:bg-[#FBEDEF] hover:text-accent"
+                            className="sweep sweep-dark inline-flex h-11 items-center justify-center gap-1.5 rounded-[10px] bg-soft px-4 text-[15px] font-bold text-ink transition-colors duration-150 ease-out hover:bg-[#FBEDEF] hover:text-accent"
                           >
                             {l.label}
                             <ArrowUpRight size={14} />

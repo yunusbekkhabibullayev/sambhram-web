@@ -151,10 +151,14 @@ export default async function SciencePage({ params }: Props) {
             {index.length > 0 && (
               <nav aria-label={t('program.onPage')} className="mt-1.5 flex flex-wrap gap-2.5">
                 {index.map((x) => (
-                  <a key={x.id} href={`#${x.id}`} className="chip gap-2 font-bold">
+                  <a
+                    key={x.id}
+                    href={`#${x.id}`}
+                    className="chip h-[52px] gap-2.5 px-5 text-base font-bold"
+                  >
                     {x.title}
                     {x.n > 0 && (
-                      <span className="inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-md bg-white px-1.5 text-xs font-bold text-muted">
+                      <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-md bg-white px-2 text-sm font-bold text-muted">
                         {x.n}
                       </span>
                     )}

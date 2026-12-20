@@ -256,7 +256,7 @@ export async function Footer({ locale }: { locale: Locale }) {
             )}
             <a
               href="#"
-              className="ml-2 flex h-10 items-center gap-2 rounded-[10px] border border-white/35 px-4 text-sm font-semibold transition-colors duration-150 ease-out hover:bg-white hover:text-accent"
+              className="sweep ml-2 flex h-10 items-center gap-2 rounded-[10px] border border-white/35 px-4 text-sm font-semibold transition-colors duration-150 ease-out hover:bg-white hover:text-accent"
             >
               {t('footer.toTop')}
               <svg

@@ -266,7 +266,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
             />
             <button
               type="submit"
-              className="press h-12 flex-none cursor-pointer rounded-xl bg-accent px-6 text-[15px] font-bold text-white transition-colors duration-150 ease-out hover:bg-[#8F0F22]"
+              className="sweep press h-12 flex-none cursor-pointer rounded-xl bg-accent px-6 text-[15px] font-bold text-white transition-colors duration-150 ease-out hover:bg-[#8F0F22]"
             >
               {t('header.searchButton')}
             </button>
@@ -308,7 +308,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
           <Link
             href="/qabul#ariza"
             // Sahifadagi asosiy harakat — to'liq qizil
-            className={`press inline-flex h-11 flex-none items-center justify-center rounded-xl bg-accent font-bold whitespace-nowrap text-white shadow-[0_6px_16px_-8px_rgba(179,19,43,.6)] transition-colors duration-150 ease-out hover:bg-[#8F0F22] ${locale === 'ru' ? 'px-3.5 text-[13px] min-[1440px]:px-4 min-[1440px]:text-sm' : 'px-5 text-[15px]'}`}
+            className={`sweep press inline-flex h-11 flex-none items-center justify-center rounded-xl bg-accent font-bold whitespace-nowrap text-white shadow-[0_6px_16px_-8px_rgba(179,19,43,.6)] transition-colors duration-150 ease-out hover:bg-[#8F0F22] ${locale === 'ru' ? 'px-3.5 text-[13px] min-[1440px]:px-4 min-[1440px]:text-sm' : 'px-5 text-[15px]'}`}
           >
             {t('nav.apply')}
           </Link>

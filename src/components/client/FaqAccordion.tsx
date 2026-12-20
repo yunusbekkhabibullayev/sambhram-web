@@ -146,7 +146,7 @@ export function FaqAccordionDesktop({ items }: { items: FaqItem[] }) {
               className={`grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
             >
               <div className="overflow-hidden" inert={!isOpen}>
-                <p className="m-0 max-w-[60ch] pb-6 pl-[52px] text-base leading-[1.65] whitespace-pre-line text-[#4B5563]">
+                <p className="m-0 max-w-[68ch] pb-7 pl-[52px] text-lg leading-[1.7] whitespace-pre-line text-[#374151] lap:text-[19px]">
                   {fixQuotes(f.answer)}
                 </p>
               </div>

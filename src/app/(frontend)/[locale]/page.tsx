@@ -231,7 +231,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               <div className="flex flex-wrap items-center gap-6">
                 <Link
                   href="/universitet"
-                  className="press flex h-[52px] items-center gap-2.5 rounded-xl bg-accent px-6 text-[15px] font-bold text-white shadow-[0_6px_14px_-6px_rgba(179,19,43,.5)] transition-colors duration-150 ease-out hover:bg-[#8F0F22]"
+                  className="sweep press flex h-[52px] items-center gap-2.5 rounded-xl bg-accent px-6 text-[15px] font-bold text-white shadow-[0_6px_14px_-6px_rgba(179,19,43,.5)] transition-colors duration-150 ease-out hover:bg-[#8F0F22]"
                 >
                   {t('home.aboutMore')}
                   <ArrowRight size={18} />
@@ -548,7 +548,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               </div>
               <div className="grid lap:grid-cols-[minmax(0,1fr)_440px] items-stretch gap-12 nav:grid-cols-[minmax(0,1fr)_520px] nav:gap-14">
                 <Link href={`/yangiliklar/${mainNews.slug}`} className="group flex flex-col gap-5">
-                  <span className="block aspect-[16/10] overflow-hidden rounded-2xl">
+                  <span className="block aspect-[16/10] overflow-hidden">
                     <CmsImage
                       media={mainNews.cover}
                       size="hero"
@@ -583,7 +583,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                           href={`/yangiliklar/${n.slug}`}
                           className="group grid w-full grid-cols-[148px_minmax(0,1fr)] items-center gap-5 py-5 nav:grid-cols-[168px_minmax(0,1fr)]"
                         >
-                          <span className="block aspect-[3/2] overflow-hidden rounded-xl">
+                          <span className="block aspect-[3/2] overflow-hidden">
                             <CmsImage
                               media={n.cover}
                               label={t('common.photo')}

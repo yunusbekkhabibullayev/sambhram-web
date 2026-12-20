@@ -8,7 +8,7 @@ import { Typewriter } from '@/components/client/Typewriter'
 import { HistoryCycle } from '@/components/client/HistoryCycle'
 import { ApplySection } from '@/components/ApplySection'
 import { ArrowRight, ArrowUpRight } from '@/components/icons'
-import { CmsImage, Crumbs } from '@/components/ui'
+import { AccentTitle, CmsImage, Crumbs } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal, list, mediaUrl } from '@/lib/cms'
@@ -71,15 +71,8 @@ export default async function AboutPage({ params }: Props) {
         <section className="wrap pt-6" data-no-reveal>
           <div className="grid lap:grid-cols-[auto_minmax(0,720px)] justify-between gap-16 pt-1 pb-6">
             <div className="flex flex-col justify-between gap-3">
-              <div className="flex items-center gap-3 [&_.crumbs]:text-sm [&_[aria-current]]:font-bold [&_[aria-current]]:text-accent">
-                <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
-                <Crumbs
-                  items={[{ label: t('common.home'), href: '/' }, { label: t('nav.about') }]}
-                />
-              </div>
-              <h1 className="m-0 text-[34px] tab:text-[52px] leading-[1.05] font-extrabold tracking-[-.03em] whitespace-nowrap text-ink">
-                {(t.raw('titles.about') as string[]).join('')}
-              </h1>
+              <Crumbs items={[{ label: t('common.home'), href: '/' }, { label: t('nav.about') }]} />
+              <AccentTitle parts={t.raw('titles.about')} />
             </div>
             <div className="flex w-fit max-w-[640px] flex-col justify-between gap-3 justify-self-end">
               <p className="m-0 text-lg leading-[1.6] text-balance text-muted">

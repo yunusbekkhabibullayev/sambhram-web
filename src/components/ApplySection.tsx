@@ -42,10 +42,13 @@ export async function ApplySection({ locale }: { locale: Locale }) {
             </h2>
           </div>
           <div className="relative flex flex-1">
+            {/* Chiziq doiralar ustuni (44px) ichida markazlangan — har qanday ekranda o'rtadan o'tadi */}
             <span
               aria-hidden="true"
-              className="absolute top-[22px] bottom-[30px] left-[21px] w-0.5 bg-white/28"
-            />
+              className="absolute top-[22px] bottom-[30px] left-0 flex w-11 justify-center"
+            >
+              <span className="h-full w-0.5 bg-white/28" />
+            </span>
             <ol className="m-0 flex flex-1 list-none flex-col justify-between gap-7 p-0">
               {[1, 2, 3].map((n) => (
                 <li
