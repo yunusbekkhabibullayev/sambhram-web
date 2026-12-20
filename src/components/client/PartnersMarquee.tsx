@@ -210,12 +210,12 @@ function WideCard({ p }: { p: PartnerItem }) {
             className="max-h-full max-w-full object-contain"
           />
         ) : (
-          <span className="text-[17px] font-extrabold text-accent">{mark}</span>
+          <span className="text-[17px] font-bold text-accent">{mark}</span>
         )}
       </span>
       <span className="flex min-w-0 flex-col gap-1">
         {p.country && (
-          <span className="text-[11px] font-bold tracking-[.08em] text-[#6B7280] uppercase">
+          <span className="text-[11px] font-semibold tracking-[.08em] text-[#6B7280] uppercase">
             {p.country}
           </span>
         )}

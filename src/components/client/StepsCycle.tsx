@@ -86,9 +86,7 @@ export function StepsCycle({
             >
               {String(i + 1).padStart(2, '0')}
             </span>
-            <span className="mt-1 text-xl leading-[1.3] font-extrabold hyphens-auto">
-              {s.title}
-            </span>
+            <span className="mt-1 text-xl leading-[1.3] font-bold hyphens-auto">{s.title}</span>
             {s.text && <span className="text-base leading-[1.55] text-muted">{s.text}</span>}
             {s.optional && optionalLabel && (
               <span className="self-start rounded-md bg-soft px-2.5 py-1 text-[13px] font-bold text-muted">

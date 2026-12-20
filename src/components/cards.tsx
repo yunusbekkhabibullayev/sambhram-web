@@ -23,7 +23,7 @@ export const NewsLead = ({ n, more }: { n: NewsItem; more: string }) => (
     className="group grid grid-cols-[7fr_5fr] items-center gap-8 rounded-3xl bg-soft p-8 lap:gap-12"
   >
     <div className="flex flex-col gap-4 pl-2">
-      <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+      <span className="text-xs font-semibold tracking-[.12em] text-accent uppercase">
         {n.categoryLabel}
       </span>
       <h2 className="m-0 text-4xl leading-[1.18] font-extrabold tracking-[-.02em] transition-colors duration-150 ease-out group-hover:text-accent">

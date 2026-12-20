@@ -99,7 +99,7 @@ export default async function ProgramPage({ params }: Props) {
                 ]}
               />
               <span className="flex items-center gap-2.5">
-                <span className="rounded-[10px] bg-accent px-3 py-1.5 text-sm font-extrabold text-white">
+                <span className="rounded-[10px] bg-accent px-3 py-1.5 text-sm font-bold text-white">
                   {p.degree}
                 </span>
                 <span className="text-[15px] font-bold text-muted">
@@ -138,7 +138,7 @@ export default async function ProgramPage({ params }: Props) {
                     <span className="text-[13px] text-subtle">{t('program.tuition')}</span>
                     {priceNum ? (
                       <span className="flex items-baseline gap-1.5 whitespace-nowrap">
-                        <span className="text-[22px] leading-none font-extrabold text-ink tabular-nums">
+                        <span className="text-[22px] leading-none font-bold text-ink tabular-nums">
                           {priceNum}
                         </span>
                         <span className="text-sm font-semibold text-muted">
@@ -146,7 +146,7 @@ export default async function ProgramPage({ params }: Props) {
                         </span>
                       </span>
                     ) : (
-                      <span className="text-lg font-extrabold text-ink">
+                      <span className="text-lg font-bold text-ink">
                         {p.price || t('common.tbd')}
                       </span>
                     )}
@@ -274,7 +274,7 @@ export default async function ProgramPage({ params }: Props) {
                             {x.degree}
                           </span>
                           <span
-                            className={`rounded-full px-2.5 py-[5px] text-xs font-extrabold ${master ? 'bg-accent/8 text-accent' : 'bg-[#F1F2F5] text-muted'}`}
+                            className={`rounded-full px-2.5 py-[5px] text-xs font-bold ${master ? 'bg-accent/8 text-accent' : 'bg-[#F1F2F5] text-muted'}`}
                           >
                             {master ? t('common.master') : t('common.bachelor')}
                           </span>

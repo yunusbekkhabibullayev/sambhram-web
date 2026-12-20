@@ -76,7 +76,7 @@ export function ProgramsCatalog({ rows, note }: { rows: CatalogRow[]; note?: str
       <div id="talim-katalog" className="flex flex-col gap-10">
         <div
           aria-hidden="true"
-          className={`${COLS} rounded-[14px] bg-soft px-7 py-3.5 text-[13px] font-bold tracking-[.04em] text-subtle uppercase`}
+          className={`${COLS} rounded-[14px] bg-soft px-7 py-3.5 text-[13px] font-semibold tracking-[.04em] text-subtle uppercase`}
         >
           <span>{t('programs.colDegree')}</span>
           <span>{t('programs.colProgram')}</span>
@@ -102,11 +102,11 @@ export function ProgramsCatalog({ rows, note }: { rows: CatalogRow[]; note?: str
                     href={`/talim/${r.slug}`}
                     className={`${COLS} group rounded-[18px] px-7 py-[26px] transition-colors duration-150 ease-out hover:bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
                   >
-                    <span className="justify-self-start rounded-xl bg-accent/8 px-[13px] py-2 text-[15px] font-extrabold text-accent">
+                    <span className="justify-self-start rounded-xl bg-accent/8 px-[13px] py-2 text-[15px] font-bold text-accent">
                       {r.degree}
                     </span>
                     <span className="flex min-w-0 flex-col gap-1.5">
-                      <span className="text-[21px] leading-[1.25] font-extrabold text-ink">
+                      <span className="text-[21px] leading-[1.25] font-bold text-ink">
                         {r.title}
                       </span>
                       {r.summary && (

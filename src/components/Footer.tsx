@@ -27,7 +27,7 @@ const q = (s: string) =>
 
 const dLink =
   'text-[15px] leading-[1.4] text-white/85 underline-offset-4 decoration-white/60 transition-colors duration-150 ease-out hover:text-white hover:underline focus-visible:text-white focus-visible:underline'
-const dHead = 'text-xs font-bold tracking-[.1em] text-white/80 uppercase'
+const dHead = 'text-xs font-semibold tracking-[.1em] text-white/80 uppercase'
 const dIcon =
   'flex size-10 flex-none items-center justify-center rounded-[10px] bg-white/12 text-white'
 
@@ -63,7 +63,7 @@ export async function Footer({ locale }: { locale: Locale }) {
                 <span className="text-[13px] leading-[15px] font-semibold tracking-[.06em] text-[#FFC9D1]">
                   {t('header.brandCity')}
                 </span>
-                <span className="text-[19px] leading-[22px] font-extrabold tracking-[-0.01em]">
+                <span className="text-[19px] leading-[22px] font-bold tracking-[-0.01em]">
                   {brandFirst} <br />
                   {brandRest}
                 </span>
@@ -79,7 +79,7 @@ export async function Footer({ locale }: { locale: Locale }) {
                     <span className="text-xs text-white/80">{t('footer.phoneLabel')}</span>
                     <a
                       href={telHref(site.phone)}
-                      className="self-start text-xl leading-snug font-extrabold tabular-nums underline-offset-4 hover:underline"
+                      className="self-start text-xl leading-snug font-bold tabular-nums underline-offset-4 hover:underline"
                     >
                       {site.phone}
                     </a>

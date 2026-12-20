@@ -82,7 +82,7 @@ function DesktopCareerRows({
             className={`${className} grid-cols-[150px_minmax(0,1fr)] gap-5 border-t border-line py-[13px]`}
           >
             <span
-              className={`text-[15px] font-extrabold whitespace-nowrap tabular-nums ${isCurrent ? 'text-accent' : 'text-subtle'}`}
+              className={`text-[15px] font-bold whitespace-nowrap tabular-nums ${isCurrent ? 'text-accent' : 'text-subtle'}`}
             >
               {periodText(c.period, t)}
             </span>
@@ -169,7 +169,7 @@ function DesktopLeader({
             {l.degree && <p className="m-0 text-[17px] leading-normal text-white/80">{l.degree}</p>}
             {l.receptionHours && (
               <p className="m-0 mt-2 flex flex-col gap-1 text-[15px] leading-normal tabular-nums">
-                <b className="text-xs font-bold tracking-[.1em] text-white/70 uppercase">
+                <b className="text-xs font-semibold tracking-[.1em] text-white/70 uppercase">
                   {t('about.reception').replace(/:\s*$/, '')}
                 </b>
                 <span>{l.receptionHours}</span>
@@ -250,7 +250,7 @@ function DesktopLeader({
         <section className="wrap section">
           <div className="flex flex-col gap-7 border-t border-line pt-14">
             <div className="flex flex-col gap-3">
-              <span className="flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-accent uppercase">
+              <span className="flex items-center gap-3 text-[13px] font-semibold tracking-[.12em] text-accent uppercase">
                 <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                 {t('about.leadership')}
               </span>
@@ -272,7 +272,7 @@ function DesktopLeader({
                       sizes="72px"
                     />
                     <span className="flex min-w-0 flex-col gap-1">
-                      <span className="text-[15px] leading-[1.3] font-extrabold text-ink decoration-2 underline-offset-4 group-hover:underline">
+                      <span className="text-[15px] leading-[1.3] font-bold text-ink decoration-2 underline-offset-4 group-hover:underline">
                         {o.name}
                       </span>
                       {o.position && (

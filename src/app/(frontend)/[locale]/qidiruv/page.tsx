@@ -106,7 +106,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
                         href={hrefFor(col, r.slug)}
                         className="flex flex-col gap-1 px-1 py-[18px]"
                       >
-                        <span className="text-xs font-bold text-accent uppercase">
+                        <span className="text-xs font-semibold text-accent uppercase">
                           {t(`search.types.${col}`)}
                         </span>
                         <span className="text-base font-semibold">{r.title}</span>

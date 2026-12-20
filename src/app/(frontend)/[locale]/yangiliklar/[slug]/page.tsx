@@ -133,7 +133,7 @@ export default async function ArticlePage({ params }: Props) {
           {/* Chap tomonda yopishqoq ulashish ustuni (faqat katta ekranda) */}
           <div className="hidden lap:block">
             <div className="sticky top-6 flex flex-col items-center gap-3">
-              <span className="mb-2 rotate-180 text-[11px] font-bold tracking-[.14em] text-muted uppercase [writing-mode:vertical-rl]">
+              <span className="mb-2 rotate-180 text-[11px] font-semibold tracking-[.14em] text-muted uppercase [writing-mode:vertical-rl]">
                 {t('news.shareTitle')}
               </span>
               <ShareButtons url={url} title={title} labels={share} />
@@ -143,13 +143,13 @@ export default async function ArticlePage({ params }: Props) {
           <article className="flex min-w-0 flex-col gap-8">
             <header className="flex flex-col gap-5">
               {n.isNotice ? (
-                <span className="self-start rounded-full bg-accent/10 px-3 py-1.5 text-xs font-bold tracking-[.06em] text-accent uppercase">
+                <span className="self-start rounded-full bg-accent/10 px-3 py-1.5 text-xs font-semibold tracking-[.06em] text-accent uppercase">
                   {tag}
                 </span>
               ) : (
                 <Link
                   href={`/yangiliklar?turkum=${n.category}`}
-                  className="self-start rounded-full bg-accent/10 px-3 py-1.5 text-xs font-bold tracking-[.06em] text-accent uppercase transition-colors hover:bg-accent hover:text-white"
+                  className="self-start rounded-full bg-accent/10 px-3 py-1.5 text-xs font-semibold tracking-[.06em] text-accent uppercase transition-colors hover:bg-accent hover:text-white"
                 >
                   {tag}
                 </Link>
@@ -199,7 +199,7 @@ export default async function ArticlePage({ params }: Props) {
                         href={`/yangiliklar/${x.slug}`}
                         className="group flex flex-col gap-1.5 py-4"
                       >
-                        <span className="text-xs font-bold text-accent uppercase">
+                        <span className="text-xs font-semibold text-accent uppercase">
                           {shortDate(x.publishedAt, locale) ?? formatDate(x.publishedAt, locale)}
                         </span>
                         <span className="line-clamp-3 text-[15px] leading-[1.4] font-bold transition-colors group-hover:text-accent">

@@ -166,7 +166,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
         locale={l}
         hrefLang={l}
         aria-current={l === locale ? 'true' : undefined}
-        className={`${cls} ${l === locale ? 'font-extrabold text-accent' : ''}`}
+        className={`${cls} ${l === locale ? 'font-bold text-accent' : ''}`}
       >
         {localeLabels[l]}
       </Link>
@@ -440,7 +440,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
               <span className="text-xs leading-[14px] font-semibold tracking-[.06em] text-[#FFC9D1]">
                 {t('header.brandCity')}
               </span>
-              <span className="text-base leading-[19px] font-extrabold tracking-[-0.01em]">
+              <span className="text-base leading-[19px] font-bold tracking-[-0.01em]">
                 {brandFirst} <br />
                 {brandRest}
               </span>
@@ -543,9 +543,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
           <div
             className={`${POPUP} right-3 flex w-[286px] origin-top-right flex-col gap-1.5 p-4 tab:right-8`}
           >
-            <span className="mb-1.5 text-[15px] font-extrabold text-[#8F0F22]">
-              {t('header.a11y')}
-            </span>
+            <span className="mb-1.5 text-[15px] font-bold text-[#8F0F22]">{t('header.a11y')}</span>
             {(['large', 'contrast'] as const).map((m) => {
               const on = a11y.includes(m)
               return (
@@ -557,7 +555,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
                   onClick={() => toggleA11y(m)}
                   className="flex min-h-12 w-full cursor-pointer items-center gap-3 border-b border-[#F3F4F6] px-1 text-left"
                 >
-                  <span className="flex size-[34px] flex-none items-center justify-center rounded-[10px] bg-[#FDF0F2] font-extrabold text-accent">
+                  <span className="flex size-[34px] flex-none items-center justify-center rounded-[10px] bg-[#FDF0F2] font-bold text-accent">
                     {m === 'large' ? (
                       <span className="text-[13px]">A+</span>
                     ) : (
@@ -598,7 +596,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
               key={n.key}
               href={n.href}
               aria-current={isActive(n.href) ? 'page' : undefined}
-              className={`flex min-h-[52px] items-center justify-between border-b border-[#F0F1F4] text-[17px] ${isActive(n.href) ? 'font-extrabold text-accent' : 'font-bold'}`}
+              className={`flex min-h-[52px] items-center justify-between border-b border-[#F0F1F4] text-[17px] ${isActive(n.href) ? 'font-bold text-accent' : 'font-bold'}`}
             >
               {t(`nav.${n.key}`)}
               <ChevronRight size={16} className="text-subtle" />
@@ -740,7 +738,7 @@ function Brand({ compact = false }: { compact?: boolean }) {
       </span>
       <span aria-hidden="true" className="flex flex-col gap-1 uppercase">
         <span
-          className={`leading-none font-extrabold tracking-[.04em] text-accent ${compact ? 'text-[17px]' : 'text-[19px]'}`}
+          className={`leading-none font-bold tracking-[.04em] text-accent ${compact ? 'text-[17px]' : 'text-[19px]'}`}
         >
           {t('brandMark')}
         </span>

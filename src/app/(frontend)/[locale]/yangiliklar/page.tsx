@@ -147,7 +147,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
                       className="aspect-video [&_img]:transition-transform [&_img]:duration-300 [&_img]:ease-[cubic-bezier(.23,1,.32,1)] group-hover:[&_img]:scale-[1.03]"
                       sizes="(max-width: 1280px) 58vw, 720px"
                     />
-                    <span className="text-[13px] font-bold tracking-[.02em] text-subtle uppercase">
+                    <span className="text-[13px] font-semibold tracking-[.02em] text-subtle uppercase">
                       {top[0].meta.cat && <span className="text-accent">{top[0].meta.cat}</span>}
                       {top[0].meta.cat && ' · '}
                       {top[0].meta.date}
@@ -177,10 +177,10 @@ export default async function NewsListPage({ params, searchParams }: Props) {
                             sizes="200px"
                           />
                           <span className="flex min-w-0 flex-col gap-2">
-                            <span className="text-[13px] font-bold tracking-[.02em] text-subtle uppercase">
+                            <span className="text-[13px] font-semibold tracking-[.02em] text-subtle uppercase">
                               <span className="text-accent">{n.meta.cat}</span> · {n.meta.date}
                             </span>
-                            <span className="line-clamp-3 text-[19px] leading-[1.35] font-extrabold [overflow-wrap:anywhere] transition-colors duration-150 ease-out group-hover:text-accent">
+                            <span className="line-clamp-3 text-[19px] leading-[1.35] font-bold [overflow-wrap:anywhere] transition-colors duration-150 ease-out group-hover:text-accent">
                               {n.title}
                             </span>
                           </span>
@@ -207,12 +207,12 @@ export default async function NewsListPage({ params, searchParams }: Props) {
                         className="aspect-[16/10] [&_img]:transition-transform [&_img]:duration-300 [&_img]:ease-[cubic-bezier(.23,1,.32,1)] group-hover:[&_img]:scale-[1.03]"
                         sizes="(max-width: 1280px) 33vw, 410px"
                       />
-                      <span className="text-[13px] font-bold tracking-[.02em] text-subtle uppercase">
+                      <span className="text-[13px] font-semibold tracking-[.02em] text-subtle uppercase">
                         {n.meta.cat && <span className="text-accent">{n.meta.cat}</span>}
                         {n.meta.cat && ' · '}
                         {n.meta.date}
                       </span>
-                      <h3 className="m-0 line-clamp-2 text-[19px] leading-[1.3] font-extrabold [overflow-wrap:anywhere] transition-colors duration-150 ease-out group-hover:text-accent">
+                      <h3 className="m-0 line-clamp-2 text-[19px] leading-[1.3] font-bold [overflow-wrap:anywhere] transition-colors duration-150 ease-out group-hover:text-accent">
                         {n.title}
                       </h3>
                     </Link>
@@ -277,7 +277,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
           <section className="wrap section">
             <div className="grid lap:grid-cols-[5fr_7fr] items-center gap-16 border-t border-line pt-10">
               <div className="flex flex-col gap-2.5">
-                <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+                <span className="text-xs font-semibold tracking-[.12em] text-accent uppercase">
                   {t('news.socialEyebrow')}
                 </span>
                 <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">

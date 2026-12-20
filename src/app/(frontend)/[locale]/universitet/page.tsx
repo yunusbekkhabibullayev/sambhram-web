@@ -99,7 +99,7 @@ export default async function AboutPage({ params }: Props) {
           <section className="wrap section grid lap:grid-cols-[minmax(0,1fr)_460px] items-start gap-16">
             <div className="flex flex-col gap-[22px]">
               <div className="flex flex-col gap-3.5">
-                <span className="flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-accent uppercase">
+                <span className="flex items-center gap-3 text-[13px] font-semibold tracking-[.12em] text-accent uppercase">
                   <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                   {t('about.dAboutKicker')}
                 </span>
@@ -125,7 +125,7 @@ export default async function AboutPage({ params }: Props) {
                 {levels.map((g) => (
                   <div key={g.level} className="flex flex-col">
                     <div className="flex items-baseline justify-between pb-3">
-                      <h3 className="m-0 text-[13px] font-extrabold tracking-[.1em] text-accent uppercase">
+                      <h3 className="m-0 text-[13px] font-semibold tracking-[.1em] text-accent uppercase">
                         {t(`common.${g.level}`)}
                       </h3>
                       {g.items[0].years && (
@@ -141,7 +141,7 @@ export default async function AboutPage({ params }: Props) {
                             href={`/talim/${p.slug}`}
                             className="group grid grid-cols-[104px_minmax(0,1fr)_18px] items-center gap-4 py-4"
                           >
-                            <b className="text-[17px] font-extrabold text-ink">{p.degree}</b>
+                            <b className="text-[17px] font-bold text-ink">{p.degree}</b>
                             <span className="text-[15px] leading-[1.4] text-muted transition-colors group-hover:text-ink">
                               {p.title}
                             </span>
@@ -196,7 +196,7 @@ export default async function AboutPage({ params }: Props) {
           <section className="wrap section flex flex-col gap-10">
             <div className="flex items-end justify-between gap-12">
               <div className="flex flex-col gap-3.5">
-                <span className="flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-accent uppercase">
+                <span className="flex items-center gap-3 text-[13px] font-semibold tracking-[.12em] text-accent uppercase">
                   <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                   {t('about.history')}
                 </span>
@@ -230,7 +230,7 @@ export default async function AboutPage({ params }: Props) {
                       style={{ gridColumn: `span ${e.span}` }}
                     >
                       <span className="flex items-baseline gap-2.5">
-                        <b className="text-[13px] font-extrabold tracking-[.1em] text-ink uppercase">
+                        <b className="text-[13px] font-semibold tracking-[.1em] text-ink uppercase">
                           {e.label}
                         </b>
                         <span className="text-[13px] font-semibold text-subtle">{e.place}</span>
@@ -265,7 +265,7 @@ export default async function AboutPage({ params }: Props) {
                 className="pointer-events-none absolute -top-[200px] -right-40 size-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,.12),rgba(255,255,255,0))]"
               />
               <div className="relative flex flex-col gap-3.5 px-2 pb-8 tab:px-6 tab:pb-11">
-                <span className="flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-white/75 uppercase">
+                <span className="flex items-center gap-3 text-[13px] font-semibold tracking-[.12em] text-white/75 uppercase">
                   <span aria-hidden="true" className="h-0.5 w-7 bg-white/60" />
                   {t('about.dNumbersKicker')}
                 </span>
@@ -304,7 +304,7 @@ export default async function AboutPage({ params }: Props) {
           <section className="wrap section flex flex-col gap-12">
             <div className="flex flex-col gap-3.5">
               {a.values && (
-                <span className="flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-accent uppercase">
+                <span className="flex items-center gap-3 text-[13px] font-semibold tracking-[.12em] text-accent uppercase">
                   <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                   {t('about.ourValues')}
                 </span>
@@ -345,7 +345,7 @@ export default async function AboutPage({ params }: Props) {
             {/* Kompyuter: bir qatorda teng kartalar */}
             <div className="flex flex-col gap-10">
               <div className="flex flex-col gap-3.5">
-                <span className="flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-accent uppercase">
+                <span className="flex items-center gap-3 text-[13px] font-semibold tracking-[.12em] text-accent uppercase">
                   <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                   {t('about.leadership')}
                 </span>
@@ -371,7 +371,7 @@ export default async function AboutPage({ params }: Props) {
                         zoom
                       />
                       <span className="flex flex-col gap-1.5">
-                        <b className="text-lg leading-[1.3] font-extrabold text-ink decoration-2 underline-offset-4 group-hover:underline">
+                        <b className="text-lg leading-[1.3] font-bold text-ink decoration-2 underline-offset-4 group-hover:underline">
                           {l.name}
                         </b>
                         <span className="text-[15px] leading-[1.45] text-muted">{l.position}</span>
@@ -389,7 +389,7 @@ export default async function AboutPage({ params }: Props) {
           <section className="wrap section flex flex-col gap-9">
             <div className="flex items-end justify-between gap-12">
               <div className="flex flex-col gap-3.5">
-                <span className="flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-accent uppercase">
+                <span className="flex items-center gap-3 text-[13px] font-semibold tracking-[.12em] text-accent uppercase">
                   <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                   {t('about.dDocsKicker')}
                 </span>
@@ -407,20 +407,20 @@ export default async function AboutPage({ params }: Props) {
             </div>
             <table className="w-full border-collapse border-b border-line max-tab:table-fixed">
               <thead>
-                <tr className="text-left text-xs font-extrabold tracking-[.1em] text-subtle uppercase">
-                  <th scope="col" className="w-10 pb-3.5 font-extrabold tab:w-14">
+                <tr className="text-left text-xs font-semibold tracking-[.1em] text-subtle uppercase">
+                  <th scope="col" className="w-10 pb-3.5 font-semibold tab:w-14">
                     №
                   </th>
-                  <th scope="col" className="pb-3.5 font-extrabold">
+                  <th scope="col" className="pb-3.5 font-semibold">
                     {t('about.dDocTitle')}
                   </th>
                   <th
                     scope="col"
-                    className="w-[120px] pb-3.5 font-extrabold max-tab:hidden lap:w-[150px]"
+                    className="w-[120px] pb-3.5 font-semibold max-tab:hidden lap:w-[150px]"
                   >
                     {t('about.dDocDate')}
                   </th>
-                  <th scope="col" className="w-[170px] pb-3.5 font-extrabold max-lap:hidden">
+                  <th scope="col" className="w-[170px] pb-3.5 font-semibold max-lap:hidden">
                     {t('about.dDocSource')}
                   </th>
                   <th scope="col" className="w-[104px] pb-3.5 tab:w-[120px] lap:w-[190px]">
@@ -444,7 +444,7 @@ export default async function AboutPage({ params }: Props) {
                       className={`border-t border-line ${href ? 'group transition-colors hover:bg-soft' : ''}`}
                     >
                       <td
-                        className={`py-[22px] align-top text-[15px] font-extrabold tabular-nums ${href ? 'text-accent' : 'text-subtle'}`}
+                        className={`py-[22px] align-top text-[15px] font-bold tabular-nums ${href ? 'text-accent' : 'text-subtle'}`}
                       >
                         {String(i + 1).padStart(2, '0')}
                       </td>

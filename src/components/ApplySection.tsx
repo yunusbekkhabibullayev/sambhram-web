@@ -34,7 +34,7 @@ export async function ApplySection({ locale }: { locale: Locale }) {
           pastda telefon kartasi */}
         <div className="flex flex-col gap-8 bg-accent px-5 py-8 text-white tab:px-9 tab:py-14 nav:px-12">
           <div className="flex flex-col gap-3.5">
-            <span className="text-sm font-extrabold tracking-[.12em] text-[#FFC9D1] uppercase">
+            <span className="text-sm font-bold tracking-[.12em] text-[#FFC9D1] uppercase">
               {t('admission.applyTag')}
             </span>
             <h2 className="m-0 text-[32px] tab:text-[48px] leading-[1.06] font-extrabold tracking-[-0.025em]">
@@ -55,7 +55,7 @@ export async function ApplySection({ locale }: { locale: Locale }) {
                   key={n}
                   className="relative grid grid-cols-[44px_minmax(0,1fr)] items-start gap-[18px]"
                 >
-                  <span className="relative z-[1] flex size-11 items-center justify-center rounded-full border-[1.5px] border-white/55 bg-accent text-[17px] font-extrabold">
+                  <span className="relative z-[1] flex size-11 items-center justify-center rounded-full border-[1.5px] border-white/55 bg-accent text-[17px] font-bold">
                     {n}
                   </span>
                   <span className="flex flex-col gap-1 pt-[9px]">
