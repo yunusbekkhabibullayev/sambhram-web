@@ -552,7 +552,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   href={site.socials.telegram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex flex-col gap-3 self-start rounded-3xl border border-line bg-[#FCFCFD] px-5 py-4 shadow-[0_1px_2px_rgba(10,10,11,.04),0_12px_32px_-24px_rgba(10,10,11,.35)] max-tab:self-stretch tab:flex-row tab:items-center tab:gap-6"
+                  className="group flex flex-col gap-3 self-start tab:flex-row tab:items-center tab:gap-6"
                 >
                   <span className="flex items-center gap-3">
                     <span className="text-[32px] leading-none font-extrabold tracking-[-0.02em] text-accent tabular-nums">
