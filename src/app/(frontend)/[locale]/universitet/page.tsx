@@ -364,7 +364,7 @@ export default async function AboutPage({ params }: Props) {
                         zoom
                       />
                       <span className="flex flex-col gap-1.5">
-                        <b className="text-lg leading-[1.3] font-bold text-ink decoration-2 underline-offset-4 group-hover:underline">
+                        <b className="self-start text-lg leading-[1.3] font-bold text-ink group-hover:text-grad group-focus-visible:text-grad">
                           {l.name}
                         </b>
                         <span className="text-[15px] leading-[1.45] text-muted">{l.position}</span>

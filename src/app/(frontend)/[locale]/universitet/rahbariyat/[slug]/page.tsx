@@ -272,7 +272,7 @@ function DesktopLeader({
                       sizes="72px"
                     />
                     <span className="flex min-w-0 flex-col gap-1">
-                      <span className="text-[15px] leading-[1.3] font-bold text-ink decoration-2 underline-offset-4 group-hover:underline">
+                      <span className="self-start text-[15px] leading-[1.3] font-bold text-ink group-hover:text-grad group-focus-visible:text-grad">
                         {o.name}
                       </span>
                       {o.position && (

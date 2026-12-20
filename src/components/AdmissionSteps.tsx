@@ -43,9 +43,17 @@ export function AdmissionSteps({
           )}
         </div>
         {applyLabel && (
-          <a href="#ariza" className="btn btn-md btn-accent flex-none gap-2.5">
+          <a
+            href="#ariza"
+            className="group inline-flex flex-none items-center gap-2 text-[15px] font-bold text-grad"
+          >
             {applyLabel}
-            <ArrowRight width={18} height={18} aria-hidden="true" />
+            <ArrowRight
+              width={18}
+              height={18}
+              aria-hidden="true"
+              className="transition-transform duration-150 ease-out group-hover:translate-x-1"
+            />
           </a>
         )}
       </div>

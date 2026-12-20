@@ -67,9 +67,16 @@ export default async function AdmissionPage({ params }: Props) {
                     {t('admission.submit')}
                   </a>
                 )}
-                <Link href="/talim" className="btn btn-line gap-2">
+                <Link
+                  href="/talim"
+                  className="group inline-flex flex-none items-center gap-2 text-[15px] font-bold text-grad self-center"
+                >
                   {t('admission.programsLink')}
-                  <ArrowRight size={18} aria-hidden="true" />
+                  <ArrowRight
+                    size={18}
+                    aria-hidden="true"
+                    className="transition-transform duration-150 ease-out group-hover:translate-x-1"
+                  />
                 </Link>
               </div>
             </div>
