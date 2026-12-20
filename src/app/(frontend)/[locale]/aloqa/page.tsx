@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
+import roundLogo from '@/assets/sambhram-round.webp'
 import { ApplySection } from '@/components/ApplySection'
 import {
   ArrowUpRight,
@@ -250,7 +252,16 @@ export default async function ContactPage({ params }: Props) {
                     )}
                   </div>
                 )}
-                <div className="mt-auto flex flex-col gap-2.5">
+                {/* Bo'sh joyda universitet logotipi */}
+                <div className="flex flex-1 items-center justify-center py-2">
+                  <Image
+                    src={roundLogo}
+                    alt=""
+                    unoptimized
+                    className="size-28 rounded-full object-cover shadow-[0_6px_24px_-8px_rgba(10,10,11,.25)]"
+                  />
+                </div>
+                <div className="flex flex-col gap-2.5">
                   {directionsUrl && (
                     <a
                       href={directionsUrl}
