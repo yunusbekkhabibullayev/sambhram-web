@@ -46,7 +46,7 @@ export function GrantCard({
 
   return (
     <div
-      className={`grid gap-8 rounded-[28px] border border-line bg-white p-5 tab:gap-10 tab:p-8 shadow-[0_24px_48px_-32px_rgba(10,10,11,.3)] min-[1280px]:gap-14 min-[1280px]:p-10 ${grantRows.length ? 'lap:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]' : ''}`}
+      className={`grid gap-8 border-t border-line pt-10 tab:gap-10 min-[1280px]:gap-14 ${grantRows.length ? 'lap:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]' : ''}`}
     >
       <div className="flex flex-col gap-4">
         <span className="text-[13px] font-extrabold tracking-[.12em] text-accent uppercase">
