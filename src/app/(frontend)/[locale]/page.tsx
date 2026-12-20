@@ -523,19 +523,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           </div>
         </section>
 
-        {/* Video fikrlar: Telegram kanaldagi talaba va ota-onalar videolari; vertikal kartalar lentasi,
-          bosilganda oyna ichida video. Reyting o'rniga kanaldagi videolar soni */}
+        {/* Video fikrlar (Thompson saytidagi kabi): belgi va sarlavha, reyting kartasi o'rnida Telegram
+          kanal raqamlari, ostida o'zi aylanadigan video lentasi; bosilganda video oynasi */}
         <section className="section max-tab:pt-8">
           <VideoReels
             items={testimonials(locale)}
-            channel={site.socials?.telegram}
             labels={{
               prev: t('home.reelsPrev'),
               next: t('home.reelsNext'),
               close: t('home.reelsClose'),
               watch: t('home.reelsWatch'),
-              onTelegram: t('home.reelsOnTelegram'),
-              swipe: t('home.reelsSwipe'),
+              play: t('home.reelsPlay'),
+              pause: t('home.reelsPause'),
+              mute: t('home.reelsMute'),
+              unmute: t('home.reelsUnmute'),
             }}
             header={
               <div className="flex flex-col gap-3">
@@ -543,9 +544,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   {t('home.reelsEyebrow')}
                 </span>
                 <h2 className="h2">{t('home.reelsTitle')}</h2>
-                <p className="m-0 max-w-[62ch] text-[17px] leading-relaxed text-pretty text-[#4B5563] max-tab:text-[15px]">
-                  {t('home.reelsLead')}
-                </p>
               </div>
             }
             aside={
@@ -554,36 +552,38 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   href={site.socials.telegram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-4 rounded-[10px] bg-soft p-4 tab:inline-flex tab:gap-7 tab:px-6 tab:py-[18px]"
+                  className="group flex flex-col gap-3 self-start rounded-3xl border border-line bg-[#FCFCFD] px-5 py-4 shadow-[0_1px_2px_rgba(10,10,11,.04),0_12px_32px_-24px_rgba(10,10,11,.35)] max-tab:self-stretch tab:flex-row tab:items-center tab:gap-6"
                 >
-                  <span className="flex items-center gap-3.5">
-                    <span className="grid size-11 flex-none place-items-center rounded-full bg-accent text-white tab:size-12">
-                      <TelegramIcon size={22} />
+                  <span className="flex items-center gap-3">
+                    <span className="text-[32px] leading-none font-extrabold tracking-[-0.02em] text-accent tabular-nums">
+                      475
                     </span>
-                    <span className="flex flex-col gap-0.5 max-tab:hidden">
-                      <span className="text-[28px] leading-none font-extrabold tracking-[-0.02em] text-accent tabular-nums">
-                        475+
+                    <span className="flex flex-col gap-1">
+                      <span className="flex items-center gap-1.5 text-[15px] font-bold text-ink">
+                        <TelegramIcon size={16} className="text-accent" />
+                        {t('home.reelsVideos')}
                       </span>
-                      <span className="text-sm text-[#6B7280]">{t('home.reelsChannel')}</span>
+                      <span className="text-[13px] text-[#6B7280]">{t('home.reelsSource')}</span>
                     </span>
                   </span>
-                  <span className="w-px self-stretch bg-line max-tab:hidden" />
-                  <span className="flex min-w-0 flex-1 flex-col gap-0.5 tab:gap-1">
-                    <span className="text-[15px] font-bold text-ink tab:hidden">
-                      <span className="text-accent tabular-nums">475+</span>{' '}
-                      {t('home.reelsChannel')}
+                  <span aria-hidden="true" className="h-px bg-line tab:h-10 tab:w-px" />
+                  <span className="flex flex-col gap-1">
+                    <span className="text-sm text-[#4B5563]">
+                      {t('home.reelsSubs')}: <strong className="text-ink">1 160+</strong>
+                      <span aria-hidden="true"> · </span>
+                      {t('home.reelsPhotos')}: <strong className="text-ink">5 660+</strong>
+                      <span aria-hidden="true"> · </span>
+                      {t('home.reelsVideosLabel')}: <strong className="text-ink">475</strong>
                     </span>
-                    <span className="text-[13px] text-[#6B7280] tab:text-[15px] tab:text-[#4B5563]">
-                      {t('home.reelsChannelLead')}
-                    </span>
-                    <span className="flex items-center gap-1.5 text-[15px] font-bold text-accent max-tab:hidden">
-                      {t('home.reelsChannelOpen')}
-                      <ArrowRight size={16} />
+                    <span className="flex items-center gap-1.5 text-sm font-bold text-accent">
+                      {t('home.reelsOpen')}
+                      <ArrowRight
+                        size={14}
+                        className="transition-transform duration-200 group-hover:translate-x-0.5"
+                      />
                     </span>
                   </span>
-                  <span className="flex-none text-accent tab:hidden">
-                    <ArrowRight size={20} />
-                  </span>
+                  <span className="text-xs text-[#6B7280] tab:ml-2">{t('home.reelsChecked')}</span>
                 </a>
               ) : null
             }
