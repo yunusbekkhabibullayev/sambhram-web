@@ -178,42 +178,15 @@
     "faqMore": "Qabul bo‘limi"
   },
   "titles": {
-    "about": [
-      "Universitet ",
-      "haqida"
-    ],
-    "programs": [
-      "Ta'lim ",
-      "yo'nalishlari"
-    ],
-    "news": [
-      "Yangiliklar va ",
-      "e'lonlar"
-    ],
-    "science": [
-      "Ilm-fan va ",
-      "innovatsiyalar"
-    ],
-    "international": [
-      "Xalqaro ",
-      "aloqalar"
-    ],
-    "life": [
-      "Talabalar ",
-      "hayoti"
-    ],
-    "openData": [
-      "Ochiq ",
-      "ma'lumotlar"
-    ],
-    "contact": [
-      "Biz bilan ",
-      "bog'laning"
-    ],
-    "search": [
-      "Qidiruv ",
-      "natijalari"
-    ]
+    "about": ["Universitet ", "haqida"],
+    "programs": ["Ta'lim ", "yo'nalishlari"],
+    "news": ["Yangiliklar va ", "e'lonlar"],
+    "science": ["Ilm-fan va ", "innovatsiyalar"],
+    "international": ["Xalqaro ", "aloqalar"],
+    "life": ["Talabalar ", "hayoti"],
+    "openData": ["Ochiq ", "ma'lumotlar"],
+    "contact": ["Biz bilan ", "bog'laning"],
+    "search": ["Qidiruv ", "natijalari"]
   },
   "programs": {
     "mList": "Yo'nalishlar",
