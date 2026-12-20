@@ -34,7 +34,7 @@ import type { Socials } from './SocialLinks'
 const NAV = [
   { key: 'about', href: '/universitet' },
   { key: 'programs', href: '/talim' },
-  { key: 'science', href: '/ilm-fan' },
+  { key: 'staff', href: '/universitet/xodimlar' },
   { key: 'international', href: '/xalqaro' },
   { key: 'life', href: '/talabalar-hayoti' },
   { key: 'admissionShort', href: '/qabul' },
@@ -46,7 +46,7 @@ const NAV = [
 const MOBILE_NAV = [
   { key: 'about', href: '/universitet' },
   { key: 'programs', href: '/talim' },
-  { key: 'science', href: '/ilm-fan' },
+  { key: 'staff', href: '/universitet/xodimlar' },
   { key: 'international', href: '/xalqaro' },
   { key: 'life', href: '/talabalar-hayoti' },
   { key: 'admissionShort', href: '/qabul' },

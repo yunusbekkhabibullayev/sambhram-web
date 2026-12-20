@@ -394,7 +394,7 @@ export default async function InternationalPage({ params }: Props) {
           </section>
         )}
 
-        {/* Xalqaro ilmiy konferensiyalar (ilm-fan sahifasidagi tadbirlar ko'rinishida): chapda sarlavha, o'ngda sana qatorlari */}
+        {/* Xalqaro ilmiy konferensiyalar: chapda sarlavha, o'ngda sana qatorlari */}
         {conferences.length > 0 && (
           <section
             id="konferensiyalar"
@@ -402,9 +402,6 @@ export default async function InternationalPage({ params }: Props) {
           >
             <div className="flex flex-col gap-6">
               {secHead(t('nav.science'), t('international.confTitle'), t('international.confLead'))}
-              <Link href="/ilm-fan#tadbirlar" className="btn btn-line self-start">
-                {t('nav.science')} <ArrowRight size={18} />
-              </Link>
             </div>
             <div className="border-b border-line">
               {conferences.map((e) => {
@@ -521,7 +518,7 @@ export default async function InternationalPage({ params }: Props) {
               t('international.facultyTitle'),
               t('international.facultyText'),
             )}
-            <Link href="/universitet#rahbariyat" className="btn btn-line self-start">
+            <Link href="/universitet/xodimlar" className="btn btn-line self-start">
               {t('international.facultyLink')} <ArrowRight size={18} />
             </Link>
           </div>

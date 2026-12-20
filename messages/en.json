@@ -30,7 +30,8 @@
     "admission": "Admission 2026",
     "admissionShort": "Admission",
     "apply": "Apply now",
-    "applyShort": "Apply"
+    "applyShort": "Apply",
+    "staff": "Faculty"
   },
   "header": {
     "brandSub": "University · Jizzakh",
@@ -186,7 +187,8 @@
     "life": ["Student ", "life"],
     "openData": ["Open ", "data"],
     "contact": ["Get in ", "touch"],
-    "search": ["Search ", "results"]
+    "search": ["Search ", "results"],
+    "staff": ["Faculty ", "members"]
   },
   "programs": {
     "mList": "Programmes",
@@ -476,7 +478,7 @@
       ["9", "hold a PhD"],
       ["3", "associate professors"]
     ],
-    "facultyLink": "Leadership and faculty"
+    "facultyLink": "All faculty members"
   },
   "life": {
     "sportTitle": "Sports and student events",
@@ -564,6 +566,29 @@
       "news": "News",
       "programs": "Programme",
       "documents": "Document"
+    }
+  },
+  "staff": {
+    "lead": "Professors, associate professors and lecturers teaching across 3 faculties and 3 departments. Search by name or position.",
+    "statAll": "faculty members",
+    "statProf": "professors",
+    "statDots": "associate professors",
+    "statPhd": "hold a PhD",
+    "search": "Search by name or position",
+    "found": "people found",
+    "empty": "No one found. Try a different search.",
+    "all": "All",
+    "groupProf": "Professors",
+    "groupDots": "Associate professors",
+    "groupTeacher": "Lecturers",
+    "roles": {
+      "prof": "Professor",
+      "dots": "Associate professor",
+      "senior": "Senior lecturer",
+      "teacher": "Lecturer"
+    },
+    "depts": {
+      "ite": "Department of Information Technology Engineering"
     }
   }
 }

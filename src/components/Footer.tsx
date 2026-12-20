@@ -142,8 +142,8 @@ export async function Footer({ locale }: { locale: Locale }) {
                 </Link>
               </li>
               <li>
-                <Link className={dLink} href="/ilm-fan">
-                  {q(t('nav.science'))}
+                <Link className={dLink} href="/universitet/xodimlar">
+                  {q(t('nav.staff'))}
                 </Link>
               </li>
               <li>

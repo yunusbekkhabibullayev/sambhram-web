@@ -13,7 +13,7 @@ const STATIC = [
   '/talim',
   '/qabul',
   '/yangiliklar',
-  '/ilm-fan',
+  '/universitet/xodimlar',
   '/xalqaro',
   '/talabalar-hayoti',
   '/ochiq-malumotlar',

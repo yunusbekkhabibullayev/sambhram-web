@@ -30,7 +30,8 @@
     "admission": "Qabul 2026",
     "admissionShort": "Qabul",
     "apply": "Hujjat topshirish",
-    "applyShort": "Ariza"
+    "applyShort": "Ariza",
+    "staff": "Xodimlar"
   },
   "header": {
     "brandSub": "Universiteti · Jizzax",
@@ -186,7 +187,8 @@
     "life": ["Talabalar ", "hayoti"],
     "openData": ["Ochiq ", "ma'lumotlar"],
     "contact": ["Biz bilan ", "bog'laning"],
-    "search": ["Qidiruv ", "natijalari"]
+    "search": ["Qidiruv ", "natijalari"],
+    "staff": ["Professor-", "o‘qituvchilar"]
   },
   "programs": {
     "mList": "Yo'nalishlar",
@@ -476,7 +478,7 @@
       ["9", "PhD darajasiga ega"],
       ["3", "dotsent unvoniga ega"]
     ],
-    "facultyLink": "Rahbariyat va o‘qituvchilar"
+    "facultyLink": "Barcha o‘qituvchilar"
   },
   "life": {
     "sportTitle": "Sport va talabalar tadbirlari",
@@ -564,6 +566,29 @@
       "news": "Yangilik",
       "programs": "Yo'nalish",
       "documents": "Hujjat"
+    }
+  },
+  "staff": {
+    "lead": "3 fakultet va 3 kafedrada dars beradigan professor, dotsent va o‘qituvchilar. Ism yoki lavozim bo‘yicha toping.",
+    "statAll": "professor-o‘qituvchi",
+    "statProf": "professor",
+    "statDots": "dotsent",
+    "statPhd": "PhD darajali",
+    "search": "Ism yoki lavozim bo‘yicha qidiruv",
+    "found": "xodim topildi",
+    "empty": "Hech kim topilmadi. Boshqa so‘z bilan qidirib ko‘ring.",
+    "all": "Barchasi",
+    "groupProf": "Professorlar",
+    "groupDots": "Dotsentlar",
+    "groupTeacher": "O‘qituvchilar",
+    "roles": {
+      "prof": "Professor",
+      "dots": "Dotsent",
+      "senior": "Katta o‘qituvchi",
+      "teacher": "O‘qituvchi"
+    },
+    "depts": {
+      "ite": "Axborot texnologiyalari muhandisligi kafedrasi"
     }
   }
 }
