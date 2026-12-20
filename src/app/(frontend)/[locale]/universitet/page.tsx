@@ -159,6 +159,20 @@ export default async function AboutPage({ params }: Props) {
           </ul>
         </section>
 
+        {/* Planshet: universitet haqida */}
+        {paragraphs.length > 0 && (
+          <section className="wrap section grid gap-5 lap:hidden">
+            <h2 className="h2s">{t('about.aboutTitle')}</h2>
+            <div className="flex flex-col gap-4">
+              {paragraphs.map((x, i) => (
+                <p key={i} data-reveal className="m-0 text-lg leading-[1.7] text-body lap:text-xl">
+                  {x}
+                </p>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Planshet: missiya — rasm va matn ustma-ust */}
         {a.mission && (
           <section className="wrap section grid items-center gap-6 lap:hidden">
@@ -172,20 +186,6 @@ export default async function AboutPage({ params }: Props) {
             <div className="flex flex-col gap-4">
               <h2 className="h2">{t('about.ourMission')}</h2>
               <p className="m-0 text-lg leading-[1.7] text-body lap:text-xl">{a.mission}</p>
-            </div>
-          </section>
-        )}
-
-        {/* Planshet: universitet haqida */}
-        {paragraphs.length > 0 && (
-          <section className="wrap section grid gap-5 lap:hidden">
-            <h2 className="h2s">{t('about.aboutTitle')}</h2>
-            <div className="flex flex-col gap-4">
-              {paragraphs.map((x, i) => (
-                <p key={i} data-reveal className="m-0 text-lg leading-[1.7] text-body lap:text-xl">
-                  {x}
-                </p>
-              ))}
             </div>
           </section>
         )}

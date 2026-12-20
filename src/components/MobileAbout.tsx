@@ -164,15 +164,10 @@ export function MobileAbout({
         </div>
       </section>
 
-      {/* Missiya va universitet haqida matn: birinchi xatboshi ko'rinadi, qolgani ochiladi */}
+      {/* Universitet haqida matn (birinchi xatboshi ko'rinadi, qolgani ochiladi), ostida missiya */}
       {(mission || firstPara) && (
         <section id="m-missiya" className={SECTION}>
           <TabHead>{t('about.mNav.mission')}</TabHead>
-          {mission && (
-            <div data-reveal className={`${CARD} bg-[#FFF8F9] p-[18px]`}>
-              <p className="m-0 text-[17px] leading-[1.6] font-medium text-pretty">{mission}</p>
-            </div>
-          )}
           {firstPara && (
             <div data-reveal className={`flex flex-col px-[18px] pt-[18px] ${CARD}`}>
               <h3 className="m-0 mb-2.5 text-lg font-bold">{t('about.aboutTitle')}</h3>
@@ -196,6 +191,11 @@ export function MobileAbout({
               ) : (
                 <span className="pb-1" />
               )}
+            </div>
+          )}
+          {mission && (
+            <div data-reveal className={`${CARD} bg-[#FFF8F9] p-[18px]`}>
+              <p className="m-0 text-[17px] leading-[1.6] font-medium text-pretty">{mission}</p>
             </div>
           )}
         </section>
