@@ -219,7 +219,7 @@ export default async function InternationalPage({ params }: Props) {
                     {countries.map((c) => (
                       <li
                         key={c}
-                        className="inline-flex h-[34px] items-center rounded-full bg-soft px-3.5 text-sm font-semibold text-muted"
+                        className="inline-flex h-8 items-center rounded-lg bg-soft px-3 text-sm font-semibold text-ink"
                       >
                         {c}
                       </li>

@@ -28,7 +28,7 @@ import {
   TelegramIcon,
   UserIcon,
 } from './icons'
-import { SocialLinks, type Socials } from './SocialLinks'
+import type { Socials } from './SocialLinks'
 
 /** Desktop asosiy menyu (misoldagi tartib: Qabul yangiliklardan oldin). "Ochiq ma'lumotlar" yuqori panelda turadi. */
 const NAV = [
@@ -241,7 +241,6 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
             )}
           </div>
           <div className="flex items-center gap-5">
-            <SocialLinks socials={socials} size={32} showAll className="gap-2" />
             {phone && (
               <a
                 href={telHref(phone)}

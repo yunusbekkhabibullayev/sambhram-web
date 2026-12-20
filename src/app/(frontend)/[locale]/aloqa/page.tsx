@@ -2,7 +2,14 @@ import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { ApplySection } from '@/components/ApplySection'
-import { ArrowUpRight, ClockIcon, MailIcon, NavigationIcon, PinIcon } from '@/components/icons'
+import {
+  ArrowUpRight,
+  ClockIcon,
+  MailIcon,
+  NavigationIcon,
+  PhoneIcon,
+  PinIcon,
+} from '@/components/icons'
 
 import { SOCIAL_ITEMS } from '@/components/SocialLinks'
 import { PageHero } from '@/components/ui'
@@ -126,7 +133,7 @@ export default async function ContactPage({ params }: Props) {
                       href={site.socials![x.key]!}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-white px-[18px] text-[15px] font-bold text-ink transition-colors duration-150 ease-out hover:border-ink/40"
+                      className="inline-flex h-11 items-center gap-2 rounded-[10px] bg-soft px-4 text-[15px] font-bold text-ink transition-colors duration-150 ease-out hover:bg-[#FBEDEF] hover:text-accent"
                     >
                       <x.Icon size={16} />
                       {x.label}
@@ -187,51 +194,75 @@ export default async function ContactPage({ params }: Props) {
           </div>
         </section>
 
-        {/* Kompyuter (≥1101px): manzil — Ta'lim katalogi uslubida guruh sarlavhasi, chapda xarita, o'ngda manzil */}
+        {/* Manzil: sarlavha (yorliq, nom, izoh); kulrang blokda chapda xarita, o'ngda oq kartada
+            manzil, ish vaqti va telefon, pastda "Yo'l ko'rsatish" va Yandex/Google havolalari */}
         {address && (
-          <section id="manzil" className="wrap flex scroll-mt-6 flex-col pt-[72px]">
-            <div className="flex items-baseline gap-3.5 pb-3.5">
-              <h2 className="m-0 text-[28px] font-extrabold tracking-[-.015em] text-ink">
+          <section id="manzil" className="wrap section scroll-mt-6">
+            <div className="flex max-w-[640px] flex-col gap-2.5">
+              <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+                {t('nav.contact')}
+              </span>
+              <h2 className="m-0 text-[28px] leading-[1.12] font-extrabold tracking-[-.02em] tab:text-[40px]">
                 {t('contact.addressTitle')}
               </h2>
-              <span className="text-[15px] font-semibold text-subtle">
+              <p className="m-0 text-[17px] leading-[1.6] font-medium text-subtle tab:text-xl">
                 {t('contact.addressLead')}
-              </span>
+              </p>
             </div>
-            <div className="grid lap:grid-cols-[minmax(0,1fr)_340px] gap-x-7 border-t border-line pt-7">
+            <div className="mt-10 grid gap-3 rounded-[20px] bg-soft p-3 lap:grid-cols-[minmax(0,1fr)_380px]">
               {embed ? (
                 <iframe
                   src={embed}
                   title={t('contact.map')}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  className="block h-[400px] w-full rounded-[18px] border-0 bg-soft"
+                  className="block h-[320px] w-full rounded-[14px] border-0 bg-white tab:h-[440px]"
                 />
               ) : (
-                <div className="h-[400px] rounded-[18px] bg-soft" />
+                <div className="h-[320px] rounded-[14px] bg-white tab:h-[440px]" />
               )}
-              <div data-reveal className="flex flex-col gap-6 px-7 py-[26px]">
+              <div data-reveal className="flex flex-col gap-6 rounded-[14px] bg-white p-6 tab:p-7">
                 <div className="flex flex-col gap-2">
-                  <span className="text-[13px] font-bold tracking-[.04em] text-subtle uppercase">
+                  <span className="text-xs font-bold tracking-[.12em] text-subtle uppercase">
                     {t('contact.address')}
                   </span>
-                  <span className="text-[21px] leading-[1.35] font-extrabold text-pretty text-ink">
+                  <span className="text-xl leading-[1.35] font-extrabold text-pretty text-ink">
                     {address}
                   </span>
                 </div>
-                <div className="flex flex-col gap-2.5">
+                {(main.hours || main.phone) && (
+                  <div className="flex flex-col gap-3 border-t border-line pt-5 text-[15px]">
+                    {main.hours && (
+                      <span className="flex items-center gap-2.5 font-semibold text-ink">
+                        <ClockIcon size={16} className="flex-none text-accent" />
+                        <span className="sr-only">{t('contact.workHours')}: </span>
+                        {main.hours}
+                      </span>
+                    )}
+                    {main.phone && (
+                      <a
+                        href={telHref(main.phone)}
+                        className="flex items-center gap-2.5 font-semibold whitespace-nowrap text-ink tabular-nums transition-colors hover:text-accent"
+                      >
+                        <PhoneIcon size={16} className="flex-none text-accent" />
+                        {main.phone}
+                      </a>
+                    )}
+                  </div>
+                )}
+                <div className="mt-auto flex flex-col gap-2.5">
                   {directionsUrl && (
                     <a
                       href={directionsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn btn-accent w-full"
+                      className="btn btn-md btn-accent w-full gap-2.5"
                     >
                       <NavigationIcon size={18} />
                       {t('contact.directions')}
                     </a>
                   )}
-                  <div className="flex gap-2">
+                  <div className="grid grid-cols-2 gap-2.5">
                     {[
                       { href: yandexUrl, label: 'Yandex', aria: t('contact.yandex') },
                       { href: googleUrl, label: 'Google', aria: t('contact.google') },
@@ -244,7 +275,7 @@ export default async function ContactPage({ params }: Props) {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={l.aria}
-                            className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-full border border-line bg-white px-[18px] text-[15px] font-bold text-ink transition-colors duration-150 ease-out hover:border-ink/40"
+                            className="inline-flex h-11 items-center justify-center gap-1.5 rounded-[10px] bg-soft px-4 text-[15px] font-bold text-ink transition-colors duration-150 ease-out hover:bg-[#FBEDEF] hover:text-accent"
                           >
                             {l.label}
                             <ArrowUpRight size={14} />

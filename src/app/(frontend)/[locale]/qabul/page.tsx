@@ -99,7 +99,7 @@ export default async function AdmissionPage({ params }: Props) {
                   </a>
                 )}
               </div>
-              <ol className="m-0 mt-10 grid list-none grid-cols-2 gap-8 p-0 lap:grid-cols-4">
+              <ol className="m-0 mt-10 grid list-none gap-8 p-0 tab:grid-cols-2 lap:grid-cols-4">
                 {(a.steps ?? []).map((s, i) => (
                   <li
                     key={s.id ?? i}

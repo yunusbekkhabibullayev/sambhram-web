@@ -58,11 +58,11 @@ export function ProgramsCatalog({ rows, note }: { rows: CatalogRow[]; note?: str
                 aria-pressed={on}
                 aria-controls="talim-katalog"
                 onClick={() => setLevel(o.key)}
-                className={`inline-flex h-11 cursor-pointer items-center gap-2.5 rounded-full px-[18px] text-[15px] font-bold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${on ? 'bg-ink text-white' : 'border border-line bg-white text-ink hover:border-ink/40'}`}
+                className={`inline-flex h-11 cursor-pointer items-center gap-2.5 rounded-[10px] px-4 text-[15px] font-bold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${on ? 'bg-accent text-white' : 'bg-[#F3F4F7] text-ink hover:bg-[#E9EBF0]'}`}
               >
                 {o.label}
                 <span
-                  className={`min-w-[22px] rounded-full px-[7px] py-0.5 text-center text-[13px] tabular-nums ${on ? 'bg-white/20' : 'bg-soft text-muted'}`}
+                  className={`min-w-[22px] rounded-md px-1.5 py-0.5 text-center text-[13px] tabular-nums ${on ? 'bg-white/20' : 'bg-white text-muted'}`}
                 >
                   {o.n}
                 </span>

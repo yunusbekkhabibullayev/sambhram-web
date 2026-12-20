@@ -356,7 +356,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                                   {list.map((x) => (
                                     <span
                                       key={x}
-                                      className="inline-flex h-[34px] items-center rounded-lg border border-line bg-soft px-3 text-sm font-bold text-ink"
+                                      className="inline-flex h-[34px] items-center rounded-lg bg-[#FBEDEF] px-3 text-sm font-bold text-accent"
                                     >
                                       {x}
                                     </span>

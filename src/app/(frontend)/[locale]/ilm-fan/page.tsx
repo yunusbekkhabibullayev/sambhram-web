@@ -154,7 +154,7 @@ export default async function SciencePage({ params }: Props) {
                   <a key={x.id} href={`#${x.id}`} className="chip gap-2 font-bold">
                     {x.title}
                     {x.n > 0 && (
-                      <span className="inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-full bg-soft px-1.5 text-xs font-bold text-muted">
+                      <span className="inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-md bg-white px-1.5 text-xs font-bold text-muted">
                         {x.n}
                       </span>
                     )}

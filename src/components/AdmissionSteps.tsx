@@ -5,10 +5,9 @@ import { ArrowRight } from '@/components/icons'
 type Step = { id?: string | null; title: string; text?: string | null; optional?: boolean | null }
 
 /**
- * Qabul bosqichlari (Universitet va Qabul sahifalarida bir xil).
- * Kompyuter (≥1101px): kulrang blokda 4 ustun — raqamli doira (01…), punktir chiziq bilan
- * keyingi bosqichga ulanadi, "Zarur hollarda" yorlig'i va ariza formasiga tugma.
- * Telefon va planshet: vertikal vaqt chizig'i (qizil nuqta "yonadi", chiziq pastga chiziladi).
+ * Qabul bosqichlari (Universitet sahifasi) — Qabul sahifasidagi bosqichlar uslubida:
+ * har bosqich tepasida chiziq (birinchisi qizil), katta raqam (01…), nomi va izohi.
+ * Kompyuterda 4 ustun, planshetda 2 ustun, telefonda bitta ustun.
  */
 export function AdmissionSteps({
   steps,
@@ -28,63 +27,57 @@ export function AdmissionSteps({
   if (!steps.length) return null
   return (
     <section className="wrap section">
-      {/* Kompyuter */}
-      <div className="flex flex-col gap-10 rounded-[28px] bg-soft p-10 min-[1280px]:p-14">
-        <div className="flex items-end justify-between gap-10">
-          <div className="flex max-w-[640px] flex-col gap-3.5">
-            {kicker && (
-              <span className="flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-accent uppercase">
-                <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
-                {kicker}
-              </span>
-            )}
-            <h2 className="m-0 text-[30px] leading-[1.1] tab:text-[44px] font-extrabold tracking-[-.025em] text-ink">
-              {title}
-            </h2>
-            {lead && (
-              <p className="m-0 text-[17px] leading-[1.6] text-muted tab:text-[19px]">{lead}</p>
-            )}
-          </div>
-          {applyLabel && (
-            <a href="#ariza" className="btn btn-md btn-accent flex-none gap-2.5">
-              {applyLabel}
-              <ArrowRight width={18} height={18} aria-hidden="true" />
-            </a>
+      <div className="flex items-end justify-between gap-10">
+        <div className="flex max-w-[640px] flex-col gap-2.5">
+          {kicker && (
+            <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
+              {kicker}
+            </span>
+          )}
+          <h2 className="m-0 text-[28px] leading-[1.12] font-extrabold tracking-[-.02em] tab:text-[40px]">
+            {title}
+          </h2>
+          {lead && (
+            <p className="m-0 text-[17px] leading-[1.6] font-medium text-subtle tab:text-xl">
+              {lead}
+            </p>
           )}
         </div>
-        <ol
-          className="m-0 grid list-none gap-4 p-0 tab:grid-cols-2 tab:gap-5 lap:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
-          style={{ '--n': Math.min(steps.length, 4) } as CSSProperties}
-        >
-          {steps.map((s, i) => (
-            <li
-              key={s.id ?? i}
-              data-reveal
-              className="relative flex flex-col gap-4 rounded-[22px] bg-white p-6 min-[1280px]:p-7 shadow-[0_1px_2px_rgba(10,10,11,.05)]"
-            >
-              <span aria-hidden="true" className="relative h-12">
-                {i < steps.length - 1 && (i + 1) % 4 !== 0 && (
-                  <span className="absolute top-[23px] right-[-20px] left-16 border-t-2 border-dashed border-[#d5d9e0]" />
-                )}
-                <span
-                  className={`pop absolute top-0 left-0 flex size-12 items-center justify-center rounded-full border-2 border-accent text-[17px] font-extrabold tabular-nums ${i === 0 ? 'bg-accent text-white' : 'bg-white text-accent'}`}
-                >
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-              </span>
-              <span className="mt-2 text-[19px] leading-[1.25] hyphens-auto min-[1280px]:text-[21px] font-extrabold tracking-[-.01em] text-ink">
-                {s.title}
-              </span>
-              {s.text && <span className="text-base leading-[1.6] text-muted">{s.text}</span>}
-              {s.optional && optionalLabel && (
-                <span className="self-start rounded-full bg-soft px-[11px] py-[5px] text-[13px] font-bold text-muted">
-                  {optionalLabel}
-                </span>
-              )}
-            </li>
-          ))}
-        </ol>
+        {applyLabel && (
+          <a href="#ariza" className="btn btn-md btn-accent flex-none gap-2.5">
+            {applyLabel}
+            <ArrowRight width={18} height={18} aria-hidden="true" />
+          </a>
+        )}
       </div>
+      <ol
+        className="m-0 mt-10 grid list-none gap-8 p-0 tab:grid-cols-2 lap:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
+        style={{ '--n': Math.min(steps.length, 4) } as CSSProperties}
+      >
+        {steps.map((s, i) => (
+          <li
+            key={s.id ?? i}
+            data-reveal
+            className={`flex flex-col gap-3 border-t-2 pt-6 ${i === 0 ? 'border-accent' : 'border-line'}`}
+          >
+            <span
+              aria-hidden="true"
+              className={`text-[34px] leading-none font-extrabold tracking-[-.03em] tabular-nums tab:text-[44px] ${i === 0 ? 'text-accent' : 'text-[#c9ccd2]'}`}
+            >
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <span className="mt-1 text-xl leading-[1.3] font-extrabold hyphens-auto">
+              {s.title}
+            </span>
+            {s.text && <span className="text-base leading-[1.55] text-muted">{s.text}</span>}
+            {s.optional && optionalLabel && (
+              <span className="self-start rounded-md bg-[#F3F4F7] px-2.5 py-1 text-[13px] font-bold text-muted">
+                {optionalLabel}
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
     </section>
   )
 }

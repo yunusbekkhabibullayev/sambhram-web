@@ -143,7 +143,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                 aria-live={active && manual ? 'polite' : 'off'}
               >
                 <span style={rise(0)} className={`${anim} flex items-center gap-2.5`}>
-                  <span className="flex h-7 items-center rounded-[10px] bg-accent px-3 text-xs font-extrabold tracking-[.08em] uppercase">
+                  <span className="flex h-7 items-center rounded-md bg-accent px-3 text-xs font-extrabold tracking-[.08em] uppercase">
                     {t('home.heroBadge')}
                   </span>
                   {s.tag && (
