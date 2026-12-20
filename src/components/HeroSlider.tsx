@@ -129,11 +129,11 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
               {/* Eased gradient: chapdan (matn uchun) va pastdan (tablar uchun) — chegara ko'rinmaydi */}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-[linear-gradient(90deg,rgba(120,10,28,.9)_0%,rgba(120,10,28,.85)_16%,rgba(120,10,28,.74)_28%,rgba(120,10,28,.55)_39%,rgba(120,10,28,.33)_49%,rgba(120,10,28,.15)_58%,rgba(120,10,28,.04)_66%,rgba(120,10,28,0)_74%)]"
+                className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,6,8,.9)_0%,rgba(10,6,8,.85)_16%,rgba(10,6,8,.74)_28%,rgba(10,6,8,.55)_39%,rgba(10,6,8,.33)_49%,rgba(10,6,8,.15)_58%,rgba(10,6,8,.04)_66%,rgba(10,6,8,0)_74%)]"
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-[300px] bg-[linear-gradient(0deg,rgba(100,8,24,.9)_0%,rgba(100,8,24,.74)_22%,rgba(100,8,24,.46)_48%,rgba(100,8,24,.16)_76%,rgba(100,8,24,0)_100%)] short:h-[240px]"
+                className="absolute inset-x-0 bottom-0 h-[300px] bg-[linear-gradient(0deg,rgba(10,6,8,.9)_0%,rgba(10,6,8,.74)_22%,rgba(10,6,8,.46)_48%,rgba(10,6,8,.16)_76%,rgba(10,6,8,0)_100%)] short:h-[240px]"
               />
 
               {/* Matn bloki: meta → sarlavha → tugmalar ketma-ket; tepadagi chekinish bilan tablar orasidagi
@@ -195,7 +195,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
         {many && (
           <>
             {/* Barcha boshqaruvlar bitta pillda — har qanday kenglikda karta ichida */}
-            <div className="absolute top-6 right-6 z-10 flex items-center gap-1 rounded-full border border-white/18 bg-[rgba(100,8,24,.45)] py-1 pr-1 pl-4 backdrop-blur-md lap:top-10 lap:right-10 short:top-6 short:right-6">
+            <div className="absolute top-6 right-6 z-10 flex items-center gap-1 rounded-full border border-white/18 bg-[rgba(10,6,8,.38)] py-1 pr-1 pl-4 backdrop-blur-md lap:top-10 lap:right-10 short:top-6 short:right-6">
               <span aria-hidden="true" className="mr-2 text-sm font-bold tabular-nums">
                 {pad(i + 1)}
                 <span className="opacity-55"> / {pad(slides.length)}</span>
