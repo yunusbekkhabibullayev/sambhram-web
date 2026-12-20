@@ -133,7 +133,7 @@ export default async function ProgramPage({ params }: Props) {
                     {t('program.downloadPlan')}
                   </a>
                 )}
-                <div className="flex items-center gap-4 rounded-[20px] bg-white py-3 pr-3 pl-5 max-tab:w-full max-tab:flex-wrap max-tab:justify-between max-tab:pb-3 tab:gap-7 tab:pl-[26px] shadow-[0_1px_2px_rgba(10,10,11,.04),0_14px_32px_-22px_rgba(10,10,11,.35)]">
+                <div className="flex items-center gap-4 max-tab:w-full max-tab:flex-wrap max-tab:justify-between tab:gap-7">
                   <div className="flex flex-col gap-1">
                     <span className="text-[13px] text-subtle">{t('program.tuition')}</span>
                     {priceNum ? (
@@ -190,7 +190,7 @@ export default async function ProgramPage({ params }: Props) {
                 </h2>
                 <RichText
                   data={p.description}
-                  className="prose-uz [&_p]:text-[17px] [&_p+p]:mt-4"
+                  className="prose-uz [&_p]:text-justify [&_p]:text-[17px] [&_p+p]:mt-4"
                 />
               </section>
               {!!p.skills?.length && (
@@ -222,7 +222,7 @@ export default async function ProgramPage({ params }: Props) {
                     {p.careers.map((c, i) => (
                       <li
                         key={c.id ?? i}
-                        className="rounded-full bg-soft px-[17px] py-[11px] text-[15px] font-bold text-ink"
+                        className="rounded-[10px] bg-soft px-[17px] py-[11px] text-[15px] font-bold text-ink"
                       >
                         {c.text}
                       </li>

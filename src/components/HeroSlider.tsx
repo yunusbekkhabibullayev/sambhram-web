@@ -157,7 +157,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                   className={`${anim} m-0 line-clamp-3 max-w-[520px] text-[28px] leading-[1.1] tab:text-[38px] font-extrabold tracking-[-0.025em] text-balance [text-shadow:0_2px_24px_rgba(0,0,0,.35)] lap:max-w-[640px] lap:text-[52px] lap:leading-[1.08] short:max-w-[540px] short:text-[44px]`}
                 >
                   {s.a}
-                  <span className="text-accent-bright">{s.b}</span>
+                  <span className="text-grad-bright [text-shadow:none]">{s.b}</span>
                   {s.c}
                 </Title>
                 {s.text && (

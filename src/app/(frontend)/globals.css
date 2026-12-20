@@ -745,7 +745,8 @@ html[data-a11y~='contrast'] .phd {
 /* Blok element butun qator kengligini egallasa gradient matnga to'g'ri kelmaydi — matn kengligida.
    Base qatlamda: w-11 kabi aniq kenglik bergan utility'lar ustun turadi. */
 @layer base {
-  .text-grad {
+  .text-grad,
+  .text-grad-bright {
     width: fit-content;
   }
 }
@@ -760,4 +761,12 @@ html[data-a11y~='contrast'] .phd {
 @utility bg-grad-dark {
   background-color: #8f0f22;
   background-image: linear-gradient(90deg, #c8162f 0%, #8f0f22 100%);
+}
+
+/* Qorong'i fon (rasm, hero) ustidagi qizil matn: gradient yorqinroq — to'q qizil u yerda ko'rinmaydi */
+@utility text-grad-bright {
+  background-image: linear-gradient(90deg, #ff5a75 0%, #e11d3d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
