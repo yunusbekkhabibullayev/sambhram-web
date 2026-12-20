@@ -606,6 +606,22 @@
     },
     "depts": {
       "ite": "Department of Information Technology Engineering"
-    }
+    },
+    "back": "All staff",
+    "phdFull": "PhD — Doctor of Philosophy",
+    "email": "Send an email",
+    "hIndex": "h-index",
+    "papers": "research papers",
+    "citations": "citations",
+    "bio": "About",
+    "articles": "Selected papers",
+    "articlesAll": "All on Google Scholar",
+    "career": "Education and career",
+    "moreSteps": "{n} more steps",
+    "subjects": "Courses taught",
+    "areas": "Research areas",
+    "faculty": "Faculty",
+    "colleaguesEyebrow": "Colleagues",
+    "colleagues": "Other staff"
   }
 }

@@ -606,6 +606,22 @@
     },
     "depts": {
       "ite": "Axborot texnologiyalari muhandisligi kafedrasi"
-    }
+    },
+    "back": "Barcha xodimlar",
+    "phdFull": "PhD — falsafa doktori",
+    "email": "Email yozish",
+    "hIndex": "h-indeks",
+    "papers": "ilmiy maqola",
+    "citations": "iqtibos",
+    "bio": "Qisqacha ma’lumot",
+    "articles": "Tanlangan maqolalar",
+    "articlesAll": "Google Scholar’da barchasi",
+    "career": "Ta’lim va faoliyat",
+    "moreSteps": "Yana {n} ta bosqich",
+    "subjects": "O‘qitadigan fanlari",
+    "areas": "Ilmiy yo‘nalishlar",
+    "faculty": "Fakultet",
+    "colleaguesEyebrow": "Hamkasblar",
+    "colleagues": "Boshqa xodimlar"
   }
 }

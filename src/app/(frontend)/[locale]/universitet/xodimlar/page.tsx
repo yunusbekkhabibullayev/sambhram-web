@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { StaffDirectory, type StaffCard } from '@/components/client/StaffDirectory'
 import { PageHero } from '@/components/ui'
-import { STAFF } from '@/data/staff'
+import { STAFF, staffSlug } from '@/data/staff'
 import type { Locale } from '@/i18n/locales'
 import { alternates } from '@/lib/seo'
 
@@ -31,6 +31,7 @@ export default async function StaffPage({ params }: Props) {
     dept: s.dept ? t(`staff.depts.${s.dept}`) : '',
     meta: [s.role && t(`staff.roles.${s.role}`), s.phd && 'PhD'].filter(Boolean).join(' · '),
     photo: s.photo,
+    href: `/universitet/xodimlar/${staffSlug(s.name)}`,
   }))
   const count = (f: (x: (typeof STAFF)[number]) => boolean) => STAFF.filter(f).length
   const stats = [

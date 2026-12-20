@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react'
 
 import { SearchIcon } from '@/components/icons'
+import { Link } from '@/i18n/navigation'
 
 export type StaffCard = {
   name: string
@@ -10,6 +11,7 @@ export type StaffCard = {
   dept: string
   meta: string
   photo: string
+  href: string
 }
 type Labels = {
   search: string
@@ -79,35 +81,37 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
       ) : (
         <ul className="m-0 grid list-none gap-x-8 gap-y-12 p-0 max-tab:gap-0 max-tab:border-b max-tab:border-line tab:grid-cols-3 lap:grid-cols-4">
           {shown.map((x) => (
-            <li
-              key={x.name}
-              className="group flex flex-col gap-4 max-tab:grid max-tab:grid-cols-[88px_minmax(0,1fr)] max-tab:items-center max-tab:border-t max-tab:border-line max-tab:py-3.5"
-            >
-              <div className="aspect-[4/5] overflow-hidden bg-soft max-tab:h-[110px] max-tab:w-[88px]">
-                {/* eslint-disable-next-line @next/next/no-img-element -- portretlar rasmiy saytdan */}
-                <img
-                  src={x.photo}
-                  alt={x.name}
-                  loading="lazy"
-                  decoding="async"
-                  className="block size-full object-cover object-[50%_22%] transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:scale-[1.04]"
-                />
-              </div>
-              <div className="flex min-w-0 flex-col gap-1.5">
-                {x.dept && (
-                  <span className="text-xs font-semibold tracking-[.06em] text-accent uppercase max-tab:text-[11px]">
-                    {x.dept}
+            <li key={x.name} className="max-tab:border-t max-tab:border-line">
+              <Link
+                href={x.href}
+                className="group flex flex-col gap-4 max-tab:grid max-tab:grid-cols-[88px_minmax(0,1fr)] max-tab:items-center max-tab:py-3.5"
+              >
+                <div className="aspect-[4/5] overflow-hidden bg-soft max-tab:h-[110px] max-tab:w-[88px]">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- portretlar rasmiy saytdan */}
+                  <img
+                    src={x.photo}
+                    alt={x.name}
+                    loading="lazy"
+                    decoding="async"
+                    className="block size-full object-cover object-[50%_22%] transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:scale-[1.04]"
+                  />
+                </div>
+                <div className="flex min-w-0 flex-col gap-1.5">
+                  {x.dept && (
+                    <span className="text-xs font-semibold tracking-[.06em] text-accent uppercase max-tab:text-[11px]">
+                      {x.dept}
+                    </span>
+                  )}
+                  <span className="text-xl leading-[1.3] font-bold tracking-[-.01em] transition-colors duration-150 group-hover:text-accent max-tab:text-[17px]">
+                    {x.name}
                   </span>
-                )}
-                <span className="text-xl leading-[1.3] font-bold tracking-[-.01em] max-tab:text-[17px]">
-                  {x.name}
-                </span>
-                {x.meta && (
-                  <span className="text-[15px] font-semibold text-subtle max-tab:text-sm">
-                    {x.meta}
-                  </span>
-                )}
-              </div>
+                  {x.meta && (
+                    <span className="text-[15px] font-semibold text-subtle max-tab:text-sm">
+                      {x.meta}
+                    </span>
+                  )}
+                </div>
+              </Link>
             </li>
           ))}
         </ul>
