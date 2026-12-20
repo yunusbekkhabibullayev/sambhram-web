@@ -324,7 +324,7 @@ export default async function InternationalPage({ params }: Props) {
                     <CmsImage
                       media={p.image}
                       label={p.title}
-                      className="aspect-[4/3] rounded-[10px] max-tab:col-span-2"
+                      className="aspect-[4/3] max-tab:col-span-2"
                       sizes="(max-width: 720px) 100vw, 200px"
                       zoom
                     />
@@ -366,7 +366,7 @@ export default async function InternationalPage({ params }: Props) {
                       media={lead.cover}
                       size="hero"
                       zoom
-                      className="aspect-video rounded-[10px]"
+                      className="aspect-video"
                       sizes="(max-width: 1280px) 58vw, 720px"
                     />
                     <div className="flex flex-col gap-2.5">
@@ -390,12 +390,7 @@ export default async function InternationalPage({ params }: Props) {
                           data-reveal
                           className="group grid grid-cols-[160px_minmax(0,1fr)] items-start gap-5 border-t border-line py-[22px] min-[1280px]:grid-cols-[200px_minmax(0,1fr)]"
                         >
-                          <CmsImage
-                            media={n.cover}
-                            zoom
-                            className="aspect-[4/3] rounded-[10px]"
-                            sizes="200px"
-                          />
+                          <CmsImage media={n.cover} zoom className="aspect-[4/3]" sizes="200px" />
                           <div className="flex flex-col gap-2">
                             <span className="text-sm font-semibold text-subtle">{n.date}</span>
                             <h3 className="m-0 line-clamp-3 text-[19px] leading-[1.35] font-extrabold [overflow-wrap:anywhere] transition-colors duration-150 ease-out group-hover:text-accent">

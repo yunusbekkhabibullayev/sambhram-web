@@ -446,7 +446,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   media={rector?.photo}
                   dark
                   label={rector?.name ?? ''}
-                  className="h-full min-h-[460px] rounded-2xl bg-[#2a211c] nav:min-h-[500px] [&_img]:object-[42%_30%]"
+                  className="h-full min-h-[460px] bg-[#2a211c] nav:min-h-[500px] [&_img]:object-[42%_30%]"
                   sizes="460px"
                 />
               </div>

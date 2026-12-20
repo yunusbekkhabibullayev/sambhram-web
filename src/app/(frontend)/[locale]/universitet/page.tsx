@@ -87,7 +87,7 @@ export default async function AboutPage({ params }: Props) {
               </a>
             </div>
           </div>
-          <div className="relative h-[clamp(300px,calc(100svh-390px),480px)] overflow-hidden rounded-3xl bg-soft">
+          <div className="relative h-[clamp(300px,calc(100svh-390px),480px)] overflow-hidden bg-soft">
             {mediaUrl(a.image, 'hero') && (
               <Image
                 src={mediaUrl(a.image, 'hero')!}
@@ -187,7 +187,7 @@ export default async function AboutPage({ params }: Props) {
         {/* Kompyuter (≥1101px): missiya keng rasm ustida */}
         {a.mission && (
           <section className="wrap section">
-            <div className="relative h-[520px] overflow-hidden rounded-[28px] bg-ink text-white">
+            <div className="relative h-[520px] overflow-hidden bg-ink text-white">
               {mediaUrl(a.missionImage, 'hero') && (
                 <Image
                   src={mediaUrl(a.missionImage, 'hero')!}
@@ -389,7 +389,7 @@ export default async function AboutPage({ params }: Props) {
                       <CmsImage
                         media={l.photo}
                         label={t('common.photo')}
-                        className={`aspect-[4/5] rounded-[20px] ${l === rector ? '[&_img]:object-[45%_30%]' : '[&_img]:object-[50%_22%]'}`}
+                        className={`aspect-[4/5] ${l === rector ? '[&_img]:object-[45%_30%]' : '[&_img]:object-[50%_22%]'}`}
                         sizes="(max-width: 1280px) 20vw, 250px"
                         zoom
                       />

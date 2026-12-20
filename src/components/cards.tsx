@@ -48,7 +48,7 @@ export const NewsLead = ({ n, more }: { n: NewsItem; more: string }) => (
       size="hero"
       zoom
       priority
-      className="h-[330px] rounded-[18px]"
+      className="h-[330px]"
       sizes="(max-width: 1280px) 40vw, 500px"
     />
   </Link>

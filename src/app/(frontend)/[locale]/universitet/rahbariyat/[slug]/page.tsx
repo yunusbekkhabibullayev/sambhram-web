@@ -145,7 +145,7 @@ function DesktopLeader({
 
       <section className="wrap grid items-start gap-10 pt-7 lap:grid-cols-[540px_minmax(0,1fr)] lap:gap-16">
         {/* Chap: baland rasm, pastida qorong'i o'tish va ma'lumot; aylanganda joyida qoladi */}
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-soft max-lap:mx-auto max-lap:w-full max-lap:max-w-[520px] lap:sticky lap:top-6 lap:aspect-auto lap:h-[min(820px,calc(100vh-48px))] lap:min-h-[560px]">
+        <div className="relative aspect-[4/5] overflow-hidden bg-soft max-lap:mx-auto max-lap:w-full max-lap:max-w-[520px] lap:sticky lap:top-6 lap:aspect-auto lap:h-[min(820px,calc(100vh-48px))] lap:min-h-[560px]">
           <CmsImage
             media={l.photo}
             label={t('common.photo')}
@@ -268,7 +268,7 @@ function DesktopLeader({
                     <CmsImage
                       media={o.photo}
                       label={t('common.photo')}
-                      className="h-[88px] w-[72px] rounded-[14px] [&_img]:object-[50%_20%]"
+                      className="h-[88px] w-[72px] [&_img]:object-[50%_20%]"
                       sizes="72px"
                     />
                     <span className="flex min-w-0 flex-col gap-1">
