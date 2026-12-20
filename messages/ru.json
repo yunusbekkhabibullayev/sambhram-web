@@ -176,7 +176,19 @@
     "partnersAll": "Международные связи",
     "faqTag": "Вопросы и ответы",
     "faqHeading": "Частые вопросы",
-    "faqMore": "Приёмная комиссия"
+    "faqMore": "Приёмная комиссия",
+    "reelsEyebrow": "Отзывы",
+    "reelsTitle": "Что говорят студенты и родители",
+    "reelsLead": "Те, кто выбрал университет, рассказывают на камеру о приёме, грантах и условиях учёбы.",
+    "reelsPrev": "Назад",
+    "reelsNext": "Далее",
+    "reelsClose": "Закрыть",
+    "reelsWatch": "смотреть видео",
+    "reelsOnTelegram": "В Telegram",
+    "reelsSwipe": "Смахните вверх — следующее видео",
+    "reelsChannel": "видео на официальном канале",
+    "reelsChannelLead": "Приём, выпуск и студенческая жизнь",
+    "reelsChannelOpen": "Открыть Telegram-канал"
   },
   "titles": {
     "about": ["Об ", "университете"],

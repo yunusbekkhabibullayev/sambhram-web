@@ -7,11 +7,13 @@ import { type LinkItem, LinksCarousel } from '@/components/client/LinksCarousel'
 import { FaqAccordionDesktop } from '@/components/client/FaqAccordion'
 import { PartnersMarquee } from '@/components/client/PartnersMarquee'
 import { Typewriter } from '@/components/client/Typewriter'
+import { VideoReels } from '@/components/client/VideoReels'
 import { HeroSlider } from '@/components/HeroSlider'
 
 import { ApplySection } from '@/components/ApplySection'
-import { ArrowRight, PhoneIcon } from '@/components/icons'
+import { ArrowRight, PhoneIcon, TelegramIcon } from '@/components/icons'
 import { CmsImage } from '@/components/ui'
+import { testimonials } from '@/data/testimonials'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal, list, mediaAlt, mediaUrl } from '@/lib/cms'
@@ -519,6 +521,73 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               ))}
             </ul>
           </div>
+        </section>
+
+        {/* Video fikrlar: Telegram kanaldagi talaba va ota-onalar videolari; vertikal kartalar lentasi,
+          bosilganda oyna ichida video. Reyting o'rniga kanaldagi videolar soni */}
+        <section className="section max-tab:pt-8">
+          <VideoReels
+            items={testimonials(locale)}
+            channel={site.socials?.telegram}
+            labels={{
+              prev: t('home.reelsPrev'),
+              next: t('home.reelsNext'),
+              close: t('home.reelsClose'),
+              watch: t('home.reelsWatch'),
+              onTelegram: t('home.reelsOnTelegram'),
+              swipe: t('home.reelsSwipe'),
+            }}
+            header={
+              <div className="flex flex-col gap-3">
+                <span className="text-xs font-semibold tracking-[.12em] text-accent uppercase">
+                  {t('home.reelsEyebrow')}
+                </span>
+                <h2 className="h2">{t('home.reelsTitle')}</h2>
+                <p className="m-0 max-w-[62ch] text-[17px] leading-relaxed text-pretty text-[#4B5563] max-tab:text-[15px]">
+                  {t('home.reelsLead')}
+                </p>
+              </div>
+            }
+            aside={
+              site.socials?.telegram ? (
+                <a
+                  href={site.socials.telegram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-4 rounded-[10px] bg-soft p-4 tab:inline-flex tab:gap-7 tab:px-6 tab:py-[18px]"
+                >
+                  <span className="flex items-center gap-3.5">
+                    <span className="grid size-11 flex-none place-items-center rounded-full bg-accent text-white tab:size-12">
+                      <TelegramIcon size={22} />
+                    </span>
+                    <span className="flex flex-col gap-0.5 max-tab:hidden">
+                      <span className="text-[28px] leading-none font-extrabold tracking-[-0.02em] text-accent tabular-nums">
+                        475+
+                      </span>
+                      <span className="text-sm text-[#6B7280]">{t('home.reelsChannel')}</span>
+                    </span>
+                  </span>
+                  <span className="w-px self-stretch bg-line max-tab:hidden" />
+                  <span className="flex min-w-0 flex-1 flex-col gap-0.5 tab:gap-1">
+                    <span className="text-[15px] font-bold text-ink tab:hidden">
+                      <span className="text-accent tabular-nums">475+</span>{' '}
+                      {t('home.reelsChannel')}
+                    </span>
+                    <span className="text-[13px] text-[#6B7280] tab:text-[15px] tab:text-[#4B5563]">
+                      {t('home.reelsChannelLead')}
+                    </span>
+                    <span className="flex items-center gap-1.5 text-[15px] font-bold text-accent max-tab:hidden">
+                      {t('home.reelsChannelOpen')}
+                      <ArrowRight size={16} />
+                    </span>
+                  </span>
+                  <span className="flex-none text-accent tab:hidden">
+                    <ArrowRight size={20} />
+                  </span>
+                </a>
+              ) : null
+            }
+          />
         </section>
 
         {/* Yangiliklar: sarlavha, qisqa izoh va "Barcha yangiliklar" tugmasi;

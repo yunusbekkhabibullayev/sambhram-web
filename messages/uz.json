@@ -176,7 +176,19 @@
     "partnersAll": "Xalqaro aloqalar",
     "faqTag": "Savol-javob",
     "faqHeading": "Ko‘p beriladigan savollar",
-    "faqMore": "Qabul bo‘limi"
+    "faqMore": "Qabul bo‘limi",
+    "reelsEyebrow": "Fikrlar",
+    "reelsTitle": "Talabalar va ota-onalar nima deydi",
+    "reelsLead": "Universitetni tanlaganlar o‘z fikrini kamerada aytib berdi: qabul, grant va o‘qish sharoitlari haqida.",
+    "reelsPrev": "Oldingi",
+    "reelsNext": "Keyingi",
+    "reelsClose": "Yopish",
+    "reelsWatch": "videoni ko‘rish",
+    "reelsOnTelegram": "Telegramda",
+    "reelsSwipe": "Yuqoriga suring — keyingi video",
+    "reelsChannel": "video rasmiy kanalda",
+    "reelsChannelLead": "Qabul, bitiruv va talabalar hayotidan videolar",
+    "reelsChannelOpen": "Telegram kanalni ochish"
   },
   "titles": {
     "about": ["Universitet ", "haqida"],
