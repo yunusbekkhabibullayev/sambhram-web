@@ -1,10 +1,11 @@
+import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { ApplySection } from '@/components/ApplySection'
 
 import { ArrowRight } from '@/components/icons'
-import { type MobileEvent, MobileScience } from '@/components/MobileScience'
+
 import { AccentTitle, CmsImage, Crumbs, SmartLink } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
@@ -33,10 +34,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function SciencePage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
-  const [t, s, site, centers, events, grants, news] = await Promise.all([
+  const [t, s, centers, events, grants, news] = await Promise.all([
     getTranslations({ locale }),
     getGlobal('science', locale),
-    getGlobal('site', locale),
     list('research-centers', locale, { sort: 'order' }),
     list('events', locale, { where: { section: { equals: 'science' } }, sort: 'date' }),
     list('grants', locale, { sort: 'order' }),
@@ -67,7 +67,9 @@ export default async function SciencePage({ params }: Props) {
   const secHead = (eyebrow: string, title: string, lead?: string) => (
     <div className="flex flex-col gap-2.5">
       <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">{eyebrow}</span>
-      <h2 className="m-0 text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">{title}</h2>
+      <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
+        {title}
+      </h2>
       {lead && <p className="m-0 text-xl leading-[1.6] font-medium text-subtle">{lead}</p>}
     </div>
   )
@@ -81,7 +83,7 @@ export default async function SciencePage({ params }: Props) {
       const inner = (
         <>
           <span className="flex flex-col items-center gap-1">
-            <span className="text-[40px] leading-none font-extrabold tracking-[-.02em] text-accent">
+            <span className="text-[28px] tab:text-[40px] leading-none font-extrabold tracking-[-.02em] text-accent">
               {dm?.day ?? '—'}
             </span>
             <span className="text-[13px] font-bold tracking-[.06em] whitespace-nowrap text-subtle uppercase">
@@ -132,51 +134,14 @@ export default async function SciencePage({ params }: Props) {
   ].filter((x): x is { id: string; title: string; n: number } => !!x)
 
   // Telefon uchun tadbir: kun, oy va yil alohida (bir kunda bo'lgan tadbirlar yildan ajraladi)
-  const mobileEvent = (e: (typeof events.docs)[number]): MobileEvent => {
-    const dm = dayMonth(e.date, locale)
-    return {
-      id: e.id,
-      title: e.title,
-      kind: e.kind,
-      day: dm?.day,
-      month: dm?.month,
-      year: e.date ? String(new Date(e.date).getFullYear()) : undefined,
-      href: cmsHref(e.link, locale),
-    }
-  }
 
   return (
     <>
-      {/* Telefon (≤720px): alohida, ixcham ko'rinish */}
-      <MobileScience
-        t={t}
-        intro={s.intro}
-        phone={site.phone}
-        stats={stats}
-        centers={centers.docs.map((c) => ({
-          id: c.id,
-          title: c.title,
-          description: c.description,
-          head: filled(c.head),
-          photo: c.photo,
-        }))}
-        news={newsItems}
-        upcoming={upcoming.map(mobileEvent)}
-        past={past.map(mobileEvent)}
-        journal={journalName ? { name: journalName, text: journalText, latest, submit } : undefined}
-        grants={realGrants.map((g) => ({
-          id: g.id,
-          title: g.title,
-          funder: filled(g.funder),
-          period: filled(g.period),
-          done: g.status === 'done',
-        }))}
-      />
-      <div className="max-tab:hidden">
+      <div>
         {/* Kompyuter (≥1101px, S variant): chapda sarlavha va bo'lim tugmachalari, o'ngda eng so'nggi
             ilm-fan yangiligi rasm bilan (Talabalar hayoti sarlavhasi kabi) */}
         <section
-          className={`wrap grid items-center gap-14 pt-6 max-tab:hidden ${heroNews ? 'grid-cols-2' : ''}`}
+          className={`wrap grid items-center gap-8 pt-6 tab:gap-14 ${heroNews ? 'tab:grid-cols-2' : ''}`}
           data-no-reveal
         >
           <div className="flex flex-col gap-[18px]">
@@ -236,11 +201,11 @@ export default async function SciencePage({ params }: Props) {
 
         {/* Kompyuter (S variant): uch raqam teng — bir qatorda, chiziq bilan ajratilgan */}
         {stats.length > 0 && (
-          <section className="wrap section grid lap:grid-cols-[5fr_7fr] items-center gap-16 max-tab:hidden">
+          <section className="wrap section grid lap:grid-cols-[5fr_7fr] items-center gap-16">
             {secHead(t('home.statsEyebrow'), t('science.inNumbers'), t('science.numbersLead'))}
             <div
-              className="grid"
-              style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}
+              className="grid grid-cols-2 gap-y-8 max-tab:[&>*:nth-child(2n+1)]:border-l-0 max-tab:[&>*:nth-child(2n+1)]:pl-0 tab:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
+              style={{ '--n': stats.length } as CSSProperties}
             >
               {stats.map((x, i) => (
                 <div
@@ -250,7 +215,7 @@ export default async function SciencePage({ params }: Props) {
                 >
                   <span
                     data-countup
-                    className="text-[64px] leading-none font-extrabold tracking-[-.02em] text-accent tabular-nums"
+                    className="text-[44px] leading-none tab:text-[64px] font-extrabold tracking-[-.02em] text-accent tabular-nums"
                   >
                     {x.value}
                   </span>
@@ -269,7 +234,7 @@ export default async function SciencePage({ params }: Props) {
         {centers.docs.length > 0 && (
           <section
             id="markazlar"
-            className="wrap section grid scroll-mt-6 lap:grid-cols-[5fr_7fr] items-start gap-16 max-tab:hidden"
+            className="wrap section grid scroll-mt-6 lap:grid-cols-[5fr_7fr] items-start gap-16"
           >
             {secHead(t('nav.science'), t('science.centers'), t('science.centersLead'))}
             <ol className="m-0 list-none border-b border-line p-0">
@@ -310,7 +275,7 @@ export default async function SciencePage({ params }: Props) {
           (() => {
             const [lead, ...rest] = newsItems
             return (
-              <section className="wrap section max-tab:hidden">
+              <section className="wrap section">
                 <div className="mb-10 flex items-end justify-between gap-10">
                   {secHead(t('nav.science'), t('science.newsTitle'), t('science.newsLead'))}
                   <Link
@@ -382,7 +347,7 @@ export default async function SciencePage({ params }: Props) {
         {(events.docs.length > 0 || journalName) && (
           <section
             id="tadbirlar"
-            className={`wrap section grid scroll-mt-6 items-start gap-16 max-tab:hidden ${events.docs.length > 0 ? 'lap:grid-cols-[5fr_7fr]' : ''}`}
+            className={`wrap section grid scroll-mt-6 items-start gap-16 ${events.docs.length > 0 ? 'lap:grid-cols-[5fr_7fr]' : ''}`}
           >
             <div className="flex flex-col gap-2.5">
               {events.docs.length > 0 &&
@@ -454,7 +419,7 @@ export default async function SciencePage({ params }: Props) {
         {realGrants.length > 0 && (
           <section
             id="grantlar"
-            className="wrap section grid scroll-mt-6 lap:grid-cols-[5fr_7fr] items-start gap-16 max-tab:hidden"
+            className="wrap section grid scroll-mt-6 lap:grid-cols-[5fr_7fr] items-start gap-16"
           >
             {secHead(t('nav.science'), t('science.grants'), t('science.grantsLead'))}
             <ul className="m-0 list-none border-b border-line p-0">

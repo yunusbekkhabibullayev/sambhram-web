@@ -2,13 +2,13 @@ import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { DocRow } from '@/components/cards'
-import { MobileOpenData } from '@/components/MobileOpenData'
+
 import { PageHero, SmartLink } from '@/components/ui'
 import { DOCUMENT_CATEGORIES } from '@/collections/content'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { cmsHref, getGlobal, list, mediaUrl } from '@/lib/cms'
-import { filled, formatDate } from '@/lib/format'
+import { formatDate } from '@/lib/format'
 import { alternates, metaDesc } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }>; searchParams: Promise<{ bolim?: string }> }
@@ -45,29 +45,10 @@ export default async function OpenDataPage({ params, searchParams }: Props) {
   const survey = cmsHref(g.surveyUrl, locale)
 
   // Telefon uchun: "[Yil] ..." kabi namunalar ko'rsatilmaydi, sonlar ham faqat haqiqiylaridan
-  const real = docs.docs.filter((d) => filled(d.title))
 
   return (
     <>
-      <MobileOpenData
-        t={t}
-        title={t.raw('titles.openData') as [string, string]}
-        intro={g.intro}
-        cats={CATS.map((c) => ({ value: c, count: real.filter((d) => d.category === c).length }))}
-        current={cat}
-        docs={real
-          .filter((d) => d.category === cat)
-          .map((d) => ({
-            id: d.id,
-            title: d.title,
-            meta: d.publishedAt
-              ? t('openData.uploaded', { date: formatDate(d.publishedAt, locale) })
-              : undefined,
-            href: mediaUrl(d.file) || d.url,
-          }))}
-        survey={survey}
-      />
-      <div className="max-tab:hidden">
+      <div>
         <PageHero
           crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.openData') }]}
           parts={t.raw('titles.openData')}

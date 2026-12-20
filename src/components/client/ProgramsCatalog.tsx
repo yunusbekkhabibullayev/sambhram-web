@@ -48,7 +48,7 @@ export function ProgramsCatalog({ rows, note }: { rows: CatalogRow[]; note?: str
   return (
     <section className="wrap flex flex-col gap-9 pt-9">
       <div className="flex items-center justify-between gap-6">
-        <div role="group" aria-label={t('programs.filterLabel')} className="flex gap-2.5">
+        <div role="group" aria-label={t('programs.filterLabel')} className="flex flex-wrap gap-2.5">
           {opts.map((o) => {
             const on = o.key === level
             return (

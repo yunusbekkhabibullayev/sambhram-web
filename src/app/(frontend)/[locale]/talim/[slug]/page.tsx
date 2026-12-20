@@ -5,13 +5,13 @@ import { notFound } from 'next/navigation'
 
 import { Curriculum } from '@/components/client/Curriculum'
 import { ArrowRight, CheckIcon, DocIcon } from '@/components/icons'
-import { MobileProgram } from '@/components/MobileProgram'
+
 import { RichText } from '@/components/RichText'
 import { Crumbs } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
-import { findBySlug, getGlobal, list, mediaUrl } from '@/lib/cms'
-import { filled, localizePrice } from '@/lib/format'
+import { findBySlug, list, mediaUrl } from '@/lib/cms'
+import { localizePrice } from '@/lib/format'
 import { alternates, clip, metaDesc } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> }
@@ -35,11 +35,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProgramPage({ params }: Props) {
   const { locale, slug } = await params
   setRequestLocale(locale)
-  const [t, p, all, site] = await Promise.all([
+  const [t, p, all] = await Promise.all([
     getTranslations({ locale }),
     findBySlug('programs', slug, locale),
     list('programs', locale, { sort: 'order', depth: 0 }),
-    getGlobal('site', locale),
   ])
   if (!p) notFound()
 
@@ -87,31 +86,8 @@ export default async function ProgramPage({ params }: Props) {
 
   return (
     <>
-      {/* Telefon (≤720px): alohida ko'rinish; namunali qiymatlar ("[Soni]" kabi) ko'rsatilmaydi */}
-      <MobileProgram
-        t={t}
-        p={{
-          id: p.id,
-          title: p.title,
-          degree: p.degree,
-          level: p.level,
-          years: p.years,
-          summary: filled(p.summary),
-          language: filled(p.language),
-          price: filled(p.price),
-          quota: filled(p.quota),
-          exams: filled(p.exams),
-          skills: (p.skills ?? []).filter((s) => filled(s.text)),
-          careers: (p.careers ?? []).filter((c) => filled(c.text)),
-        }}
-        others={all.docs.map((x) => ({ id: x.id, slug: x.slug ?? String(x.id), degree: x.degree }))}
-        about={<RichText data={p.description} />}
-        curriculum={years.length > 0 ? <Curriculum years={years} /> : null}
-        pdf={pdf}
-        phone={site.phone}
-      />
       {/* Kompyuter (≥1101px): kulrang sarlavha, o'ngda yopishib turuvchi ma'lumot kartasi (D variant) */}
-      <div className="max-tab:hidden">
+      <div>
         <div className="wrap pt-6" data-no-reveal>
           <section>
             <div className="flex flex-col gap-[18px]">
@@ -145,7 +121,7 @@ export default async function ProgramPage({ params }: Props) {
                   </div>
                 ))}
               </dl>
-              <div className="flex flex-none items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3 max-tab:w-full tab:flex-none">
                 {pdf && (
                   <a
                     href={pdf}
@@ -157,7 +133,7 @@ export default async function ProgramPage({ params }: Props) {
                     {t('program.downloadPlan')}
                   </a>
                 )}
-                <div className="flex items-center gap-7 rounded-[20px] bg-white py-3 pr-3 pl-[26px] shadow-[0_1px_2px_rgba(10,10,11,.04),0_14px_32px_-22px_rgba(10,10,11,.35)]">
+                <div className="flex items-center gap-4 rounded-[20px] bg-white py-3 pr-3 pl-5 max-tab:w-full max-tab:flex-wrap max-tab:justify-between max-tab:pb-3 tab:gap-7 tab:pl-[26px] shadow-[0_1px_2px_rgba(10,10,11,.04),0_14px_32px_-22px_rgba(10,10,11,.35)]">
                   <div className="flex flex-col gap-1">
                     <span className="text-[13px] text-subtle">{t('program.tuition')}</span>
                     {priceNum ? (
@@ -175,7 +151,10 @@ export default async function ProgramPage({ params }: Props) {
                       </span>
                     )}
                   </div>
-                  <Link href="/qabul#ariza" className="group btn btn-accent gap-3 px-6 text-base">
+                  <Link
+                    href="/qabul#ariza"
+                    className="group btn btn-accent gap-3 px-6 text-base max-tab:w-full"
+                  >
                     {t('home.applyNow')}
                     <ArrowRight
                       width={18}
@@ -187,7 +166,10 @@ export default async function ProgramPage({ params }: Props) {
                 </div>
               </div>
             </div>
-            <nav aria-label={t('program.onPage')} className="mt-7 flex gap-8 border-t border-line">
+            <nav
+              aria-label={t('program.onPage')}
+              className="mt-7 flex gap-6 overflow-x-auto border-t border-line [scrollbar-width:none] tab:gap-8"
+            >
               {tabs.map((x) => (
                 <a
                   key={x.id}
@@ -276,7 +258,7 @@ export default async function ProgramPage({ params }: Props) {
                 </Link>
               </div>
               <ul
-                className="m-0 grid list-none grid-cols-2 gap-4 p-0 lap:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
+                className="m-0 grid list-none gap-4 p-0 tab:grid-cols-2 lap:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
                 style={{ '--n': Math.min(others.length, 4) } as CSSProperties}
               >
                 {others.map((x) => {

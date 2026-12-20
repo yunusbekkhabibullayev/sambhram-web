@@ -713,3 +713,15 @@ html[data-a11y~='contrast'] .phd {
     overflow-x: auto;
   }
 }
+
+/* Telefonda (≤720px) kompyuter dizayni: sarlavha + "Barcha …" havolasi kabi yonma-yon qatorlar
+   sig'masa keyingi qatorga o'tadi (utility klasslar, masalan flex-nowrap, ustun turadi) */
+@layer base {
+  @media (width < 45.0625rem) {
+    main .flex.justify-between:not(.flex-col),
+    footer .flex.justify-between:not(.flex-col) {
+      flex-wrap: wrap;
+      row-gap: 12px;
+    }
+  }
+}

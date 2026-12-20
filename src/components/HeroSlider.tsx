@@ -28,7 +28,7 @@ export type Slide = {
 const DURATION = 6000
 
 /**
- * Bosh sahifa slayderi (planshet va kompyuter; telefonda NewsHero ishlatiladi).
+ * Bosh sahifa slayderi (barcha ekranlarda).
  * - Slaydlar bir-birining ustida, almashganda rasm so'nadi (opacity) va matn pastdan chiqadi.
  * - Boshqaruvlar bitta joyda — o'ng tepadagi pillda: hisoblagich, oldingi, pauza, keyingi.
  * - Pastda barcha slaydlar tab sifatida: progress chizig'i, kichik rasm, meta va sarlavha.
@@ -139,7 +139,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
               {/* Matn bloki: meta → sarlavha → tugmalar ketma-ket; tepadagi chekinish bilan tablar orasidagi
                   maydonning o'rtasida turadi (tepada tiqilib, pastda bo'sh joy qolmaydi) */}
               <div
-                className={`absolute top-10 left-10 flex w-[min(680px,64%)] flex-col justify-center gap-5 lap:top-[72px] lap:left-[72px] short:top-12 short:left-12 short:gap-4 ${many ? 'bottom-[124px] lap:bottom-[128px] short:bottom-[98px]' : 'bottom-10 lap:bottom-[72px] short:bottom-12'}`}
+                className={`absolute top-6 left-5 flex w-[calc(100%-40px)] flex-col justify-center gap-4 tab:top-10 tab:left-10 tab:w-[min(680px,64%)] tab:gap-5 lap:top-[72px] lap:left-[72px] short:top-12 short:left-12 short:gap-4 ${many ? 'bottom-14 tab:bottom-[124px] lap:bottom-[128px] short:bottom-[98px]' : 'bottom-10 lap:bottom-[72px] short:bottom-12'}`}
                 aria-live={active && manual ? 'polite' : 'off'}
               >
                 <span style={rise(0)} className={`${anim} flex items-center gap-2.5`}>
@@ -154,7 +154,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                 </span>
                 <Title
                   style={rise(1)}
-                  className={`${anim} m-0 line-clamp-3 max-w-[520px] text-[38px] leading-[1.1] font-extrabold tracking-[-0.025em] text-balance [text-shadow:0_2px_24px_rgba(0,0,0,.35)] lap:max-w-[640px] lap:text-[52px] lap:leading-[1.08] short:max-w-[540px] short:text-[44px]`}
+                  className={`${anim} m-0 line-clamp-3 max-w-[520px] text-[28px] leading-[1.1] tab:text-[38px] font-extrabold tracking-[-0.025em] text-balance [text-shadow:0_2px_24px_rgba(0,0,0,.35)] lap:max-w-[640px] lap:text-[52px] lap:leading-[1.08] short:max-w-[540px] short:text-[44px]`}
                 >
                   {s.a}
                   <span className="text-accent-bright">{s.b}</span>
@@ -170,7 +170,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                 )}
                 <span
                   style={rise(3)}
-                  className={`${anim} mt-2 flex items-center gap-[22px] short:mt-1`}
+                  className={`${anim} mt-2 flex flex-wrap items-center gap-x-[22px] gap-y-1 short:mt-1`}
                 >
                   <Link
                     href={s.href ?? '/talim'}
@@ -229,7 +229,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
 
             {/* Pastda barcha slaydlar: progress + kichik rasm + meta + sarlavha */}
             <div
-              className="absolute inset-x-10 bottom-8 z-10 grid gap-5 lap:inset-x-[72px] lap:bottom-9 lap:gap-7 short:inset-x-12 short:bottom-6 short:gap-5"
+              className="absolute inset-x-5 bottom-6 z-10 grid gap-5 max-tab:hidden tab:inset-x-10 tab:bottom-8 lap:inset-x-[72px] lap:bottom-9 lap:gap-7 short:inset-x-12 short:bottom-6 short:gap-5"
               style={{ gridTemplateColumns: `repeat(${slides.length}, minmax(0, 1fr))` }}
               onKeyDown={onTabKey}
             >

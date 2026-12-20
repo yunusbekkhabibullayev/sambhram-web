@@ -46,13 +46,13 @@ export function GrantCard({
 
   return (
     <div
-      className={`grid gap-10 rounded-[28px] border border-line bg-white p-8 shadow-[0_24px_48px_-32px_rgba(10,10,11,.3)] min-[1280px]:gap-14 min-[1280px]:p-10 ${grantRows.length ? 'grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]' : ''}`}
+      className={`grid gap-8 rounded-[28px] border border-line bg-white p-5 tab:gap-10 tab:p-8 shadow-[0_24px_48px_-32px_rgba(10,10,11,.3)] min-[1280px]:gap-14 min-[1280px]:p-10 ${grantRows.length ? 'lap:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]' : ''}`}
     >
       <div className="flex flex-col gap-4">
         <span className="text-[13px] font-extrabold tracking-[.12em] text-accent uppercase">
           {t('programs.grantsTitle')}
         </span>
-        <h2 className="m-0 text-[30px] leading-[1.15] font-extrabold text-ink min-[1280px]:text-[34px]">
+        <h2 className="m-0 text-2xl leading-[1.15] tab:text-[30px] font-extrabold text-ink min-[1280px]:text-[34px]">
           {grantPct
             ? t.rich('programs.grantHead', {
                 pct: grantPct,
@@ -71,7 +71,7 @@ export function GrantCard({
             </li>
           ))}
         </ul>
-        <div className="mt-1.5 flex flex-wrap gap-2.5">
+        <div className="mt-1.5 flex flex-wrap gap-2.5 max-tab:[&>.btn]:h-auto max-tab:[&>.btn]:min-h-[52px] max-tab:[&>.btn]:w-full max-tab:[&>.btn]:py-3 max-tab:[&>.btn]:whitespace-normal">
           <Link href={btn.href} className="group btn btn-md btn-accent gap-2.5">
             {btn.label}
             <ArrowRight
@@ -95,10 +95,12 @@ export function GrantCard({
           {grantRows.map((r) => (
             <div
               key={r.lv}
-              className="grid grid-cols-[minmax(0,.8fr)_minmax(0,1fr)_minmax(0,1.1fr)] items-center gap-5 border-t border-line py-4"
+              className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t tab:grid-cols-[minmax(0,.8fr)_minmax(0,1fr)_minmax(0,1.1fr)] tab:gap-5 border-line py-4"
             >
               <span className="text-[15px] font-bold text-ink">{r.label}</span>
-              <s className="text-[15px] whitespace-nowrap text-subtle tabular-nums">{r.full}</s>
+              <s className="text-[15px] whitespace-nowrap text-subtle tabular-nums max-tab:hidden">
+                {r.full}
+              </s>
               <span className="flex flex-col">
                 <span className="text-[20px] leading-tight font-extrabold whitespace-nowrap text-accent tabular-nums">
                   {r.withGrant}

@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { ApplySection } from '@/components/ApplySection'
 import { ArrowUpRight, ClockIcon, MailIcon, NavigationIcon, PinIcon } from '@/components/icons'
-import { MobileContact } from '@/components/MobileContact'
+
 import { SOCIAL_ITEMS } from '@/components/SocialLinks'
 import { PageHero } from '@/components/ui'
 import type { Locale } from '@/i18n/locales'
@@ -66,19 +66,7 @@ export default async function ContactPage({ params }: Props) {
 
   return (
     <>
-      {/* Telefon (≤720px): alohida, ixcham ko'rinish */}
-      <MobileContact
-        t={t}
-        // "Du–Sha, [09:00–18:00]" kabi namunali ish vaqti telefonda ko'rsatilmaydi
-        main={{ ...offices[0], hours: filled(offices[0].hours) }}
-        departments={offices.slice(1)}
-        address={address}
-        embed={embed}
-        yandexUrl={yandexUrl}
-        googleUrl={googleUrl}
-        socials={site.socials}
-      />
-      <div className="max-tab:hidden">
+      <div>
         <PageHero
           crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.contact') }]}
           parts={t.raw('titles.contact')}
@@ -86,7 +74,7 @@ export default async function ContactPage({ params }: Props) {
         />
 
         {/* Kompyuter (≥1101px): sarlavha; chapda asosiy aloqa, o'ngda bo'limlar ro'yxati — ustun nomlari bir marta, belgisiz */}
-        <section className="wrap section flex flex-col gap-10 max-tab:hidden">
+        <section className="wrap section flex flex-col gap-10">
           <div className="flex flex-col gap-2.5">
             <h2 className="h2">{t('contact.listTitle')}</h2>
             <p className="m-0 text-xl leading-[1.5] font-medium text-subtle">
@@ -201,7 +189,7 @@ export default async function ContactPage({ params }: Props) {
 
         {/* Kompyuter (≥1101px): manzil — Ta'lim katalogi uslubida guruh sarlavhasi, chapda xarita, o'ngda manzil */}
         {address && (
-          <section id="manzil" className="wrap flex scroll-mt-6 flex-col pt-[72px] max-tab:hidden">
+          <section id="manzil" className="wrap flex scroll-mt-6 flex-col pt-[72px]">
             <div className="flex items-baseline gap-3.5 pb-3.5">
               <h2 className="m-0 text-[28px] font-extrabold tracking-[-.015em] text-ink">
                 {t('contact.addressTitle')}

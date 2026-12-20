@@ -1,8 +1,9 @@
+import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { ApplySection } from '@/components/ApplySection'
-import { MobileInternational } from '@/components/MobileInternational'
+
 import { ArrowRight, ArrowUpRight } from '@/components/icons'
 import { CmsImage, Crumbs, AccentTitle, SmartLink } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
@@ -45,10 +46,9 @@ const monogram = (name: string) =>
 export default async function InternationalPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
-  const [t, g, site, partners, news] = await Promise.all([
+  const [t, g, partners, news] = await Promise.all([
     getTranslations({ locale }),
     getGlobal('international', locale),
-    getGlobal('site', locale),
     list('partners', locale, { sort: 'order' }),
     list('news', locale, {
       where: { and: [{ _status: { equals: 'published' } }, { category: { equals: 'xalqaro' } }] },
@@ -71,7 +71,9 @@ export default async function InternationalPage({ params }: Props) {
   const secHead = (eyebrow: string, title: string, lead?: string | null) => (
     <div className="flex flex-col gap-2.5">
       <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">{eyebrow}</span>
-      <h2 className="m-0 text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">{title}</h2>
+      <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
+        {title}
+      </h2>
       {lead && <p className="m-0 text-xl leading-[1.6] font-medium text-subtle">{lead}</p>}
     </div>
   )
@@ -92,38 +94,11 @@ export default async function InternationalPage({ params }: Props) {
 
   return (
     <>
-      {/* Telefon (≤720px): alohida ko'rinish; namunaviy "[...]" ma'lumotlar ko'rsatilmaydi */}
-      <MobileInternational
-        t={t}
-        intro={g.intro}
-        phone={site.phone}
-        stats={stats}
-        partners={partners.docs.map((p) => ({
-          id: p.id,
-          name: p.name,
-          mono: monogram(p.name),
-          country: p.country,
-          kind: p.kind,
-          url: p.url,
-          isPdf: !!p.url && /\.pdf($|\?)/i.test(p.url),
-          logo: p.logo,
-        }))}
-        programs={programs.map((p) => ({ id: p.id, title: p.title, text: p.text, image: p.image }))}
-        news={newsItems}
-        foreignNote={g.foreignNote}
-        english={english}
-        office={{
-          head: filled(office?.head),
-          phone: filled(office?.phone),
-          email: filled(office?.email),
-          room: filled(office?.room),
-        }}
-      />
-      <div className="max-tab:hidden">
+      <div>
         {/* Kompyuter (≥1101px): chapda sarlavha, o'ngda hamkor universitetlar logotiplari devori —
             Ilm-fan sarlavhasidan (yangilik rasmi) farqli; eng so'nggi yangilik pastdagi bo'limda */}
         <section
-          className={`wrap grid items-center gap-14 pt-6 max-tab:hidden ${partners.docs.length ? 'grid-cols-2' : ''}`}
+          className={`wrap grid items-center gap-8 pt-6 tab:gap-14 ${partners.docs.length ? 'tab:grid-cols-2' : ''}`}
           data-no-reveal
         >
           <div className="flex flex-col gap-[18px]">
@@ -193,15 +168,15 @@ export default async function InternationalPage({ params }: Props) {
 
         {/* Kompyuter: raqamlar teng — bir qatorda, chiziq bilan ajratilgan (qizil karta o'rniga) */}
         {stats.length > 0 && (
-          <section className="wrap section flex flex-col gap-10 max-tab:hidden">
+          <section className="wrap section flex flex-col gap-10">
             {secHead(
               t('home.statsEyebrow'),
               t('international.inNumbers'),
               t('international.numbersLead'),
             )}
             <div
-              className="grid"
-              style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}
+              className="grid grid-cols-2 gap-y-8 max-tab:[&>*:nth-child(2n+1)]:border-l-0 max-tab:[&>*:nth-child(2n+1)]:pl-0 tab:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
+              style={{ '--n': stats.length } as CSSProperties}
             >
               {stats.map((x, i) => (
                 <div
@@ -211,7 +186,7 @@ export default async function InternationalPage({ params }: Props) {
                 >
                   <span
                     data-countup
-                    className="text-[64px] leading-none font-extrabold tracking-[-.02em] text-accent tabular-nums"
+                    className="text-[44px] leading-none tab:text-[64px] font-extrabold tracking-[-.02em] text-accent tabular-nums"
                   >
                     {x.value}
                   </span>
@@ -228,7 +203,7 @@ export default async function InternationalPage({ params }: Props) {
 
         {/* Kompyuter: hamkorlar — chapda sarlavha va davlatlar, o'ngda logotipli qatorlar, PDF o'ngda */}
         {partners.docs.length > 0 && (
-          <section className="wrap section grid lap:grid-cols-[5fr_7fr] items-start gap-16 max-tab:hidden">
+          <section className="wrap section grid lap:grid-cols-[5fr_7fr] items-start gap-16">
             <div className="flex flex-col gap-6">
               {secHead(
                 t('nav.international'),
@@ -284,7 +259,7 @@ export default async function InternationalPage({ params }: Props) {
                       )}
                     </span>
                     {p.url ? (
-                      <span className="flex items-center gap-1.5 text-sm font-bold whitespace-nowrap text-accent">
+                      <span className="flex items-center gap-1.5 text-sm font-bold whitespace-nowrap text-accent max-tab:col-start-2">
                         {isPdfUrl(p.url) ? t('international.mou') : t('international.website')}
                         <ArrowUpRight
                           size={14}
@@ -297,7 +272,7 @@ export default async function InternationalPage({ params }: Props) {
                   </>
                 )
                 const cls =
-                  'group grid grid-cols-[52px_minmax(0,1fr)_auto] items-center gap-5 border-t border-line py-5'
+                  'group grid grid-cols-[52px_minmax(0,1fr)] items-center gap-x-4 gap-y-2 border-t border-line py-5 tab:grid-cols-[52px_minmax(0,1fr)_auto] tab:gap-5'
                 return (
                   <li key={p.id} data-reveal>
                     {p.url ? (
@@ -317,7 +292,7 @@ export default async function InternationalPage({ params }: Props) {
         {/* Kompyuter: dasturlar — kulrang 01–03 raqamli ro'yxat, rasm bo'lsa o'ngda;
             "Bo'limga murojaat" bitta, chapda */}
         {programs.length > 0 && (
-          <section className="wrap section grid lap:grid-cols-[5fr_7fr] items-start gap-16 max-tab:hidden">
+          <section className="wrap section grid lap:grid-cols-[5fr_7fr] items-start gap-16">
             <div className="flex flex-col gap-6">
               {secHead(
                 t('nav.international'),
@@ -333,7 +308,7 @@ export default async function InternationalPage({ params }: Props) {
                 <li
                   key={p.id ?? i}
                   data-reveal
-                  className={`grid items-start gap-4 border-t border-line py-[22px] ${mediaUrl(p.image) ? 'grid-cols-[56px_minmax(0,1fr)_200px]' : 'grid-cols-[56px_minmax(0,1fr)]'}`}
+                  className={`grid items-start gap-4 border-t border-line py-[22px] ${mediaUrl(p.image) ? 'grid-cols-[40px_minmax(0,1fr)] tab:grid-cols-[56px_minmax(0,1fr)_200px]' : 'grid-cols-[40px_minmax(0,1fr)] tab:grid-cols-[56px_minmax(0,1fr)]'}`}
                 >
                   <span
                     aria-hidden="true"
@@ -349,8 +324,8 @@ export default async function InternationalPage({ params }: Props) {
                     <CmsImage
                       media={p.image}
                       label={p.title}
-                      className="aspect-[4/3] rounded-[10px]"
-                      sizes="200px"
+                      className="aspect-[4/3] rounded-[10px] max-tab:col-span-2"
+                      sizes="(max-width: 720px) 100vw, 200px"
                       zoom
                     />
                   )}
@@ -365,7 +340,7 @@ export default async function InternationalPage({ params }: Props) {
           (() => {
             const [lead, ...rest] = newsItems
             return (
-              <section className="wrap section max-tab:hidden">
+              <section className="wrap section">
                 <div className="mb-10 flex items-end justify-between gap-10">
                   {secHead(
                     t('nav.international'),
@@ -440,7 +415,7 @@ export default async function InternationalPage({ params }: Props) {
             (gradient karta o'rniga) */}
         <section
           id="xalqaro-bolim"
-          className="wrap section grid scroll-mt-6 lap:grid-cols-[5fr_7fr] items-start gap-16 max-tab:hidden"
+          className="wrap section grid scroll-mt-6 lap:grid-cols-[5fr_7fr] items-start gap-16"
         >
           <div className="flex flex-col gap-6">
             {secHead(t('international.contactEyebrow'), t('international.office'), g.foreignNote)}

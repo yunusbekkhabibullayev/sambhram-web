@@ -5,7 +5,7 @@ import { ApplySection } from '@/components/ApplySection'
 import { FaqAccordionDesktop } from '@/components/client/FaqAccordion'
 import { GrantCard } from '@/components/GrantCard'
 import { ArrowRight, CheckIcon, PhoneIcon } from '@/components/icons'
-import { MobileAdmission } from '@/components/MobileAdmission'
+
 import { PageHero } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
@@ -50,29 +50,10 @@ export default async function AdmissionPage({ params }: Props) {
 
   return (
     <>
-      {/* Telefon (≤720px): alohida ko'rinish; "[Sana]", "[... javob]" kabi namunalar ko'rsatilmaydi.
-          Ariza formasi (ApplySection) ikkalasi uchun bitta — #ariza havolasi bir joyga olib boradi */}
-      <MobileAdmission
-        t={t}
-        titleParts={titleParts}
-        lead={a.lead}
-        isOpen={!!a.isOpen}
-        steps={a.steps ?? []}
-        dates={dates.flatMap((d) => {
-          const date = filled(d.date)
-          return date ? [{ id: d.id, label: d.label, date }] : []
-        })}
-        documents={documents.filter((d) => filled(d.text))}
-        grant={grant}
-        faq={faq.docs.flatMap((f) => {
-          const answer = filled(f.answer)
-          return answer ? [{ id: f.id, question: f.question, answer }] : []
-        })}
-      />
-      <div className="max-tab:hidden">
+      <div>
         {/* Kompyuter (≥1101px): sarlavha, bosqichlar, sanalar va hujjatlar — Ta'lim uslubida (A variant).
             Planshet uchun pastdagi eski bloklar (tab:hidden) o'zgarmagan */}
-        <div className="max-tab:hidden">
+        <div>
           <PageHero
             crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.admission') }]}
             parts={titleParts}
@@ -86,7 +67,7 @@ export default async function AdmissionPage({ params }: Props) {
                 />
                 {a.isOpen ? t('admission.statusOpen') : t('admission.statusClosed')}
               </span>
-              <div className="flex gap-3">
+              <div className="flex flex-wrap gap-3">
                 {a.isOpen && (
                   <a href="#ariza" className="btn btn-accent">
                     {t('admission.submit')}
@@ -107,7 +88,7 @@ export default async function AdmissionPage({ params }: Props) {
                   <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
                     {t('admission.applyTag')}
                   </span>
-                  <h2 className="m-0 text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
+                  <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
                     {t('admission.steps')}
                   </h2>
                 </div>
@@ -127,7 +108,7 @@ export default async function AdmissionPage({ params }: Props) {
                   >
                     <span
                       aria-hidden="true"
-                      className={`text-[44px] leading-none font-extrabold tracking-[-.03em] tabular-nums ${i === 0 ? 'text-accent' : 'text-[#c9ccd2]'}`}
+                      className={`text-[34px] leading-none font-extrabold tab:text-[44px] tracking-[-.03em] tabular-nums ${i === 0 ? 'text-accent' : 'text-[#c9ccd2]'}`}
                     >
                       {String(i + 1).padStart(2, '0')}
                     </span>
@@ -145,7 +126,7 @@ export default async function AdmissionPage({ params }: Props) {
 
           {(dates.length > 0 || documents.length > 0) && (
             <section
-              className={`wrap section grid items-start gap-16 ${dates.length > 0 && documents.length > 0 ? 'grid-cols-2' : ''}`}
+              className={`wrap section grid items-start gap-10 tab:gap-16 ${dates.length > 0 && documents.length > 0 ? 'tab:grid-cols-2' : ''}`}
             >
               {dates.length > 0 && (
                 <div data-reveal className="flex flex-col gap-5">
@@ -195,7 +176,7 @@ export default async function AdmissionPage({ params }: Props) {
 
         {/* Kompyuter: Ta'lim sahifasidagi grant kartasi (chegirma pulda); planshetda eski qizil blok */}
         {grant && (
-          <section className="wrap section max-tab:hidden">
+          <section className="wrap section">
             <GrantCard
               t={t}
               grantNote={a.grantNote}
@@ -209,12 +190,12 @@ export default async function AdmissionPage({ params }: Props) {
           <section id="faq" className="wrap section scroll-mt-6">
             {/* Kompyuter: A variant — 40px sarlavha, chapda "Savolingizni topmadingizmi?" va telefon,
                 o'ngda bosh sahifadagi kulrang "01" raqamli ro'yxat */}
-            <div className="grid lap:grid-cols-[5fr_7fr] items-start gap-16 max-tab:hidden">
+            <div className="grid lap:grid-cols-[5fr_7fr] items-start gap-16">
               <div className="flex flex-col">
                 <span className="mb-3 text-xs font-bold tracking-[.12em] text-accent uppercase">
                   {t('home.faqEyebrow')}
                 </span>
-                <h2 className="m-0 mb-3 text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
+                <h2 className="m-0 mb-3 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
                   {t('admission.faq')}
                 </h2>
                 <p className="m-0 text-xl leading-[1.6] font-medium text-subtle">

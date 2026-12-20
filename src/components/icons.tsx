@@ -205,13 +205,6 @@ export const GlobeIcon = (p: P) => (
     <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
   </Svg>
 )
-export const PeopleIcon = (p: P) => (
-  <Svg {...p}>
-    <circle cx="9" cy="8" r="3.5" />
-    <circle cx="17" cy="9" r="2.5" />
-    <path d="M3 20c0-3.5 3-5.5 6-5.5s6 2 6 5.5M15 14.5c3 0 6 1.5 6 4.5" />
-  </Svg>
-)
 export const GridPlusIcon = (p: P) => (
   <Svg {...p}>
     <rect x="4" y="4" width="16" height="16" rx="4" />

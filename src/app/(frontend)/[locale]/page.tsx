@@ -8,14 +8,14 @@ import { FaqAccordionDesktop } from '@/components/client/FaqAccordion'
 import { PartnersMarquee } from '@/components/client/PartnersMarquee'
 import { Typewriter } from '@/components/client/Typewriter'
 import { HeroSlider } from '@/components/HeroSlider'
-import { MobileHome } from '@/components/MobileHome'
+
 import { ApplySection } from '@/components/ApplySection'
 import { ArrowRight, PhoneIcon } from '@/components/icons'
 import { CmsImage } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal, list, mediaAlt, mediaUrl } from '@/lib/cms'
-import { displayTitle, localizePrice, telHref } from '@/lib/format'
+import { displayTitle, telHref } from '@/lib/format'
 import { toNewsItem } from '@/lib/mappers'
 import { alternates } from '@/lib/seo'
 
@@ -134,48 +134,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
     <>
       {/* Bosh sahifaning yagona h1 i (ko'rinmaydi): slayd sarlavhalari h2 */}
       <h1 className="sr-only">{t('header.brandName')}</h1>
-      {/* Telefon (≤720px): karsu.uz uslubidagi alohida bosh sahifa */}
-      <MobileHome
-        t={t}
-        news={newsItems}
-        stats={stats}
-        programs={programs.docs.map((p) => ({
-          slug: p.slug ?? String(p.id),
-          title: p.title,
-          degree: p.degree,
-          level: p.level,
-          years: p.years,
-          price: p.price ? localizePrice(p.price, t('common.pricePerYear')) : null,
-          summary: p.summary,
-        }))}
-        rector={rector ? { name: rector.name, photo: rector.photo } : null}
-        quote={quote}
-        partners={partners.docs.map((p) => ({
-          id: p.id,
-          name: p.name,
-          country: p.country,
-          kind: p.kind,
-          url: p.url || null,
-          logo: mediaUrl(p.logo),
-        }))}
-        faq={faq.docs.map((f) => ({ id: f.id, question: f.question, answer: f.answer ?? '' }))}
-        phone={site.phone}
-        links={usefulLinks}
-        about={{
-          paragraphs: aboutParagraphs,
-          images: aboutImages,
-        }}
-      />
       {/* Planshet va kompyuter: bo'limlar tartibi misol saytdagidek: hero → qabul → biz haqimizda →
           raqamlar → rektor → yo'nalishlar → yangiliklar → hamkorlar → savollar → ariza → foydali havolalar */}
-      <div className="flex flex-col max-tab:hidden">
-        <section className="wrap pt-4 max-tab:order-1 max-tab:px-0 max-tab:pt-0">
+      <div className="flex flex-col">
+        <section className="wrap pt-4">
           <HeroSlider slides={slides} />
         </section>
 
         {/* Qabul banneri (telefonda ko'rsatilmaydi) */}
         {admission.isOpen && (
-          <section className="wrap section max-tab:hidden">
+          <section className="wrap section">
             <div className="box flex flex-wrap items-center justify-between gap-7 rounded-[28px] bg-accent text-white">
               <div className="flex flex-[1_1_340px] flex-col gap-3.5">
                 <span className="self-start rounded-full bg-sun px-3 py-1.5 text-xs font-bold text-sun-ink">
@@ -210,7 +178,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         {/* Biz haqimizda: chapda belgi, sarlavha, bitta abzats, uchta fakt va tugmalar; o'ngda bitta statik rasm.
             Karusel yo'q — sahifada faqat hero harakatlanadi. Ikkinchi abzatsdagi raqamlar "Universitet raqamlarda"da bor. */}
         {aboutParagraphs.length > 0 && (
-          <section className="wrap section grid lap:grid-cols-[440px_minmax(0,1fr)] items-stretch gap-14 max-tab:hidden nav:grid-cols-[520px_minmax(0,1fr)] nav:gap-20">
+          <section className="wrap section grid lap:grid-cols-[440px_minmax(0,1fr)] items-stretch gap-14 nav:grid-cols-[520px_minmax(0,1fr)] nav:gap-20">
             {/* Kompyuter: rasm chapda (rektor bo'limida o'ngda — navbatma-navbat), o'ngda belgi,
               universitet nomi, bitta gaplik lead, uch qatorli faktlar va to'liq qizil tugma */}
             <figure className="relative m-0 min-h-[520px] overflow-hidden bg-soft nav:min-h-[560px]">
@@ -237,7 +205,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
                   {t('home.aboutTitle')}
                 </span>
-                <h2 className="m-0 text-[40px] leading-[1.1] font-extrabold tracking-[-0.025em] text-ink nav:text-[44px]">
+                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.1] font-extrabold tracking-[-0.025em] text-ink nav:text-[44px]">
                   {t('home.aboutName')}
                 </h2>
               </div>
@@ -284,7 +252,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         {/* Kompyuter: chapda qizil karta (talabalar, o'qituvchilar), o'ngda ikki oq karta
           (fakultetlar ro'yxati, darajasi bo'yicha dasturlar). Raqam va birlik bir qatorda */}
         {statMain && (
-          <section className="wrap section flex flex-col gap-10 max-tab:hidden">
+          <section className="wrap section flex flex-col gap-10">
             <div className="flex flex-col gap-3">
               <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
                 {t('home.statsEyebrow')}
@@ -294,7 +262,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 {t('home.statsLead')}
               </p>
             </div>
-            <div className="grid grid-cols-[7fr_5fr] gap-5">
+            <div className="grid gap-5 tab:grid-cols-[7fr_5fr]">
               <div
                 data-reveal
                 className="flex flex-col gap-9 rounded-2xl bg-accent p-8 text-white lap:p-11 lap:pb-10"
@@ -307,7 +275,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                         <p className="m-0 flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
                           <span
                             data-countup
-                            className="inline-block text-[96px] leading-[.9] font-extrabold tracking-[-0.04em] tabular-nums"
+                            className="inline-block text-[64px] leading-[.9] whitespace-nowrap tab:text-[96px] font-extrabold tracking-[-0.04em] tabular-nums"
                           >
                             {statMain.value}
                           </span>
@@ -334,17 +302,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                           {cap(s.label)}
                         </span>
                         {i === 1 && statShare > 0 && (
-                          <span className="mt-1 flex items-center gap-3">
+                          <span className="mt-1 flex flex-wrap items-center gap-3">
                             <span
                               aria-hidden="true"
-                              className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/25"
+                              className="h-1.5 min-w-[80px] flex-1 overflow-hidden rounded-full bg-white/25"
                             >
                               <span
                                 className="block h-full rounded-full bg-white"
                                 style={{ width: `${statShare}%` }}
                               />
                             </span>
-                            <span className="flex-none text-[13px] font-bold text-white/90 tabular-nums">
+                            <span className="text-[13px] font-bold text-white/90 tabular-nums tab:flex-none">
                               {t('home.statsShare', {
                                 share: statShare,
                                 total: statPeople[0].value,
@@ -424,11 +392,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         {/* Rektor murojaati (misoldagi "asoschi so'zi" kabi): qora qo'shtirnoq, qizil gradientli
           iqtibos harfma-harf yoziladi, ostida davomi, muallif va o'ngda katta portret */}
         {(site.rectorQuote || rector) && (
-          <section className="wrap section max-tab:order-7 max-tab:pt-8">
+          <section className="wrap section max-tab:pt-8">
             {/* Kompyuter: "Rektor murojaati" belgisi, kichik qizil qo'shtirnoq, iqtibos ekranga kirganda
               harfma-harf yoziladi (qizil gradient, miltillovchi kursor — planshetdagidek); matn bloki rasm balandligiga cho'ziladi va pastda chiziq ustida
               imzo hamda "Rahbariyat" havolasi turadi. Portret 16px burchak, rektor ramka markazida */}
-            <div className="grid lap:grid-cols-[minmax(0,1fr)_400px] items-stretch gap-14 max-tab:hidden nav:grid-cols-[minmax(0,1fr)_460px] nav:gap-20">
+            <div className="grid lap:grid-cols-[minmax(0,1fr)_400px] items-stretch gap-14 nav:grid-cols-[minmax(0,1fr)_460px] nav:gap-20">
               <div data-reveal className="flex flex-col justify-between gap-10 py-2">
                 <div className="flex flex-col gap-7">
                   <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
@@ -488,10 +456,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
 
         {/* Ta'lim yo'nalishlari (misoldagi "Ta'lim dasturi" kabi): chapda sarlavha, o'ngda izoh;
           kulrang kartalar, ustiga kelganda yo'nalish rasmi ochiladi va matn oqaradi */}
-        <section id="dasturlar" className="wrap section max-tab:order-5 max-tab:pt-8">
+        <section id="dasturlar" className="wrap section max-tab:pt-8">
           {/* Kompyuter: belgi, sarlavha va bir gaplik izoh, o'ngda "Barcha dasturlar"; ostida dasturlar
             ro'yxati — kod, nom va tavsif, muddat, o'q. Hover: qator och pushti, o'q qizil */}
-          <div className="flex flex-col gap-10 max-tab:hidden">
+          <div className="flex flex-col gap-10">
             <div className="flex items-end justify-between gap-10">
               <div className="flex flex-col gap-3">
                 <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
@@ -518,9 +486,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 <li key={p.id} className="border-t border-line">
                   <Link
                     href={`/talim/${p.slug}`}
-                    className="group grid grid-cols-[96px_minmax(0,1fr)_44px] items-center gap-6 px-5 py-6 lap:grid-cols-[150px_minmax(0,1fr)_200px_44px] lap:gap-8 transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[#FBF1F3] focus-visible:bg-[#FBF1F3]"
+                    className="group grid grid-cols-[minmax(0,1fr)_44px] items-center gap-x-4 gap-y-2 px-4 py-5 tab:grid-cols-[96px_minmax(0,1fr)_44px] tab:gap-6 tab:px-5 tab:py-6 lap:grid-cols-[150px_minmax(0,1fr)_200px_44px] lap:gap-8 transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[#FBF1F3] focus-visible:bg-[#FBF1F3]"
                   >
-                    <span className="text-[22px] font-extrabold tracking-[-0.01em] text-accent">
+                    <span className="text-lg font-extrabold tracking-[-0.01em] text-accent max-tab:col-span-2 tab:text-[22px]">
                       {p.degree}
                     </span>
                     <span className="flex flex-col gap-1.5">
@@ -556,10 +524,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         {/* Yangiliklar: sarlavha, qisqa izoh va "Barcha yangiliklar" tugmasi;
           chapda asosiy yangilik, o'ngda keyingi uchtasi */}
         {mainNews && (
-          <section className="wrap section max-tab:order-6 max-tab:pt-8">
+          <section className="wrap section max-tab:pt-8">
             {/* Kompyuter: belgi, sarlavha, izoh va "Barcha yangiliklar →"; chapda asosiy yangilik
               (rasm 16:10, turkum · sana, sarlavha, qisqa mazmun), o'ngda 4 ta qator ustun balandligiga teng taqsimlanadi */}
-            <div className="flex flex-col gap-10 max-tab:hidden">
+            <div className="flex flex-col gap-10">
               <div className="flex items-end justify-between gap-10">
                 <div className="flex flex-col gap-3">
                   <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
@@ -624,7 +592,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                             />
                           </span>
                           <span className="flex flex-col gap-2">
-                            <span className="flex items-center gap-2.5 text-[13px] font-bold">
+                            <span className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[13px] font-bold">
                               <span className="text-xs tracking-[.06em] text-accent uppercase">
                                 {n.categoryLabel}
                               </span>
@@ -650,11 +618,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
 
         {/* Hamkorlar: telefon va planshetda ikki qatorli cheksiz lenta, kompyuterda to'r */}
         {partners.docs.length > 0 && (
-          <section className="wrap section max-tab:order-10 max-tab:pt-8">
+          <section className="wrap section max-tab:pt-8">
             <>
               {/* Kompyuter: bitta qatorli lenta, chetlari so'nadi; bir xil kartalar (logotip, mamlakat,
                 to'liq nom), bosilganda memorandum PDF; kursor yoki fokusda to'xtaydi */}
-              <div className="flex flex-col gap-10 max-tab:hidden">
+              <div className="flex flex-col gap-10">
                 <div className="flex items-end justify-between gap-10">
                   <div className="flex flex-col gap-3">
                     <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
@@ -699,13 +667,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         {/* Ko'p beriladigan savollar (misoldagidek): chapda sarlavha va qizil "savol qoldiring" bloki,
           o'ngda raqamlangan savol-javoblar */}
         {faq.docs.length > 0 && (
-          <section
-            id="faq"
-            className="wrap section scroll-mt-6 max-tab:order-8 max-tab:scroll-mt-24 max-tab:pt-8"
-          >
+          <section id="faq" className="wrap section scroll-mt-6 max-tab:scroll-mt-24 max-tab:pt-8">
             {/* Kompyuter: chapda (440px) sarlavha qismi va pastda tekis qizil karta, o'ngda savollar
               (birinchisi ochiq) va "Qabul bo'limi →"; ikkala ustun bir xil balandlikda tugaydi */}
-            <div className="grid lap:grid-cols-[400px_minmax(0,1fr)] items-stretch gap-16 max-tab:hidden nav:grid-cols-[440px_minmax(0,1fr)] nav:gap-20">
+            <div className="grid lap:grid-cols-[400px_minmax(0,1fr)] items-stretch gap-16 nav:grid-cols-[440px_minmax(0,1fr)] nav:gap-20">
               <div className="flex flex-col gap-8">
                 <div className="flex flex-col gap-3">
                   <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
@@ -765,13 +730,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           </section>
         )}
 
-        <div className="max-tab:order-11">
+        <div>
           <ApplySection locale={locale} />
         </div>
 
         {/* Foydali havolalar (karsu.uz kabi): ariza bo'limidan keyin */}
         {usefulLinks.length > 0 && (
-          <section className="wrap section max-tab:order-12 max-tab:pt-8">
+          <section className="wrap section max-tab:pt-8">
             <LinksCarousel title={t('home.usefulLinks')} items={usefulLinks} />
           </section>
         )}

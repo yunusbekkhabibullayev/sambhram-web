@@ -11,7 +11,7 @@ import {
   MonitorIcon,
   RobotIcon,
 } from '@/components/icons'
-import { MobileLife } from '@/components/MobileLife'
+
 import { AccentTitle, CmsImage, Crumbs, SmartLink } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
@@ -45,10 +45,9 @@ const leadNumber = (text: string | null | undefined) => {
 export default async function LifePage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
-  const [t, g, site, clubs, events, sport] = await Promise.all([
+  const [t, g, clubs, events, sport] = await Promise.all([
     getTranslations({ locale }),
     getGlobal('student-life', locale),
-    getGlobal('site', locale),
     list('clubs', locale, { sort: 'order' }),
     list('events', locale, { where: { section: { equals: 'life' } }, sort: 'date' }),
     list('news', locale, {
@@ -79,37 +78,10 @@ export default async function LifePage({ params }: Props) {
 
   return (
     <>
-      {/* Telefon (≤720px): alohida ko'rinish; "[Tadbir nomi]" kabi namunaviy tadbirlar ko'rsatilmaydi */}
-      <MobileLife
-        t={t}
-        intro={g.intro}
-        image={g.image}
-        phone={site.phone}
-        facilities={facilities.map((f) => {
-          const num = leadNumber(f.text)
-          return { id: f.id, title: f.title, value: num?.value, text: num ? num.rest : f.text }
-        })}
-        clubs={clubs.docs.map((c) => ({ id: c.id, title: c.title, description: c.description }))}
-        news={sport.docs.map((n) => toNewsItem(n, locale, t))}
-        events={events.docs
-          .filter((e) => filled(e.title))
-          .map((e) => {
-            const dm = dayMonth(e.date, locale)
-            return {
-              id: e.id,
-              title: e.title,
-              kind: e.kind,
-              day: dm?.day,
-              month: dm?.month,
-              href: cmsHref(e.link, locale),
-            }
-          })}
-        support={{ title: g.supportTitle, text: g.supportText }}
-      />
-      <div className="max-tab:hidden">
+      <div>
         {/* Kompyuter (≥1101px): sarlavha, ostida chapda rasm-karta (sarlavha rasm ustida),
             o'ngda yaqin tadbirlar. Planshetda eski banner (tab:hidden) */}
-        <section className="wrap pt-6 max-tab:hidden" data-no-reveal>
+        <section className="wrap pt-6" data-no-reveal>
           <div className="flex max-w-[820px] flex-col gap-[18px]">
             <Crumbs items={[{ label: t('common.home'), href: '/' }, { label: t('nav.life') }]} />
             <AccentTitle parts={t.raw('titles.life')} />
@@ -246,13 +218,13 @@ export default async function LifePage({ params }: Props) {
             })
             const main = items.find((x) => x.num)
             return (
-              <section className="wrap section max-tab:hidden">
+              <section className="wrap section">
                 <div className="grid lap:grid-cols-[5fr_7fr] items-start gap-16">
                   <div className="flex flex-col gap-2.5">
                     <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
                       {t('nav.life')}
                     </span>
-                    <h2 className="m-0 text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
+                    <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
                       {t('life.campus')}
                     </h2>
                     <p className="m-0 text-xl leading-[1.6] font-medium text-subtle">
@@ -263,7 +235,7 @@ export default async function LifePage({ params }: Props) {
                         <span className="flex items-baseline gap-2">
                           <span
                             data-countup
-                            className="text-[64px] leading-none font-extrabold tracking-[-.03em] text-accent"
+                            className="text-[44px] leading-none font-extrabold tab:text-[64px] tracking-[-.03em] text-accent"
                           >
                             {main.num.value}
                           </span>
@@ -314,13 +286,13 @@ export default async function LifePage({ params }: Props) {
         {/* Kompyuter (N variant): chapda sarlavha va "qanday qo'shilish", o'ngda
             kulrang "01–08" raqamli 2 ustunli ro'yxat (kartasiz, hover'siz) */}
         {clubs.docs.length > 0 && (
-          <section className="wrap section max-tab:hidden">
+          <section className="wrap section">
             <div className="grid lap:grid-cols-[5fr_7fr] items-start gap-16">
               <div className="flex flex-col gap-2.5">
                 <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
                   {t('nav.life')}
                 </span>
-                <h2 className="m-0 text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
+                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
                   {t('life.clubs')}
                 </h2>
                 <p className="m-0 text-xl leading-[1.6] font-medium text-subtle">
@@ -336,7 +308,7 @@ export default async function LifePage({ params }: Props) {
                   </Link>
                 </div>
               </div>
-              <ol className="m-0 grid list-none grid-cols-2 gap-x-10 border-b border-line p-0">
+              <ol className="m-0 grid list-none gap-x-10 border-b border-line p-0 tab:grid-cols-2">
                 {clubs.docs.map((c, i) => (
                   <li
                     key={c.id}
@@ -368,13 +340,13 @@ export default async function LifePage({ params }: Props) {
           (() => {
             const [lead, ...rest] = sport.docs.map((n) => toNewsItem(n, locale, t))
             return (
-              <section className="wrap section max-tab:hidden">
+              <section className="wrap section">
                 <div className="mb-10 flex items-end justify-between gap-10">
                   <div className="flex flex-col gap-2.5">
                     <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
                       {t('nav.life')}
                     </span>
-                    <h2 className="m-0 text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
+                    <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
                       {t('life.sportTitle')}
                     </h2>
                     <p className="m-0 text-xl leading-[1.6] font-medium text-subtle">
@@ -451,7 +423,7 @@ export default async function LifePage({ params }: Props) {
         {(lifeEvents.length > 0 || hasSupport) && (
           <section
             id="tadbirlar"
-            className={`wrap section grid scroll-mt-6 items-start gap-16 max-tab:hidden ${lifeEvents.length > 0 ? 'lap:grid-cols-[5fr_7fr]' : ''}`}
+            className={`wrap section grid scroll-mt-6 items-start gap-16 ${lifeEvents.length > 0 ? 'lap:grid-cols-[5fr_7fr]' : ''}`}
           >
             <div className="flex flex-col gap-2.5">
               {lifeEvents.length > 0 && (
@@ -459,7 +431,7 @@ export default async function LifePage({ params }: Props) {
                   <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
                     {t('nav.life')}
                   </span>
-                  <h2 className="m-0 text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
+                  <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
                     {t('life.events')}
                   </h2>
                   <p className="m-0 text-xl leading-[1.6] font-medium text-subtle">
@@ -497,7 +469,7 @@ export default async function LifePage({ params }: Props) {
                   const inner = (
                     <>
                       <span className="flex flex-col items-center gap-1">
-                        <span className="text-[40px] leading-none font-extrabold tracking-[-.02em] text-accent">
+                        <span className="text-[28px] tab:text-[40px] leading-none font-extrabold tracking-[-.02em] text-accent">
                           {dm?.day ?? '—'}
                         </span>
                         <span className="text-[13px] font-bold tracking-[.06em] whitespace-nowrap text-subtle uppercase">

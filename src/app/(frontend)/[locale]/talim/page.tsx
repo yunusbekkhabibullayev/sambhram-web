@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
-import { MobilePrograms } from '@/components/client/MobilePrograms'
 import { ProgramsCatalog } from '@/components/client/ProgramsCatalog'
 import { GrantCard } from '@/components/GrantCard'
 import { AccentTitle, Crumbs } from '@/components/ui'
@@ -28,10 +27,9 @@ export default async function ProgramsPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations({ locale })
-  const [programs, admission, site] = await Promise.all([
+  const [programs, admission] = await Promise.all([
     list('programs', locale, { sort: 'order' }),
     getGlobal('admission', locale),
-    getGlobal('site', locale),
   ])
 
   const rows = programs.docs.map((p) => ({
@@ -48,23 +46,8 @@ export default async function ProgramsPage({ params }: Props) {
 
   return (
     <>
-      {/* Telefon (≤720px): alohida, ixcham ko'rinish */}
-      <MobilePrograms
-        programs={programs.docs.map((p) => ({
-          slug: p.slug ?? String(p.id),
-          title: p.title,
-          degree: p.degree,
-          level: p.level,
-          years: p.years,
-          summary: p.summary,
-          // "[Ingliz / O'zbek]" kabi namunali til telefonda ko'rsatilmaydi
-          language: filled(p.language),
-          price: p.price,
-        }))}
-        phone={site.phone}
-      />
       {/* Kompyuter (≥1101px): sarlavha va katalog-jadval (kartalar + narxlar bitta ro'yxatda) */}
-      <div className="max-tab:hidden">
+      <div>
         <section className="wrap pt-6">
           <div className="flex max-w-[760px] flex-col gap-[18px]">
             <Crumbs

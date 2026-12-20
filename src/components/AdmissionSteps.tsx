@@ -29,7 +29,7 @@ export function AdmissionSteps({
   return (
     <section className="wrap section">
       {/* Kompyuter */}
-      <div className="flex flex-col gap-10 rounded-[28px] bg-soft p-10 max-tab:hidden min-[1280px]:p-14">
+      <div className="flex flex-col gap-10 rounded-[28px] bg-soft p-10 min-[1280px]:p-14">
         <div className="flex items-end justify-between gap-10">
           <div className="flex max-w-[640px] flex-col gap-3.5">
             {kicker && (
@@ -38,10 +38,12 @@ export function AdmissionSteps({
                 {kicker}
               </span>
             )}
-            <h2 className="m-0 text-[44px] leading-[1.1] font-extrabold tracking-[-.025em] text-ink">
+            <h2 className="m-0 text-[30px] leading-[1.1] tab:text-[44px] font-extrabold tracking-[-.025em] text-ink">
               {title}
             </h2>
-            {lead && <p className="m-0 text-[19px] leading-[1.6] text-muted">{lead}</p>}
+            {lead && (
+              <p className="m-0 text-[17px] leading-[1.6] text-muted tab:text-[19px]">{lead}</p>
+            )}
           </div>
           {applyLabel && (
             <a href="#ariza" className="btn btn-md btn-accent flex-none gap-2.5">
@@ -51,7 +53,7 @@ export function AdmissionSteps({
           )}
         </div>
         <ol
-          className="m-0 grid list-none grid-cols-2 gap-5 p-0 lap:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
+          className="m-0 grid list-none gap-4 p-0 tab:grid-cols-2 tab:gap-5 lap:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
           style={{ '--n': Math.min(steps.length, 4) } as CSSProperties}
         >
           {steps.map((s, i) => (
@@ -79,28 +81,6 @@ export function AdmissionSteps({
                   {optionalLabel}
                 </span>
               )}
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      {/* Telefon va planshet */}
-      <div className="rounded-[28px] bg-soft p-6 tab:p-10 tab:hidden">
-        <h2 className="h2 mb-4">{title}</h2>
-        {lead && <p className="m-0 mb-8 text-lg leading-[1.6] text-body">{lead}</p>}
-        <ol className="m-0 flex list-none flex-col p-0">
-          {steps.map((s, i) => (
-            <li key={s.id ?? i} data-reveal className="grid grid-cols-[20px_1fr] gap-x-5">
-              <span aria-hidden="true" className="relative flex justify-center">
-                <span className="pop relative z-10 mt-1 size-4 rounded-full bg-accent" />
-                {i < steps.length - 1 && (
-                  <span className="draw-y absolute top-6 bottom-1 w-px bg-ink/40" />
-                )}
-              </span>
-              <div className="flex flex-col gap-2 pb-7">
-                <span className="text-lg leading-snug font-bold text-ink">{s.title}</span>
-                {s.text && <span className="text-lg leading-[1.6] text-body">{s.text}</span>}
-              </div>
             </li>
           ))}
         </ol>

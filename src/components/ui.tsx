@@ -2,7 +2,6 @@ import Image from 'next/image'
 import type { ReactNode } from 'react'
 
 import { Link } from '@/i18n/navigation'
-import { mailHref, telHref } from '@/lib/format'
 import { isExternal, mediaAlt, mediaUrl } from '@/lib/media'
 import type { Media } from '@/payload-types'
 
@@ -165,26 +164,3 @@ export const PageHero = ({
     </div>
   </section>
 )
-
-/** Telefon yoki email: to'g'ri bo'lsa havola, placeholder bo'lsa oddiy matn. */
-export const ContactValue = ({
-  value,
-  kind,
-  className = '',
-  fallback,
-}: {
-  value?: string | null
-  kind: 'tel' | 'mail'
-  className?: string
-  fallback?: string
-}) => {
-  if (!value) return fallback ? <span>{fallback}</span> : null
-  const href = kind === 'tel' ? telHref(value) : mailHref(value)
-  return href ? (
-    <a href={href} className={className}>
-      {value}
-    </a>
-  ) : (
-    <span className={className.replace(/text-accent/g, '')}>{value}</span>
-  )
-}

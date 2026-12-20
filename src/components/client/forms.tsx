@@ -143,7 +143,7 @@ function AdmissionFormInner({
       noValidate
       className={
         desktop
-          ? 'relative grid grid-cols-2 gap-x-5 gap-y-7'
+          ? 'relative grid grid-cols-1 gap-x-5 gap-y-6 tab:grid-cols-2 tab:gap-y-7'
           : 'relative grid flex-[2_1_400px] grid-cols-1 gap-x-5 gap-y-6 tab:grid-cols-2'
       }
     >

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { ArrowRight } from '@/components/icons'
-import { MobileNewsList } from '@/components/MobileNewsList'
+
 import { CmsImage, PageHero, SmartLink } from '@/components/ui'
 import { NEWS_CATEGORIES } from '@/collections/content'
 import { Link } from '@/i18n/navigation'
@@ -88,27 +88,16 @@ export default async function NewsListPage({ params, searchParams }: Props) {
 
   return (
     <>
-      {/* Telefon (≤720px): alohida ko'rinish */}
-      <MobileNewsList
-        t={t}
-        title={t.raw('titles.news') as [string, string]}
-        cats={[
-          { label: t('common.all'), href: href(), on: !cat },
-          ...CATS.map((c) => ({ label: t(`news.categories.${c}`), href: href(c), on: cat === c })),
-        ]}
-        news={items}
-        page={page}
-        totalPages={news.totalPages}
-        pageHref={(p) => href(cat, p)}
-      />
-
       {/* Kompyuter (≥1101px, S variant): turkumlar — chiziqli tab; bosh xabar + 2 ta so'nggi;
           3 ustunli kartalar; oldingi/keyingi sahifalash; pastda ijtimoiy tarmoqlar */}
-      <div className="max-tab:hidden">
+      <div>
         <PageHero crumbs={crumbs} parts={t.raw('titles.news')} lead={t('news.lead')} />
         <section className="wrap pt-8">
           <div className="flex items-end justify-between gap-8 border-b border-line">
-            <nav aria-label={t('news.filterLabel')} className="flex gap-8">
+            <nav
+              aria-label={t('news.filterLabel')}
+              className="flex min-w-0 gap-6 overflow-x-auto [scrollbar-width:none] max-tab:-mx-4 max-tab:px-4 tab:gap-8"
+            >
               {[
                 { c: undefined, label: t('common.all') },
                 ...CATS.map((c) => ({ c, label: t(`news.categories.${c}`) })),
@@ -119,7 +108,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
                     key={c ?? 'all'}
                     href={href(c)}
                     aria-current={on ? 'page' : undefined}
-                    className={`relative -mb-px pb-4 text-base font-bold transition-colors duration-150 ease-out after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-left after:bg-accent after:transition-transform after:duration-200 after:ease-[cubic-bezier(.23,1,.32,1)] ${on ? 'text-accent after:scale-x-100' : 'text-muted after:scale-x-0 hover:text-ink'}`}
+                    className={`relative -mb-px flex-none pb-4 text-base font-bold whitespace-nowrap transition-colors duration-150 ease-out after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-left after:bg-accent after:transition-transform after:duration-200 after:ease-[cubic-bezier(.23,1,.32,1)] ${on ? 'text-accent after:scale-x-100' : 'text-muted after:scale-x-0 hover:text-ink'}`}
                   >
                     {label}
                   </Link>
@@ -127,7 +116,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
               })}
             </nav>
             {news.totalPages > 1 && (
-              <span className="pb-4 text-sm font-bold text-subtle tabular-nums">
+              <span className="pb-4 text-sm font-bold text-subtle tabular-nums max-tab:hidden">
                 {t('news.pageOf', { page, total: news.totalPages })}
               </span>
             )}
@@ -203,7 +192,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
               )}
               {top.length > 0 && grid.length > 0 && <div className="h-px bg-line" />}
               {grid.length > 0 && (
-                <div className="grid grid-cols-3 gap-x-7 gap-y-10">
+                <div className="grid gap-8 tab:grid-cols-2 tab:gap-x-7 tab:gap-y-10 lap:grid-cols-3">
                   {grid.map((n, i) => (
                     <Link
                       key={n.slug}
@@ -291,14 +280,14 @@ export default async function NewsListPage({ params, searchParams }: Props) {
                 <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
                   {t('news.socialEyebrow')}
                 </span>
-                <h2 className="m-0 text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
+                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
                   {t('news.socialTitle')}
                 </h2>
                 <p className="m-0 text-xl leading-[1.6] font-medium text-subtle">
                   {t('news.socialLead')}
                 </p>
               </div>
-              <div className="flex justify-end gap-3">
+              <div className="flex flex-wrap gap-3 lap:justify-end">
                 {socials.map((x) => (
                   <SmartLink
                     key={x.href}
