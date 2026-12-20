@@ -76,7 +76,7 @@ export default async function ProgramsPage({ params }: Props) {
         phone={site.phone}
       />
       {/* Kompyuter (≥1101px): sarlavha va katalog-jadval (kartalar + narxlar bitta ro'yxatda) */}
-      <div className="max-lap:hidden">
+      <div className="max-tab:hidden">
         <section className="wrap pt-6">
           <div className="flex max-w-[760px] flex-col gap-[18px]">
             <Crumbs
@@ -95,7 +95,7 @@ export default async function ProgramsPage({ params }: Props) {
       </div>
 
       {/* Planshet (721–1100px) */}
-      <div className="max-tab:hidden lap:hidden">
+      <div className="max-tab:hidden tab:hidden">
         <PageHero
           h1={false}
           crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.programs') }]}

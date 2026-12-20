@@ -22,7 +22,9 @@ export type CatalogRow = {
   level: ProgramLevel
 }
 
-const COLS = 'grid grid-cols-[132px_minmax(0,1fr)_104px_128px_210px_44px] items-center gap-7'
+// Planshetda davomiylik va til ustunlari yashirinadi (sig'ishi uchun)
+const COLS =
+  'grid grid-cols-[96px_minmax(0,1fr)_auto_44px] items-center gap-5 lap:grid-cols-[132px_minmax(0,1fr)_104px_128px_210px_44px] lap:gap-7'
 
 /**
  * Kompyuter (≥1101px): ta'lim yo'nalishlari katalog-jadval ko'rinishida. Har yo'nalish keng
@@ -78,8 +80,8 @@ export function ProgramsCatalog({ rows, note }: { rows: CatalogRow[]; note?: str
         >
           <span>{t('programs.colDegree')}</span>
           <span>{t('programs.colProgram')}</span>
-          <span>{t('programs.mDuration')}</span>
-          <span>{t('programs.colLanguage')}</span>
+          <span className="max-lap:hidden">{t('programs.mDuration')}</span>
+          <span className="max-lap:hidden">{t('programs.colLanguage')}</span>
           <span className="text-right">{t('programs.mTuition')}</span>
           <span />
         </div>
@@ -111,10 +113,12 @@ export function ProgramsCatalog({ rows, note }: { rows: CatalogRow[]; note?: str
                         <span className="text-[15px] leading-[1.55] text-muted">{r.summary}</span>
                       )}
                     </span>
-                    <span className="text-base font-bold text-ink">
+                    <span className="text-base font-bold text-ink max-lap:hidden">
                       {r.years ? `${r.years} ${t('common.years')}` : '—'}
                     </span>
-                    <span className="text-base font-bold text-ink">{r.language}</span>
+                    <span className="text-base font-bold text-ink max-lap:hidden">
+                      {r.language}
+                    </span>
                     <span className="text-right text-base font-bold text-ink tabular-nums">
                       {r.price}
                     </span>

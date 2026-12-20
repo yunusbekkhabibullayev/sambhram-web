@@ -109,8 +109,8 @@ export default async function LifePage({ params }: Props) {
       />
       <div className="max-tab:hidden">
         {/* Kompyuter (≥1101px): sarlavha, ostida chapda rasm-karta (sarlavha rasm ustida),
-            o'ngda yaqin tadbirlar. Planshetda eski banner (lap:hidden) */}
-        <section className="wrap pt-6 max-lap:hidden" data-no-reveal>
+            o'ngda yaqin tadbirlar. Planshetda eski banner (tab:hidden) */}
+        <section className="wrap pt-6 max-tab:hidden" data-no-reveal>
           <div className="flex max-w-[820px] flex-col gap-[18px]">
             <Crumbs items={[{ label: t('common.home'), href: '/' }, { label: t('nav.life') }]} />
             <AccentTitle parts={t.raw('titles.life')} />
@@ -118,7 +118,7 @@ export default async function LifePage({ params }: Props) {
           </div>
           {(mediaUrl(g.image, 'hero') || lifeEvents.length > 0) && (
             <div
-              className={`mt-9 grid gap-7 ${mediaUrl(g.image, 'hero') && lifeEvents.length > 0 ? 'grid-cols-[minmax(0,1fr)_380px]' : ''}`}
+              className={`mt-9 grid gap-7 ${mediaUrl(g.image, 'hero') && lifeEvents.length > 0 ? 'lap:grid-cols-[minmax(0,1fr)_380px]' : ''}`}
             >
               {mediaUrl(g.image, 'hero') &&
                 (() => {
@@ -225,7 +225,7 @@ export default async function LifePage({ params }: Props) {
           )}
         </section>
 
-        <div className="lap:hidden">
+        <div className="tab:hidden">
           <PageBanner
             h1={false}
             crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.life') }]}
@@ -257,8 +257,8 @@ export default async function LifePage({ params }: Props) {
             })
             const main = items.find((x) => x.num)
             return (
-              <section className="wrap section max-lap:hidden">
-                <div className="grid grid-cols-[5fr_7fr] items-start gap-16">
+              <section className="wrap section max-tab:hidden">
+                <div className="grid lap:grid-cols-[5fr_7fr] items-start gap-16">
                   <div className="flex flex-col gap-2.5">
                     <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
                       {t('nav.life')}
@@ -323,7 +323,7 @@ export default async function LifePage({ params }: Props) {
           })()}
 
         {facilities.length > 0 && (
-          <section className="wrap section lap:hidden">
+          <section className="wrap section tab:hidden">
             <h2 className="h2 mb-6">{t('life.campus')}</h2>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-5">
               {facilities.map((f, i) => {
@@ -379,8 +379,8 @@ export default async function LifePage({ params }: Props) {
         {/* Kompyuter (N variant): chapda sarlavha va "qanday qo'shilish", o'ngda
             kulrang "01–08" raqamli 2 ustunli ro'yxat (kartasiz, hover'siz) */}
         {clubs.docs.length > 0 && (
-          <section className="wrap section max-lap:hidden">
-            <div className="grid grid-cols-[5fr_7fr] items-start gap-16">
+          <section className="wrap section max-tab:hidden">
+            <div className="grid lap:grid-cols-[5fr_7fr] items-start gap-16">
               <div className="flex flex-col gap-2.5">
                 <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
                   {t('nav.life')}
@@ -428,7 +428,7 @@ export default async function LifePage({ params }: Props) {
         )}
 
         {clubs.docs.length > 0 && (
-          <section className="wrap section lap:hidden">
+          <section className="wrap section tab:hidden">
             <h2 className="h2 mb-6">{t('life.clubs')}</h2>
             <div className="grid grid-cols-[repeat(auto-fill,minmax(min(260px,100%),1fr))] gap-4">
               {clubs.docs.map((c) => (
@@ -455,7 +455,7 @@ export default async function LifePage({ params }: Props) {
           (() => {
             const [lead, ...rest] = sport.docs.map((n) => toNewsItem(n, locale, t))
             return (
-              <section className="wrap section max-lap:hidden">
+              <section className="wrap section max-tab:hidden">
                 <div className="mb-10 flex items-end justify-between gap-10">
                   <div className="flex flex-col gap-2.5">
                     <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
@@ -476,7 +476,7 @@ export default async function LifePage({ params }: Props) {
                   </Link>
                 </div>
                 <div
-                  className={`grid items-start gap-10 ${rest.length ? 'grid-cols-[7fr_5fr]' : ''}`}
+                  className={`grid items-start gap-10 ${rest.length ? 'lap:grid-cols-[7fr_5fr]' : ''}`}
                 >
                   <Link
                     href={`/yangiliklar/${lead.slug}`}
@@ -533,7 +533,7 @@ export default async function LifePage({ params }: Props) {
           })()}
 
         {sport.docs.length > 0 && (
-          <section className="wrap section lap:hidden">
+          <section className="wrap section tab:hidden">
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
               <div className="flex max-w-[720px] flex-col gap-2.5">
                 <h2 className="h2">{t('life.sportTitle')}</h2>
@@ -559,7 +559,7 @@ export default async function LifePage({ params }: Props) {
         {(lifeEvents.length > 0 || hasSupport) && (
           <section
             id="tadbirlar"
-            className={`wrap section grid scroll-mt-6 items-start gap-16 max-lap:hidden ${lifeEvents.length > 0 ? 'grid-cols-[5fr_7fr]' : ''}`}
+            className={`wrap section grid scroll-mt-6 items-start gap-16 max-tab:hidden ${lifeEvents.length > 0 ? 'lap:grid-cols-[5fr_7fr]' : ''}`}
           >
             <div className="flex flex-col gap-2.5">
               {lifeEvents.length > 0 && (
@@ -645,7 +645,7 @@ export default async function LifePage({ params }: Props) {
 
         {(hasEvents || hasSupport) && (
           <section
-            className={`wrap section grid gap-6 lap:hidden ${hasEvents && hasSupport ? 'lap:grid-cols-[2fr_1fr]' : ''}`}
+            className={`wrap section grid gap-6 tab:hidden ${hasEvents && hasSupport ? 'lap:grid-cols-[2fr_1fr]' : ''}`}
           >
             {hasEvents && (
               <div className="flex flex-col">

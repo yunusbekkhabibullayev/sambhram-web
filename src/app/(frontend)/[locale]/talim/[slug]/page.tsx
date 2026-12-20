@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import type { CSSProperties } from 'react'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 
@@ -110,7 +111,7 @@ export default async function ProgramPage({ params }: Props) {
         phone={site.phone}
       />
       {/* Kompyuter (≥1101px): kulrang sarlavha, o'ngda yopishib turuvchi ma'lumot kartasi (D variant) */}
-      <div className="max-lap:hidden">
+      <div className="max-tab:hidden">
         <div className="wrap pt-6" data-no-reveal>
           <section>
             <div className="flex flex-col gap-[18px]">
@@ -275,10 +276,8 @@ export default async function ProgramPage({ params }: Props) {
                 </Link>
               </div>
               <ul
-                className="m-0 grid list-none gap-4 p-0"
-                style={{
-                  gridTemplateColumns: `repeat(${Math.min(others.length, 4)}, minmax(0, 1fr))`,
-                }}
+                className="m-0 grid list-none grid-cols-2 gap-4 p-0 lap:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
+                style={{ '--n': Math.min(others.length, 4) } as CSSProperties}
               >
                 {others.map((x) => {
                   const master = x.level === 'master'
@@ -327,7 +326,7 @@ export default async function ProgramPage({ params }: Props) {
       </div>
 
       {/* Planshet (721–1100px) */}
-      <div className="max-tab:hidden lap:hidden">
+      <div className="max-tab:hidden tab:hidden">
         <section className="wrap pt-6" data-no-reveal>
           <div className="phd relative flex min-h-[300px] flex-col justify-end gap-[18px] overflow-hidden rounded-[28px] text-white tab:min-h-[380px]">
             {mediaUrl(p.cover) && (

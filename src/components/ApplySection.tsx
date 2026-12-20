@@ -32,7 +32,7 @@ export async function ApplySection({ locale }: { locale: Locale }) {
     >
       {/* Kompyuter: belgi, sarlavha va izoh; chapda (400px) "Qanday ishlaydi" — 3 qadam va telefon,
         o'ngda oq kartada forma; ikkala blok bir xil balandlikda */}
-      <div className="grid grid-cols-[400px_minmax(0,1fr)] overflow-hidden rounded-3xl border border-[#E4E7EC] bg-white max-lap:hidden nav:grid-cols-[460px_minmax(0,1fr)]">
+      <div className="grid lap:grid-cols-[400px_minmax(0,1fr)] overflow-hidden rounded-3xl border border-[#E4E7EC] bg-white max-tab:hidden nav:grid-cols-[460px_minmax(0,1fr)]">
         {/* Qizil panel: tepada sarlavha, o'rtada qadamlar (bo'sh joyni teng to'ldiradi, chiziq bilan bog'langan),
           pastda telefon kartasi */}
         <div className="flex flex-col gap-8 bg-accent px-9 py-14 text-white nav:px-12">
@@ -89,11 +89,11 @@ export async function ApplySection({ locale }: { locale: Locale }) {
           <AdmissionForm programs={options} desktop />
         </div>
       </div>
-      <h2 className="h2 mb-6 max-tab:hidden lap:hidden">{t('about.applyTitle')}</h2>
+      <h2 className="h2 mb-6 max-tab:hidden tab:hidden">{t('about.applyTitle')}</h2>
       <div className="mb-3.5 tab:hidden">
         <TabHead>{t('about.applyTitle')}</TabHead>
       </div>
-      <div className="flex flex-wrap gap-10 lap:hidden rounded-[28px] border-[1.5px] border-line px-5 py-7 max-tab:flex-col max-tab:gap-3.5 max-tab:rounded-none max-tab:border-0 max-tab:bg-transparent max-tab:p-0 tab:p-12">
+      <div className="flex flex-wrap gap-10 tab:hidden rounded-[28px] border-[1.5px] border-line px-5 py-7 max-tab:flex-col max-tab:gap-3.5 max-tab:rounded-none max-tab:border-0 max-tab:bg-transparent max-tab:p-0 tab:p-12">
         <div className="flex flex-[1_1_260px] flex-col gap-6 max-tab:contents">
           <p className="m-0 max-w-[440px] text-lg leading-[1.6] text-ink max-tab:text-base max-tab:leading-[1.55] max-tab:text-[#6B7280] tab:text-[22px]">
             {t('about.applyLead')}

@@ -72,8 +72,8 @@ export default async function AdmissionPage({ params }: Props) {
       />
       <div className="max-tab:hidden">
         {/* Kompyuter (≥1101px): sarlavha, bosqichlar, sanalar va hujjatlar — Ta'lim uslubida (A variant).
-            Planshet uchun pastdagi eski bloklar (lap:hidden) o'zgarmagan */}
-        <div className="max-lap:hidden">
+            Planshet uchun pastdagi eski bloklar (tab:hidden) o'zgarmagan */}
+        <div className="max-tab:hidden">
           <PageHero
             crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.admission') }]}
             parts={titleParts}
@@ -119,7 +119,7 @@ export default async function AdmissionPage({ params }: Props) {
                   </a>
                 )}
               </div>
-              <ol className="m-0 mt-10 grid list-none grid-cols-4 gap-8 p-0">
+              <ol className="m-0 mt-10 grid list-none grid-cols-2 gap-8 p-0 lap:grid-cols-4">
                 {(a.steps ?? []).map((s, i) => (
                   <li
                     key={s.id ?? i}
@@ -194,7 +194,7 @@ export default async function AdmissionPage({ params }: Props) {
           )}
         </div>
 
-        <div className="lap:hidden">
+        <div className="tab:hidden">
           <PageHero
             h1={false}
             crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.admission') }]}
@@ -271,7 +271,7 @@ export default async function AdmissionPage({ params }: Props) {
 
         {/* Kompyuter: Ta'lim sahifasidagi grant kartasi (chegirma pulda); planshetda eski qizil blok */}
         {grant && (
-          <section className="wrap section max-lap:hidden">
+          <section className="wrap section max-tab:hidden">
             <GrantCard
               t={t}
               grantNote={a.grantNote}
@@ -281,7 +281,7 @@ export default async function AdmissionPage({ params }: Props) {
           </section>
         )}
         {grant && (
-          <section className="wrap section lap:hidden">
+          <section className="wrap section tab:hidden">
             <div
               data-reveal
               className="flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-[linear-gradient(120deg,color-mix(in_srgb,var(--accent)_80%,#000)_0%,var(--accent)_55%,color-mix(in_srgb,var(--accent)_75%,#ff3b5c)_100%)] p-7 text-white tab:p-10"
@@ -303,7 +303,7 @@ export default async function AdmissionPage({ params }: Props) {
           <section id="faq" className="wrap section scroll-mt-6">
             {/* Kompyuter: A variant — 40px sarlavha, chapda "Savolingizni topmadingizmi?" va telefon,
                 o'ngda bosh sahifadagi kulrang "01" raqamli ro'yxat */}
-            <div className="grid grid-cols-[5fr_7fr] items-start gap-16 max-lap:hidden">
+            <div className="grid lap:grid-cols-[5fr_7fr] items-start gap-16 max-tab:hidden">
               <div className="flex flex-col">
                 <span className="mb-3 text-xs font-bold tracking-[.12em] text-accent uppercase">
                   {t('home.faqEyebrow')}
@@ -337,7 +337,7 @@ export default async function AdmissionPage({ params }: Props) {
                 }))}
               />
             </div>
-            <div className="grid items-start gap-10 lap:hidden">
+            <div className="grid items-start gap-10 tab:hidden">
               <div className="flex flex-col">
                 <span className="mb-3 text-xs font-bold tracking-[.12em] text-accent uppercase">
                   {t('home.faqEyebrow')}

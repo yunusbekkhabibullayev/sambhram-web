@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react'
+
 import { ArrowRight } from '@/components/icons'
 
 type Step = { id?: string | null; title: string; text?: string | null; optional?: boolean | null }
@@ -27,7 +29,7 @@ export function AdmissionSteps({
   return (
     <section className="wrap section">
       {/* Kompyuter */}
-      <div className="flex flex-col gap-10 rounded-[28px] bg-soft p-10 max-lap:hidden min-[1280px]:p-14">
+      <div className="flex flex-col gap-10 rounded-[28px] bg-soft p-10 max-tab:hidden min-[1280px]:p-14">
         <div className="flex items-end justify-between gap-10">
           <div className="flex max-w-[640px] flex-col gap-3.5">
             {kicker && (
@@ -49,8 +51,8 @@ export function AdmissionSteps({
           )}
         </div>
         <ol
-          className="m-0 grid list-none gap-5 p-0"
-          style={{ gridTemplateColumns: `repeat(${Math.min(steps.length, 4)}, minmax(0, 1fr))` }}
+          className="m-0 grid list-none grid-cols-2 gap-5 p-0 lap:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
+          style={{ '--n': Math.min(steps.length, 4) } as CSSProperties}
         >
           {steps.map((s, i) => (
             <li
@@ -83,7 +85,7 @@ export function AdmissionSteps({
       </div>
 
       {/* Telefon va planshet */}
-      <div className="rounded-[28px] bg-soft p-6 tab:p-10 lap:hidden">
+      <div className="rounded-[28px] bg-soft p-6 tab:p-10 tab:hidden">
         <h2 className="h2 mb-4">{title}</h2>
         {lead && <p className="m-0 mb-8 text-lg leading-[1.6] text-body">{lead}</p>}
         <ol className="m-0 flex list-none flex-col p-0">

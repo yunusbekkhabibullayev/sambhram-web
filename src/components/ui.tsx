@@ -176,13 +176,13 @@ export const PageBanner = ({
 }) => (
   <section className="wrap pt-6" data-no-reveal>
     {/* Kompyuter: sarlavha boshqa sahifalardagi kabi oq fonda, rasm ostida */}
-    <div className="flex max-w-[760px] flex-col gap-[18px] max-lap:hidden">
+    <div className="flex max-w-[760px] flex-col gap-[18px] max-tab:hidden">
       <Crumbs items={crumbs} />
       <AccentTitle parts={parts} heading={h1} />
       {lead && <p className="lead m-0">{lead}</p>}
     </div>
     <div
-      className={`phd relative flex min-h-[260px] flex-col justify-end overflow-hidden rounded-[28px] text-white tab:min-h-[360px] lap:mt-10 lap:h-[clamp(300px,calc(100svh-390px),480px)] lap:min-h-0 ${mediaUrl(media, 'hero') ? '' : 'lap:hidden'}`}
+      className={`phd relative flex min-h-[260px] flex-col justify-end overflow-hidden rounded-[28px] text-white tab:min-h-[360px] lap:mt-10 lap:h-[clamp(300px,calc(100svh-390px),480px)] lap:min-h-0 ${mediaUrl(media, 'hero') ? '' : 'tab:hidden'}`}
     >
       {mediaUrl(media, 'hero') && (
         <>
@@ -195,11 +195,11 @@ export const PageBanner = ({
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(0deg,rgba(10,6,8,.78)_0%,rgba(10,6,8,.35)_45%,rgba(10,6,8,0)_75%)] lap:hidden"
+            className="absolute inset-0 bg-[linear-gradient(0deg,rgba(10,6,8,.78)_0%,rgba(10,6,8,.35)_45%,rgba(10,6,8,0)_75%)] tab:hidden"
           />
         </>
       )}
-      <div className="relative flex flex-col gap-3 p-6 tab:p-10 lap:hidden">
+      <div className="relative flex flex-col gap-3 p-6 tab:p-10 tab:hidden">
         <Crumbs light items={crumbs} />
         <div role="heading" aria-level={1} className="h1 text-white">
           {parts.join('')}

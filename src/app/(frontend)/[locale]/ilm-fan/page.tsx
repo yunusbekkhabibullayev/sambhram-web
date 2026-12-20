@@ -186,7 +186,7 @@ export default async function SciencePage({ params }: Props) {
       />
       <div className="max-tab:hidden">
         {/* Planshet (721–1100px): umumiy sarlavha */}
-        <div className="lap:hidden">
+        <div className="tab:hidden">
           <PageHero
             h1={false}
             crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.science') }]}
@@ -197,7 +197,7 @@ export default async function SciencePage({ params }: Props) {
         {/* Kompyuter (≥1101px, S variant): chapda sarlavha va bo'lim tugmachalari, o'ngda eng so'nggi
             ilm-fan yangiligi rasm bilan (Talabalar hayoti sarlavhasi kabi) */}
         <section
-          className={`wrap grid items-center gap-14 pt-6 max-lap:hidden ${heroNews ? 'grid-cols-2' : ''}`}
+          className={`wrap grid items-center gap-14 pt-6 max-tab:hidden ${heroNews ? 'grid-cols-2' : ''}`}
           data-no-reveal
         >
           <div className="flex flex-col gap-[18px]">
@@ -256,7 +256,7 @@ export default async function SciencePage({ params }: Props) {
         </section>
 
         {/* Planshet: qizil raqamlar bloki (kompyuterda — pastdagi bir qatorli raqamlar) */}
-        <div className="lap:hidden">
+        <div className="tab:hidden">
           <NumbersBlock
             title={t('science.inNumbers')}
             stats={stats}
@@ -267,7 +267,7 @@ export default async function SciencePage({ params }: Props) {
 
         {/* Kompyuter (S variant): uch raqam teng — bir qatorda, chiziq bilan ajratilgan */}
         {stats.length > 0 && (
-          <section className="wrap section grid grid-cols-[5fr_7fr] items-center gap-16 max-lap:hidden">
+          <section className="wrap section grid lap:grid-cols-[5fr_7fr] items-center gap-16 max-tab:hidden">
             {secHead(t('home.statsEyebrow'), t('science.inNumbers'), t('science.numbersLead'))}
             <div
               className="grid"
@@ -300,7 +300,7 @@ export default async function SciencePage({ params }: Props) {
         {centers.docs.length > 0 && (
           <section
             id="markazlar"
-            className="wrap section grid scroll-mt-6 grid-cols-[5fr_7fr] items-start gap-16 max-lap:hidden"
+            className="wrap section grid scroll-mt-6 lap:grid-cols-[5fr_7fr] items-start gap-16 max-tab:hidden"
           >
             {secHead(t('nav.science'), t('science.centers'), t('science.centersLead'))}
             <ol className="m-0 list-none border-b border-line p-0">
@@ -341,7 +341,7 @@ export default async function SciencePage({ params }: Props) {
           (() => {
             const [lead, ...rest] = newsItems
             return (
-              <section className="wrap section max-lap:hidden">
+              <section className="wrap section max-tab:hidden">
                 <div className="mb-10 flex items-end justify-between gap-10">
                   {secHead(t('nav.science'), t('science.newsTitle'), t('science.newsLead'))}
                   <Link
@@ -352,7 +352,7 @@ export default async function SciencePage({ params }: Props) {
                   </Link>
                 </div>
                 <div
-                  className={`grid items-start gap-10 ${rest.length ? 'grid-cols-[7fr_5fr]' : ''}`}
+                  className={`grid items-start gap-10 ${rest.length ? 'lap:grid-cols-[7fr_5fr]' : ''}`}
                 >
                   <Link
                     href={`/yangiliklar/${lead.slug}`}
@@ -413,7 +413,7 @@ export default async function SciencePage({ params }: Props) {
         {(events.docs.length > 0 || journalName) && (
           <section
             id="tadbirlar"
-            className={`wrap section grid scroll-mt-6 items-start gap-16 max-lap:hidden ${events.docs.length > 0 ? 'grid-cols-[5fr_7fr]' : ''}`}
+            className={`wrap section grid scroll-mt-6 items-start gap-16 max-tab:hidden ${events.docs.length > 0 ? 'lap:grid-cols-[5fr_7fr]' : ''}`}
           >
             <div className="flex flex-col gap-2.5">
               {events.docs.length > 0 &&
@@ -485,7 +485,7 @@ export default async function SciencePage({ params }: Props) {
         {realGrants.length > 0 && (
           <section
             id="grantlar"
-            className="wrap section grid scroll-mt-6 grid-cols-[5fr_7fr] items-start gap-16 max-lap:hidden"
+            className="wrap section grid scroll-mt-6 lap:grid-cols-[5fr_7fr] items-start gap-16 max-tab:hidden"
           >
             {secHead(t('nav.science'), t('science.grants'), t('science.grantsLead'))}
             <ul className="m-0 list-none border-b border-line p-0">
@@ -519,7 +519,7 @@ export default async function SciencePage({ params }: Props) {
         )}
 
         {centers.docs.length > 0 && (
-          <section className="wrap section lap:hidden">
+          <section className="wrap section tab:hidden">
             <h2 className="h2 mb-6">{t('science.centers')}</h2>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-5">
               {centers.docs.map((c, i) => {
@@ -565,7 +565,7 @@ export default async function SciencePage({ params }: Props) {
         )}
 
         {news.docs.length > 0 && (
-          <section className="wrap section lap:hidden">
+          <section className="wrap section tab:hidden">
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
               <div className="flex max-w-[720px] flex-col gap-2.5">
                 <h2 className="h2">{t('science.newsTitle')}</h2>
@@ -587,7 +587,7 @@ export default async function SciencePage({ params }: Props) {
 
         {(events.docs.length > 0 || journalName) && (
           <section
-            className={`wrap section grid gap-8 lap:hidden ${events.docs.length > 0 && journalName ? 'lap:grid-cols-[2fr_1fr]' : ''}`}
+            className={`wrap section grid gap-8 tab:hidden ${events.docs.length > 0 && journalName ? 'lap:grid-cols-[2fr_1fr]' : ''}`}
           >
             {events.docs.length > 0 && (
               <div className="flex flex-col gap-10">
@@ -637,7 +637,7 @@ export default async function SciencePage({ params }: Props) {
         )}
 
         {realGrants.length > 0 && (
-          <section className="wrap section lap:hidden">
+          <section className="wrap section tab:hidden">
             <h2 className="h2 mb-6">{t('science.grants')}</h2>
             <div className="overflow-x-auto rounded-[20px] border border-line">
               <table className="w-full min-w-[640px] border-collapse text-base tab:text-lg">

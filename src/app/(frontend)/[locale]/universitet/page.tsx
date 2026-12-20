@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import type { CSSProperties } from 'react'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import Image from 'next/image'
 
@@ -96,7 +97,7 @@ export default async function AboutPage({ params }: Props) {
       <div className="max-tab:hidden">
         {/* Bo'limlar tartibi misol saytdagi "About" sahifasidek:
           banner → missiya → universitet haqida → tarix → raqamlar → qadriyatlar → ... */}
-        <div className="lap:hidden">
+        <div className="tab:hidden">
           <PageBanner
             h1={false}
             crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.about') }]}
@@ -107,8 +108,8 @@ export default async function AboutPage({ params }: Props) {
 
         {/* Kompyuter (≥1101px): matn rasm tepasida, rasm alohida, ostida fakt kartalari.
           Rasm balandligi ekranga qarab: hero kartalar bilan birinchi ekranga sigadi */}
-        <section className="wrap pt-6 max-lap:hidden" data-no-reveal>
-          <div className="grid grid-cols-[auto_minmax(0,720px)] justify-between gap-16 pt-1 pb-6">
+        <section className="wrap pt-6 max-tab:hidden" data-no-reveal>
+          <div className="grid lap:grid-cols-[auto_minmax(0,720px)] justify-between gap-16 pt-1 pb-6">
             <div className="flex flex-col justify-between gap-3">
               <div className="flex items-center gap-3 [&_.crumbs]:text-sm [&_[aria-current]]:font-bold [&_[aria-current]]:text-accent">
                 <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
@@ -145,15 +146,17 @@ export default async function AboutPage({ params }: Props) {
               />
             )}
           </div>
-          <ul className="relative m-0 mx-10 -mt-16 grid list-none grid-cols-3 gap-5 p-0">
+          <ul className="relative m-0 mx-6 -mt-16 grid list-none grid-cols-3 gap-4 p-0 lap:mx-10 lap:gap-5">
             {([1, 2, 3] as const).map((n) => (
               <li
                 key={n}
-                className="flex flex-col gap-2.5 rounded-[20px] border border-line bg-white px-8 py-7 shadow-[0_18px_36px_-22px_rgba(16,24,40,.35)]"
+                className="flex flex-col gap-2.5 rounded-[20px] border border-line bg-white px-5 py-6 lap:px-8 lap:py-7 shadow-[0_18px_36px_-22px_rgba(16,24,40,.35)]"
               >
                 <span className="text-sm font-extrabold tracking-[.08em] text-accent">0{n}</span>
-                <b className="text-[26px] leading-[1.15] text-ink">{t(`about.dFact${n}Title`)}</b>
-                <span className="text-base leading-normal text-subtle">
+                <b className="text-xl leading-[1.15] text-ink lap:text-[26px]">
+                  {t(`about.dFact${n}Title`)}
+                </b>
+                <span className="text-[15px] leading-normal text-subtle lap:text-base">
                   {t(`about.dFact${n}Text`)}
                 </span>
               </li>
@@ -163,7 +166,7 @@ export default async function AboutPage({ params }: Props) {
 
         {/* Planshet: universitet haqida */}
         {paragraphs.length > 0 && (
-          <section className="wrap section grid gap-5 lap:hidden">
+          <section className="wrap section grid gap-5 tab:hidden">
             <h2 className="h2s">{t('about.aboutTitle')}</h2>
             <div className="flex flex-col gap-4">
               {paragraphs.map((x, i) => (
@@ -177,7 +180,7 @@ export default async function AboutPage({ params }: Props) {
 
         {/* Planshet: missiya — rasm va matn ustma-ust */}
         {a.mission && (
-          <section className="wrap section grid items-center gap-6 lap:hidden">
+          <section className="wrap section grid items-center gap-6 tab:hidden">
             <CmsImage
               media={a.missionImage}
               label={t('common.photo')}
@@ -194,7 +197,7 @@ export default async function AboutPage({ params }: Props) {
 
         {/* Kompyuter: qisqacha ma'lumot — chapda matn, o'ngda dasturlar ro'yxati */}
         {paragraphs.length > 0 && (
-          <section className="wrap section grid grid-cols-[minmax(0,1fr)_460px] items-start gap-16 max-lap:hidden">
+          <section className="wrap section grid lap:grid-cols-[minmax(0,1fr)_460px] items-start gap-16 max-tab:hidden">
             <div className="flex flex-col gap-[22px]">
               <div className="flex flex-col gap-3.5">
                 <span className="flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-accent uppercase">
@@ -261,7 +264,7 @@ export default async function AboutPage({ params }: Props) {
 
         {/* Kompyuter (≥1101px): missiya keng rasm ustida */}
         {a.mission && (
-          <section className="wrap section max-lap:hidden">
+          <section className="wrap section max-tab:hidden">
             <div className="relative h-[520px] overflow-hidden rounded-[28px] bg-ink text-white">
               {mediaUrl(a.missionImage, 'hero') && (
                 <Image
@@ -291,7 +294,7 @@ export default async function AboutPage({ params }: Props) {
 
         {/* Planshet: tarix — kulrang blokda yil (katta), nuqta va voqea */}
         {!!a.history?.length && (
-          <section className="wrap section lap:hidden">
+          <section className="wrap section tab:hidden">
             <h2 className="h2 mb-6">{t('about.history')}</h2>
             <ol className="m-0 flex list-none flex-col rounded-3xl bg-soft p-6 tab:p-10 lap:p-12">
               {a.history.map((h, i) => (
@@ -320,7 +323,7 @@ export default async function AboutPage({ params }: Props) {
 
         {/* Kompyuter: tarix — gorizontal vaqt chizig'i; ikki davr, asosiy sana 2021 */}
         {history.length > 0 && (
-          <section className="wrap section flex flex-col gap-10 max-lap:hidden">
+          <section className="wrap section flex flex-col gap-10 max-tab:hidden">
             <div className="flex items-end justify-between gap-12">
               <div className="flex flex-col gap-3.5">
                 <span className="flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-accent uppercase">
@@ -335,11 +338,12 @@ export default async function AboutPage({ params }: Props) {
                 {t('about.dHistLead')}
               </p>
             </div>
-            <div>
+            {/* Planshetda tarix chizig'i gorizontal suriladi (ustunlar siqilmasligi uchun) */}
+            <div className="max-lap:-mx-8 max-lap:overflow-x-auto max-lap:px-8 max-lap:pb-3">
               {founded > 0 && (
                 <div
                   aria-hidden="true"
-                  className="grid"
+                  className="grid max-lap:min-w-[940px]"
                   style={{ gridTemplateColumns: `repeat(${history.length}, minmax(0, 1fr))` }}
                 >
                   {[
@@ -367,7 +371,7 @@ export default async function AboutPage({ params }: Props) {
                 </div>
               )}
               <ol
-                className="m-0 mt-6 grid list-none p-0"
+                className="m-0 mt-6 grid list-none p-0 max-lap:min-w-[940px]"
                 style={{ gridTemplateColumns: `repeat(${history.length}, minmax(0, 1fr))` }}
               >
                 {history.map((h, i) => {
@@ -415,7 +419,7 @@ export default async function AboutPage({ params }: Props) {
 
         {/* Kompyuter: raqamlar tasmasi — qizil blokda kartasiz, 5 ta teng ustun, raqam va izoh */}
         {!!a.facts?.length && (
-          <section className="wrap section max-lap:hidden">
+          <section className="wrap section max-tab:hidden">
             <div className="relative overflow-hidden rounded-[28px] bg-accent px-10 pt-14 pb-[60px] text-white">
               <span
                 aria-hidden="true"
@@ -431,8 +435,8 @@ export default async function AboutPage({ params }: Props) {
                 </h2>
               </div>
               <ul
-                className="relative m-0 grid list-none p-0"
-                style={{ gridTemplateColumns: `repeat(${a.facts.length}, minmax(0, 1fr))` }}
+                className="relative m-0 grid list-none grid-cols-3 gap-y-9 p-0 max-lap:[&>li:nth-child(3n+1)]:border-l-0 lap:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
+                style={{ '--n': a.facts.length } as CSSProperties}
               >
                 {a.facts.map((f, i) => {
                   const m = (f.value ?? '').match(/^(.*?)(\+?)$/)
@@ -456,7 +460,7 @@ export default async function AboutPage({ params }: Props) {
 
         {/* Planshet: qizil blok — logo, raqam, izoh kartalarda */}
         {!!a.facts?.length && (
-          <section className="wrap section lap:hidden">
+          <section className="wrap section tab:hidden">
             <div className="rounded-[28px] bg-[linear-gradient(120deg,color-mix(in_srgb,var(--accent)_80%,#000)_0%,var(--accent)_55%,color-mix(in_srgb,var(--accent)_75%,#ff3b5c)_100%)] p-5 tab:p-8 lap:p-12">
               <h2 className="m-0 mb-6 text-2xl font-bold text-white tab:mb-8 tab:text-[32px]">
                 {t('about.inNumbers')}
@@ -490,7 +494,7 @@ export default async function AboutPage({ params }: Props) {
 
         {/* Kompyuter: qadriyatlar — shior sarlavha, kartasiz ustunlar (tepada chiziq) */}
         {values.length > 0 && (
-          <section className="wrap section flex flex-col gap-12 max-lap:hidden">
+          <section className="wrap section flex flex-col gap-12 max-tab:hidden">
             <div className="flex flex-col gap-3.5">
               {a.values && (
                 <span className="flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-accent uppercase">
@@ -503,10 +507,8 @@ export default async function AboutPage({ params }: Props) {
               </h2>
             </div>
             <ul
-              className="m-0 grid list-none gap-12 p-0"
-              style={{
-                gridTemplateColumns: `repeat(${Math.min(values.length, 4)}, minmax(0, 1fr))`,
-              }}
+              className="m-0 grid list-none grid-cols-2 gap-10 p-0 lap:grid-cols-[repeat(var(--n),minmax(0,1fr))] lap:gap-12"
+              style={{ '--n': Math.min(values.length, 4) } as CSSProperties}
             >
               {values.map((v, i) => (
                 <li
@@ -533,7 +535,7 @@ export default async function AboutPage({ params }: Props) {
 
         {/* Planshet: qadriyatlar — tartib raqami, nomi va izohi */}
         {values.length > 0 && (
-          <section className="wrap section lap:hidden">
+          <section className="wrap section tab:hidden">
             <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
               <h2 className="h2">{t('about.ourValues')}</h2>
               {a.values && (
@@ -566,7 +568,7 @@ export default async function AboutPage({ params }: Props) {
         {leaders.docs.length > 0 && (
           <section id="rahbariyat" className="wrap section scroll-mt-6">
             {/* Kompyuter: bir qatorda teng kartalar */}
-            <div className="flex flex-col gap-10 max-lap:hidden">
+            <div className="flex flex-col gap-10 max-tab:hidden">
               <div className="flex flex-col gap-3.5">
                 <span className="flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-accent uppercase">
                   <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
@@ -577,10 +579,8 @@ export default async function AboutPage({ params }: Props) {
                 </h2>
               </div>
               <ul
-                className="m-0 grid list-none items-start gap-6 p-0"
-                style={{
-                  gridTemplateColumns: `repeat(${Math.min(leaders.docs.length, 5)}, minmax(0, 1fr))`,
-                }}
+                className="m-0 grid list-none grid-cols-3 items-start gap-6 p-0 lap:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
+                style={{ '--n': Math.min(leaders.docs.length, 5) } as CSSProperties}
               >
                 {leaders.docs.map((l) => (
                   <li key={l.id}>
@@ -607,7 +607,7 @@ export default async function AboutPage({ params }: Props) {
               </ul>
             </div>
             {/* Planshet: 5 ta teng karta */}
-            <div className="lap:hidden">
+            <div className="tab:hidden">
               <h2 className="h2 mb-6">{t('about.leadership')}</h2>
               <div className="grid grid-cols-2 gap-x-4 gap-y-8 tab:grid-cols-3 lap:grid-cols-5 lap:gap-5">
                 {leaders.docs.map((l) => (
@@ -651,7 +651,7 @@ export default async function AboutPage({ params }: Props) {
 
         {/* Kompyuter: hujjatlar rasmiy reyestr (jadval) ko'rinishida — №, hujjat, sana, manba */}
         {docs.docs.length > 0 && (
-          <section className="wrap section flex flex-col gap-9 max-lap:hidden">
+          <section className="wrap section flex flex-col gap-9 max-tab:hidden">
             <div className="flex items-end justify-between gap-12">
               <div className="flex flex-col gap-3.5">
                 <span className="flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-accent uppercase">
@@ -679,13 +679,13 @@ export default async function AboutPage({ params }: Props) {
                   <th scope="col" className="pb-3.5 font-extrabold">
                     {t('about.dDocTitle')}
                   </th>
-                  <th scope="col" className="w-[150px] pb-3.5 font-extrabold">
+                  <th scope="col" className="w-[120px] pb-3.5 font-extrabold lap:w-[150px]">
                     {t('about.dDocDate')}
                   </th>
-                  <th scope="col" className="w-[170px] pb-3.5 font-extrabold">
+                  <th scope="col" className="w-[170px] pb-3.5 font-extrabold max-lap:hidden">
                     {t('about.dDocSource')}
                   </th>
-                  <th scope="col" className="w-[190px] pb-3.5">
+                  <th scope="col" className="w-[120px] pb-3.5 lap:w-[190px]">
                     <span className="sr-only">{t('about.dDocOpen')}</span>
                   </th>
                 </tr>
@@ -727,7 +727,7 @@ export default async function AboutPage({ params }: Props) {
                       <td className="py-[22px] pr-6 text-[15px] whitespace-nowrap text-muted tabular-nums">
                         {date || '—'}
                       </td>
-                      <td className="py-[22px] pr-6 text-[15px] whitespace-nowrap text-muted">
+                      <td className="py-[22px] pr-6 text-[15px] whitespace-nowrap text-muted max-lap:hidden">
                         {source || '—'}
                       </td>
                       <td className="py-[22px] text-right whitespace-nowrap">
@@ -760,7 +760,7 @@ export default async function AboutPage({ params }: Props) {
         )}
         {/* Planshet: hujjatlar qatorlari */}
         {docs.docs.length > 0 && (
-          <section className="wrap section lap:hidden">
+          <section className="wrap section tab:hidden">
             <h2 className="h2 mb-4">{t('about.documents')}</h2>
             <div>
               {docs.docs.map((d) => (

@@ -34,7 +34,7 @@ const dIcon =
   'flex size-10 flex-none items-center justify-center rounded-[10px] bg-white/12 text-white'
 
 const col =
-  'max-lap:hidden flex flex-[0_1_200px] flex-col text-[15px] gap-0 lap:gap-2.5 [&_a]:flex [&_a]:min-h-11 [&_a]:items-center lap:[&_a]:min-h-0'
+  'max-tab:hidden flex flex-[0_1_200px] flex-col text-[15px] gap-0 lap:gap-2.5 [&_a]:flex [&_a]:min-h-11 [&_a]:items-center lap:[&_a]:min-h-0'
 
 export async function Footer({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale })
@@ -47,9 +47,10 @@ export async function Footer({ locale }: { locale: Locale }) {
       {/* Telefonda footer butun kenglikda, burchaksiz; telefon va planshetda pastda pastki menyu uchun joy */}
       {/* Kompyuter: header'dagi logotip, yorliqli aloqa (ikonka + yorliq + qiymat), teng to'rli uch menyu,
         pastki qatorda © , ijtimoiy tarmoqlar va "Yuqoriga" */}
-      <div className="rounded-3xl bg-accent px-14 pt-14 max-lap:hidden">
-        <div className="grid grid-cols-[340px_repeat(3,minmax(0,1fr))] gap-12 nav:grid-cols-[400px_repeat(3,minmax(0,1fr))]">
-          <div className="flex flex-col gap-7">
+      <div className="rounded-3xl bg-accent px-10 pt-10 max-tab:hidden lap:px-14 lap:pt-14">
+        <div className="grid grid-cols-3 gap-x-8 gap-y-10 lap:grid-cols-[340px_repeat(3,minmax(0,1fr))] lap:gap-12 nav:grid-cols-[400px_repeat(3,minmax(0,1fr))]">
+          {/* Planshetda logotip va aloqa butun qatorni egallaydi, uch menyu ostida yonma-yon */}
+          <div className="col-span-3 flex flex-col gap-7 lap:col-span-1">
             <Link
               href="/"
               className="flex items-center gap-4 self-start"
@@ -280,18 +281,18 @@ export async function Footer({ locale }: { locale: Locale }) {
           </div>
         </div>
       </div>
-      <div className="box rounded-[28px] bg-accent max-tab:rounded-none max-lap:pb-[calc(24px+env(safe-area-inset-bottom))]! lap:hidden">
+      <div className="box rounded-[28px] bg-accent max-tab:rounded-none max-lap:pb-[calc(24px+env(safe-area-inset-bottom))]! tab:hidden">
         <div className="flex flex-wrap justify-between gap-10">
           <div className="flex flex-[1_1_280px] flex-col gap-3.5">
             <Link
               href="/"
-              className="self-start rounded-2xl bg-white px-4 py-3 max-lap:hidden"
+              className="self-start rounded-2xl bg-white px-4 py-3 max-tab:hidden"
               aria-label={`SAMBHRAM ${t('header.brandSub')}`}
             >
               <Image src={logo} alt="" unoptimized className="h-12 w-auto" />
             </Link>
             {/* Telefon va planshetda sarlavhadagi kabi: dumaloq logotip, "JIZZAX" va ikki qatorda nom */}
-            <Link href="/" className="flex items-center gap-3 self-start lap:hidden">
+            <Link href="/" className="flex items-center gap-3 self-start tab:hidden">
               <span className="size-[54px] flex-none rounded-full bg-white p-0.5 shadow-[0_2px_8px_rgba(0,0,0,.28)]">
                 <Image
                   src={roundLogo}

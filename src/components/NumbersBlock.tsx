@@ -32,7 +32,7 @@ export function NumbersBlock({
       {/* Kompyuter (≥1101px): bosh sahifadagi "Universitet raqamlarda" tuzilishi —
         sarlavha oq fonda, birinchi raqam torroq qizil kartada (raqam va izoh yonma-yon),
         qolganlari o'ngda oq kartalarda — raqam va izoh bir qatorda */}
-      <section className="wrap section flex flex-col gap-10 max-lap:hidden">
+      <section className="wrap section flex flex-col gap-10 max-tab:hidden">
         <div className="flex flex-col gap-3">
           {eyebrow && (
             <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
@@ -90,7 +90,7 @@ export function NumbersBlock({
       </section>
 
       {/* Telefon va planshet: qizil blok */}
-      <section className="wrap section lap:hidden">
+      <section className="wrap section tab:hidden">
         <div className={`rounded-[28px] p-5 tab:p-8 lap:p-12 ${RED_GRADIENT}`}>
           <h2 className="m-0 mb-6 text-2xl font-bold text-white tab:mb-8 tab:text-[32px]">
             {title}

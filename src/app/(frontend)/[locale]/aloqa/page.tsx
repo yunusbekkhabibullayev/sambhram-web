@@ -40,7 +40,7 @@ type Office = { name: string; phone?: string | null; email?: string | null; hour
  */
 // Kompyuter: bo'limlar ro'yxati ustunlari (1280px dan tor ekranda telefon va email bitta ustunda)
 const ROW =
-  'grid grid-cols-[minmax(0,1fr)_312px] items-center gap-x-7 min-[1280px]:grid-cols-[minmax(0,1fr)_180px_312px]'
+  'grid lap:grid-cols-[minmax(0,1fr)_312px] items-center gap-x-7 min-[1280px]:grid-cols-[minmax(0,1fr)_180px_312px]'
 
 export default async function ContactPage({ params }: Props) {
   const { locale } = await params
@@ -93,14 +93,14 @@ export default async function ContactPage({ params }: Props) {
         />
 
         {/* Kompyuter (≥1101px): sarlavha; chapda asosiy aloqa, o'ngda bo'limlar ro'yxati — ustun nomlari bir marta, belgisiz */}
-        <section className="wrap section flex flex-col gap-10 max-lap:hidden">
+        <section className="wrap section flex flex-col gap-10 max-tab:hidden">
           <div className="flex flex-col gap-2.5">
             <h2 className="h2">{t('contact.listTitle')}</h2>
             <p className="m-0 text-xl leading-[1.5] font-medium text-subtle">
               {t('contact.listLead')}
             </p>
           </div>
-          <div className="grid grid-cols-[340px_minmax(0,1fr)] items-start gap-16">
+          <div className="grid lap:grid-cols-[340px_minmax(0,1fr)] items-start gap-16">
             <div data-reveal className="flex flex-col gap-[18px]">
               <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
                 {main.name}
@@ -206,7 +206,7 @@ export default async function ContactPage({ params }: Props) {
           </div>
         </section>
 
-        <section className="wrap section lap:hidden">
+        <section className="wrap section tab:hidden">
           <div className="rounded-3xl bg-soft p-6 tab:p-10 tab:pb-[50px] lap:max-w-[920px]">
             <div className="grid gap-x-6 gap-y-8 tab:grid-cols-2">
               {offices.map((o, i) => (
@@ -249,7 +249,7 @@ export default async function ContactPage({ params }: Props) {
 
         {/* Kompyuter (≥1101px): manzil — Ta'lim katalogi uslubida guruh sarlavhasi, chapda xarita, o'ngda manzil */}
         {address && (
-          <section id="manzil" className="wrap flex scroll-mt-6 flex-col pt-[72px] max-lap:hidden">
+          <section id="manzil" className="wrap flex scroll-mt-6 flex-col pt-[72px] max-tab:hidden">
             <div className="flex items-baseline gap-3.5 pb-3.5">
               <h2 className="m-0 text-[28px] font-extrabold tracking-[-.015em] text-ink">
                 {t('contact.addressTitle')}
@@ -258,7 +258,7 @@ export default async function ContactPage({ params }: Props) {
                 {t('contact.addressLead')}
               </span>
             </div>
-            <div className="grid grid-cols-[minmax(0,1fr)_340px] gap-x-7 border-t border-line pt-7">
+            <div className="grid lap:grid-cols-[minmax(0,1fr)_340px] gap-x-7 border-t border-line pt-7">
               {embed ? (
                 <iframe
                   src={embed}
@@ -319,7 +319,7 @@ export default async function ContactPage({ params }: Props) {
         )}
 
         {address && (
-          <section className="wrap section lap:hidden">
+          <section className="wrap section tab:hidden">
             <h2 className="h2 mb-2.5">{t('contact.addressTitle')}</h2>
             <p className="mt-0 mb-8 text-lg leading-[1.5] font-medium text-subtle lap:text-xl">
               {t('contact.addressLead')}

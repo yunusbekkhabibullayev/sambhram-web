@@ -130,7 +130,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
         pageHref={(p) => href(cat, p)}
       />
       {/* Planshet (721–1100px): eski ko'rinish */}
-      <div className="max-tab:hidden lap:hidden">
+      <div className="max-tab:hidden tab:hidden">
         <PageHero h1={false} crumbs={crumbs} parts={t.raw('titles.news')} />
 
         <section className="wrap pt-8">
@@ -173,7 +173,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
 
       {/* Kompyuter (≥1101px, S variant): turkumlar — chiziqli tab; bosh xabar + 2 ta so'nggi;
           3 ustunli kartalar; oldingi/keyingi sahifalash; pastda ijtimoiy tarmoqlar */}
-      <div className="max-lap:hidden">
+      <div className="max-tab:hidden">
         <PageHero crumbs={crumbs} parts={t.raw('titles.news')} lead={t('news.lead')} />
         <section className="wrap pt-8">
           <div className="flex items-end justify-between gap-8 border-b border-line">
@@ -212,7 +212,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
             <>
               {top.length > 0 && (
                 <div
-                  className={`grid items-start gap-10 ${top.length > 1 ? 'grid-cols-[7fr_5fr]' : ''}`}
+                  className={`grid items-start gap-10 ${top.length > 1 ? 'lap:grid-cols-[7fr_5fr]' : ''}`}
                 >
                   <Link
                     href={`/yangiliklar/${top[0].slug}`}
@@ -355,7 +355,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
 
         {socials.length > 0 && (
           <section className="wrap section">
-            <div className="grid grid-cols-[5fr_7fr] items-center gap-16 border-t border-line pt-10">
+            <div className="grid lap:grid-cols-[5fr_7fr] items-center gap-16 border-t border-line pt-10">
               <div className="flex flex-col gap-2.5">
                 <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
                   {t('news.socialEyebrow')}

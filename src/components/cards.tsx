@@ -82,7 +82,7 @@ export const NewsLead = ({ n, more }: { n: NewsItem; more: string }) => (
   <Link
     href={`/yangiliklar/${n.slug}`}
     data-reveal
-    className="group grid grid-cols-[7fr_5fr] items-center gap-12 rounded-3xl bg-soft p-8"
+    className="group grid grid-cols-[7fr_5fr] items-center gap-8 rounded-3xl bg-soft p-8 lap:gap-12"
   >
     <div className="flex flex-col gap-4 pl-2">
       <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">

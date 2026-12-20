@@ -219,7 +219,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         {/* Biz haqimizda: chapda belgi, sarlavha, bitta abzats, uchta fakt va tugmalar; o'ngda bitta statik rasm.
             Karusel yo'q — sahifada faqat hero harakatlanadi. Ikkinchi abzatsdagi raqamlar "Universitet raqamlarda"da bor. */}
         {aboutParagraphs.length > 0 && (
-          <section className="wrap section grid grid-cols-[440px_minmax(0,1fr)] items-stretch gap-14 max-lap:hidden nav:grid-cols-[520px_minmax(0,1fr)] nav:gap-20">
+          <section className="wrap section grid lap:grid-cols-[440px_minmax(0,1fr)] items-stretch gap-14 max-tab:hidden nav:grid-cols-[520px_minmax(0,1fr)] nav:gap-20">
             {/* Kompyuter: rasm chapda (rektor bo'limida o'ngda — navbatma-navbat), o'ngda belgi,
               universitet nomi, bitta gaplik lead, uch qatorli faktlar va to'liq qizil tugma */}
             <figure className="relative m-0 min-h-[520px] overflow-hidden bg-soft nav:min-h-[560px]">
@@ -288,7 +288,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           </section>
         )}
         {aboutParagraphs.length > 0 && (
-          <section className="wrap section grid gap-10 max-tab:hidden lap:hidden lap:grid-cols-[minmax(0,1fr)_480px] lap:gap-12 nav:grid-cols-[minmax(0,1fr)_560px] nav:gap-[72px]">
+          <section className="wrap section grid gap-10 max-tab:hidden tab:hidden lap:grid-cols-[minmax(0,1fr)_480px] lap:gap-12 nav:grid-cols-[minmax(0,1fr)_560px] nav:gap-[72px]">
             <div className="flex flex-col gap-6 lap:py-2">
               <div className="flex flex-col gap-3">
                 <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
@@ -349,7 +349,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         {/* Kompyuter: chapda qizil karta (talabalar, o'qituvchilar), o'ngda ikki oq karta
           (fakultetlar ro'yxati, darajasi bo'yicha dasturlar). Raqam va birlik bir qatorda */}
         {statMain && (
-          <section className="wrap section flex flex-col gap-10 max-lap:hidden">
+          <section className="wrap section flex flex-col gap-10 max-tab:hidden">
             <div className="flex flex-col gap-3">
               <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
                 {t('home.statsEyebrow')}
@@ -362,7 +362,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             <div className="grid grid-cols-[7fr_5fr] gap-5">
               <div
                 data-reveal
-                className="flex flex-col gap-9 rounded-2xl bg-accent p-11 pb-10 text-white"
+                className="flex flex-col gap-9 rounded-2xl bg-accent p-8 text-white lap:p-11 lap:pb-10"
               >
                 <div className="flex flex-col gap-3">
                   {(() => {
@@ -487,7 +487,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         )}
 
         {stats.length > 0 && (
-          <section className="wrap section max-tab:order-4 max-tab:pt-8 lap:hidden">
+          <section className="wrap section max-tab:order-4 max-tab:pt-8 tab:hidden">
             <h2 className={`h2 mb-6 max-tab:mb-3.5 ${h2m}`}>{t('home.stats')}</h2>
             {/* Telefonda har bir raqam alohida karta (hammasi bir xil balandlikda): chapda raqam, o'ngda izoh */}
             <div className="grid grid-cols-2 gap-3 tab:gap-5 lap:grid-cols-6 max-tab:auto-rows-fr max-tab:grid-cols-1 max-tab:gap-2.5">
@@ -576,7 +576,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             {/* Kompyuter: "Rektor murojaati" belgisi, kichik qizil qo'shtirnoq, iqtibos ekranga kirganda
               harfma-harf yoziladi (qizil gradient, miltillovchi kursor — planshetdagidek); matn bloki rasm balandligiga cho'ziladi va pastda chiziq ustida
               imzo hamda "Rahbariyat" havolasi turadi. Portret 16px burchak, rektor ramka markazida */}
-            <div className="grid grid-cols-[minmax(0,1fr)_400px] items-stretch gap-14 max-lap:hidden nav:grid-cols-[minmax(0,1fr)_460px] nav:gap-20">
+            <div className="grid lap:grid-cols-[minmax(0,1fr)_400px] items-stretch gap-14 max-tab:hidden nav:grid-cols-[minmax(0,1fr)_460px] nav:gap-20">
               <div data-reveal className="flex flex-col justify-between gap-10 py-2">
                 <div className="flex flex-col gap-7">
                   <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
@@ -631,7 +631,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 />
               </div>
             </div>
-            <div className="grid items-stretch gap-8 max-tab:hidden lap:hidden tab:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lap:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lap:gap-12">
+            <div className="grid items-stretch gap-8 max-tab:hidden tab:hidden tab:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lap:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lap:gap-12">
               <div data-reveal className="flex flex-col justify-center">
                 <svg
                   aria-hidden="true"
@@ -681,7 +681,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         <section id="dasturlar" className="wrap section max-tab:order-5 max-tab:pt-8">
           {/* Kompyuter: belgi, sarlavha va bir gaplik izoh, o'ngda "Barcha dasturlar"; ostida dasturlar
             ro'yxati — kod, nom va tavsif, muddat, o'q. Hover: qator och pushti, o'q qizil */}
-          <div className="flex flex-col gap-10 max-lap:hidden">
+          <div className="flex flex-col gap-10 max-tab:hidden">
             <div className="flex items-end justify-between gap-10">
               <div className="flex flex-col gap-3">
                 <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
@@ -708,7 +708,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 <li key={p.id} className="border-t border-line">
                   <Link
                     href={`/talim/${p.slug}`}
-                    className="group grid grid-cols-[150px_minmax(0,1fr)_200px_44px] items-center gap-8 px-5 py-6 transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[#FBF1F3] focus-visible:bg-[#FBF1F3]"
+                    className="group grid grid-cols-[96px_minmax(0,1fr)_44px] items-center gap-6 px-5 py-6 lap:grid-cols-[150px_minmax(0,1fr)_200px_44px] lap:gap-8 transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[#FBF1F3] focus-visible:bg-[#FBF1F3]"
                   >
                     <span className="text-[22px] font-extrabold tracking-[-0.01em] text-accent">
                       {p.degree}
@@ -721,7 +721,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                         </span>
                       )}
                     </span>
-                    <span className="flex flex-col gap-0.5">
+                    <span className="flex flex-col gap-0.5 max-lap:hidden">
                       <span className="text-base font-bold text-ink tabular-nums">
                         {p.years} {t('common.years')}
                       </span>
@@ -741,7 +741,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               ))}
             </ul>
           </div>
-          <div className="mb-8 grid items-start gap-4 max-tab:mb-3.5 max-tab:flex max-tab:items-center max-tab:justify-between lap:hidden">
+          <div className="mb-8 grid items-start gap-4 max-tab:mb-3.5 max-tab:flex max-tab:items-center max-tab:justify-between tab:hidden">
             <h2 className={`h2 ${h2m}`}>{t('home.programsTitle')}</h2>
             <Link
               href="/talim"
@@ -771,7 +771,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               }}
             />
           </div>
-          <div className="grid grid-cols-2 gap-3 max-tab:hidden tab:gap-4 lap:hidden">
+          <div className="grid grid-cols-2 gap-3 max-tab:hidden tab:gap-4 tab:hidden">
             {programs.docs.map((p) => (
               // Telefonda ham 2 ustun (ro'yxat cho'zilmaydi); toq sonli oxirgisi to'liq kenglikda
               <div
@@ -828,7 +828,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           <section className="wrap section max-tab:order-6 max-tab:pt-8">
             {/* Kompyuter: belgi, sarlavha, izoh va "Barcha yangiliklar →"; chapda asosiy yangilik
               (rasm 16:10, turkum · sana, sarlavha, qisqa mazmun), o'ngda 4 ta qator ustun balandligiga teng taqsimlanadi */}
-            <div className="flex flex-col gap-10 max-lap:hidden">
+            <div className="flex flex-col gap-10 max-tab:hidden">
               <div className="flex items-end justify-between gap-10">
                 <div className="flex flex-col gap-3">
                   <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
@@ -847,7 +847,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   <ArrowRight size={18} />
                 </Link>
               </div>
-              <div className="grid grid-cols-[minmax(0,1fr)_440px] items-stretch gap-12 nav:grid-cols-[minmax(0,1fr)_520px] nav:gap-14">
+              <div className="grid lap:grid-cols-[minmax(0,1fr)_440px] items-stretch gap-12 nav:grid-cols-[minmax(0,1fr)_520px] nav:gap-14">
                 <Link href={`/yangiliklar/${mainNews.slug}`} className="group flex flex-col gap-5">
                   <span className="block aspect-[16/10] overflow-hidden rounded-2xl">
                     <CmsImage
@@ -914,7 +914,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 </div>
               </div>
             </div>
-            <div className="mb-8 flex flex-wrap items-end justify-between gap-5 max-tab:mb-3 max-tab:flex-nowrap max-tab:items-center lap:hidden">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-5 max-tab:mb-3 max-tab:flex-nowrap max-tab:items-center tab:hidden">
               <div className="flex max-w-[680px] flex-col gap-3">
                 <h2 className={`h2 ${h2m}`}>{t('home.newsTitle')}</h2>
                 <p className="m-0 text-lg leading-[1.65] text-muted max-tab:hidden lap:text-xl">
@@ -947,7 +947,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 </Link>
               ))}
             </nav>
-            <div className="flex flex-wrap gap-6 max-tab:gap-3 lap:hidden">
+            <div className="flex flex-wrap gap-6 max-tab:gap-3 tab:hidden">
               <Link
                 href={`/yangiliklar/${mainNews.slug}`}
                 data-reveal
@@ -988,7 +988,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             <>
               {/* Kompyuter: bitta qatorli lenta, chetlari so'nadi; bir xil kartalar (logotip, mamlakat,
                 to'liq nom), bosilganda memorandum PDF; kursor yoki fokusda to'xtaydi */}
-              <div className="flex flex-col gap-10 max-lap:hidden">
+              <div className="flex flex-col gap-10 max-tab:hidden">
                 <div className="flex items-end justify-between gap-10">
                   <div className="flex flex-col gap-3">
                     <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
@@ -1026,13 +1026,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   }))}
                 />
               </div>
-              <span className="mb-3 block text-xs font-bold tracking-[.12em] text-accent uppercase max-tab:hidden lap:hidden">
+              <span className="mb-3 block text-xs font-bold tracking-[.12em] text-accent uppercase max-tab:hidden tab:hidden">
                 {t('home.partnersEyebrow')}
               </span>
-              <h2 className={`h2 mb-8 max-tab:mb-3.5 lap:hidden ${h2m}`}>
+              <h2 className={`h2 mb-8 max-tab:mb-3.5 tab:hidden ${h2m}`}>
                 {t('home.partnersTitle')}
               </h2>
-              <div data-reveal className="lap:hidden">
+              <div data-reveal className="tab:hidden">
                 <PartnersMarquee
                   label={t('home.partnersTitle')}
                   items={partners.docs.map((p) => ({
@@ -1056,7 +1056,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           >
             {/* Kompyuter: chapda (440px) sarlavha qismi va pastda tekis qizil karta, o'ngda savollar
               (birinchisi ochiq) va "Qabul bo'limi →"; ikkala ustun bir xil balandlikda tugaydi */}
-            <div className="grid grid-cols-[400px_minmax(0,1fr)] items-stretch gap-16 max-lap:hidden nav:grid-cols-[440px_minmax(0,1fr)] nav:gap-20">
+            <div className="grid lap:grid-cols-[400px_minmax(0,1fr)] items-stretch gap-16 max-tab:hidden nav:grid-cols-[440px_minmax(0,1fr)] nav:gap-20">
               <div className="flex flex-col gap-8">
                 <div className="flex flex-col gap-3">
                   <span className="text-xs font-bold tracking-[.12em] text-accent uppercase">
@@ -1113,7 +1113,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 </Link>
               </div>
             </div>
-            <div className="grid items-start gap-10 max-tab:gap-3.5 lap:hidden">
+            <div className="grid items-start gap-10 max-tab:gap-3.5 tab:hidden">
               <div className="flex flex-col lap:sticky lap:top-6">
                 <span className="mb-3 text-xs font-bold tracking-[.12em] text-accent uppercase max-tab:hidden">
                   {t('home.faqEyebrow')}

@@ -62,7 +62,7 @@ export default async function LeaderPage({ params }: Props) {
         others={others}
       />
       {/* Planshet */}
-      <div className="max-tab:hidden lap:hidden">
+      <div className="max-tab:hidden tab:hidden">
         <section className="wrap pt-6">
           <Crumbs
             items={[
@@ -251,7 +251,7 @@ function DesktopLeader({
   const portrait = !!photo?.width && !!photo?.height && photo.width < photo.height
 
   return (
-    <div className="flex flex-col max-lap:hidden">
+    <div className="flex flex-col max-tab:hidden">
       <section className="wrap pt-6">
         <Crumbs
           items={[
@@ -263,9 +263,9 @@ function DesktopLeader({
         />
       </section>
 
-      <section className="wrap grid grid-cols-[540px_minmax(0,1fr)] items-start gap-16 pt-7">
+      <section className="wrap grid items-start gap-10 pt-7 lap:grid-cols-[540px_minmax(0,1fr)] lap:gap-16">
         {/* Chap: baland rasm, pastida qorong'i o'tish va ma'lumot; aylanganda joyida qoladi */}
-        <div className="sticky top-6 h-[min(820px,calc(100vh-48px))] min-h-[560px] overflow-hidden rounded-[28px] bg-soft">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-soft max-lap:mx-auto max-lap:w-full max-lap:max-w-[520px] lap:sticky lap:top-6 lap:aspect-auto lap:h-[min(820px,calc(100vh-48px))] lap:min-h-[560px]">
           <CmsImage
             media={l.photo}
             label={t('common.photo')}
@@ -375,7 +375,7 @@ function DesktopLeader({
                 {t('about.otherLeaders')}
               </h2>
             </div>
-            <ul className="m-0 grid list-none grid-cols-4 gap-6 p-0">
+            <ul className="m-0 grid list-none grid-cols-2 gap-6 p-0 lap:grid-cols-4">
               {others.map((o) => (
                 <li key={o.id}>
                   <Link
