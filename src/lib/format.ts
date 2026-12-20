@@ -95,3 +95,16 @@ export const displayTitle = (title: string, locale: string): string => {
   }
   return s
 }
+
+/** CMS sarlavhasini ko'rsatish uchun tozalash: boshidagi emoji va oxiridagi "..." / "…" olib tashlanadi */
+export const cleanTitle = (s?: string | null): string =>
+  (s ?? '')
+    .replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '')
+    .replace(/\s*(\.{3}|…)\s*$/, '')
+
+/** "12 IYN 2026" ko'rinishidagi qisqa sana (oy nuqtasiz) */
+export const shortDate = (iso: string | null | undefined, locale: Locale): string | null => {
+  const dm = dayMonth(iso, locale)
+  const yw = yearWeekday(iso, locale)
+  return dm && yw ? `${dm.day} ${dm.month.replace('.', '')} ${yw.year}` : null
+}

@@ -19,7 +19,7 @@ import { Crumbs } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { findBySlug, list, mediaAlt, mediaUrl } from '@/lib/cms'
-import { dayMonth, formatDate } from '@/lib/format'
+import { cleanTitle, dayMonth, formatDate, shortDate } from '@/lib/format'
 import { readMinutes } from '@/lib/readTime'
 import { alternates, serverURL } from '@/lib/seo'
 import type { Media } from '@/payload-types'
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     alternates: alternates(locale, `/yangiliklar/${slug}`),
 
-    title: n.meta?.title || n.title,
+    title: n.meta?.title || cleanTitle(n.title),
     description: n.meta?.description || n.excerpt || undefined,
     openGraph: {
       type: 'article',
@@ -112,6 +112,8 @@ export default async function ArticlePage({ params }: Props) {
   const readTime = t('news.readTime', { n: readMinutes(n.content) })
   const url = `${serverURL}/${locale}/yangiliklar/${slug}`
   const share = { telegram: 'Telegram', facebook: 'Facebook' }
+  // Sarlavha oxiridagi "..." va boshidagi emoji — faqat ko'rinishda olib tashlanadi
+  const title = cleanTitle(n.title)
 
   // Asosiy rasm va galereya bitta ro'yxatda: kichik rasm bosilsa katta rasm almashadi
   const images: GalleryImage[] = [n.cover, ...(n.gallery ?? []).map((g) => g.image)]
@@ -119,7 +121,7 @@ export default async function ArticlePage({ params }: Props) {
     .map((m) => ({
       src: mediaUrl(m, 'hero')!,
       thumb: mediaUrl(m, 'card')!,
-      alt: mediaAlt(m) || n.title,
+      alt: cleanTitle(mediaAlt(m)) || title,
     }))
     .filter((img, i, all) => all.findIndex((x) => x.src === img.src) === i)
 
@@ -154,7 +156,7 @@ export default async function ArticlePage({ params }: Props) {
               </Link>
             )}
             <h1 className="m-0 text-2xl leading-[1.28] font-bold tracking-[-0.015em] text-balance">
-              {n.title}
+              {title}
             </h1>
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-[#6B7280] tabular-nums">
               <time dateTime={n.publishedAt ?? undefined}>{formatDate(n.publishedAt, locale)}</time>
@@ -180,7 +182,7 @@ export default async function ArticlePage({ params }: Props) {
             <footer className="mt-1 flex items-center justify-between gap-3 border-t border-[#E9EBEF] pt-4">
               <span className="text-[15px] font-bold">{t('news.shareTitle')}</span>
               <span className="flex gap-2">
-                <ShareButtons url={url} title={n.title} labels={share} btn={shareBtnPhone} />
+                <ShareButtons url={url} title={title} labels={share} btn={shareBtnPhone} />
               </span>
             </footer>
           </div>
@@ -207,7 +209,7 @@ export default async function ArticlePage({ params }: Props) {
                     )}
                     <span className="flex min-w-0 flex-col gap-1">
                       <span className="line-clamp-3 text-[15px] leading-[1.4] font-bold">
-                        {x.title}
+                        {cleanTitle(x.title)}
                       </span>
                       <span className="text-xs font-bold tracking-[.06em] text-[#6B7280] uppercase">
                         {t(`news.categories.${x.category}`)}
@@ -234,7 +236,7 @@ export default async function ArticlePage({ params }: Props) {
           items={[
             { label: t('common.home'), href: '/' },
             { label: t('nav.news'), href: '/yangiliklar' },
-            { label: n.title },
+            { label: title },
           ]}
         />
         <div className="mt-8 grid gap-10 lap:grid-cols-[44px_minmax(0,1fr)_340px] lap:gap-12">
@@ -244,7 +246,7 @@ export default async function ArticlePage({ params }: Props) {
               <span className="mb-2 rotate-180 text-[11px] font-bold tracking-[.14em] text-muted uppercase [writing-mode:vertical-rl]">
                 {t('news.shareTitle')}
               </span>
-              <ShareButtons url={url} title={n.title} labels={share} />
+              <ShareButtons url={url} title={title} labels={share} />
             </div>
           </div>
 
@@ -263,7 +265,7 @@ export default async function ArticlePage({ params }: Props) {
                 </Link>
               )}
               <h1 className="m-0 text-[30px] leading-[1.15] font-extrabold tracking-tight tab:text-[42px] lap:text-[48px]">
-                {n.title}
+                {title}
               </h1>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] text-muted">
                 <time dateTime={n.publishedAt ?? undefined}>
@@ -283,9 +285,10 @@ export default async function ArticlePage({ params }: Props) {
               <RichText data={n.content} />
             </div>
 
-            <footer className="flex flex-wrap items-center gap-3 border-t border-line pt-6">
+            {/* Kompyuterda ulashish chapdagi ustunda — pastki qator faqat planshetda (takrorlanmasin) */}
+            <footer className="flex flex-wrap items-center gap-3 border-t border-line pt-6 lap:hidden">
               <span className="mr-1 text-[15px] font-bold">{t('news.shareTitle')}</span>
-              <ShareButtons url={url} title={n.title} labels={share} />
+              <ShareButtons url={url} title={title} labels={share} />
             </footer>
           </article>
 
@@ -306,11 +309,11 @@ export default async function ArticlePage({ params }: Props) {
                         href={`/yangiliklar/${x.slug}`}
                         className="group flex flex-col gap-1.5 py-4"
                       >
-                        <span className="text-xs font-bold text-accent">
-                          {formatDate(x.publishedAt, locale)}
+                        <span className="text-xs font-bold text-accent uppercase">
+                          {shortDate(x.publishedAt, locale) ?? formatDate(x.publishedAt, locale)}
                         </span>
                         <span className="line-clamp-3 text-[15px] leading-[1.4] font-bold transition-colors group-hover:text-accent">
-                          {x.title}
+                          {cleanTitle(x.title)}
                         </span>
                         <span className="text-xs text-muted">
                           {t(`news.categories.${x.category}`)}

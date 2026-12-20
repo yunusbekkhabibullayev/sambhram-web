@@ -9,7 +9,7 @@ import { NEWS_CATEGORIES } from '@/collections/content'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal, list } from '@/lib/cms'
-import { dayMonth, yearWeekday } from '@/lib/format'
+import { cleanTitle, shortDate } from '@/lib/format'
 import { toNewsItem } from '@/lib/mappers'
 import { alternates } from '@/lib/seo'
 
@@ -62,23 +62,15 @@ export default async function NewsListPage({ params, searchParams }: Props) {
 
   const items = news.docs.map((n) => toNewsItem(n, locale, t))
 
-  // Kompyuter (S variant): sarlavha oxiridagi "..." va boshidagi emoji faqat ko'rinishda olib tashlanadi
-  const clean = (s?: string | null) =>
-    (s ?? '')
-      .replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '')
-      .replace(/\s*(\.{3}|…)\s*$/, '')
-  // "SPORT · 12 IYN 2026"; turkum tanlanganda faqat sana
-  const metaOf = (i: number) => {
-    const iso = news.docs[i]?.publishedAt
-    const dm = dayMonth(iso, locale)
-    const yw = yearWeekday(iso, locale)
-    const date = dm && yw ? `${dm.day} ${dm.month.replace('.', '')} ${yw.year}` : items[i].date
-    return { cat: cat ? null : items[i].categoryLabel, date }
-  }
+  // Kompyuter (S variant): "SPORT · 12 IYN 2026"; turkum tanlanganda faqat sana
+  const metaOf = (i: number) => ({
+    cat: cat ? null : items[i].categoryLabel,
+    date: shortDate(news.docs[i]?.publishedAt, locale) ?? items[i].date,
+  })
   const desk = items.map((n, i) => ({
     ...n,
-    title: clean(n.title),
-    excerpt: clean(n.excerpt),
+    title: cleanTitle(n.title),
+    excerpt: cleanTitle(n.excerpt),
     meta: metaOf(i),
   }))
   // 1-sahifada (turkum tanlanmaganda): bosh xabar + yonida 2 ta so'nggi, qolganlari kartalarda

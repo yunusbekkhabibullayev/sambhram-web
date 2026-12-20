@@ -372,8 +372,10 @@ html[data-a11y~='contrast'] .phd {
     );
   }
 
+  /* m-0 yo'q: preflight allaqachon 0 qiladi, "> * + *" esa paragraflar orasiga joy qo'shadi
+     (avval .prose-uz p dagi m-0 uni bosib ketardi va matn yaxlit blok bo'lib qolardi) */
   .prose-uz p {
-    @apply m-0 text-lg leading-[1.75] text-body lap:text-xl;
+    @apply text-lg leading-[1.75] text-body lap:text-xl;
   }
   .prose-uz > * + * {
     @apply mt-5;
