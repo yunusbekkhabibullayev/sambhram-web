@@ -1,7 +1,6 @@
 import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
 
-import logo from '@/assets/sambhram-logo.png'
 import roundLogo from '@/assets/sambhram-round.webp'
 
 import { Link } from '@/i18n/navigation'
@@ -284,13 +283,6 @@ export async function Footer({ locale }: { locale: Locale }) {
       <div className="box rounded-[28px] bg-accent max-tab:rounded-none max-lap:pb-[calc(24px+env(safe-area-inset-bottom))]! tab:hidden">
         <div className="flex flex-wrap justify-between gap-10">
           <div className="flex flex-[1_1_280px] flex-col gap-3.5">
-            <Link
-              href="/"
-              className="self-start rounded-2xl bg-white px-4 py-3 max-tab:hidden"
-              aria-label={`SAMBHRAM ${t('header.brandSub')}`}
-            >
-              <Image src={logo} alt="" unoptimized className="h-12 w-auto" />
-            </Link>
             {/* Telefon va planshetda sarlavhadagi kabi: dumaloq logotip, "JIZZAX" va ikki qatorda nom */}
             <Link href="/" className="flex items-center gap-3 self-start tab:hidden">
               <span className="size-[54px] flex-none rounded-full bg-white p-0.5 shadow-[0_2px_8px_rgba(0,0,0,.28)]">

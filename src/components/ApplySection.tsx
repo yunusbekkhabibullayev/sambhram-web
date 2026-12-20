@@ -89,7 +89,6 @@ export async function ApplySection({ locale }: { locale: Locale }) {
           <AdmissionForm programs={options} desktop />
         </div>
       </div>
-      <h2 className="h2 mb-6 max-tab:hidden tab:hidden">{t('about.applyTitle')}</h2>
       <div className="mb-3.5 tab:hidden">
         <TabHead>{t('about.applyTitle')}</TabHead>
       </div>
@@ -98,15 +97,6 @@ export async function ApplySection({ locale }: { locale: Locale }) {
           <p className="m-0 max-w-[440px] text-lg leading-[1.6] text-ink max-tab:text-base max-tab:leading-[1.55] max-tab:text-[#6B7280] tab:text-[22px]">
             {t('about.applyLead')}
           </p>
-          {site.phone && (
-            <a
-              href={telHref(site.phone)}
-              className="flex max-w-[300px] items-center gap-3 border-t border-line pt-6 text-[22px] font-extrabold text-accent max-tab:hidden tab:text-[26px]"
-            >
-              <PhoneIcon size={20} className="flex-none text-ink" />
-              {site.phone}
-            </a>
-          )}
         </div>
         <div
           data-reveal

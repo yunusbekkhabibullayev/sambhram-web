@@ -139,81 +139,6 @@ export const SmartLink = ({
     </Link>
   )
 
-export const Badge = ({
-  children,
-  tone = 'sun',
-}: {
-  children: ReactNode
-  tone?: 'sun' | 'glass' | 'white'
-}) => (
-  <span
-    className={
-      tone === 'sun'
-        ? 'self-start rounded-full bg-sun px-3 py-1.5 text-xs font-bold text-sun-ink'
-        : tone === 'glass'
-          ? 'self-start rounded-full bg-white/15 px-3.5 py-2 text-[13px] font-semibold'
-          : 'self-start rounded-full bg-white px-3.5 py-2 text-xs font-bold tracking-wide uppercase'
-    }
-  >
-    {children}
-  </span>
-)
-
-/** Ichki sahifa sarlavhasi rasm ustida (misol saytdagidek): rasm bo'lmasa to'q fon. */
-export const PageBanner = ({
-  crumbs,
-  parts,
-  media,
-  lead,
-  h1 = true,
-}: {
-  crumbs: Crumb[]
-  parts: [string, string]
-  media?: number | Media | null
-  lead?: string | null
-  /** false — sahifada boshqa variantning <h1> i bor */
-  h1?: boolean
-}) => (
-  <section className="wrap pt-6" data-no-reveal>
-    {/* Kompyuter: sarlavha boshqa sahifalardagi kabi oq fonda, rasm ostida */}
-    <div className="flex max-w-[760px] flex-col gap-[18px] max-tab:hidden">
-      <Crumbs items={crumbs} />
-      <AccentTitle parts={parts} heading={h1} />
-      {lead && <p className="lead m-0">{lead}</p>}
-    </div>
-    <div
-      className={`phd relative flex min-h-[260px] flex-col justify-end overflow-hidden rounded-[28px] text-white tab:min-h-[360px] lap:mt-10 lap:h-[clamp(300px,calc(100svh-390px),480px)] lap:min-h-0 ${mediaUrl(media, 'hero') ? '' : 'tab:hidden'}`}
-    >
-      {mediaUrl(media, 'hero') && (
-        <>
-          <CmsImage
-            media={media}
-            size="hero"
-            className="absolute inset-0"
-            sizes="1280px"
-            priority
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(0deg,rgba(10,6,8,.78)_0%,rgba(10,6,8,.35)_45%,rgba(10,6,8,0)_75%)] tab:hidden"
-          />
-        </>
-      )}
-      <div className="relative flex flex-col gap-3 p-6 tab:p-10 tab:hidden">
-        <Crumbs light items={crumbs} />
-        <div role="heading" aria-level={1} className="h1 text-white">
-          {parts.join('')}
-        </div>
-        {lead && (
-          <p className="m-0 max-w-[760px] text-lg leading-[1.6] text-white/85 lap:text-xl">
-            {lead}
-          </p>
-        )}
-      </div>
-    </div>
-  </section>
-)
-
 /** Ichki sahifalarning kulrang sarlavha bloki. */
 export const PageHero = ({
   crumbs,
@@ -239,26 +164,6 @@ export const PageHero = ({
       {children}
     </div>
   </section>
-)
-
-export const StatCard = ({
-  value,
-  label,
-  className = '',
-}: {
-  value: string
-  label?: string | null
-  className?: string
-}) => (
-  <div className={`flex flex-col justify-end rounded-3xl card p-[18px] tab:p-7 ${className}`}>
-    <div
-      data-countup
-      className="text-[30px] font-extrabold text-accent tab:text-[40px] lap:text-[44px]"
-    >
-      {value}
-    </div>
-    {label && <div className="text-[15px] text-muted">{label}</div>}
-  </div>
 )
 
 /** Telefon yoki email: to'g'ri bo'lsa havola, placeholder bo'lsa oddiy matn. */

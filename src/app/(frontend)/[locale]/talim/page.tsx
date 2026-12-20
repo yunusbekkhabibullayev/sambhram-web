@@ -3,13 +3,12 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { MobilePrograms } from '@/components/client/MobilePrograms'
 import { ProgramsCatalog } from '@/components/client/ProgramsCatalog'
-import { ProgramsGrid } from '@/components/client/ProgramsGrid'
 import { GrantCard } from '@/components/GrantCard'
-import { AccentTitle, Crumbs, PageHero } from '@/components/ui'
-import { Link } from '@/i18n/navigation'
+import { AccentTitle, Crumbs } from '@/components/ui'
+
 import type { Locale } from '@/i18n/locales'
 import { getGlobal, list } from '@/lib/cms'
-import { toProgramItem } from '@/lib/mappers'
+
 import { filled, localizePrice } from '@/lib/format'
 import { alternates, metaDesc } from '@/lib/seo'
 
@@ -34,7 +33,7 @@ export default async function ProgramsPage({ params }: Props) {
     getGlobal('admission', locale),
     getGlobal('site', locale),
   ])
-  const items = programs.docs.map((p) => ({ ...toProgramItem(p, t), level: p.level }))
+
   const rows = programs.docs.map((p) => ({
     id: p.id,
     slug: p.slug ?? '',
@@ -46,17 +45,6 @@ export default async function ProgramsPage({ params }: Props) {
     price: p.price ? localizePrice(p.price, t('common.pricePerYear')) : t('common.tbd'),
     level: p.level,
   }))
-  const grants = filled(admission.grantNote) && (
-    <div className="mt-6 flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-accent p-7 text-white tab:p-8">
-      <div>
-        <div className="text-[22px] font-extrabold">{t('programs.grantsTitle')}</div>
-        <div className="mt-1.5 text-[15px] text-white/90">{admission.grantNote}</div>
-      </div>
-      <Link href="/qabul" className="btn btn-white">
-        {t('programs.conditions')}
-      </Link>
-    </div>
-  )
 
   return (
     <>
@@ -92,31 +80,6 @@ export default async function ProgramsPage({ params }: Props) {
             <GrantCard t={t} grantNote={admission.grantNote} programs={programs.docs} />
           </section>
         )}
-      </div>
-
-      {/* Planshet (721–1100px) */}
-      <div className="max-tab:hidden tab:hidden">
-        <PageHero
-          h1={false}
-          crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.programs') }]}
-          parts={t.raw('titles.programs')}
-          lead={t('programs.lead')}
-        />
-
-        <ProgramsGrid
-          items={items}
-          rows={rows}
-          tuitionHead={
-            <>
-              <h2 className="h2 mb-2.5">{t('programs.tuitionTitle')}</h2>
-              <p className="mt-0 mb-6 text-lg text-muted lap:text-xl">
-                {t('programs.tuitionLead')}
-              </p>
-            </>
-          }
-        >
-          {grants}
-        </ProgramsGrid>
       </div>
     </>
   )

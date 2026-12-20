@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { ApplySection } from '@/components/ApplySection'
-import { EventRow, NewsCard } from '@/components/cards'
 import {
   ArrowRight,
   BedIcon,
@@ -13,7 +12,7 @@ import {
   RobotIcon,
 } from '@/components/icons'
 import { MobileLife } from '@/components/MobileLife'
-import { AccentTitle, CmsImage, Crumbs, PageBanner, SmartLink } from '@/components/ui'
+import { AccentTitle, CmsImage, Crumbs, SmartLink } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { cmsHref, getGlobal, list, mediaUrl } from '@/lib/cms'
@@ -74,7 +73,7 @@ export default async function LifePage({ params }: Props) {
   const hero = heroNews ? toNewsItem(heroNews, locale, t) : undefined
   const facilities = g.facilities ?? []
   const hasSupport = !!(g.supportTitle || g.supportText)
-  const hasEvents = events.docs.length > 0
+
   // Namunaviy ("[Tadbir nomi]") tadbirlar kompyuterdagi yuqori ro'yxatda ko'rsatilmaydi
   const lifeEvents = events.docs.filter((e) => filled(e.title))
 
@@ -225,16 +224,6 @@ export default async function LifePage({ params }: Props) {
           )}
         </section>
 
-        <div className="tab:hidden">
-          <PageBanner
-            h1={false}
-            crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.life') }]}
-            parts={t.raw('titles.life')}
-            media={g.image}
-            lead={g.intro}
-          />
-        </div>
-
         {/* Kampus: rasm bo'lsa rasm (hoverda kattalashadi), bo'lmasa kulrang kartada tartib raqami;
           izoh raqam bilan boshlansa ("180 o'rin") raqam katta qilib, sanab chiqiladi */}
         {/* Kompyuter (K variant): chapda sarlavha va raqamli obyekt ("180 o'rin"),
@@ -322,60 +311,6 @@ export default async function LifePage({ params }: Props) {
             )
           })()}
 
-        {facilities.length > 0 && (
-          <section className="wrap section tab:hidden">
-            <h2 className="h2 mb-6">{t('life.campus')}</h2>
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-5">
-              {facilities.map((f, i) => {
-                const num = leadNumber(f.text)
-                const hasImage = !!mediaUrl(f.image)
-                return (
-                  <div
-                    key={f.id ?? i}
-                    data-reveal
-                    className="group flex flex-col gap-3 rounded-3xl bg-soft p-6 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none tab:p-7"
-                  >
-                    {hasImage ? (
-                      <CmsImage
-                        media={f.image}
-                        label={f.title}
-                        className="mb-2 aspect-[4/3] rounded-[20px]"
-                        sizes="(max-width: 720px) 100vw, 33vw"
-                        zoom
-                      />
-                    ) : (
-                      <span
-                        aria-hidden="true"
-                        className="text-[40px] leading-none font-extrabold text-accent/20 tab:text-[48px]"
-                      >
-                        {String(i + 1).padStart(2, '0')}
-                      </span>
-                    )}
-                    <h3 className="m-0 text-xl font-bold">{f.title}</h3>
-                    {num ? (
-                      <>
-                        <span
-                          data-countup
-                          className="text-[44px] leading-none font-extrabold text-accent"
-                        >
-                          {num.value}
-                        </span>
-                        <p className="m-0 text-lg leading-[1.6] text-body lap:text-xl">
-                          {num.rest}
-                        </p>
-                      </>
-                    ) : (
-                      f.text && (
-                        <p className="m-0 text-lg leading-[1.6] text-body lap:text-xl">{f.text}</p>
-                      )
-                    )}
-                  </div>
-                )
-              })}
-            </div>
-          </section>
-        )}
-
         {/* Kompyuter (N variant): chapda sarlavha va "qanday qo'shilish", o'ngda
             kulrang "01–08" raqamli 2 ustunli ro'yxat (kartasiz, hover'siz) */}
         {clubs.docs.length > 0 && (
@@ -423,28 +358,6 @@ export default async function LifePage({ params }: Props) {
                   </li>
                 ))}
               </ol>
-            </div>
-          </section>
-        )}
-
-        {clubs.docs.length > 0 && (
-          <section className="wrap section tab:hidden">
-            <h2 className="h2 mb-6">{t('life.clubs')}</h2>
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(min(260px,100%),1fr))] gap-4">
-              {clubs.docs.map((c) => (
-                <div
-                  key={c.id}
-                  data-reveal
-                  className="flex min-h-[150px] flex-col justify-end gap-2 rounded-3xl border border-line p-6 transition-colors duration-300 hover:border-accent"
-                >
-                  <h3 className="m-0 text-xl font-bold">{c.title}</h3>
-                  {c.description && (
-                    <p className="m-0 text-lg leading-[1.55] text-muted lap:text-xl">
-                      {c.description}
-                    </p>
-                  )}
-                </div>
-              ))}
             </div>
           </section>
         )}
@@ -532,27 +445,6 @@ export default async function LifePage({ params }: Props) {
             )
           })()}
 
-        {sport.docs.length > 0 && (
-          <section className="wrap section tab:hidden">
-            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-              <div className="flex max-w-[720px] flex-col gap-2.5">
-                <h2 className="h2">{t('life.sportTitle')}</h2>
-                <p className="m-0 text-lg leading-[1.6] text-muted lap:text-xl">
-                  {t('life.sportLead')}
-                </p>
-              </div>
-              <Link href="/yangiliklar?turkum=sport" className="btn btn-line">
-                {t('life.allSport')} <ArrowRight size={18} />
-              </Link>
-            </div>
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-x-6 gap-y-3 tab:gap-y-10">
-              {sport.docs.map((n) => (
-                <NewsCard key={n.id} n={toNewsItem(n, locale, t)} />
-              ))}
-            </div>
-          </section>
-        )}
-
         {/* Kompyuter (R variant): chapda sarlavha va yengil "Talabalarga yordam" bloki, o'ngda
             barcha tadbirlar — katta qizil kun, oy va yil, turkum va hafta kuni. Tepadagi
             "Barchasi" (#tadbirlar) shu yerga olib keladi */}
@@ -638,53 +530,6 @@ export default async function LifePage({ params }: Props) {
                     </div>
                   )
                 })}
-              </div>
-            )}
-          </section>
-        )}
-
-        {(hasEvents || hasSupport) && (
-          <section
-            className={`wrap section grid gap-6 tab:hidden ${hasEvents && hasSupport ? 'lap:grid-cols-[2fr_1fr]' : ''}`}
-          >
-            {hasEvents && (
-              <div className="flex flex-col">
-                <h2 className="h2s mb-4">{t('life.events')}</h2>
-                {events.docs.map((e) => (
-                  <EventRow
-                    key={e.id}
-                    title={e.title}
-                    kind={e.kind}
-                    date={dayMonth(e.date, locale)}
-                    href={cmsHref(e.link, locale)}
-                  />
-                ))}
-              </div>
-            )}
-            {hasSupport && (
-              // Tadbirlar bo'lmasa blok butun kenglikda: chapda matn, o'ngda tugma
-              <div
-                data-reveal
-                className={`flex gap-5 self-start rounded-3xl bg-[linear-gradient(120deg,color-mix(in_srgb,var(--accent)_80%,#000)_0%,var(--accent)_55%,color-mix(in_srgb,var(--accent)_75%,#ff3b5c)_100%)] p-7 text-white tab:p-10 ${hasEvents ? 'flex-col' : 'flex-col lap:flex-row lap:items-center lap:justify-between'}`}
-              >
-                <div className="flex max-w-[760px] flex-col gap-3">
-                  <span className="text-[13px] font-bold tracking-[.08em] text-white/80">
-                    {t('life.support')}
-                  </span>
-                  {g.supportTitle && (
-                    <h2 className="m-0 text-2xl font-extrabold tab:text-[28px]">
-                      {g.supportTitle}
-                    </h2>
-                  )}
-                  {g.supportText && (
-                    <p className="m-0 text-lg leading-[1.6] text-white/90 lap:text-xl">
-                      {g.supportText}
-                    </p>
-                  )}
-                </div>
-                <Link href="/aloqa" className="btn btn-white flex-none self-start lap:self-center">
-                  {t('life.contactUs')}
-                </Link>
               </div>
             )}
           </section>
