@@ -148,8 +148,14 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
     }
   }, [menuOpen])
 
-  const isActive = (href: string) =>
+  const matches = (href: string) =>
     href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(href + '/')
+  // Ichki bo'lim o'z menyu bandiga ega bo'lsa (/universitet/xodimlar), faqat o'sha band faol
+  const isActive = (href: string) =>
+    matches(href) &&
+    !MOBILE_NAV.some(
+      (n) => n.href.length > href.length && n.href.startsWith(href + '/') && matches(n.href),
+    )
   const searchAction = `/${locale}/qidiruv`
 
   const langSwitch = (cls: string) =>

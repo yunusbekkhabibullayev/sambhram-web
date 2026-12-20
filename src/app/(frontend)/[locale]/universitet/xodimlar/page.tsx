@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { StaffDirectory, type StaffCard } from '@/components/client/StaffDirectory'
-import { AccentTitle, Crumbs } from '@/components/ui'
+import { PageHero } from '@/components/ui'
 import { STAFF } from '@/data/staff'
 import type { Locale } from '@/i18n/locales'
 import { alternates } from '@/lib/seo'
@@ -42,36 +42,29 @@ export default async function StaffPage({ params }: Props) {
 
   return (
     <div>
-      <section className="wrap pt-6" data-no-reveal>
-        <div className="grid items-end gap-10 border-b border-line pt-1 pb-10 lap:grid-cols-[minmax(0,1fr)_minmax(0,600px)] lap:gap-16 lap:pb-12">
-          <div className="flex flex-col gap-4">
-            <Crumbs
-              items={[
-                { label: t('common.home'), href: '/' },
-                { label: t('nav.about'), href: '/universitet' },
-                { label: t('nav.staff') },
-              ]}
-            />
-            <AccentTitle parts={t.raw('titles.staff')} />
-            <p className="m-0 max-w-[560px] text-left text-lg leading-[1.6] text-muted tab:text-[19px]">
-              {t('staff.lead')}
-            </p>
-          </div>
-          <div className="grid grid-cols-4">
-            {stats.map((s, i) => (
-              <div
-                key={s.l}
-                className={`flex min-w-0 flex-col gap-2 pr-2 tab:pr-3 ${i ? 'border-l border-line pl-2.5 tab:pl-5' : ''}`}
-              >
-                <span className="text-[26px] leading-none font-extrabold tracking-[-.02em] text-accent tabular-nums tab:text-5xl">
-                  {s.v}
-                </span>
-                <span className="text-[11px] leading-[1.35] font-semibold break-words hyphens-auto text-subtle tab:text-[15px] tab:font-normal">
-                  {s.l}
-                </span>
-              </div>
-            ))}
-          </div>
+      <PageHero
+        crumbs={[
+          { label: t('common.home'), href: '/' },
+          { label: t('nav.about'), href: '/universitet' },
+          { label: t('nav.staff') },
+        ]}
+        parts={t.raw('titles.staff')}
+        lead={t('staff.lead')}
+      />
+      {/* To'rt raqam bir qatorda, chiziqlar bilan ajratilgan (Xalqaro sahifasidagi kabi) */}
+      <section className="wrap pt-10 lap:pt-12">
+        <div className="grid grid-cols-2 gap-y-6 border-y border-line py-7 tab:grid-cols-4 lap:py-8">
+          {stats.map((s, i) => (
+            <div
+              key={s.l}
+              className={`flex min-w-0 flex-col gap-2 pr-4 ${i % 2 ? 'border-l border-line pl-5' : ''} ${i ? 'tab:border-l tab:border-line tab:pl-7' : ''}`}
+            >
+              <span className="text-[40px] leading-none font-extrabold tracking-[-.02em] text-accent tabular-nums tab:text-[56px]">
+                {s.v}
+              </span>
+              <span className="text-[15px] leading-[1.4] text-subtle tab:text-[17px]">{s.l}</span>
+            </div>
+          ))}
         </div>
       </section>
       <section className="wrap pt-8 pb-20 lap:pb-24">
