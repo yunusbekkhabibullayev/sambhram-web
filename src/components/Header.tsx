@@ -34,10 +34,10 @@ import type { Socials } from './SocialLinks'
 const NAV = [
   { key: 'about', href: '/universitet' },
   { key: 'programs', href: '/talim' },
-  { key: 'staff', href: '/universitet/xodimlar' },
-  { key: 'international', href: '/xalqaro' },
-  { key: 'life', href: '/talabalar-hayoti' },
   { key: 'admissionShort', href: '/qabul' },
+  { key: 'life', href: '/talabalar-hayoti' },
+  { key: 'international', href: '/xalqaro' },
+  { key: 'staff', href: '/universitet/xodimlar' },
   { key: 'news', href: '/yangiliklar' },
   { key: 'contact', href: '/aloqa' },
 ] as const
@@ -46,10 +46,10 @@ const NAV = [
 const MOBILE_NAV = [
   { key: 'about', href: '/universitet' },
   { key: 'programs', href: '/talim' },
-  { key: 'staff', href: '/universitet/xodimlar' },
-  { key: 'international', href: '/xalqaro' },
-  { key: 'life', href: '/talabalar-hayoti' },
   { key: 'admissionShort', href: '/qabul' },
+  { key: 'life', href: '/talabalar-hayoti' },
+  { key: 'international', href: '/xalqaro' },
+  { key: 'staff', href: '/universitet/xodimlar' },
   { key: 'openData', href: '/ochiq-malumotlar' },
   { key: 'news', href: '/yangiliklar' },
   { key: 'contact', href: '/aloqa' },
