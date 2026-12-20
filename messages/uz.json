@@ -446,7 +446,37 @@
     "officeRoom": "Manzil",
     "mEmail": "Elektron pochta",
     "mPhone": "Telefon",
-    "numbersLead": "Hamkorlar, davlatlar va xorijiy o‘qituvchilar — bir qarashda."
+    "numbersLead": "Hamkorlar, davlatlar va xorijiy o‘qituvchilar — bir qarashda.",
+    "aboutEyebrow": "Bo‘lim haqida",
+    "aboutTitle": "Universitetlar o‘rtasida ko‘prik quramiz",
+    "aboutLead": "Bo‘lim Hindistonning Bengaluru shahridagi Sambhram Group of Institutions bilan institutsional hamkorlikka tayanadi: O‘zbekiston va Hindiston o‘rtasida qo‘shma ta’lim, almashinuv va akademik aloqalarni rivojlantiradi.",
+    "missionTitle": "Missiya",
+    "missionText": "Hindistonlik hamkor orqali universitetning xalqaro yo‘nalishini kuchaytirish va o‘zaro manfaatli strategik hamkorliklarni yo‘lga qo‘yish.",
+    "visionTitle": "Vizyon",
+    "visionText": "Universitetni dunyo bilan bog‘langan, xalqaro miqyosda tan olingan oliy ta’lim muassasasiga aylantirish.",
+    "directionsTitle": "Asosiy faoliyat yo‘nalishlari",
+    "directions": [
+      ["Xalqaro hamkorlik", "Xorijiy universitetlar va ilmiy tashkilotlar bilan aloqalar."],
+      ["Akademik mobillik", "Talabalar va o‘qituvchilar almashinuvi."],
+      ["Xalqaro malaka oshirish", "Xodimlar uchun xorijiy stajirovkalar."],
+      ["Xalqaro akademik hamkorlik", "Qo‘shma dasturlar va tajriba almashinuvi."],
+      ["Xorijiy professor-o‘qituvchilar", "Xorijdan o‘qituvchilarni jalb qilish."],
+      ["Konferensiyalar va tadbirlar", "Xalqaro anjumanlar va akademik tadbirlar."],
+      ["Xalqaro tashriflar", "Delegatsiyalar va rasmiy aloqalar."],
+      ["Hujjatlar va muvofiqlashtirish", "Memorandumlar va hamkorlik shartnomalari."],
+      ["Onlayn akademik faoliyat", "Zoom orqali ma’ruzalar va vebinarlar."]
+    ],
+    "confTitle": "Xalqaro ilmiy konferensiyalar",
+    "confLead": "Universitetda o‘tkazilgan xalqaro anjumanlar: sun’iy intellekt, raqamli transformatsiya va innovatsiyalar.",
+    "facultyEyebrow": "Xorijiy professor-o‘qituvchilar",
+    "facultyTitle": "Xalqaro tajriba bilan ta’lim",
+    "facultyText": "Universitetda Hindistondan kelgan professor-o‘qituvchilar dars beradi: ular xalqaro o‘quv rejalari va amaliy tajribani auditoriyaga olib kiradi.",
+    "facultyStats": [
+      ["14", "hindistonlik o‘qituvchi"],
+      ["9", "PhD darajasiga ega"],
+      ["3", "dotsent unvoniga ega"]
+    ],
+    "facultyLink": "Rahbariyat va o‘qituvchilar"
   },
   "life": {
     "sportTitle": "Sport va talabalar tadbirlari",

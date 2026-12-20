@@ -446,7 +446,37 @@
     "officeRoom": "Location",
     "mEmail": "Email",
     "mPhone": "Phone",
-    "numbersLead": "Partners, countries and foreign faculty at a glance."
+    "numbersLead": "Partners, countries and foreign faculty at a glance.",
+    "aboutEyebrow": "About the office",
+    "aboutTitle": "Building bridges between universities",
+    "aboutLead": "The office builds on an institutional partnership with Sambhram Group of Institutions in Bengaluru, India, developing joint education, exchanges and academic ties between Uzbekistan and India.",
+    "missionTitle": "Mission",
+    "missionText": "To strengthen the university’s international profile through its Indian partner and establish mutually beneficial strategic partnerships.",
+    "visionTitle": "Vision",
+    "visionText": "To become a globally connected, internationally recognised higher education institution.",
+    "directionsTitle": "Key areas of work",
+    "directions": [
+      ["International cooperation", "Ties with foreign universities and research organisations."],
+      ["Academic mobility", "Student and faculty exchange."],
+      ["International training", "Internships abroad for staff."],
+      ["Academic partnership", "Joint programmes and sharing of experience."],
+      ["Foreign faculty", "Attracting professors from abroad."],
+      ["Conferences and events", "International conferences and academic events."],
+      ["International visits", "Delegations and official contacts."],
+      ["Agreements and coordination", "Memoranda and cooperation agreements."],
+      ["Online academic activity", "Lectures and webinars via Zoom."]
+    ],
+    "confTitle": "International research conferences",
+    "confLead": "International conferences held at the university: artificial intelligence, digital transformation and innovation.",
+    "facultyEyebrow": "Foreign faculty",
+    "facultyTitle": "Teaching with international experience",
+    "facultyText": "Professors from India teach at the university, bringing international curricula and practical experience to the classroom.",
+    "facultyStats": [
+      ["14", "faculty from India"],
+      ["9", "hold a PhD"],
+      ["3", "associate professors"]
+    ],
+    "facultyLink": "Leadership and faculty"
   },
   "life": {
     "sportTitle": "Sports and student events",

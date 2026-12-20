@@ -9,7 +9,7 @@ import { CmsImage, Crumbs, AccentTitle, SmartLink } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { cmsHref, getGlobal, list, mediaUrl } from '@/lib/cms'
-import { filled, mailHref, telHref } from '@/lib/format'
+import { dayMonth, filled, mailHref, telHref, yearWeekday } from '@/lib/format'
 import { toNewsItem } from '@/lib/mappers'
 import { alternates, metaDesc } from '@/lib/seo'
 
@@ -46,7 +46,7 @@ const monogram = (name: string) =>
 export default async function InternationalPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
-  const [t, g, partners, news] = await Promise.all([
+  const [t, g, partners, news, events] = await Promise.all([
     getTranslations({ locale }),
     getGlobal('international', locale),
     list('partners', locale, { sort: 'order' }),
@@ -55,7 +55,14 @@ export default async function InternationalPage({ params }: Props) {
       sort: '-publishedAt',
       limit: 3,
     }),
+    list('events', locale, { where: { section: { equals: 'science' } }, sort: '-date' }),
   ])
+  // Xalqaro anjumanlar: ilm-fan bo'limidagi tadbirlardan faqat "xalqaro" turdagilari
+  const conferences = events.docs.filter((e) =>
+    /xalqaro|international|междунар/i.test(`${e.kind ?? ''} ${e.title ?? ''}`),
+  )
+  const directions = t.raw('international.directions') as [string, string][]
+  const facultyStats = t.raw('international.facultyStats') as [string, string][]
   const english = cmsHref(g.englishUrl, locale)
   const office = g.office
   const stats = g.stats ?? []
@@ -201,6 +208,58 @@ export default async function InternationalPage({ params }: Props) {
           </section>
         )}
 
+        {/* Bo'lim haqida: chapda sarlavha va missiya/vizyon, o'ngda 01–09 faoliyat yo'nalishlari */}
+        <section
+          id="bolim-haqida"
+          className="wrap section grid scroll-mt-6 items-start gap-16 lap:grid-cols-[5fr_7fr]"
+        >
+          <div className="flex flex-col gap-8">
+            {secHead(
+              t('international.aboutEyebrow'),
+              t('international.aboutTitle'),
+              t('international.aboutLead'),
+            )}
+            <dl className="m-0 border-b border-line">
+              {[
+                [t('international.missionTitle'), t('international.missionText')],
+                [t('international.visionTitle'), t('international.visionText')],
+              ].map(([k, v]) => (
+                <div key={k} data-reveal className="flex flex-col gap-2 border-t border-line py-5">
+                  <dt className="text-[13px] font-bold tracking-[.06em] text-accent uppercase">
+                    {k}
+                  </dt>
+                  <dd className="m-0 text-lg leading-[1.6] text-ink">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="flex flex-col gap-4">
+            <span className="text-[13px] font-bold tracking-[.06em] text-subtle uppercase">
+              {t('international.directionsTitle')}
+            </span>
+            <ol className="m-0 grid list-none border-b border-line p-0 tab:grid-cols-2 tab:gap-x-8">
+              {directions.map(([title, text], i) => (
+                <li
+                  key={title}
+                  data-reveal
+                  className="grid grid-cols-[40px_minmax(0,1fr)] items-start gap-3 border-t border-line py-5"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="text-xl font-extrabold text-[#c9ccd2] tabular-nums"
+                  >
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className="flex flex-col gap-1">
+                    <span className="text-lg leading-[1.35] font-extrabold">{title}</span>
+                    <span className="text-base leading-[1.55] text-muted">{text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
         {/* Kompyuter: hamkorlar — chapda sarlavha va davlatlar, o'ngda logotipli qatorlar, PDF o'ngda */}
         {partners.docs.length > 0 && (
           <section className="wrap section grid lap:grid-cols-[5fr_7fr] items-start gap-16">
@@ -335,6 +394,51 @@ export default async function InternationalPage({ params }: Props) {
           </section>
         )}
 
+        {/* Xalqaro ilmiy konferensiyalar (ilm-fan sahifasidagi tadbirlar ko'rinishida): chapda sarlavha, o'ngda sana qatorlari */}
+        {conferences.length > 0 && (
+          <section
+            id="konferensiyalar"
+            className="wrap section grid scroll-mt-6 items-start gap-16 lap:grid-cols-[5fr_7fr]"
+          >
+            <div className="flex flex-col gap-6">
+              {secHead(t('nav.science'), t('international.confTitle'), t('international.confLead'))}
+              <Link href="/ilm-fan#tadbirlar" className="btn btn-line self-start">
+                {t('nav.science')} <ArrowRight size={18} />
+              </Link>
+            </div>
+            <div className="border-b border-line">
+              {conferences.map((e) => {
+                const dm = dayMonth(e.date, locale)
+                const yw = yearWeekday(e.date, locale)
+                return (
+                  <div
+                    key={e.id}
+                    data-reveal
+                    className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-6 border-t border-line py-[22px]"
+                  >
+                    <span className="flex flex-col items-center gap-1">
+                      <span className="text-[28px] leading-none font-extrabold tracking-[-.02em] text-accent tab:text-[40px]">
+                        {dm?.day ?? '—'}
+                      </span>
+                      <span className="text-[13px] font-bold tracking-[.06em] whitespace-nowrap text-subtle uppercase">
+                        {dm?.month} {yw?.year}
+                      </span>
+                    </span>
+                    <span className="flex min-w-0 flex-col gap-1.5">
+                      {e.kind && (
+                        <span className="text-[13px] font-bold tracking-[.06em] text-accent uppercase">
+                          {e.kind}
+                        </span>
+                      )}
+                      <span className="text-xl leading-[1.35] font-extrabold">{e.title}</span>
+                    </span>
+                  </div>
+                )
+              })}
+            </div>
+          </section>
+        )}
+
         {/* Kompyuter: yangiliklar — eng so'nggisi katta, qolganlari rasmli qatorlar; belgisiz */}
         {newsItems.length > 0 &&
           (() => {
@@ -405,6 +509,42 @@ export default async function InternationalPage({ params }: Props) {
               </section>
             )
           })()}
+
+        {/* Xorijiy professor-o'qituvchilar: chapda matn va havola, o'ngda uchta raqam */}
+        <section
+          id="xorijiy-oqituvchilar"
+          className="wrap section grid scroll-mt-6 items-center gap-16 lap:grid-cols-[5fr_7fr]"
+        >
+          <div className="flex flex-col gap-6">
+            {secHead(
+              t('international.facultyEyebrow'),
+              t('international.facultyTitle'),
+              t('international.facultyText'),
+            )}
+            <Link href="/universitet#rahbariyat" className="btn btn-line self-start">
+              {t('international.facultyLink')} <ArrowRight size={18} />
+            </Link>
+          </div>
+          <div className="grid grid-cols-3">
+            {facultyStats.map(([v, l], i) => (
+              <div
+                key={l}
+                data-reveal
+                className={`flex min-w-0 flex-col gap-2.5 ${i ? 'border-l border-line pl-4 tab:pl-7' : ''} ${i < facultyStats.length - 1 ? 'pr-4 tab:pr-7' : ''}`}
+              >
+                <span
+                  data-countup
+                  className="text-[44px] leading-none font-extrabold tracking-[-.02em] text-accent tabular-nums tab:text-[64px]"
+                >
+                  {v}
+                </span>
+                <span className="text-[15px] leading-[1.5] break-words hyphens-auto text-muted tab:text-[17px]">
+                  {l}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
 
         {/* Kompyuter: bo'lim bilan bog'lanish — chapda nom, matn va tugmalar, o'ngda aloqa qatorlari
             (gradient karta o'rniga) */}
