@@ -55,7 +55,7 @@ export async function ApplySection({ locale }: { locale: Locale }) {
                   key={n}
                   className="relative grid grid-cols-[44px_minmax(0,1fr)] items-start gap-[18px]"
                 >
-                  <span className="relative z-[1] flex size-11 items-center justify-center rounded-full border-[1.5px] border-white/55 bg-grad text-[17px] font-bold">
+                  <span className="relative z-[1] flex size-11 items-center justify-center rounded-full border-[1.5px] border-white/55 bg-[#e11d3d] text-[17px] font-bold">
                     {n}
                   </span>
                   <span className="flex flex-col gap-1 pt-[9px]">
