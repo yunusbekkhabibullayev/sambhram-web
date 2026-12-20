@@ -79,7 +79,7 @@ export function HistoryCycle({
             }}
           >
             <span
-              className={`text-[34px] leading-none font-extrabold tracking-[-.03em] tabular-nums transition-colors duration-300 ease-out tab:text-[44px] ${on ? 'text-accent' : 'text-ink'}`}
+              className={`text-[34px] leading-none font-extrabold tracking-[-.03em] tabular-nums transition-colors duration-300 ease-out tab:text-[44px] ${on ? 'text-grad' : 'text-ink'}`}
             >
               {h.year || '[...]'}
             </span>

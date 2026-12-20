@@ -49,14 +49,14 @@ export function GrantCard({
       className={`grid gap-8 border-t border-line pt-10 tab:gap-10 min-[1280px]:gap-14 ${grantRows.length ? 'lap:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]' : ''}`}
     >
       <div className="flex flex-col gap-4">
-        <span className="text-[13px] font-semibold tracking-[.12em] text-accent uppercase">
+        <span className="text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
           {t('programs.grantsTitle')}
         </span>
         <h2 className="m-0 text-2xl leading-[1.15] tab:text-[30px] font-extrabold text-ink min-[1280px]:text-[34px]">
           {grantPct
             ? t.rich('programs.grantHead', {
                 pct: grantPct,
-                b: (c) => <span className="text-accent">{c}</span>,
+                b: (c) => <span className="text-grad">{c}</span>,
               })
             : t('programs.grantsTitle')}
         </h2>
@@ -105,7 +105,7 @@ export function GrantCard({
                 {r.full}
               </s>
               <span className="flex flex-col">
-                <span className="text-[20px] leading-tight font-bold whitespace-nowrap text-accent tabular-nums">
+                <span className="text-[20px] leading-tight font-bold whitespace-nowrap text-grad tabular-nums">
                   {r.withGrant}
                 </span>
                 <span className="text-[13px] text-subtle">{t('common.pricePerYear')}</span>

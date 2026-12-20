@@ -184,14 +184,14 @@ export default async function ArticlePage({ params }: Props) {
           <article className="flex min-w-0 flex-col gap-8">
             <header className="flex flex-col gap-5">
               {n.isNotice ? (
-                <span className="flex items-center gap-3 self-start text-xs font-semibold tracking-[.12em] text-accent uppercase">
+                <span className="flex items-center gap-3 self-start text-xs font-semibold tracking-[.12em] text-grad uppercase">
                   <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                   {tag}
                 </span>
               ) : (
                 <Link
                   href={`/yangiliklar?turkum=${n.category}`}
-                  className="-my-2 flex items-center gap-3 self-start py-2 text-xs font-semibold tracking-[.12em] text-accent uppercase transition-opacity hover:opacity-75"
+                  className="-my-2 flex items-center gap-3 self-start py-2 text-xs font-semibold tracking-[.12em] text-grad uppercase transition-opacity hover:opacity-75"
                 >
                   <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                   {tag}
@@ -231,12 +231,12 @@ export default async function ArticlePage({ params }: Props) {
                       rel={i ? 'next' : 'prev'}
                       className={`group flex flex-col gap-2 py-3 ${i ? 'tab:col-start-2 tab:items-end tab:text-right' : ''}`}
                     >
-                      <span className="flex items-center gap-1.5 text-[13px] font-semibold tracking-[.08em] text-accent uppercase">
+                      <span className="flex items-center gap-1.5 text-[13px] font-semibold tracking-[.08em] text-grad uppercase">
                         {i ? null : <ChevronLeft size={16} />}
                         {t(i ? 'news.nextNews' : 'news.prevNews')}
                         {i ? <ChevronRight size={16} /> : null}
                       </span>
-                      <span className="line-clamp-2 text-base leading-[1.4] font-bold transition-colors group-hover:text-accent">
+                      <span className="line-clamp-2 text-base leading-[1.4] font-bold transition-colors group-hover:text-grad">
                         {cleanTitle(x.title)}
                       </span>
                     </Link>
@@ -263,10 +263,10 @@ export default async function ArticlePage({ params }: Props) {
                         href={`/yangiliklar/${x.slug}`}
                         className="group flex flex-col gap-1.5 py-4"
                       >
-                        <span className="text-xs font-semibold text-accent uppercase">
+                        <span className="text-xs font-semibold text-grad uppercase">
                           {shortDate(x.publishedAt, locale) ?? formatDate(x.publishedAt, locale)}
                         </span>
-                        <span className="line-clamp-3 text-[15px] leading-[1.4] font-bold transition-colors group-hover:text-accent">
+                        <span className="line-clamp-3 text-[15px] leading-[1.4] font-bold transition-colors group-hover:text-grad">
                           {cleanTitle(x.title)}
                         </span>
                         <span className="text-xs text-muted">
@@ -278,7 +278,7 @@ export default async function ArticlePage({ params }: Props) {
                 </ul>
                 <Link
                   href="/yangiliklar"
-                  className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-base font-bold text-accent [&>svg]:transition-transform hover:[&>svg]:translate-x-1"
+                  className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-base font-bold text-grad [&>svg]:transition-transform hover:[&>svg]:translate-x-1"
                 >
                   {t('news.allNews')} <ArrowRight size={16} />
                 </Link>

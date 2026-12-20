@@ -120,7 +120,7 @@ export function LinksCarousel({
                   </span>
                 )}
               </span>
-              <span className="text-[17px] leading-[1.45] font-semibold text-ink transition-colors group-hover:text-accent">
+              <span className="text-[17px] leading-[1.45] font-semibold text-ink transition-colors group-hover:text-grad">
                 {l.label}
               </span>
             </a>

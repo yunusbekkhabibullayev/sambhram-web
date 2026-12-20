@@ -729,3 +729,23 @@ html[data-a11y~='contrast'] .phd {
     }
   }
 }
+
+/* Qizil matn — chapdan o'ngga yorqin qizildan to'q qizilga gradient (barcha qizil matnlar shu).
+   Matn ichidagi ikonka/strelkalar oddiy qizil qoladi (shaffof rangni meros olmasin). */
+@utility text-grad {
+  background-image: linear-gradient(90deg, #e11d3d 0.07%, #7e1022 78.51%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  & svg {
+    color: var(--color-accent);
+  }
+}
+
+/* Blok element butun qator kengligini egallasa gradient matnga to'g'ri kelmaydi — matn kengligida.
+   Base qatlamda: w-11 kabi aniq kenglik bergan utility'lar ustun turadi. */
+@layer base {
+  .text-grad {
+    width: fit-content;
+  }
+}

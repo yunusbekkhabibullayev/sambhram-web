@@ -60,7 +60,7 @@ export default async function StaffPage({ params }: Props) {
               key={s.l}
               className={`flex min-w-0 flex-col gap-2 pr-4 ${i % 2 ? 'border-l border-line pl-5' : ''} ${i ? 'tab:border-l tab:border-line tab:pl-7' : ''}`}
             >
-              <span className="text-[40px] leading-none font-extrabold tracking-[-.02em] text-accent tabular-nums tab:text-[56px]">
+              <span className="text-[40px] leading-none font-extrabold tracking-[-.02em] text-grad tabular-nums tab:text-[56px]">
                 {s.v}
               </span>
               <span className="text-[15px] leading-[1.4] text-subtle tab:text-[17px]">{s.l}</span>

@@ -252,7 +252,7 @@ export default async function ProgramPage({ params }: Props) {
                 </h2>
                 <Link
                   href="/talim"
-                  className="text-[15px] font-bold text-accent underline-offset-4 hover:underline"
+                  className="text-[15px] font-bold text-grad underline-offset-4 hover:underline"
                 >
                   {t('program.allPrograms')} →
                 </Link>
@@ -274,9 +274,11 @@ export default async function ProgramPage({ params }: Props) {
                             {x.degree}
                           </span>
                           <span
-                            className={`rounded-full px-2.5 py-[5px] text-xs font-bold ${master ? 'bg-accent/8 text-accent' : 'bg-[#F1F2F5] text-muted'}`}
+                            className={`rounded-full px-2.5 py-[5px] text-xs font-bold ${master ? 'bg-accent/8' : 'bg-[#F1F2F5] text-muted'}`}
                           >
-                            {master ? t('common.master') : t('common.bachelor')}
+                            <span className={master ? 'text-grad' : ''}>
+                              {master ? t('common.master') : t('common.bachelor')}
+                            </span>
                           </span>
                         </span>
                         <span className="min-h-[2.7em] text-base leading-[1.35] font-semibold text-muted">

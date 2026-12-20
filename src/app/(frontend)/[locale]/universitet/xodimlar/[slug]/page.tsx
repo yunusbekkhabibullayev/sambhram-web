@@ -73,7 +73,7 @@ export default async function StaffMemberPage({ params }: Props) {
         />
         <Link
           href="/universitet/xodimlar"
-          className="inline-flex flex-none items-center gap-2 text-[15px] font-bold text-accent max-tab:hidden"
+          className="inline-flex flex-none items-center gap-2 text-[15px] font-bold text-grad max-tab:hidden"
         >
           <ChevronLeft width={16} height={16} />
           {t('staff.back')}
@@ -94,7 +94,7 @@ export default async function StaffMemberPage({ params }: Props) {
         <div className="flex min-w-0 flex-col justify-between gap-8 lap:gap-10 lap:pt-2">
           <div className="flex flex-col gap-4 lap:gap-5">
             {position && (
-              <span className="text-xs font-semibold tracking-[.12em] text-accent uppercase">
+              <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
                 {position}
               </span>
             )}
@@ -108,7 +108,7 @@ export default async function StaffMemberPage({ params }: Props) {
                     key={c}
                     className="rounded-lg bg-accent/8 px-3 py-2 text-sm font-bold text-accent max-tab:px-2.5 max-tab:py-1.5 max-tab:text-[13px]"
                   >
-                    {c}
+                    <span className="text-grad">{c}</span>
                   </span>
                 ))}
                 {unit && (
@@ -172,7 +172,7 @@ export default async function StaffMemberPage({ params }: Props) {
                   className={`flex flex-col-reverse gap-1.5 ${i ? 'border-l border-line pl-3.5 tab:pl-7' : ''}`}
                 >
                   <dt className="text-sm leading-[1.4] text-subtle">{label[locale]}</dt>
-                  <dd className="m-0 text-[32px] leading-none font-extrabold tracking-[-.02em] text-accent tabular-nums lap:text-[56px]">
+                  <dd className="m-0 text-[32px] leading-none font-extrabold tracking-[-.02em] text-grad tabular-nums lap:text-[56px]">
                     {v}
                   </dd>
                 </div>
@@ -214,7 +214,7 @@ export default async function StaffMemberPage({ params }: Props) {
                       href={scholar}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[15px] font-bold text-accent max-tab:hidden"
+                      className="inline-flex items-center gap-1.5 text-[15px] font-bold text-grad max-tab:hidden"
                     >
                       {t('staff.articlesAll')}
                       <ArrowUpRight width={16} height={16} />
@@ -227,7 +227,7 @@ export default async function StaffMemberPage({ params }: Props) {
                       key={a.title}
                       className="grid grid-cols-[28px_minmax(0,1fr)] gap-3 border-t border-line py-[18px] tab:grid-cols-[40px_minmax(0,1fr)] tab:gap-4 tab:px-3 lap:py-[22px]"
                     >
-                      <span className="pt-0.5 text-[15px] font-bold text-accent tabular-nums">
+                      <span className="pt-0.5 text-[15px] font-bold text-grad tabular-nums">
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       <span className="flex flex-col gap-2">
@@ -305,7 +305,7 @@ export default async function StaffMemberPage({ params }: Props) {
         <div className="flex flex-col gap-6 border-t border-line pt-10 lap:gap-8 lap:pt-14">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-2.5">
-              <span className="text-xs font-semibold tracking-[.12em] text-accent uppercase">
+              <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
                 {t('staff.colleaguesEyebrow')}
               </span>
               <h2 className="m-0 text-[22px] leading-[1.2] font-extrabold tracking-[-.02em] lap:text-4xl">
@@ -314,7 +314,7 @@ export default async function StaffMemberPage({ params }: Props) {
             </div>
             <Link
               href="/universitet/xodimlar"
-              className="inline-flex items-center gap-2 text-[15px] font-bold text-accent max-tab:hidden"
+              className="inline-flex items-center gap-2 text-[15px] font-bold text-grad max-tab:hidden"
             >
               {t('staff.back')}
               <ArrowRight width={18} height={18} />
@@ -338,7 +338,7 @@ export default async function StaffMemberPage({ params }: Props) {
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <span className="text-[17px] leading-[1.3] font-bold transition-colors duration-150 group-hover:text-accent lap:text-[19px]">
+                    <span className="text-[17px] leading-[1.3] font-bold transition-colors duration-150 group-hover:text-grad lap:text-[19px]">
                       {x.name}
                     </span>
                     <span className="text-sm text-subtle">
@@ -395,7 +395,7 @@ function CareerRow({
         className={`absolute top-[5px] left-0 size-3 rounded-full border-2 border-accent ${first ? 'bg-accent' : 'bg-white'}`}
       />
       <span
-        className={`text-[15px] leading-normal font-bold tabular-nums ${first ? 'text-accent' : 'text-subtle'}`}
+        className={`text-[15px] leading-normal font-bold tabular-nums ${first ? 'text-grad' : 'text-subtle'}`}
       >
         {c.period.replace('h.v.', present)}
       </span>
@@ -413,7 +413,7 @@ function AsideBlocks({ s, locale, t }: { s: StaffMember; locale: Locale; t: Tr }
     <>
       {d.subjects?.length ? (
         <div className="flex flex-col gap-3.5 rounded-[10px] bg-soft p-5 lap:gap-[18px] lap:p-7">
-          <h2 className="m-0 text-xs font-semibold tracking-[.12em] text-accent uppercase">
+          <h2 className="m-0 text-xs font-semibold tracking-[.12em] text-grad uppercase">
             {t('staff.subjects')}
           </h2>
           <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
@@ -430,7 +430,7 @@ function AsideBlocks({ s, locale, t }: { s: StaffMember; locale: Locale; t: Tr }
       ) : null}
       {d.areas?.length ? (
         <div className="flex flex-col gap-3.5 rounded-[10px] bg-soft p-5 lap:gap-[18px] lap:p-7">
-          <h2 className="m-0 text-xs font-semibold tracking-[.12em] text-accent uppercase">
+          <h2 className="m-0 text-xs font-semibold tracking-[.12em] text-grad uppercase">
             {t('staff.areas')}
           </h2>
           <ul className="m-0 flex list-none flex-col gap-2.5 p-0 lap:gap-3">

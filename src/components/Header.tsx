@@ -166,7 +166,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
         locale={l}
         hrefLang={l}
         aria-current={l === locale ? 'true' : undefined}
-        className={`${cls} ${l === locale ? 'font-bold text-accent' : ''}`}
+        className={`${cls} ${l === locale ? 'font-bold text-grad' : ''}`}
       >
         {localeLabels[l]}
       </Link>
@@ -185,20 +185,20 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
               type="button"
               onClick={() => setSearchOpen((v) => !v)}
               aria-expanded={searchOpen}
-              className="flex h-11 cursor-pointer items-center gap-2 transition-colors hover:text-accent"
+              className="flex h-11 cursor-pointer items-center gap-2 transition-colors hover:text-grad"
             >
               <SearchIcon size={16} />
               {t('header.search')}
             </button>
             <Divider />
             <div className="flex gap-4" role="group" aria-label={t('header.language')}>
-              {langSwitch('transition-colors hover:text-accent')}
+              {langSwitch('transition-colors hover:text-grad')}
             </div>
             <Divider />
             <Link
               href="/ochiq-malumotlar"
               aria-current={isActive('/ochiq-malumotlar') ? 'page' : undefined}
-              className={`transition-colors hover:text-accent ${isActive('/ochiq-malumotlar') ? 'text-accent' : ''}`}
+              className={`transition-colors hover:text-grad ${isActive('/ochiq-malumotlar') ? 'text-grad' : ''}`}
             >
               {t('nav.openData')}
             </Link>
@@ -207,7 +207,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
                 type="button"
                 onClick={() => setA11yOpen((v) => !v)}
                 aria-expanded={a11yOpen}
-                className="flex h-11 cursor-pointer items-center gap-2 transition-colors hover:text-accent"
+                className="flex h-11 cursor-pointer items-center gap-2 transition-colors hover:text-grad"
               >
                 <EyeIcon size={16} />
                 {t('header.a11y')}
@@ -239,7 +239,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
                 href={hemisUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 transition-colors hover:text-accent"
+                className="flex items-center gap-2 transition-colors hover:text-grad"
               >
                 <UserIcon size={16} />
                 {t('header.cabinet')}
@@ -250,7 +250,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
             {phone && (
               <a
                 href={telHref(phone)}
-                className="text-[15px] font-bold whitespace-nowrap tabular-nums transition-colors hover:text-accent"
+                className="text-[15px] font-bold whitespace-nowrap tabular-nums transition-colors hover:text-grad"
               >
                 {phone}
               </a>
@@ -290,22 +290,20 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
 
       {/* Asosiy sarlavha — desktop */}
       <header className="hidden nav:block">
-        <div
-          className={`wrap flex h-[72px] items-center justify-between gap-5 ${locale === 'ru' ? '' : 'min-[1440px]:gap-8'}`}
-        >
+        <div className="wrap flex h-[72px] items-center justify-between gap-5">
           <Brand />
           <nav
             aria-label={t('header.mainMenu')}
             // 16px, yarim qalin (600), bandlar orasida teng qat'iy oraliq,
             // menyu logotip va tugma o'rtasida joylashadi; ruscha yorliqlar uzun — 14px
-            className={`flex min-w-0 flex-1 items-center justify-center font-semibold whitespace-nowrap text-ink ${locale === 'ru' ? 'gap-x-2.5 text-[13px] min-[1440px]:gap-x-3 min-[1440px]:text-[13.5px]' : 'gap-x-4 text-sm min-[1440px]:gap-x-6 min-[1440px]:text-[14.5px]'}`}
+            className={`flex min-w-0 flex-1 items-center justify-center font-semibold whitespace-nowrap text-ink ${locale === 'ru' ? 'gap-x-2.5 text-[13px]' : 'gap-x-4 text-sm'}`}
           >
             {NAV.map((n) => (
               <Link
                 key={n.key}
                 href={n.href}
                 aria-current={isActive(n.href) ? 'page' : undefined}
-                className={`nav-line flex min-h-11 items-center transition-colors hover:text-accent ${isActive(n.href) ? 'text-accent' : ''}`}
+                className={`nav-line flex min-h-11 items-center transition-colors hover:text-grad ${isActive(n.href) ? 'text-grad' : ''}`}
               >
                 {t(`nav.${n.key}`)}
               </Link>
@@ -314,7 +312,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
           <Link
             href="/qabul#ariza"
             // Sahifadagi asosiy harakat — to'liq qizil
-            className={`sweep press inline-flex h-11 flex-none items-center justify-center rounded-xl bg-accent font-bold whitespace-nowrap text-white shadow-[0_6px_16px_-8px_rgba(179,19,43,.6)] transition-colors duration-150 ease-out hover:bg-[#8F0F22] ${locale === 'ru' ? 'px-3.5 text-[13px] min-[1440px]:px-4 min-[1440px]:text-sm' : 'px-5 text-[15px]'}`}
+            className={`sweep press inline-flex h-11 flex-none items-center justify-center rounded-xl bg-accent font-bold whitespace-nowrap text-white shadow-[0_6px_16px_-8px_rgba(179,19,43,.6)] transition-colors duration-150 ease-out hover:bg-[#8F0F22] ${locale === 'ru' ? 'px-3.5 text-[13px]' : 'px-5 text-[15px]'}`}
           >
             {t('nav.apply')}
           </Link>
@@ -557,7 +555,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
                 >
                   <span className="flex size-[34px] flex-none items-center justify-center rounded-[10px] bg-[#FDF0F2] font-bold text-accent">
                     {m === 'large' ? (
-                      <span className="text-[13px]">A+</span>
+                      <span className="text-grad text-[13px]">A+</span>
                     ) : (
                       <ContrastIcon size={18} />
                     )}
@@ -596,9 +594,9 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
               key={n.key}
               href={n.href}
               aria-current={isActive(n.href) ? 'page' : undefined}
-              className={`flex min-h-[52px] items-center justify-between border-b border-[#F0F1F4] text-[17px] ${isActive(n.href) ? 'font-bold text-accent' : 'font-bold'}`}
+              className={`flex min-h-[52px] items-center justify-between border-b border-[#F0F1F4] text-[17px] font-bold`}
             >
-              {t(`nav.${n.key}`)}
+              <span className={isActive(n.href) ? 'text-grad' : ''}>{t(`nav.${n.key}`)}</span>
               <ChevronRight size={16} className="text-subtle" />
             </Link>
           ))}
@@ -686,9 +684,9 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
                     <Link
                       href={href}
                       aria-current={on ? 'page' : undefined}
-                      className={`press flex min-h-12 w-full items-center justify-between gap-2 rounded-xl px-3 py-3 text-left text-[15px] leading-[1.3] transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${on ? 'bg-[#FDF0F2] font-bold text-accent' : 'font-semibold text-[#111827]'}`}
+                      className={`press flex min-h-12 w-full items-center justify-between gap-2 rounded-xl px-3 py-3 text-left text-[15px] leading-[1.3] transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${on ? 'bg-[#FDF0F2] font-bold' : 'font-semibold text-[#111827]'}`}
                     >
-                      {t(`nav.${key}`)}
+                      <span className={on ? 'text-grad' : ''}>{t(`nav.${key}`)}</span>
                       <ChevronRight
                         size={16}
                         className={`flex-none ${on ? 'text-accent' : 'text-[#9CA3AF]'}`}
@@ -706,7 +704,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
                 </span>
                 <a
                   href={telHref(phone)}
-                  className="text-[13px] leading-5 font-semibold tracking-[.02em] text-accent"
+                  className="text-[13px] leading-5 font-semibold tracking-[.02em] text-grad"
                 >
                   {phone}
                 </a>
@@ -738,7 +736,7 @@ function Brand({ compact = false }: { compact?: boolean }) {
       </span>
       <span aria-hidden="true" className="flex flex-col gap-1 uppercase">
         <span
-          className={`leading-none font-bold tracking-[.04em] text-accent ${compact ? 'text-[17px]' : 'text-[19px]'}`}
+          className={`leading-none font-bold tracking-[.04em] text-grad ${compact ? 'text-[17px]' : 'text-[19px]'}`}
         >
           {t('brandMark')}
         </span>

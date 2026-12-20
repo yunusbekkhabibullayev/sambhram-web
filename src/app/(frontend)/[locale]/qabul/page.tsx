@@ -79,7 +79,7 @@ export default async function AdmissionPage({ params }: Props) {
             <section className="wrap section">
               <div className="flex items-end justify-between gap-10">
                 <div className="flex flex-col gap-2.5">
-                  <span className="text-xs font-semibold tracking-[.12em] text-accent uppercase">
+                  <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
                     {t('admission.applyTag')}
                   </span>
                   <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
@@ -168,7 +168,7 @@ export default async function AdmissionPage({ params }: Props) {
                 o'ngda bosh sahifadagi kulrang "01" raqamli ro'yxat */}
             <div className="grid lap:grid-cols-[5fr_7fr] items-start gap-16">
               <div className="flex flex-col">
-                <span className="mb-3 text-xs font-semibold tracking-[.12em] text-accent uppercase">
+                <span className="mb-3 text-xs font-semibold tracking-[.12em] text-grad uppercase">
                   {t('home.faqEyebrow')}
                 </span>
                 <h2 className="m-0 mb-3 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
@@ -184,7 +184,7 @@ export default async function AdmissionPage({ params }: Props) {
                     </span>
                     <a
                       href={telHref(site.phone)}
-                      className="inline-flex items-center gap-2.5 self-start text-2xl font-extrabold tabular-nums transition-colors duration-150 ease-out hover:text-accent"
+                      className="inline-flex items-center gap-2.5 self-start text-2xl font-extrabold tabular-nums transition-colors duration-150 ease-out hover:text-grad"
                     >
                       <PhoneIcon size={20} />
                       {site.phone}

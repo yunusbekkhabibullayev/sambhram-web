@@ -77,9 +77,7 @@ export default async function InternationalPage({ params }: Props) {
   // Kompyuter bo'limlari sarlavhasi: qizil yorliq, 40px sarlavha, 20px izoh
   const secHead = (eyebrow: string, title: string, lead?: string | null) => (
     <div className="flex flex-col gap-2.5">
-      <span className="text-xs font-semibold tracking-[.12em] text-accent uppercase">
-        {eyebrow}
-      </span>
+      <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">{eyebrow}</span>
       <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
         {title}
       </h2>
@@ -120,7 +118,7 @@ export default async function InternationalPage({ params }: Props) {
           {partners.docs.length > 0 && (
             <div className="flex flex-col gap-4">
               <div className="flex items-baseline justify-between gap-4">
-                <span className="text-xs font-semibold tracking-[.12em] text-accent uppercase">
+                <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
                   {t('international.partners')}
                 </span>
                 {countries.length > 0 && (
@@ -143,7 +141,7 @@ export default async function InternationalPage({ params }: Props) {
                           sizes="140px"
                         />
                       ) : (
-                        <span className="flex h-16 items-center text-xl font-bold text-accent">
+                        <span className="flex h-16 items-center text-xl font-bold text-grad">
                           {monogram(p.name)}
                         </span>
                       )}
@@ -195,7 +193,7 @@ export default async function InternationalPage({ params }: Props) {
                 >
                   <span
                     data-countup
-                    className="text-[44px] leading-none tab:text-[64px] font-extrabold tracking-[-.02em] text-accent tabular-nums"
+                    className="text-[44px] leading-none tab:text-[64px] font-extrabold tracking-[-.02em] text-grad tabular-nums"
                   >
                     {x.value}
                   </span>
@@ -227,7 +225,7 @@ export default async function InternationalPage({ params }: Props) {
                 [t('international.visionTitle'), t('international.visionText')],
               ].map(([k, v]) => (
                 <div key={k} data-reveal className="flex flex-col gap-2 border-t border-line py-5">
-                  <dt className="text-[13px] font-semibold tracking-[.06em] text-accent uppercase">
+                  <dt className="text-[13px] font-semibold tracking-[.06em] text-grad uppercase">
                     {k}
                   </dt>
                   <dd className="m-0 text-lg leading-[1.6] text-ink">{v}</dd>
@@ -273,7 +271,7 @@ export default async function InternationalPage({ params }: Props) {
               )}
               {countries.length > 0 && (
                 <div className="flex flex-col gap-3 border-t border-line pt-6">
-                  <span className="text-xs font-semibold tracking-[.12em] text-accent uppercase">
+                  <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
                     {t('international.countries', { count: countries.length })}
                   </span>
                   <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
@@ -306,12 +304,12 @@ export default async function InternationalPage({ params }: Props) {
                         aria-hidden="true"
                         className="flex size-[52px] items-center justify-center rounded-[10px] border border-line bg-white text-sm font-bold text-accent"
                       >
-                        {monogram(p.name)}
+                        <span className="text-grad">{monogram(p.name)}</span>
                       </span>
                     )}
                     <span className="flex min-w-0 flex-col gap-1">
                       <span
-                        className={`text-[19px] leading-[1.3] font-bold ${p.url ? 'transition-colors duration-150 ease-out group-hover:text-accent' : ''}`}
+                        className={`text-[19px] leading-[1.3] font-bold ${p.url ? 'transition-colors duration-150 ease-out group-hover:text-grad' : ''}`}
                       >
                         {p.name}
                       </span>
@@ -320,7 +318,7 @@ export default async function InternationalPage({ params }: Props) {
                       )}
                     </span>
                     {p.url ? (
-                      <span className="flex items-center gap-1.5 text-sm font-bold whitespace-nowrap text-accent max-tab:col-start-2">
+                      <span className="flex items-center gap-1.5 text-sm font-bold whitespace-nowrap text-grad max-tab:col-start-2">
                         {isPdfUrl(p.url) ? t('international.mou') : t('international.website')}
                         <ArrowUpRight
                           size={14}
@@ -416,7 +414,7 @@ export default async function InternationalPage({ params }: Props) {
                     className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-6 border-t border-line py-[22px]"
                   >
                     <span className="flex flex-col items-center gap-1">
-                      <span className="text-[28px] leading-none font-extrabold tracking-[-.02em] text-accent tab:text-[40px]">
+                      <span className="text-[28px] leading-none font-extrabold tracking-[-.02em] text-grad tab:text-[40px]">
                         {dm?.day ?? '—'}
                       </span>
                       <span className="text-[13px] font-semibold tracking-[.06em] whitespace-nowrap text-subtle uppercase">
@@ -425,7 +423,7 @@ export default async function InternationalPage({ params }: Props) {
                     </span>
                     <span className="flex min-w-0 flex-col gap-1.5">
                       {e.kind && (
-                        <span className="text-[13px] font-semibold tracking-[.06em] text-accent uppercase">
+                        <span className="text-[13px] font-semibold tracking-[.06em] text-grad uppercase">
                           {e.kind}
                         </span>
                       )}
@@ -452,7 +450,7 @@ export default async function InternationalPage({ params }: Props) {
                   )}
                   <Link
                     href="/yangiliklar?turkum=xalqaro"
-                    className="flex flex-none items-center gap-2 text-base font-bold text-accent"
+                    className="flex flex-none items-center gap-2 text-base font-bold text-grad"
                   >
                     {t('international.allNews')} <ArrowRight size={18} />
                   </Link>
@@ -474,7 +472,7 @@ export default async function InternationalPage({ params }: Props) {
                     />
                     <div className="flex flex-col gap-2.5">
                       <span className="text-sm font-semibold text-subtle">{lead.date}</span>
-                      <h3 className="m-0 line-clamp-3 text-[28px] leading-[1.25] font-extrabold tracking-[-.01em] transition-colors duration-150 ease-out group-hover:text-accent">
+                      <h3 className="m-0 line-clamp-3 text-[28px] leading-[1.25] font-extrabold tracking-[-.01em] transition-colors duration-150 ease-out group-hover:text-grad">
                         {lead.title}
                       </h3>
                       {lead.excerpt && (
@@ -496,7 +494,7 @@ export default async function InternationalPage({ params }: Props) {
                           <CmsImage media={n.cover} zoom className="aspect-[4/3]" sizes="200px" />
                           <div className="flex flex-col gap-2">
                             <span className="text-sm font-semibold text-subtle">{n.date}</span>
-                            <h3 className="m-0 line-clamp-3 text-[19px] leading-[1.35] font-bold [overflow-wrap:anywhere] transition-colors duration-150 ease-out group-hover:text-accent">
+                            <h3 className="m-0 line-clamp-3 text-[19px] leading-[1.35] font-bold [overflow-wrap:anywhere] transition-colors duration-150 ease-out group-hover:text-grad">
                               {n.title}
                             </h3>
                           </div>
@@ -533,7 +531,7 @@ export default async function InternationalPage({ params }: Props) {
               >
                 <span
                   data-countup
-                  className="text-[44px] leading-none font-extrabold tracking-[-.02em] text-accent tabular-nums tab:text-[64px]"
+                  className="text-[44px] leading-none font-extrabold tracking-[-.02em] text-grad tabular-nums tab:text-[64px]"
                 >
                   {v}
                 </span>
@@ -579,7 +577,7 @@ export default async function InternationalPage({ params }: Props) {
                     {r.href ? (
                       <a
                         href={r.href}
-                        className="transition-colors duration-150 ease-out hover:text-accent"
+                        className="transition-colors duration-150 ease-out hover:text-grad"
                       >
                         {r.v}
                       </a>

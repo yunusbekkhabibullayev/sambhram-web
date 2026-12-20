@@ -33,7 +33,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                 onClick={() => setOpen(isOpen ? null : i)}
                 className="group flex w-full cursor-pointer items-center gap-4 py-[22px] text-left text-[17px] leading-[1.35] font-bold text-ink tab:py-[26px] lap:text-xl"
               >
-                <span className="w-11 flex-none text-[26px] leading-none font-extrabold text-accent tabular-nums tab:w-14 tab:text-[28px]">
+                <span className="w-11 flex-none text-[26px] leading-none font-extrabold text-grad tabular-nums tab:w-14 tab:text-[28px]">
                   {i + 1}
                 </span>
                 <span
@@ -112,7 +112,7 @@ export function FaqAccordionDesktop({ items }: { items: FaqItem[] }) {
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span
-                  className={`text-[19px] leading-[1.35] font-bold transition-colors duration-150 ease-out group-hover:text-accent group-focus-visible:text-accent ${isOpen ? 'text-accent' : 'text-ink'}`}
+                  className={`text-[19px] leading-[1.35] font-bold transition-colors duration-150 ease-out group-hover:text-grad group-focus-visible:text-grad ${isOpen ? 'text-grad' : 'text-ink'}`}
                 >
                   {fixQuotes(f.question)}
                 </span>

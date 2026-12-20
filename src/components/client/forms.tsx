@@ -20,7 +20,7 @@ const Honeypot = () => (
 
 const FieldError = ({ id, msg }: { id: string; msg?: string }) =>
   msg ? (
-    <span id={id} role="alert" className="text-[13px] font-semibold text-accent">
+    <span id={id} role="alert" className="text-[13px] font-semibold text-grad">
       {msg}
     </span>
   ) : null
@@ -64,7 +64,9 @@ const FormError = ({ state }: { state: FormState }) => {
       role="alert"
       className="col-span-full m-0 rounded-xl bg-soft px-4 py-3 text-sm font-semibold text-accent"
     >
-      {state.error === 'rate' ? t('rate') : state.error === 'demo' ? t('demo') : t('generic')}
+      <span className="text-grad">
+        {state.error === 'rate' ? t('rate') : state.error === 'demo' ? t('demo') : t('generic')}
+      </span>
     </p>
   )
 }
@@ -95,7 +97,7 @@ const dInput =
   'h-16 rounded-[14px] border-[#D9DDE3] px-5 text-lg transition-[border-color,box-shadow] duration-150 ease-out focus:border-accent focus:shadow-[0_0_0_4px_rgba(179,19,43,.12)] placeholder:text-[#9CA3AF]'
 const dLabel = 'field gap-2.5 text-base text-[#374151]'
 const Req = () => (
-  <span aria-hidden="true" className="text-accent">
+  <span aria-hidden="true" className="text-grad">
     {' '}
     *
   </span>
@@ -199,7 +201,7 @@ function AdmissionFormInner({
             {(['bachelor', 'master'] as const).map((l) => (
               <label
                 key={l}
-                className="flex cursor-pointer items-center justify-center rounded-[10px] text-lg font-semibold text-[#4B5563] transition-[background-color,color,box-shadow] duration-150 ease-out hover:text-ink has-[:checked]:bg-white has-[:checked]:font-bold has-[:checked]:text-accent has-[:checked]:shadow-[0_1px_3px_rgba(16,24,40,.12)] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent"
+                className="group flex cursor-pointer items-center justify-center rounded-[10px] text-lg font-semibold text-[#4B5563] transition-[background-color,color,box-shadow] duration-150 ease-out hover:text-ink has-[:checked]:bg-white has-[:checked]:font-bold has-[:checked]:shadow-[0_1px_3px_rgba(16,24,40,.12)] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent"
               >
                 <input
                   type="radio"
@@ -209,7 +211,9 @@ function AdmissionFormInner({
                   onChange={() => setLevel(l)}
                   className="sr-only"
                 />
-                {t(l === 'bachelor' ? 'common.bachelor' : 'common.master')}
+                <span className="group-has-[:checked]:text-grad">
+                  {t(l === 'bachelor' ? 'common.bachelor' : 'common.master')}
+                </span>
               </label>
             ))}
           </div>

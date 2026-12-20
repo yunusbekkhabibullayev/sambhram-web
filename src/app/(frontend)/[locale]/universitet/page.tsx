@@ -92,7 +92,7 @@ export default async function AboutPage({ params }: Props) {
           <section className="wrap section grid lap:grid-cols-[minmax(0,1fr)_460px] items-start gap-16">
             <div className="flex flex-col gap-[22px]">
               <div className="flex flex-col gap-3.5">
-                <span className="flex items-center gap-3 text-[13px] font-semibold tracking-[.12em] text-accent uppercase">
+                <span className="flex items-center gap-3 text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                   <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                   {t('about.dAboutKicker')}
                 </span>
@@ -118,7 +118,7 @@ export default async function AboutPage({ params }: Props) {
                 {levels.map((g) => (
                   <div key={g.level} className="flex flex-col">
                     <div className="flex items-baseline justify-between pb-3">
-                      <h3 className="m-0 text-[13px] font-semibold tracking-[.1em] text-accent uppercase">
+                      <h3 className="m-0 text-[13px] font-semibold tracking-[.1em] text-grad uppercase">
                         {t(`common.${g.level}`)}
                       </h3>
                       {g.items[0].years && (
@@ -189,7 +189,7 @@ export default async function AboutPage({ params }: Props) {
           <section className="wrap section flex flex-col gap-10">
             <div className="flex items-end justify-between gap-12">
               <div className="flex flex-col gap-3.5">
-                <span className="flex items-center gap-3 text-[13px] font-semibold tracking-[.12em] text-accent uppercase">
+                <span className="flex items-center gap-3 text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                   <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                   {t('about.history')}
                 </span>
@@ -297,7 +297,7 @@ export default async function AboutPage({ params }: Props) {
           <section className="wrap section flex flex-col gap-12">
             <div className="flex flex-col gap-3.5">
               {a.values && (
-                <span className="flex items-center gap-3 text-[13px] font-semibold tracking-[.12em] text-accent uppercase">
+                <span className="flex items-center gap-3 text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                   <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                   {t('about.ourValues')}
                 </span>
@@ -338,7 +338,7 @@ export default async function AboutPage({ params }: Props) {
             {/* Kompyuter: bir qatorda teng kartalar */}
             <div className="flex flex-col gap-10">
               <div className="flex flex-col gap-3.5">
-                <span className="flex items-center gap-3 text-[13px] font-semibold tracking-[.12em] text-accent uppercase">
+                <span className="flex items-center gap-3 text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                   <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                   {t('about.leadership')}
                 </span>
@@ -382,7 +382,7 @@ export default async function AboutPage({ params }: Props) {
           <section className="wrap section flex flex-col gap-9">
             <div className="flex items-end justify-between gap-12">
               <div className="flex flex-col gap-3.5">
-                <span className="flex items-center gap-3 text-[13px] font-semibold tracking-[.12em] text-accent uppercase">
+                <span className="flex items-center gap-3 text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                   <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                   {t('about.dDocsKicker')}
                 </span>
@@ -392,7 +392,7 @@ export default async function AboutPage({ params }: Props) {
               </div>
               <Link
                 href="/ochiq-malumotlar"
-                className="group flex items-center gap-2 pb-1.5 text-[15px] font-bold text-accent"
+                className="group flex items-center gap-2 pb-1.5 text-[15px] font-bold text-grad"
               >
                 {t('nav.openData')}
                 <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
@@ -437,7 +437,7 @@ export default async function AboutPage({ params }: Props) {
                       className={`border-t border-line ${href ? 'group transition-colors hover:bg-soft' : ''}`}
                     >
                       <td
-                        className={`py-[22px] align-top text-[15px] font-bold tabular-nums ${href ? 'text-accent' : 'text-subtle'}`}
+                        className={`py-[22px] align-top text-[15px] font-bold tabular-nums ${href ? 'text-grad' : 'text-subtle'}`}
                       >
                         {String(i + 1).padStart(2, '0')}
                       </td>
@@ -447,7 +447,7 @@ export default async function AboutPage({ params }: Props) {
                             href={href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-ink transition-colors group-hover:text-accent"
+                            className="text-ink transition-colors group-hover:text-grad"
                           >
                             {d.title}
                           </a>
@@ -468,7 +468,7 @@ export default async function AboutPage({ params }: Props) {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`${file ? t('openData.download') : t('about.dDocOpen')}: ${d.title}`}
-                            className="inline-flex items-center gap-1.5 text-[15px] font-bold text-accent"
+                            className="inline-flex items-center gap-1.5 text-[15px] font-bold text-grad"
                           >
                             <span className="max-tab:sr-only">
                               {file ? t('openData.download') : t('about.dDocOpen')}

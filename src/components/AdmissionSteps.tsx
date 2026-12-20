@@ -29,7 +29,7 @@ export function AdmissionSteps({
       <div className="flex items-end justify-between gap-10">
         <div className="flex max-w-[640px] flex-col gap-2.5">
           {kicker && (
-            <span className="text-xs font-semibold tracking-[.12em] text-accent uppercase">
+            <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
               {kicker}
             </span>
           )}

@@ -82,7 +82,7 @@ function DesktopCareerRows({
             className={`${className} grid-cols-[150px_minmax(0,1fr)] gap-5 border-t border-line py-[13px]`}
           >
             <span
-              className={`text-[15px] font-bold whitespace-nowrap tabular-nums ${isCurrent ? 'text-accent' : 'text-subtle'}`}
+              className={`text-[15px] font-bold whitespace-nowrap tabular-nums ${isCurrent ? 'text-grad' : 'text-subtle'}`}
             >
               {periodText(c.period, t)}
             </span>
@@ -99,7 +99,7 @@ function DesktopCareerRows({
 /** Bo'lim belgisi: qizil chiziq va katta harfli nom */
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="m-0 flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-accent uppercase">
+    <h2 className="m-0 flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-grad uppercase">
       <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
       {children}
     </h2>
@@ -230,7 +230,7 @@ function DesktopLeader({
                 <label
                   htmlFor="d-career-all"
                   aria-hidden="true"
-                  className="group/more flex cursor-pointer items-center gap-1.5 self-start pt-1 text-[15px] font-bold text-accent peer-checked:[&_.less]:inline peer-checked:[&_.more]:hidden peer-checked:[&_svg]:-rotate-90 peer-focus-visible:rounded-md peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-accent"
+                  className="group/more flex cursor-pointer items-center gap-1.5 self-start pt-1 text-[15px] font-bold text-grad peer-checked:[&_.less]:inline peer-checked:[&_.more]:hidden peer-checked:[&_svg]:-rotate-90 peer-focus-visible:rounded-md peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-accent"
                 >
                   <span className="more">{t('about.mShowAll', { count: total })}</span>
                   <span className="less hidden">{t('about.mLess')}</span>
@@ -250,7 +250,7 @@ function DesktopLeader({
         <section className="wrap section">
           <div className="flex flex-col gap-7 border-t border-line pt-14">
             <div className="flex flex-col gap-3">
-              <span className="flex items-center gap-3 text-[13px] font-semibold tracking-[.12em] text-accent uppercase">
+              <span className="flex items-center gap-3 text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                 <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                 {t('about.leadership')}
               </span>

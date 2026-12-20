@@ -176,10 +176,10 @@ function Logo({ p }: { p: PartnerItem }) {
         <span
           className={`flex size-14 flex-none items-center justify-center rounded-[14px] bg-[#FDF0F2] font-black text-accent ${mark.length > 2 ? 'text-base' : 'text-xl'}`}
         >
-          {mark}
+          <span className="text-grad">{mark}</span>
         </span>
       )}
-      <span className="text-base font-bold whitespace-nowrap text-ink transition-colors group-hover:text-accent">
+      <span className="text-base font-bold whitespace-nowrap text-ink transition-colors group-hover:text-grad">
         {partnerShort(p.name)}
       </span>
     </span>
@@ -210,7 +210,7 @@ function WideCard({ p }: { p: PartnerItem }) {
             className="max-h-full max-w-full object-contain"
           />
         ) : (
-          <span className="text-[17px] font-bold text-accent">{mark}</span>
+          <span className="text-[17px] font-bold text-grad">{mark}</span>
         )}
       </span>
       <span className="flex min-w-0 flex-col gap-1">
@@ -219,7 +219,7 @@ function WideCard({ p }: { p: PartnerItem }) {
             {p.country}
           </span>
         )}
-        <span className="line-clamp-3 text-[15px] leading-[1.3] font-bold text-ink transition-colors duration-150 group-hover:text-accent group-focus-visible:text-accent">
+        <span className="line-clamp-3 text-[15px] leading-[1.3] font-bold text-ink transition-colors duration-150 group-hover:text-grad group-focus-visible:text-grad">
           {p.name}
         </span>
       </span>

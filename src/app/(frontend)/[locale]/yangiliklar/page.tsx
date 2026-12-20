@@ -108,7 +108,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
                     key={c ?? 'all'}
                     href={href(c)}
                     aria-current={on ? 'page' : undefined}
-                    className={`relative -mb-px flex-none pb-4 text-base font-bold whitespace-nowrap transition-colors duration-150 ease-out after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-left after:bg-accent after:transition-transform after:duration-200 after:ease-[cubic-bezier(.23,1,.32,1)] ${on ? 'text-accent after:scale-x-100' : 'text-muted after:scale-x-0 hover:text-ink'}`}
+                    className={`relative -mb-px flex-none pb-4 text-base font-bold whitespace-nowrap transition-colors duration-150 ease-out after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-left after:bg-accent after:transition-transform after:duration-200 after:ease-[cubic-bezier(.23,1,.32,1)] ${on ? 'text-grad after:scale-x-100' : 'text-muted after:scale-x-0 hover:text-ink'}`}
                   >
                     {label}
                   </Link>
@@ -148,11 +148,11 @@ export default async function NewsListPage({ params, searchParams }: Props) {
                       sizes="(max-width: 1280px) 58vw, 720px"
                     />
                     <span className="text-[13px] font-semibold tracking-[.02em] text-subtle uppercase">
-                      {top[0].meta.cat && <span className="text-accent">{top[0].meta.cat}</span>}
+                      {top[0].meta.cat && <span className="text-grad">{top[0].meta.cat}</span>}
                       {top[0].meta.cat && ' · '}
                       {top[0].meta.date}
                     </span>
-                    <h2 className="m-0 text-[32px] leading-[1.2] font-extrabold tracking-[-.01em] transition-colors duration-150 ease-out group-hover:text-accent">
+                    <h2 className="m-0 text-[32px] leading-[1.2] font-extrabold tracking-[-.01em] transition-colors duration-150 ease-out group-hover:text-grad">
                       {top[0].title}
                     </h2>
                     {top[0].excerpt && (
@@ -178,9 +178,9 @@ export default async function NewsListPage({ params, searchParams }: Props) {
                           />
                           <span className="flex min-w-0 flex-col gap-2">
                             <span className="text-[13px] font-semibold tracking-[.02em] text-subtle uppercase">
-                              <span className="text-accent">{n.meta.cat}</span> · {n.meta.date}
+                              <span className="text-grad">{n.meta.cat}</span> · {n.meta.date}
                             </span>
-                            <span className="line-clamp-3 text-[19px] leading-[1.35] font-bold [overflow-wrap:anywhere] transition-colors duration-150 ease-out group-hover:text-accent">
+                            <span className="line-clamp-3 text-[19px] leading-[1.35] font-bold [overflow-wrap:anywhere] transition-colors duration-150 ease-out group-hover:text-grad">
                               {n.title}
                             </span>
                           </span>
@@ -208,11 +208,11 @@ export default async function NewsListPage({ params, searchParams }: Props) {
                         sizes="(max-width: 1280px) 33vw, 410px"
                       />
                       <span className="text-[13px] font-semibold tracking-[.02em] text-subtle uppercase">
-                        {n.meta.cat && <span className="text-accent">{n.meta.cat}</span>}
+                        {n.meta.cat && <span className="text-grad">{n.meta.cat}</span>}
                         {n.meta.cat && ' · '}
                         {n.meta.date}
                       </span>
-                      <h3 className="m-0 line-clamp-2 text-[19px] leading-[1.3] font-bold [overflow-wrap:anywhere] transition-colors duration-150 ease-out group-hover:text-accent">
+                      <h3 className="m-0 line-clamp-2 text-[19px] leading-[1.3] font-bold [overflow-wrap:anywhere] transition-colors duration-150 ease-out group-hover:text-grad">
                         {n.title}
                       </h3>
                     </Link>
@@ -230,7 +230,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
               {news.hasPrevPage ? (
                 <Link
                   href={href(cat, page - 1)}
-                  className="justify-self-start text-[15px] font-bold text-ink transition-colors duration-150 ease-out hover:text-accent"
+                  className="justify-self-start text-[15px] font-bold text-ink transition-colors duration-150 ease-out hover:text-grad"
                 >
                   ← {t('news.prev')}
                 </Link>
@@ -260,7 +260,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
               {news.hasNextPage ? (
                 <Link
                   href={href(cat, page + 1)}
-                  className="justify-self-end text-[15px] font-bold text-accent transition-colors duration-150 ease-out hover:text-ink"
+                  className="justify-self-end text-[15px] font-bold text-grad transition-colors duration-150 ease-out hover:text-ink"
                 >
                   {t('news.next')} →
                 </Link>
@@ -277,7 +277,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
           <section className="wrap section">
             <div className="grid lap:grid-cols-[5fr_7fr] items-center gap-16 border-t border-line pt-10">
               <div className="flex flex-col gap-2.5">
-                <span className="text-xs font-semibold tracking-[.12em] text-accent uppercase">
+                <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
                   {t('news.socialEyebrow')}
                 </span>
                 <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">

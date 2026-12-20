@@ -123,11 +123,11 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
                 </div>
                 <div className="flex min-w-0 flex-col gap-1.5">
                   {x.dept && (
-                    <span className="text-xs font-semibold tracking-[.06em] text-accent uppercase max-tab:text-[11px]">
+                    <span className="text-xs font-semibold tracking-[.06em] text-grad uppercase max-tab:text-[11px]">
                       {x.dept}
                     </span>
                   )}
-                  <span className="text-xl leading-[1.3] font-bold tracking-[-.01em] transition-colors duration-150 group-hover:text-accent max-tab:text-[17px]">
+                  <span className="text-xl leading-[1.3] font-bold tracking-[-.01em] transition-colors duration-150 group-hover:text-grad max-tab:text-[17px]">
                     {x.name}
                   </span>
                   {x.meta && (
@@ -151,7 +151,7 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
             type="button"
             disabled={cur === 1}
             onClick={() => go(cur - 1)}
-            className="cursor-pointer justify-self-start text-[15px] font-bold text-ink transition-colors duration-150 ease-out hover:text-accent disabled:cursor-default disabled:text-subtle/60"
+            className="cursor-pointer justify-self-start text-[15px] font-bold text-ink transition-colors duration-150 ease-out hover:text-grad disabled:cursor-default disabled:text-subtle/60"
           >
             ← {labels.prev}
           </button>
@@ -178,7 +178,7 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
             type="button"
             disabled={cur === total}
             onClick={() => go(cur + 1)}
-            className="cursor-pointer justify-self-end text-[15px] font-bold text-accent transition-colors duration-150 ease-out hover:text-ink disabled:cursor-default disabled:text-subtle/60"
+            className="cursor-pointer justify-self-end text-[15px] font-bold text-grad transition-colors duration-150 ease-out hover:text-ink disabled:cursor-default disabled:text-subtle/60"
           >
             {labels.next} →
           </button>

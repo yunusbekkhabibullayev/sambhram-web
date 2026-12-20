@@ -137,13 +137,13 @@ export default async function LifePage({ params }: Props) {
               {lifeEvents.length > 0 && (
                 <div className="flex flex-col gap-3">
                   <div className="mb-1 flex items-center justify-between gap-3">
-                    <span className="inline-flex h-[30px] items-center gap-1.5 rounded-[10px] border border-accent/25 px-3 text-[13px] font-bold text-accent">
+                    <span className="inline-flex h-[30px] items-center gap-1.5 rounded-[10px] border border-accent/25 px-3 text-[13px] font-bold text-grad">
                       <CalendarIcon size={14} />
                       {t('life.events')}
                     </span>
                     <a
                       href="#tadbirlar"
-                      className="inline-flex items-center gap-1.5 text-sm font-bold text-accent"
+                      className="inline-flex items-center gap-1.5 text-sm font-bold text-grad"
                     >
                       {t('common.all')}
                       <ArrowRight size={14} />
@@ -163,7 +163,7 @@ export default async function LifePage({ params }: Props) {
                         </span>
                         <span className="flex min-w-0 flex-col gap-1">
                           {e.kind && (
-                            <span className="text-xs font-semibold tracking-[.08em] text-accent uppercase">
+                            <span className="text-xs font-semibold tracking-[.08em] text-grad uppercase">
                               {e.kind}
                             </span>
                           )}
@@ -221,7 +221,7 @@ export default async function LifePage({ params }: Props) {
               <section className="wrap section">
                 <div className="grid lap:grid-cols-[5fr_7fr] items-start gap-16">
                   <div className="flex flex-col gap-2.5">
-                    <span className="text-xs font-semibold tracking-[.12em] text-accent uppercase">
+                    <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
                       {t('nav.life')}
                     </span>
                     <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
@@ -235,7 +235,7 @@ export default async function LifePage({ params }: Props) {
                         <span className="flex items-baseline gap-2">
                           <span
                             data-countup
-                            className="text-[44px] leading-none font-extrabold tab:text-[64px] tracking-[-.03em] text-accent"
+                            className="text-[44px] leading-none font-extrabold tab:text-[64px] tracking-[-.03em] text-grad"
                           >
                             {main.num.value}
                           </span>
@@ -289,7 +289,7 @@ export default async function LifePage({ params }: Props) {
           <section className="wrap section">
             <div className="grid lap:grid-cols-[5fr_7fr] items-start gap-16">
               <div className="flex flex-col gap-2.5">
-                <span className="text-xs font-semibold tracking-[.12em] text-accent uppercase">
+                <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
                   {t('nav.life')}
                 </span>
                 <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
@@ -343,7 +343,7 @@ export default async function LifePage({ params }: Props) {
               <section className="wrap section">
                 <div className="mb-10 flex items-end justify-between gap-10">
                   <div className="flex flex-col gap-2.5">
-                    <span className="text-xs font-semibold tracking-[.12em] text-accent uppercase">
+                    <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
                       {t('nav.life')}
                     </span>
                     <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
@@ -355,7 +355,7 @@ export default async function LifePage({ params }: Props) {
                   </div>
                   <Link
                     href="/yangiliklar?turkum=sport"
-                    className="flex flex-none items-center gap-2 text-base font-bold text-accent"
+                    className="flex flex-none items-center gap-2 text-base font-bold text-grad"
                   >
                     {t('life.allSport')} <ArrowRight size={18} />
                   </Link>
@@ -377,7 +377,7 @@ export default async function LifePage({ params }: Props) {
                     />
                     <div className="flex flex-col gap-2.5">
                       <span className="text-sm font-semibold text-subtle">{lead.date}</span>
-                      <h3 className="m-0 line-clamp-3 text-[28px] leading-[1.25] font-extrabold tracking-[-.01em] transition-colors duration-150 ease-out group-hover:text-accent">
+                      <h3 className="m-0 line-clamp-3 text-[28px] leading-[1.25] font-extrabold tracking-[-.01em] transition-colors duration-150 ease-out group-hover:text-grad">
                         {lead.title}
                       </h3>
                       {lead.excerpt && (
@@ -399,7 +399,7 @@ export default async function LifePage({ params }: Props) {
                           <CmsImage media={n.cover} zoom className="aspect-[4/3]" sizes="200px" />
                           <div className="flex flex-col gap-2">
                             <span className="text-sm font-semibold text-subtle">{n.date}</span>
-                            <h3 className="m-0 line-clamp-3 text-[19px] leading-[1.35] font-bold [overflow-wrap:anywhere] transition-colors duration-150 ease-out group-hover:text-accent">
+                            <h3 className="m-0 line-clamp-3 text-[19px] leading-[1.35] font-bold [overflow-wrap:anywhere] transition-colors duration-150 ease-out group-hover:text-grad">
                               {n.title}
                             </h3>
                           </div>
@@ -423,7 +423,7 @@ export default async function LifePage({ params }: Props) {
             <div className="flex flex-col gap-2.5">
               {lifeEvents.length > 0 && (
                 <>
-                  <span className="text-xs font-semibold tracking-[.12em] text-accent uppercase">
+                  <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
                     {t('nav.life')}
                   </span>
                   <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
@@ -438,7 +438,7 @@ export default async function LifePage({ params }: Props) {
                 <div
                   className={`flex flex-col gap-3 ${lifeEvents.length > 0 ? 'mt-6 border-t border-line pt-6' : ''}`}
                 >
-                  <span className="text-xs font-semibold tracking-[.12em] text-accent uppercase">
+                  <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
                     {t('life.support')}
                   </span>
                   {g.supportTitle && (
@@ -462,7 +462,7 @@ export default async function LifePage({ params }: Props) {
                   const inner = (
                     <>
                       <span className="flex flex-col items-center gap-1">
-                        <span className="text-[28px] tab:text-[40px] leading-none font-extrabold tracking-[-.02em] text-accent">
+                        <span className="text-[28px] tab:text-[40px] leading-none font-extrabold tracking-[-.02em] text-grad">
                           {dm?.day ?? '—'}
                         </span>
                         <span className="text-[13px] font-semibold tracking-[.06em] whitespace-nowrap text-subtle uppercase">
@@ -471,12 +471,12 @@ export default async function LifePage({ params }: Props) {
                       </span>
                       <span className="flex min-w-0 flex-col gap-1.5">
                         <span className="text-[13px] font-bold tracking-[.06em]">
-                          {e.kind && <span className="text-accent uppercase">{e.kind}</span>}
+                          {e.kind && <span className="text-grad uppercase">{e.kind}</span>}
                           {e.kind && yw && <span className="text-subtle"> · </span>}
                           {yw && <span className="text-subtle">{yw.weekday}</span>}
                         </span>
                         <span
-                          className={`text-xl leading-[1.35] font-bold ${href ? 'transition-colors duration-150 ease-out group-hover:text-accent' : ''}`}
+                          className={`text-xl leading-[1.35] font-bold ${href ? 'transition-colors duration-150 ease-out group-hover:text-grad' : ''}`}
                         >
                           {e.title}
                         </span>

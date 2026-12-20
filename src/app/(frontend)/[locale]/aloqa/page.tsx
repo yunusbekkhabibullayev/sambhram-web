@@ -90,13 +90,13 @@ export default async function ContactPage({ params }: Props) {
           </div>
           <div className="grid lap:grid-cols-[340px_minmax(0,1fr)] items-start gap-16">
             <div data-reveal className="flex flex-col gap-[18px]">
-              <span className="text-xs font-semibold tracking-[.12em] text-accent uppercase">
+              <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
                 {main.name}
               </span>
               {main.phone && (
                 <a
                   href={telHref(main.phone)}
-                  className="self-start text-[32px] leading-[1.1] font-extrabold tracking-[-.01em] whitespace-nowrap transition-colors hover:text-accent"
+                  className="self-start text-[32px] leading-[1.1] font-extrabold tracking-[-.01em] whitespace-nowrap transition-colors hover:text-grad"
                 >
                   {main.phone}
                 </a>
@@ -105,7 +105,7 @@ export default async function ContactPage({ params }: Props) {
                 {main.email && (
                   <a
                     href={mailHref(main.email)}
-                    className="flex items-center gap-2.5 self-start font-semibold transition-colors hover:text-accent"
+                    className="flex items-center gap-2.5 self-start font-semibold transition-colors hover:text-grad"
                   >
                     <MailIcon size={16} className="flex-none text-subtle" />
                     {main.email}
@@ -167,7 +167,7 @@ export default async function ContactPage({ params }: Props) {
                         {o.phone ? (
                           <a
                             href={telHref(o.phone)}
-                            className="relative self-start text-base font-semibold whitespace-nowrap tabular-nums transition-colors group-hover:text-accent min-[1280px]:self-center"
+                            className="relative self-start text-base font-semibold whitespace-nowrap tabular-nums transition-colors group-hover:text-grad min-[1280px]:self-center"
                           >
                             {o.phone}
                           </a>
@@ -180,7 +180,7 @@ export default async function ContactPage({ params }: Props) {
                           <a
                             href={mailHref(o.email)}
                             title={o.email}
-                            className="relative min-w-0 truncate text-base font-semibold transition-colors hover:text-accent"
+                            className="relative min-w-0 truncate text-base font-semibold transition-colors hover:text-grad"
                           >
                             {o.email}
                           </a>
@@ -203,7 +203,7 @@ export default async function ContactPage({ params }: Props) {
           >
             <div className="flex flex-col gap-8">
               <div className="flex flex-col gap-2.5">
-                <span className="text-xs font-semibold tracking-[.12em] text-accent uppercase">
+                <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
                   {t('nav.contact')}
                 </span>
                 <h2 className="m-0 text-[28px] leading-[1.12] font-extrabold tracking-[-.02em] tab:text-[40px]">
@@ -217,7 +217,7 @@ export default async function ContactPage({ params }: Props) {
               <p className="m-0 text-left text-[24px] leading-[1.3] font-extrabold tracking-[-.015em] text-pretty text-ink [hyphens:none] tab:text-[30px]">
                 <span className="sr-only">{t('contact.address')}: </span>
                 {addressHead}
-                <span className="text-accent">{addressTail}</span>
+                <span className="text-grad">{addressTail}</span>
               </p>
               <dl className="m-0 flex flex-col border-t border-line">
                 {[
@@ -242,7 +242,7 @@ export default async function ContactPage({ params }: Props) {
                       <dt className="text-[15px] font-semibold text-subtle">{r.label}</dt>
                       <dd className="m-0 text-[17px] font-bold text-ink tabular-nums [overflow-wrap:anywhere] tab:text-lg">
                         {r.href ? (
-                          <a href={r.href} className="transition-colors hover:text-accent">
+                          <a href={r.href} className="transition-colors hover:text-grad">
                             {r.value}
                           </a>
                         ) : (

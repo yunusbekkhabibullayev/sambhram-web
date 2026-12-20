@@ -25,7 +25,7 @@ export const AccentTitle = ({
   const inner = (
     <>
       {parts[0]}
-      <span className={light ? 'text-accent-light' : 'text-accent'}>{parts[1]}</span>
+      <span className={light ? 'text-accent-light' : 'text-grad'}>{parts[1]}</span>
     </>
   )
   return heading ? (
