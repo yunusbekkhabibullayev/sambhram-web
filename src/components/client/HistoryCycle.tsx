@@ -9,7 +9,8 @@ const DURATION = 4000
 /**
  * Universitet tarixi — gorizontal vaqt chizig'i, faol yil navbat bilan almashadi.
  * Faol yil qizil, nuqtasi katta (halqali), matni qalin; undan keyingi chiziq 4 s da qizil
- * bo'lib to'ladi, so'ng keyingi yil faol bo'ladi (aylanib). Boshlanishi — asosiy sana (2021).
+ * bo'lib to'ladi, so'ng keyingi yil faol bo'ladi (aylanib). Blok ekranga kirganda birinchi yildan
+ * (1991) boshlanadi; animatsiyasiz holatda (JS yo'q / harakat kamaytirilgan) asosiy sana (2021) faol.
  * Sichqoncha yilga kelsa — o'sha faol va to'xtaydi; blok ko'rinmasa yoki
  * "harakatni kamaytirish" yoqilgan bo'lsa almashmaydi.
  */
@@ -32,9 +33,19 @@ export function HistoryCycle({
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const el = ref.current
     if (!el) return
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting && !reduced), {
-      threshold: 0.35,
-    })
+    let seen = false
+    const io = new IntersectionObserver(
+      ([e]) => {
+        const on = e.isIntersecting && !reduced
+        // Ekranga har kirganda tarix boshidan (1991) boshlanadi
+        if (on && !seen) setActive(0)
+        seen = on
+        setVisible(on)
+      },
+      {
+        threshold: 0.35,
+      },
+    )
     io.observe(el)
     return () => io.disconnect()
   }, [])
