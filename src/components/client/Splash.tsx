@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react'
 import roundLogo from '@/assets/sambhram-round.webp'
 
 /**
- * Yuklanish ekrani (telefon va planshet, karsu.uz kabi): sayt birinchi ochilganda butun ekranni
+ * Yuklanish ekrani (barcha ekranlarda, karsu.uz kabi): sayt birinchi ochilganda butun ekranni
  * egallaydi, sahifa tayyor bo'lgach sekin yo'qoladi. Sayt ichida o'tishlarda qayta ko'rinmaydi.
  * JavaScript ishlamasa ham CSS 6 soniyadan keyin uni yashiradi.
  */
@@ -44,7 +44,7 @@ export function Splash({ city, name }: { city: string; name: string }) {
     <div
       aria-hidden="true"
       data-splash
-      className={`fixed inset-0 z-[100] overflow-hidden bg-[radial-gradient(circle_at_50%_40%,#B3132B_0,#7A0C1C_45%,#3A0610_100%)] text-white transition-opacity duration-200 ease-out lap:hidden animate-[splash-out_.3s_6s_forwards] ${phase === 'out' ? 'pointer-events-none opacity-0' : ''}`}
+      className={`fixed inset-0 z-[100] overflow-hidden bg-[radial-gradient(circle_at_50%_40%,#B3132B_0,#7A0C1C_45%,#3A0610_100%)] text-white transition-opacity duration-200 ease-out animate-[splash-out_.3s_6s_forwards] ${phase === 'out' ? 'pointer-events-none opacity-0' : ''}`}
     >
       {/* Sekin aylanadigan sariq nur */}
       <div className="absolute top-[40%] left-1/2 -mt-[600px] -ml-[600px] size-[1200px] bg-[conic-gradient(transparent_0deg,transparent_70%,rgba(251,191,36,.12)_80%,transparent_90%)] motion-safe:animate-[splash-spin_7s_linear_infinite]" />
