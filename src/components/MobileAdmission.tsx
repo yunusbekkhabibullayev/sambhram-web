@@ -1,6 +1,6 @@
 import Image from 'next/image'
 
-import roundLogo from '@/assets/sambhram-round.png'
+import roundLogo from '@/assets/sambhram-round.webp'
 import { Link } from '@/i18n/navigation'
 
 import { ChevronRight } from './icons'
@@ -114,13 +114,15 @@ export function MobileAdmission({
               {titleParts[0].trim() || t('nav.admission')}
             </span>
           </div>
-          <h1
+          <div
+            role="heading"
+            aria-level={1}
             data-reveal
             className="m-0 text-[27px] leading-[1.2] font-bold tracking-[-0.02em] text-balance"
           >
             {titleParts[0]}
             <span className="text-accent">{titleParts[1]}</span>
-          </h1>
+          </div>
           {lead && (
             <p
               data-reveal

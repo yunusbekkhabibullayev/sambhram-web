@@ -1,6 +1,6 @@
 import Image from 'next/image'
 
-import roundLogo from '@/assets/sambhram-round.png'
+import roundLogo from '@/assets/sambhram-round.webp'
 import { CmsImage } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Media } from '@/payload-types'
@@ -135,12 +135,14 @@ export function MobileAbout({
                 {t('nav.about')}
               </span>
             </div>
-            <h1
+            <div
+              role="heading"
+              aria-level={1}
               data-reveal
               className="m-0 text-[27px] leading-[1.2] font-bold tracking-[-0.02em] text-balance"
             >
               {t('about.mHeroTitle')}
-            </h1>
+            </div>
             <p data-reveal className="m-0 text-base leading-[1.55] text-[#6B7280]">
               {t('about.mHeroLead')}
             </p>

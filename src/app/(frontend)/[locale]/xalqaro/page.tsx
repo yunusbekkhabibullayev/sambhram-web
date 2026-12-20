@@ -12,7 +12,7 @@ import type { Locale } from '@/i18n/locales'
 import { cmsHref, getGlobal, list, mediaUrl } from '@/lib/cms'
 import { filled, mailHref, telHref } from '@/lib/format'
 import { toNewsItem } from '@/lib/mappers'
-import { alternates } from '@/lib/seo'
+import { alternates, metaDesc } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
 
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     alternates: alternates(locale, '/xalqaro'),
     title: t.raw('titles.international').join(''),
-    description: g.intro || undefined,
+    description: metaDesc(g.intro || undefined),
   }
 }
 
@@ -125,6 +125,7 @@ export default async function InternationalPage({ params }: Props) {
         {/* Planshet (721–1100px): eski ko'rinish */}
         <div className="lap:hidden">
           <PageHero
+            h1={false}
             crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.international') }]}
             parts={t.raw('titles.international')}
             lead={g.intro}

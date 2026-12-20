@@ -1,3 +1,5 @@
+import Image from 'next/image'
+
 import { HomeAboutMobile } from '@/components/client/HomeAboutMobile'
 import type { CarouselImage } from '@/components/client/ImageCarousel'
 import { NewsHero } from '@/components/client/NewsHero'
@@ -176,7 +178,7 @@ export function MobileHome({
               </div>
             )}
             <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(92,8,20,0)_25%,rgba(92,8,20,.78)_55%,#5C0814_88%)]" />
-            <span className="rounded-[4px] border border-white/35 bg-white/[.14] backdrop-blur-[8px] absolute top-5 left-4 px-2.5 py-1.5 text-[11px] font-bold tracking-[.12em] uppercase">
+            <span className="rounded-[4px] border border-white/35 bg-white/[.14] backdrop-blur-[8px] absolute top-5 left-4 px-2.5 py-1.5 text-xs font-bold tracking-[.12em] uppercase">
               {t('home.mRectorEyebrow')}
             </span>
             <div className="relative flex flex-col gap-3.5 px-4 pt-40 pb-7">
@@ -245,7 +247,7 @@ export function MobileHome({
                       {String(k + 1).padStart(2, '0')}
                     </span>
                     <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
-                      <span className="text-[11px] font-extrabold tracking-[.06em] text-[#9CA3AF] uppercase">
+                      <span className="text-xs font-extrabold tracking-[.06em] text-[#9CA3AF] uppercase">
                         {p.degree ? `${p.degree} · ${level}` : level}
                       </span>
                       <span className="text-[15px] leading-[1.3] font-bold">{p.title}</span>
@@ -273,7 +275,7 @@ export function MobileHome({
                     <div className="flex gap-2">
                       <span className="flex-1 rounded-[10px] bg-[#F8FAFC] p-2.5 text-center">
                         <b className="block text-lg text-accent tabular-nums">{p.years ?? '—'}</b>
-                        <span className="text-[10px] font-extrabold tracking-[.06em] text-[#6B7280] uppercase">
+                        <span className="text-xs font-semibold text-[#6B7280]">
                           {t('home.mYears')}
                         </span>
                       </span>
@@ -282,7 +284,7 @@ export function MobileHome({
                           <b className="block text-[13px] leading-[1.7] text-[#111827] tabular-nums">
                             {p.price}
                           </b>
-                          <span className="text-[10px] font-extrabold tracking-[.06em] text-[#6B7280] uppercase">
+                          <span className="text-xs font-semibold text-[#6B7280]">
                             {t('home.mTuition')}
                           </span>
                         </span>
@@ -343,7 +345,7 @@ export function MobileHome({
                     </span>
                   </span>
                   <span className="flex flex-col gap-2 px-4 pt-4 pb-[18px]">
-                    <span className="text-[11px] font-extrabold tracking-[.08em] text-accent uppercase">
+                    <span className="text-xs font-extrabold tracking-[.08em] text-accent uppercase">
                       {n.categoryLabel}
                     </span>
                     <span className="line-clamp-3 text-lg leading-[1.3] font-extrabold tracking-[-0.01em]">
@@ -373,7 +375,7 @@ export function MobileHome({
                   </span>
                   <span className="flex min-w-0 flex-col gap-1.5">
                     <span className="flex min-w-0 items-center gap-2">
-                      <span className="truncate text-[11px] font-extrabold tracking-[.08em] text-accent uppercase">
+                      <span className="truncate text-xs font-extrabold tracking-[.08em] text-accent uppercase">
                         {n.categoryLabel}
                       </span>
                       <span className="size-[3px] flex-none rounded-full bg-[#D1D5DB]" />
@@ -550,8 +552,15 @@ export function MobileHome({
               >
                 {l.logo ? (
                   <span className="flex size-14 flex-none items-center justify-center overflow-hidden rounded-full border border-[#EEF0F3] bg-white p-1.5">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={l.logo} alt="" className="max-h-full max-w-full object-contain" />
+                    {/* Optimallashtirilgan kichik nusxa (asl PNG 350px gacha, ko'rinishi 44px) */}
+                    <Image
+                      src={l.logo}
+                      alt=""
+                      width={44}
+                      height={44}
+                      sizes="44px"
+                      className="h-auto max-h-full w-auto max-w-full object-contain"
+                    />
                   </span>
                 ) : (
                   <span className="flex size-14 flex-none items-center justify-center rounded-full bg-[#F3F4F6] text-accent">

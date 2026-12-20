@@ -12,7 +12,7 @@ import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal, list } from '@/lib/cms'
 import { filled, telHref } from '@/lib/format'
-import { alternates } from '@/lib/seo'
+import { alternates, metaDesc } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
 
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     alternates: alternates(locale, '/qabul'),
     title: a.title || t('nav.admission'),
-    description: a.lead || undefined,
+    description: metaDesc(a.lead || undefined),
   }
 }
 
@@ -196,6 +196,7 @@ export default async function AdmissionPage({ params }: Props) {
 
         <div className="lap:hidden">
           <PageHero
+            h1={false}
             crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.admission') }]}
             parts={titleParts}
             lead={a.lead}

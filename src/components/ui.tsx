@@ -7,20 +7,36 @@ import { isExternal, mediaAlt, mediaUrl } from '@/lib/media'
 import type { Media } from '@/payload-types'
 
 /** Sarlavha: ikkinchi qismi asosiy rangda. */
+/**
+ * Sahifa sarlavhasi. Telefon/planshet/kompyuter variantlari HTML'da birga turgani uchun
+ * sahifada faqat bitta haqiqiy <h1> qoldiriladi: takroriy variantlarda `heading={false}` —
+ * ekran o'quvchilar uchun baribir 1-darajali sarlavha (role="heading"), lekin <h1> emas.
+ */
 export const AccentTitle = ({
   parts,
   className = 'h1',
   light = false,
+  heading = true,
 }: {
   parts: [string, string]
   className?: string
   light?: boolean
-}) => (
-  <h1 className={className}>
-    {parts[0]}
-    <span className={light ? 'text-accent-light' : 'text-accent'}>{parts[1]}</span>
-  </h1>
-)
+  heading?: boolean
+}) => {
+  const inner = (
+    <>
+      {parts[0]}
+      <span className={light ? 'text-accent-light' : 'text-accent'}>{parts[1]}</span>
+    </>
+  )
+  return heading ? (
+    <h1 className={className}>{inner}</h1>
+  ) : (
+    <div role="heading" aria-level={1} className={className}>
+      {inner}
+    </div>
+  )
+}
 
 export type Crumb = { label: string; href?: string }
 
@@ -106,7 +122,10 @@ export const SmartLink = ({
     <a href={href} className={className} target="_blank" rel="noopener noreferrer" {...rest}>
       {children}
     </a>
-  ) : href.startsWith('/uz') ||
+  ) : // Fayllar (/media/...pdf) va API — til prefiksisiz oddiy havola, aks holda /uz/media/... 404 bo'ladi
+  href.startsWith('/media/') ||
+    href.startsWith('/api/') ||
+    href.startsWith('/uz') ||
     href.startsWith('/en') ||
     href.startsWith('/ru') ||
     href.startsWith('tel:') ||
@@ -146,17 +165,20 @@ export const PageBanner = ({
   parts,
   media,
   lead,
+  h1 = true,
 }: {
   crumbs: Crumb[]
   parts: [string, string]
   media?: number | Media | null
   lead?: string | null
+  /** false — sahifada boshqa variantning <h1> i bor */
+  h1?: boolean
 }) => (
   <section className="wrap pt-6" data-no-reveal>
     {/* Kompyuter: sarlavha boshqa sahifalardagi kabi oq fonda, rasm ostida */}
     <div className="flex max-w-[760px] flex-col gap-[18px] max-lap:hidden">
       <Crumbs items={crumbs} />
-      <AccentTitle parts={parts} />
+      <AccentTitle parts={parts} heading={h1} />
       {lead && <p className="lead m-0">{lead}</p>}
     </div>
     <div
@@ -179,7 +201,9 @@ export const PageBanner = ({
       )}
       <div className="relative flex flex-col gap-3 p-6 tab:p-10 lap:hidden">
         <Crumbs light items={crumbs} />
-        <h1 className="h1 text-white">{parts.join('')}</h1>
+        <div role="heading" aria-level={1} className="h1 text-white">
+          {parts.join('')}
+        </div>
         {lead && (
           <p className="m-0 max-w-[760px] text-lg leading-[1.6] text-white/85 lap:text-xl">
             {lead}
@@ -196,17 +220,20 @@ export const PageHero = ({
   parts,
   lead,
   children,
+  h1 = true,
 }: {
   crumbs: Crumb[]
   parts: [string, string]
   lead?: string | null
   children?: ReactNode
+  /** false — sahifada boshqa variantning <h1> i bor */
+  h1?: boolean
 }) => (
   <section className="wrap pt-6">
     <div className="box flex flex-wrap items-end justify-between gap-6 rounded-[28px] bg-soft lap:rounded-none lap:bg-transparent lap:p-0">
       <div className="flex max-w-[760px] flex-col gap-4 lap:gap-[18px]">
         <Crumbs items={crumbs} />
-        <AccentTitle parts={parts} />
+        <AccentTitle parts={parts} heading={h1} />
         {lead && <p className="lead">{lead}</p>}
       </div>
       {children}

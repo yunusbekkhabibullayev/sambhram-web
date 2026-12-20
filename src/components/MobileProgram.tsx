@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { ReactNode } from 'react'
 
-import roundLogo from '@/assets/sambhram-round.png'
+import roundLogo from '@/assets/sambhram-round.webp'
 import { Link } from '@/i18n/navigation'
 import { telHref } from '@/lib/format'
 
@@ -146,7 +146,11 @@ export function MobileProgram({
             </div>
             <span className="text-[15px] font-extrabold">{p.degree}</span>
           </div>
-          <h1 className="m-0 text-[27px] leading-[1.2] font-bold tracking-[-0.02em] text-balance">
+          <div
+            role="heading"
+            aria-level={1}
+            className="m-0 text-[27px] leading-[1.2] font-bold tracking-[-0.02em] text-balance"
+          >
             {last ? (
               <>
                 {words.join(' ')} <span className="text-accent">{last}</span>
@@ -154,7 +158,7 @@ export function MobileProgram({
             ) : (
               p.title
             )}
-          </h1>
+          </div>
           {p.summary && <p className="m-0 text-base leading-[1.55] text-[#6B7280]">{p.summary}</p>}
         </div>
       </section>

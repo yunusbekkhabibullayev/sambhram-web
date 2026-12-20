@@ -131,7 +131,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
       />
       {/* Planshet (721–1100px): eski ko'rinish */}
       <div className="max-tab:hidden lap:hidden">
-        <PageHero crumbs={crumbs} parts={t.raw('titles.news')} />
+        <PageHero h1={false} crumbs={crumbs} parts={t.raw('titles.news')} />
 
         <section className="wrap pt-8">
           <nav

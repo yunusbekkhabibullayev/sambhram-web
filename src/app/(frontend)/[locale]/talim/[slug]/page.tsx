@@ -11,7 +11,7 @@ import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { findBySlug, getGlobal, list, mediaUrl } from '@/lib/cms'
 import { filled, localizePrice } from '@/lib/format'
-import { alternates } from '@/lib/seo'
+import { alternates, clip, metaDesc } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> }
 
@@ -22,8 +22,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     alternates: alternates(locale, `/talim/${slug}`),
 
-    title: p.meta?.title || `${p.title} (${p.degree})`,
-    description: p.meta?.description || p.summary || undefined,
+    // Sayt nomi bilan 65 belgidan oshsa — sayt nomisiz, qisqartirilgan
+    title: (() => {
+      const tt = p.meta?.title || `${p.title} (${p.degree})`
+      return tt.length > 42 ? { absolute: clip(tt, 65) ?? tt } : tt
+    })(),
+    description: metaDesc(p.meta?.description || p.summary || undefined),
   }
 }
 
@@ -353,9 +357,9 @@ export default async function ProgramPage({ params }: Props) {
               <span className="self-start rounded-full bg-accent px-3.5 py-2 text-xs font-bold tracking-[.05em] uppercase">
                 {levelLabel}
               </span>
-              <h1 className="h1 max-w-[820px]">
+              <div role="heading" aria-level={1} className="h1 max-w-[820px]">
                 {p.title} ({p.degree})
-              </h1>
+              </div>
               {p.summary && (
                 <p className="m-0 max-w-[680px] text-lg leading-[1.6] text-white/90 lap:text-xl">
                   {p.summary}

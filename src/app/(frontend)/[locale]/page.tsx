@@ -331,7 +331,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               </div>
             </div>
             {aboutImage && (
-              <figure className="relative m-0 min-h-[420px] overflow-hidden bg-soft max-lap:aspect-video lap:min-h-[480px]">
+              <figure className="relative m-0 overflow-hidden bg-soft max-lap:aspect-video lap:min-h-[480px]">
                 <Image
                   src={aboutImage.src}
                   alt={aboutImage.alt}

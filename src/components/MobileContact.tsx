@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { ComponentType } from 'react'
 
-import roundLogo from '@/assets/sambhram-round.png'
+import roundLogo from '@/assets/sambhram-round.webp'
 import { Link } from '@/i18n/navigation'
 import { mailHref, telHref } from '@/lib/format'
 
@@ -174,13 +174,15 @@ export function MobileContact({
               {t('nav.contact')}
             </span>
           </div>
-          <h1
+          <div
+            role="heading"
+            aria-level={1}
             data-reveal
             className="m-0 text-[27px] leading-[1.2] font-bold tracking-[-0.02em] text-balance"
           >
             {title[0]}
             <span className="text-accent">{title[1]}</span>
-          </h1>
+          </div>
           <p data-reveal className="m-0 text-base leading-[1.55] text-[#6B7280]">
             {t('contact.lead')}
           </p>

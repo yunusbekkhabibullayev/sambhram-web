@@ -50,7 +50,14 @@ export async function generateMetadata({
     metadataBase: new URL(serverURL),
     title: { default: t('siteName'), template: `%s — ${t('siteName')}` },
     description: t('description'),
-    openGraph: { siteName: t('siteName'), locale, type: 'website' },
+    // Umumiy ulashish rasmi; yangiliklar o'z rasmini beradi
+    openGraph: {
+      siteName: t('siteName'),
+      locale,
+      type: 'website',
+      images: [{ url: '/og.png', width: 1200, height: 630, alt: t('siteName') }],
+    },
+    twitter: { card: 'summary_large_image', images: ['/og.png'] },
   }
 }
 

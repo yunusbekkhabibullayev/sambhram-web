@@ -1,6 +1,6 @@
 import Image from 'next/image'
 
-import roundLogo from '@/assets/sambhram-round.png'
+import roundLogo from '@/assets/sambhram-round.webp'
 import type { NewsItem } from '@/components/cards'
 import { CmsImage, SmartLink } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
@@ -168,12 +168,14 @@ export function MobileScience({
               {t('nav.science')}
             </span>
           </div>
-          <h1
+          <div
+            role="heading"
+            aria-level={1}
             data-reveal
             className="m-0 text-[27px] leading-[1.2] font-bold tracking-[-0.02em] text-balance"
           >
             {title}
-          </h1>
+          </div>
           {intro && (
             <p data-reveal className="m-0 text-base leading-[1.55] text-[#6B7280]">
               {intro}

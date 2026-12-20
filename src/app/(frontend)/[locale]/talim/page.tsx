@@ -11,7 +11,7 @@ import type { Locale } from '@/i18n/locales'
 import { getGlobal, list } from '@/lib/cms'
 import { toProgramItem } from '@/lib/mappers'
 import { filled, localizePrice } from '@/lib/format'
-import { alternates } from '@/lib/seo'
+import { alternates, metaDesc } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
 
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     alternates: alternates(locale, '/talim'),
     title: t.raw('titles.programs').join(''),
-    description: t('programs.lead'),
+    description: metaDesc(t('programs.lead')),
   }
 }
 
@@ -97,6 +97,7 @@ export default async function ProgramsPage({ params }: Props) {
       {/* Planshet (721–1100px) */}
       <div className="max-tab:hidden lap:hidden">
         <PageHero
+          h1={false}
           crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.programs') }]}
           parts={t.raw('titles.programs')}
           lead={t('programs.lead')}

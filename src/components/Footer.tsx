@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
 
 import logo from '@/assets/sambhram-logo.png'
-import roundLogo from '@/assets/sambhram-round.png'
+import roundLogo from '@/assets/sambhram-round.webp'
 
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'

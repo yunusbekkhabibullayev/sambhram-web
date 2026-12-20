@@ -20,13 +20,22 @@ export const getGlobal = cache(
   async <S extends GlobalSlug>(slug: S, locale: Locale): Promise<Globals[S]> => {
     if (demoMode) return snapshotGlobal(slug, locale) as unknown as Globals[S]
     const payload = await getPayloadClient()
-    return (await payload.findGlobal({ slug, locale, fallbackLocale: 'uz', depth: 1 })) as Globals[S]
+    return (await payload.findGlobal({
+      slug,
+      locale,
+      fallbackLocale: 'uz',
+      depth: 1,
+    })) as Globals[S]
   },
 )
 
 type ListOptions = { where?: Where; sort?: string; limit?: number; page?: number; depth?: number }
 
-export const list = async <S extends CollectionSlug>(collection: S, locale: Locale, opts: ListOptions = {}) => {
+export const list = async <S extends CollectionSlug>(
+  collection: S,
+  locale: Locale,
+  opts: ListOptions = {},
+) => {
   if (demoMode) {
     const res = snapshotFind(collection, locale, opts)
     return { ...res, docs: res.docs as unknown as Collections[S][] }
@@ -46,8 +55,21 @@ export const list = async <S extends CollectionSlug>(collection: S, locale: Loca
   return res as Omit<typeof res, 'docs'> & { docs: Collections[S][] }
 }
 
-export const findBySlug = async <S extends 'news' | 'programs' | 'leaders'>(collection: S, slug: string, locale: Locale) => {
-  const { docs } = await list(collection, locale, { where: { slug: { equals: slug } }, limit: 1, depth: 2 })
+export const findBySlug = async <S extends 'news' | 'programs' | 'leaders'>(
+  collection: S,
+  slug: string,
+  locale: Locale,
+) => {
+  // Kirillcha harfli slug URL'da kodlangan holda keladi (2023-%D0%B9...) — bazadagi ko'rinishga qaytariladi
+  let key = slug
+  try {
+    key = decodeURIComponent(slug)
+  } catch {}
+  const { docs } = await list(collection, locale, {
+    where: { slug: { equals: key } },
+    limit: 1,
+    depth: 2,
+  })
   return docs[0] ?? null
 }
 

@@ -18,3 +18,16 @@ export const alternates = (locale: Locale, path: string): Metadata['alternates']
     },
   }
 }
+
+/** Qidiruv natijasida kesilmasligi uchun matnni so'z chegarasida qisqartiradi (oxiriga "…") */
+export const clip = (text: string | null | undefined, max: number): string | undefined => {
+  const s = (text ?? '').replace(/\s+/g, ' ').trim()
+  if (!s) return undefined
+  if (s.length <= max) return s
+  const cut = s.slice(0, max - 1)
+  const sp = cut.lastIndexOf(' ')
+  return `${(sp > max * 0.6 ? cut.slice(0, sp) : cut).replace(/[\s,.;:—–-]+$/, '')}…`
+}
+
+/** Meta tavsif: ~155 belgi */
+export const metaDesc = (text: string | null | undefined) => clip(text, 155)

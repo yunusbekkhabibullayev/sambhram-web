@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 
-import roundLogo from '@/assets/sambhram-round.png'
+import roundLogo from '@/assets/sambhram-round.webp'
 
 /**
  * Yuklanish ekrani (telefon va planshet, karsu.uz kabi): sayt birinchi ochilganda butun ekranni

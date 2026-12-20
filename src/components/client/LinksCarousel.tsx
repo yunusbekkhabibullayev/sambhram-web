@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
@@ -105,8 +106,14 @@ export function LinksCarousel({
             >
               <span className="flex size-20 flex-none items-center justify-center">
                 {l.logo ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={l.logo} alt="" className="max-h-20 max-w-20 object-contain" />
+                  <Image
+                    src={l.logo}
+                    alt=""
+                    width={80}
+                    height={80}
+                    sizes="80px"
+                    className="h-auto max-h-20 w-auto max-w-20 object-contain"
+                  />
                 ) : (
                   <span className="flex size-[72px] items-center justify-center rounded-2xl bg-soft text-accent">
                     <GlobeIcon size={30} />

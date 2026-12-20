@@ -14,7 +14,7 @@ import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal, list, mediaUrl } from '@/lib/cms'
 import { formatDate } from '@/lib/format'
-import { alternates } from '@/lib/seo'
+import { alternates, metaDesc } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
 
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     alternates: alternates(locale, '/universitet'),
     title: t.raw('titles.about').join(''),
-    description: a.intro || undefined,
+    description: metaDesc(a.intro || undefined),
   }
 }
 
@@ -98,6 +98,7 @@ export default async function AboutPage({ params }: Props) {
           banner → missiya → universitet haqida → tarix → raqamlar → qadriyatlar → ... */}
         <div className="lap:hidden">
           <PageBanner
+            h1={false}
             crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.about') }]}
             parts={t.raw('titles.about')}
             media={a.image}

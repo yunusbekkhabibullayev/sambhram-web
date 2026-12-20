@@ -1,6 +1,6 @@
 import Image from 'next/image'
 
-import roundLogo from '@/assets/sambhram-round.png'
+import roundLogo from '@/assets/sambhram-round.webp'
 import type { NewsItem } from '@/components/cards'
 import { CmsImage } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
@@ -87,13 +87,15 @@ export function MobileNewsList({
               {t('nav.news')}
             </span>
           </div>
-          <h1
+          <div
+            role="heading"
+            aria-level={1}
             data-reveal
             className="m-0 text-[27px] leading-[1.2] font-bold tracking-[-0.02em] text-balance"
           >
             {title[0]}
             <span className="text-accent">{title[1]}</span>
-          </h1>
+          </div>
           <p data-reveal className="m-0 text-base leading-[1.55] text-[#6B7280]">
             {t('home.newsLead')}
           </p>
@@ -176,7 +178,7 @@ export function MobileNewsList({
                   sizes="104px"
                 />
                 <span className="flex min-w-0 flex-col gap-1.5">
-                  <span className="text-[11px] font-bold tracking-[.06em] text-accent uppercase">
+                  <span className="text-xs font-bold tracking-[.06em] text-accent uppercase">
                     {n.categoryLabel}
                   </span>
                   <span className="line-clamp-3 text-[15px] leading-[1.35] font-bold">

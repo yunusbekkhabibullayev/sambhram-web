@@ -7,7 +7,7 @@ import { CmsImage, Crumbs } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { findBySlug, list } from '@/lib/cms'
-import { alternates } from '@/lib/seo'
+import { alternates, clip, metaDesc } from '@/lib/seo'
 import type { Leader } from '@/payload-types'
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> }
@@ -18,8 +18,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!l) return {}
   return {
     alternates: alternates(locale, `/universitet/rahbariyat/${slug}`),
-    title: `${l.name} — ${l.position}`,
-    description: l.bio?.split('\n')[0] || l.position,
+    title: { absolute: clip(`${l.name} — ${l.position}`, 65) ?? l.name },
+    description: metaDesc(l.bio?.split('\n')[0] || l.position),
   }
 }
 
@@ -87,7 +87,9 @@ export default async function LeaderPage({ params }: Props) {
               <span className="self-start rounded-full bg-accent px-3.5 py-2 text-xs font-bold text-white">
                 {l.position}
               </span>
-              <h1 className="h1">{l.name}</h1>
+              <div role="heading" aria-level={1} className="h1">
+                {l.name}
+              </div>
               {l.degree && (
                 <p className="m-0 text-lg font-semibold text-muted lap:text-xl">{l.degree}</p>
               )}
@@ -503,9 +505,13 @@ function MobileLeader({
                 {l.position}
               </span>
             )}
-            <h1 className="m-0 text-2xl leading-[1.25] font-bold tracking-[-0.015em] text-balance">
+            <div
+              role="heading"
+              aria-level={1}
+              className="m-0 text-2xl leading-[1.25] font-bold tracking-[-0.015em] text-balance"
+            >
               {l.name}
-            </h1>
+            </div>
             {l.degree && <p className="m-0 text-sm leading-normal text-[#6B7280]">{l.degree}</p>}
           </div>
           {l.receptionHours && (

@@ -9,7 +9,7 @@ import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { cmsHref, getGlobal, list, mediaUrl } from '@/lib/cms'
 import { filled, formatDate } from '@/lib/format'
-import { alternates } from '@/lib/seo'
+import { alternates, metaDesc } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }>; searchParams: Promise<{ bolim?: string }> }
 type Cat = (typeof DOCUMENT_CATEGORIES)[number]['value']
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     alternates: alternates(locale, '/ochiq-malumotlar'),
     title: t.raw('titles.openData').join(''),
-    description: g.intro || undefined,
+    description: metaDesc(g.intro || undefined),
   }
 }
 

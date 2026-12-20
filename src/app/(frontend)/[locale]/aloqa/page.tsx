@@ -16,7 +16,7 @@ import { PageHero } from '@/components/ui'
 import type { Locale } from '@/i18n/locales'
 import { getGlobal } from '@/lib/cms'
 import { filled, mailHref, telHref } from '@/lib/format'
-import { alternates } from '@/lib/seo'
+import { alternates, metaDesc } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
 
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     alternates: alternates(locale, '/aloqa'),
     title: t.raw('titles.contact').join(''),
-    description: t('contact.lead'),
+    description: metaDesc(t('contact.lead')),
   }
 }
 

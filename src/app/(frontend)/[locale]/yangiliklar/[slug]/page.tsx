@@ -21,7 +21,7 @@ import type { Locale } from '@/i18n/locales'
 import { findBySlug, list, mediaAlt, mediaUrl } from '@/lib/cms'
 import { cleanTitle, dayMonth, formatDate, shortDate } from '@/lib/format'
 import { readMinutes } from '@/lib/readTime'
-import { alternates, serverURL } from '@/lib/seo'
+import { alternates, serverURL, clip, metaDesc } from '@/lib/seo'
 import type { Media } from '@/payload-types'
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> }
@@ -34,8 +34,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     alternates: alternates(locale, `/yangiliklar/${slug}`),
 
-    title: n.meta?.title || cleanTitle(n.title),
-    description: n.meta?.description || n.excerpt || undefined,
+    // Uzun sarlavha qidiruvda kesilmasin: 60 belgidan uzun bo'lsa sayt nomi qo'shilmaydi
+    title: (() => {
+      const tt = n.meta?.title || cleanTitle(n.title)
+      return tt.length > 42 ? { absolute: clip(tt, 65) ?? tt } : tt
+    })(),
+    description: metaDesc(n.meta?.description || n.excerpt || undefined),
     openGraph: {
       type: 'article',
       publishedTime: n.publishedAt ?? undefined,
@@ -155,9 +159,13 @@ export default async function ArticlePage({ params }: Props) {
                 {tag}
               </Link>
             )}
-            <h1 className="m-0 text-2xl leading-[1.28] font-bold tracking-[-0.015em] text-balance">
+            <div
+              role="heading"
+              aria-level={1}
+              className="m-0 text-2xl leading-[1.28] font-bold tracking-[-0.015em] text-balance"
+            >
               {title}
-            </h1>
+            </div>
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-[#6B7280] tabular-nums">
               <time dateTime={n.publishedAt ?? undefined}>{formatDate(n.publishedAt, locale)}</time>
               <span className="flex items-center gap-1.5">
