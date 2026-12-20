@@ -47,7 +47,9 @@ export function Splash({ city, name }: { city: string; name: string }) {
       className={`fixed inset-0 z-[100] overflow-hidden bg-[radial-gradient(circle_at_50%_40%,#B3132B_0,#7A0C1C_45%,#3A0610_100%)] text-white transition-opacity duration-200 ease-out animate-[splash-out_.3s_6s_forwards] ${phase === 'out' ? 'pointer-events-none opacity-0' : ''}`}
     >
       {/* Sekin aylanadigan sariq nur */}
-      <div className="absolute top-[40%] left-1/2 -mt-[600px] -ml-[600px] size-[1200px] bg-[conic-gradient(transparent_0deg,transparent_70%,rgba(251,191,36,.12)_80%,transparent_90%)] motion-safe:animate-[splash-spin_7s_linear_infinite]" />
+      {/* Aylanuvchi nur: doira shaklida, ekranni to'liq qoplaydi va chetlari yumshoq so'nadi —
+          aylanganda kvadrat qirralari ko'rinmaydi */}
+      <div className="absolute top-[40%] left-1/2 size-[max(220vmax,1400px)] -translate-x-1/2 -translate-y-1/2 rounded-full [mask-image:radial-gradient(closest-side,#000_45%,transparent_100%)] bg-[conic-gradient(transparent_0deg,transparent_70%,rgba(251,191,36,.12)_80%,transparent_90%)] motion-safe:animate-[splash-spin_7s_linear_infinite]" />
 
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-8 px-6">
         <div className="relative size-[176px] motion-safe:animate-[splash-pop_.5s_cubic-bezier(0.23,1,0.32,1)_both] motion-reduce:animate-[splash-fade_.4s_ease_both]">
