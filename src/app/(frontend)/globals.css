@@ -113,14 +113,13 @@ html[data-a11y~='contrast'] .phd {
   outline: 2px solid #000;
 }
 
-/* Telefonda (≤720px) matn xatboshilari ikki chetidan tekislanadi — o'ng cheti "zinapoya" bo'lmaydi.
-   Base qatlamida: markazlangan (text-center) va boshqa utility klasslar ustun turadi. */
+/* Barcha sahifalarda, barcha ekranlarda matn xatboshilari ikki chetidan tekislanadi — o'ng cheti
+   "zinapoya" bo'lmaydi. Base qatlamida: markazlangan (text-center) va boshqa utility klasslar ustun turadi. */
 @layer base {
-  @media (width < 45.0625rem) {
-    main p {
-      text-align: justify;
-      hyphens: auto;
-    }
+  main p,
+  footer p {
+    text-align: justify;
+    hyphens: auto;
   }
 }
 
@@ -375,11 +374,10 @@ html[data-a11y~='contrast'] .phd {
 
   /* m-0 yo'q: preflight allaqachon 0 qiladi, "> * + *" esa paragraflar orasiga joy qo'shadi
      (avval .prose-uz p dagi m-0 uni bosib ketardi va matn yaxlit blok bo'lib qolardi) */
-  /* Maqola matni chapga tekislanadi: telefondagi ikki chetga tekislash uzun so'zlarda katta
-     bo'shliqlar qoldiradi (components qatlami base'dagi umumiy qoidadan ustun) */
+  /* Maqola matni ham ikki chetga tekislanadi (butun saytdagi kabi) */
   .prose-uz p {
-    @apply text-left text-lg leading-[1.75] text-body lap:text-xl;
-    hyphens: manual;
+    @apply text-justify text-lg leading-[1.75] text-body lap:text-xl;
+    hyphens: auto;
   }
   .prose-uz > * + * {
     @apply mt-5;

@@ -190,7 +190,7 @@ export default async function ProgramPage({ params }: Props) {
                 </h2>
                 <RichText
                   data={p.description}
-                  className="prose-uz [&_p]:text-justify [&_p]:text-[17px] [&_p+p]:mt-4"
+                  className="prose-uz [&_p]:text-[17px] [&_p+p]:mt-4"
                 />
               </section>
               {!!p.skills?.length && (
