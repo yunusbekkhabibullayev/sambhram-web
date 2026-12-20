@@ -75,6 +75,9 @@ export default async function StaffPage({ params }: Props) {
             search: t('staff.search'),
             found: t('staff.found'),
             empty: t('staff.empty'),
+            prev: t('news.prev'),
+            next: t('news.next'),
+            pages: t('news.pages'),
             groups: [
               { id: 'all', label: t('staff.all') },
               { id: 'prof', label: t('staff.groupProf') },

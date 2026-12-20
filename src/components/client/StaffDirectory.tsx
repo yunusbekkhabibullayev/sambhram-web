@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 
 import { SearchIcon } from '@/components/icons'
 import { Link } from '@/i18n/navigation'
@@ -18,12 +18,20 @@ type Labels = {
   found: string
   empty: string
   groups: { id: string; label: string }[]
+  prev: string
+  next: string
+  pages: string
 }
+
+/** Bir sahifadagi xodimlar: 4 ustun × 3 qator */
+const PER_PAGE = 12
 
 /** Xodimlar ro'yxati: qidiruv, lavozim tugmalari (soni bilan) va 4 ustunli portretlar; telefonda qatorlar. */
 export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: Labels }) {
   const [group, setGroup] = useState('all')
   const [q, setQ] = useState('')
+  const [page, setPage] = useState(1)
+  const top = useRef<HTMLDivElement>(null)
   const shown = useMemo(() => {
     const s = q.trim().toLowerCase()
     return items.filter(
@@ -32,9 +40,20 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
         (!s || `${x.name} ${x.meta} ${x.dept}`.toLowerCase().includes(s)),
     )
   }, [items, group, q])
+  const total = Math.max(1, Math.ceil(shown.length / PER_PAGE))
+  const cur = Math.min(page, total)
+  const paged = shown.slice((cur - 1) * PER_PAGE, cur * PER_PAGE)
+  // Sahifa raqamlari: 1, oxirgi va joriy ±1; oraliqlar "…" (yangiliklardagi kabi)
+  const pageNums = Array.from({ length: total }, (_, i) => i + 1).filter(
+    (p) => p === 1 || p === total || Math.abs(p - cur) <= 1,
+  )
+  const go = (p: number) => {
+    setPage(p)
+    top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 
   return (
-    <div className="flex min-w-0 flex-col gap-8">
+    <div ref={top} className="flex min-w-0 scroll-mt-24 flex-col gap-8">
       <div className="flex flex-col gap-4">
         <label className="flex h-14 items-center gap-3 rounded-[10px] bg-soft px-5 max-tab:h-[52px] max-tab:px-4">
           <SearchIcon width={20} height={20} className="flex-none text-subtle" />
@@ -42,7 +61,10 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
           <input
             type="search"
             value={q}
-            onChange={(e) => setQ(e.target.value)}
+            onChange={(e) => {
+              setQ(e.target.value)
+              setPage(1)
+            }}
             placeholder={labels.search}
             className="h-full min-w-0 flex-1 border-0 bg-transparent text-base outline-none placeholder:text-subtle"
           />
@@ -57,7 +79,10 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
                   key={g.id}
                   type="button"
                   aria-pressed={on}
-                  onClick={() => setGroup(g.id)}
+                  onClick={() => {
+                    setGroup(g.id)
+                    setPage(1)
+                  }}
                   className={`inline-flex h-12 flex-none cursor-pointer items-center gap-2.5 rounded-[10px] pr-2.5 pl-5 text-base font-bold transition-[background-color,color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] max-tab:h-11 max-tab:pl-4 max-tab:text-[15px] ${on ? 'bg-accent text-white' : 'bg-soft text-ink hover:bg-[#E9EBF0]'}`}
                 >
                   {g.label}
@@ -80,7 +105,7 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
         <p className="m-0 border-t border-line py-10 text-lg text-subtle">{labels.empty}</p>
       ) : (
         <ul className="m-0 grid list-none gap-x-8 gap-y-12 p-0 max-tab:gap-0 max-tab:border-b max-tab:border-line tab:grid-cols-3 lap:grid-cols-4">
-          {shown.map((x) => (
+          {paged.map((x) => (
             <li key={x.name} className="max-tab:border-t max-tab:border-line">
               <Link
                 href={x.href}
@@ -115,6 +140,49 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
             </li>
           ))}
         </ul>
+      )}
+
+      {total > 1 && (
+        <nav
+          aria-label={labels.pages}
+          className="grid grid-cols-[1fr_auto_1fr] items-center border-t border-line pt-7"
+        >
+          <button
+            type="button"
+            disabled={cur === 1}
+            onClick={() => go(cur - 1)}
+            className="cursor-pointer justify-self-start text-[15px] font-bold text-ink transition-colors duration-150 ease-out hover:text-accent disabled:cursor-default disabled:text-subtle/60"
+          >
+            ← {labels.prev}
+          </button>
+          <div className="flex items-center gap-2">
+            {pageNums.map((p, i) => (
+              <span key={p} className="flex items-center gap-2">
+                {i > 0 && p - pageNums[i - 1] > 1 && (
+                  <span aria-hidden="true" className="w-6 text-center font-bold text-subtle">
+                    …
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={() => go(p)}
+                  aria-current={p === cur ? 'page' : undefined}
+                  className={`sweep sweep-dark flex h-11 min-w-11 cursor-pointer items-center justify-center rounded-[10px] px-2 text-[15px] font-bold tabular-nums transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[.97] ${p === cur ? 'bg-accent text-white' : 'border border-line hover:border-ink/40'}`}
+                >
+                  {p}
+                </button>
+              </span>
+            ))}
+          </div>
+          <button
+            type="button"
+            disabled={cur === total}
+            onClick={() => go(cur + 1)}
+            className="cursor-pointer justify-self-end text-[15px] font-bold text-accent transition-colors duration-150 ease-out hover:text-ink disabled:cursor-default disabled:text-subtle/60"
+          >
+            {labels.next} →
+          </button>
+        </nav>
       )}
     </div>
   )
