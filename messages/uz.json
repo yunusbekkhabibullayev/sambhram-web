@@ -327,7 +327,7 @@
     "notices": "Muhim e'lonlar",
     "noticeTag": "E'LON",
     "empty": "Bu bo'limda hozircha yangilik yo'q.",
-    "latest": "So'nggi yangiliklar",
+    "latest": "So‘nggi yangiliklar",
     "allNews": "Barcha yangiliklar",
     "share": "Ulashish:",
     "copy": "Havolani nusxalash",
@@ -336,7 +336,10 @@
     "shareTitle": "Ulashish",
     "photo": "{n}-rasm",
     "prevPhoto": "Oldingi rasm",
-    "nextPhoto": "Keyingi rasm"
+    "nextPhoto": "Keyingi rasm",
+    "moreNav": "Boshqa yangiliklar",
+    "prevNews": "Oldingi yangilik",
+    "nextNews": "Keyingi yangilik"
   },
   "about": {
     "mHeroTitle": "Jizzax Sambhram universiteti",

@@ -5,7 +5,14 @@ import { notFound } from 'next/navigation'
 import { ApplySection } from '@/components/ApplySection'
 import { CopyLink } from '@/components/client/CopyLink'
 import { NewsGallery, type GalleryImage } from '@/components/client/NewsGallery'
-import { ArrowRight, ClockIcon, FacebookIcon, TelegramIcon } from '@/components/icons'
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  ClockIcon,
+  FacebookIcon,
+  TelegramIcon,
+} from '@/components/icons'
 import { RichText } from '@/components/RichText'
 
 import { Crumbs } from '@/components/ui'
@@ -30,7 +37,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Uzun sarlavha qidiruvda kesilmasin: 60 belgidan uzun bo'lsa sayt nomi qo'shilmaydi
     title: (() => {
       const tt = n.meta?.title || cleanTitle(n.title)
-      return tt.length > 42 ? { absolute: clip(tt, 65) ?? tt } : tt
+      if (tt.length <= 42) return tt
+      // Boshqa sahifalardagi kabi sayt nomi: to'liq nom sig'masa qisqasi, u ham sig'masa — kesiladi
+      return { absolute: tt.length <= 54 ? `${tt} — Sambhram` : (clip(tt, 65) ?? tt) }
     })(),
     description: metaDesc(n.meta?.description || n.excerpt || undefined),
     openGraph: {
@@ -78,7 +87,7 @@ function ShareButtons({
         title={labels.facebook}
         className={btn}
       >
-        <FacebookIcon size={17} />
+        <FacebookIcon size={19} />
       </a>
       <CopyLink round className={btn} />
     </>
@@ -102,6 +111,16 @@ export default async function ArticlePage({ params }: Props) {
     sort: '-publishedAt',
     limit: 4,
   })
+  // Oldingi (eskiroq) va keyingi (yangiroq) yangilik — sana bo'yicha qo'shnilar
+  const feed = await list('news', locale, {
+    where: { and: [{ _status: { equals: 'published' } }, { isNotice: { not_equals: true } }] },
+    sort: '-publishedAt',
+    limit: 300,
+  })
+  const pos = feed.docs.findIndex((x) => x.id === n.id)
+  const next = pos > 0 ? feed.docs[pos - 1] : undefined
+  const prev = pos >= 0 ? feed.docs[pos + 1] : undefined
+
   const tag = n.isNotice ? t('news.noticeTag') : t(`news.categories.${n.category}`)
   const readTime = t('news.readTime', { n: readMinutes(n.content) })
   const url = `${serverURL}/${locale}/yangiliklar/${slug}`
@@ -119,8 +138,30 @@ export default async function ArticlePage({ params }: Props) {
     }))
     .filter((img, i, all) => all.findIndex((x) => x.src === img.src) === i)
 
+  // Qidiruv tizimlari uchun: yangilik maqolasi (JSON-LD)
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: clip(title, 110) ?? title,
+    datePublished: n.publishedAt ?? undefined,
+    dateModified: n.updatedAt ?? n.publishedAt ?? undefined,
+    image: images.map((x) => (/^https?:\/\//.test(x.src) ? x.src : `${serverURL}${x.src}`)),
+    mainEntityOfPage: url,
+    inLanguage: locale,
+    publisher: {
+      '@type': 'CollegeOrUniversity',
+      name: t('meta.siteName'),
+      url: serverURL,
+    },
+  }
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        // JSON matni — HTML sifatida emas; "<" qochiriladi
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }}
+      />
       <section className="wrap pt-6 pb-4">
         <Crumbs
           items={[
@@ -143,14 +184,16 @@ export default async function ArticlePage({ params }: Props) {
           <article className="flex min-w-0 flex-col gap-8">
             <header className="flex flex-col gap-5">
               {n.isNotice ? (
-                <span className="self-start rounded-full bg-accent/10 px-3 py-1.5 text-xs font-semibold tracking-[.06em] text-accent uppercase">
+                <span className="flex items-center gap-3 self-start text-xs font-semibold tracking-[.12em] text-accent uppercase">
+                  <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                   {tag}
                 </span>
               ) : (
                 <Link
                   href={`/yangiliklar?turkum=${n.category}`}
-                  className="self-start rounded-full bg-accent/10 px-3 py-1.5 text-xs font-semibold tracking-[.06em] text-accent uppercase transition-colors hover:bg-accent hover:text-white"
+                  className="-my-2 flex items-center gap-3 self-start py-2 text-xs font-semibold tracking-[.12em] text-accent uppercase transition-opacity hover:opacity-75"
                 >
+                  <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                   {tag}
                 </Link>
               )}
@@ -158,8 +201,8 @@ export default async function ArticlePage({ params }: Props) {
                 {title}
               </h1>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] text-muted">
-                <time dateTime={n.publishedAt ?? undefined}>
-                  {formatDate(n.publishedAt, locale)}
+                <time dateTime={n.publishedAt ?? undefined} className="uppercase">
+                  {shortDate(n.publishedAt, locale) ?? formatDate(n.publishedAt, locale)}
                 </time>
                 <span aria-hidden="true" className="size-1 rounded-full bg-muted/60" />
                 <span className="flex items-center gap-1.5">
@@ -172,8 +215,35 @@ export default async function ArticlePage({ params }: Props) {
             <NewsGallery images={images} />
 
             <div className="prose-uz">
-              <RichText data={n.content} />
+              <RichText data={n.content} tidy />
             </div>
+
+            {(prev || next) && (
+              <nav
+                aria-label={t('news.moreNav')}
+                className="grid border-t border-line pt-6 tab:grid-cols-2 tab:gap-8"
+              >
+                {[prev, next].map((x, i) =>
+                  x ? (
+                    <Link
+                      key={x.id}
+                      href={`/yangiliklar/${x.slug}`}
+                      rel={i ? 'next' : 'prev'}
+                      className={`group flex flex-col gap-2 py-3 ${i ? 'tab:col-start-2 tab:items-end tab:text-right' : ''}`}
+                    >
+                      <span className="flex items-center gap-1.5 text-[13px] font-semibold tracking-[.08em] text-accent uppercase">
+                        {i ? null : <ChevronLeft size={16} />}
+                        {t(i ? 'news.nextNews' : 'news.prevNews')}
+                        {i ? <ChevronRight size={16} /> : null}
+                      </span>
+                      <span className="line-clamp-2 text-base leading-[1.4] font-bold transition-colors group-hover:text-accent">
+                        {cleanTitle(x.title)}
+                      </span>
+                    </Link>
+                  ) : null,
+                )}
+              </nav>
+            )}
 
             {/* Kompyuterda ulashish chapdagi ustunda — pastki qator faqat planshetda (takrorlanmasin) */}
             <footer className="flex flex-wrap items-center gap-3 border-t border-line pt-6 lap:hidden">
@@ -184,14 +254,8 @@ export default async function ArticlePage({ params }: Props) {
 
           {latest.docs.length > 0 && (
             <aside className="self-start lap:sticky lap:top-6">
-              <div className="rounded-3xl border border-line bg-white p-6 shadow-[0_18px_40px_-28px_rgb(10_10_11/0.35)]">
-                <h2 className="m-0 mb-2 flex items-center gap-2.5 text-lg font-extrabold">
-                  <span
-                    aria-hidden="true"
-                    className="size-2.5 rounded-full bg-accent ring-4 ring-accent/15"
-                  />
-                  {t('news.latest')}
-                </h2>
+              <div className="border-t-2 border-accent pt-5">
+                <h2 className="m-0 mb-1 text-lg font-extrabold">{t('news.latest')}</h2>
                 <ul className="m-0 list-none p-0">
                   {latest.docs.map((x) => (
                     <li key={x.id} className="border-b border-line last:border-0">

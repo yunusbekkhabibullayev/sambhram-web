@@ -23,7 +23,7 @@ export function NewsGallery({ images }: { images: GalleryImage[] }) {
   return (
     <div className="flex flex-col gap-3" data-no-reveal>
       <div
-        className="relative aspect-[16/10] overflow-hidden rounded-[24px] bg-soft max-tab:aspect-[4/3] max-tab:rounded-[18px]"
+        className="relative aspect-[16/10] overflow-hidden bg-soft max-tab:aspect-[4/3]"
         onKeyDown={(e) => {
           if (!many) return
           if (e.key === 'ArrowLeft') go(-1)
@@ -75,7 +75,7 @@ export function NewsGallery({ images }: { images: GalleryImage[] }) {
               onClick={() => setActive(i)}
               aria-label={t('photo', { n: i + 1 })}
               aria-pressed={i === active}
-              className={`relative aspect-[4/3] cursor-pointer overflow-hidden rounded-[14px] outline-offset-2 max-tab:rounded-[10px] transition-[opacity,box-shadow] ${
+              className={`relative aspect-[4/3] cursor-pointer overflow-hidden outline-offset-2 transition-[opacity,box-shadow] ${
                 i === active
                   ? 'opacity-100 ring-[3px] ring-accent max-tab:ring-2'
                   : 'opacity-60 hover:opacity-100'

@@ -97,10 +97,18 @@ export const displayTitle = (title: string, locale: string): string => {
 }
 
 /** CMS sarlavhasini ko'rsatish uchun tozalash: boshidagi emoji va oxiridagi "..." / "…" olib tashlanadi */
-export const cleanTitle = (s?: string | null): string =>
-  (s ?? '')
+export const cleanTitle = (s?: string | null): string => {
+  const t = (s ?? '')
     .replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '')
     .replace(/\s*(\.{3}|…)\s*$/, '')
+  // Butunlay katta harflarda yozilgan sarlavha ("REKTOR KUBOGI" ...) — oddiy yozuvga: faqat birinchi
+  // harf katta. 4+ harfli so'zlarning hammasi katta bo'lsagina (qisqartmalar — IT, AI — tegilmaydi)
+  const words = t.match(/\p{L}{4,}/gu) ?? []
+  if (words.length < 2 || words.some((w) => w !== w.toUpperCase())) return t
+  const lower = t.toLocaleLowerCase('uz')
+  const i = lower.search(/\p{L}/u)
+  return i < 0 ? lower : lower.slice(0, i) + lower[i].toLocaleUpperCase('uz') + lower.slice(i + 1)
+}
 
 /** "12 IYN 2026" ko'rinishidagi qisqa sana (oy nuqtasiz) */
 export const shortDate = (iso: string | null | undefined, locale: Locale): string | null => {

@@ -336,7 +336,10 @@
     "shareTitle": "Share",
     "photo": "Photo {n}",
     "prevPhoto": "Previous photo",
-    "nextPhoto": "Next photo"
+    "nextPhoto": "Next photo",
+    "moreNav": "More news",
+    "prevNews": "Previous story",
+    "nextNews": "Next story"
   },
   "about": {
     "mHeroTitle": "Sambhram University, Jizzakh",
