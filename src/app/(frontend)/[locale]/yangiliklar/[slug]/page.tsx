@@ -197,7 +197,7 @@ export default async function ArticlePage({ params }: Props) {
                   {tag}
                 </Link>
               )}
-              <h1 className="m-0 text-[30px] leading-[1.15] font-extrabold tracking-tight tab:text-[42px] lap:text-[48px]">
+              <h1 className="m-0 text-[26px] leading-[1.2] font-extrabold tracking-tight tab:text-[32px] lap:text-[38px]">
                 {title}
               </h1>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] text-muted">
