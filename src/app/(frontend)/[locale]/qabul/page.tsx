@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { ApplySection } from '@/components/ApplySection'
 import { FaqAccordionDesktop } from '@/components/client/FaqAccordion'
+import { StepsCycle } from '@/components/client/StepsCycle'
 import { GrantCard } from '@/components/GrantCard'
 import { ArrowRight, CheckIcon, PhoneIcon } from '@/components/icons'
 
@@ -99,28 +100,7 @@ export default async function AdmissionPage({ params }: Props) {
                   </a>
                 )}
               </div>
-              <ol className="m-0 mt-10 grid list-none gap-8 p-0 tab:grid-cols-2 lap:grid-cols-4">
-                {(a.steps ?? []).map((s, i) => (
-                  <li
-                    key={s.id ?? i}
-                    data-reveal
-                    className={`flex flex-col gap-3 border-t-2 pt-6 ${i === 0 ? 'border-accent' : 'border-line'}`}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`text-[34px] leading-none font-extrabold tab:text-[44px] tracking-[-.03em] tabular-nums ${i === 0 ? 'text-accent' : 'text-[#c9ccd2]'}`}
-                    >
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <span className="mt-1 text-xl leading-[1.3] font-extrabold hyphens-auto">
-                      {s.title}
-                    </span>
-                    {s.text && (
-                      <span className="text-base leading-[1.55] text-muted">{s.text}</span>
-                    )}
-                  </li>
-                ))}
-              </ol>
+              <StepsCycle steps={a.steps ?? []} />
             </section>
           )}
 

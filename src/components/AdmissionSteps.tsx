@@ -1,12 +1,11 @@
-import type { CSSProperties } from 'react'
-
+import { StepsCycle } from '@/components/client/StepsCycle'
 import { ArrowRight } from '@/components/icons'
 
 type Step = { id?: string | null; title: string; text?: string | null; optional?: boolean | null }
 
 /**
  * Qabul bosqichlari (Universitet sahifasi) — Qabul sahifasidagi bosqichlar uslubida:
- * har bosqich tepasida chiziq (birinchisi qizil), katta raqam (01…), nomi va izohi.
+ * har bosqich tepasida chiziq, katta raqam (01…), nomi va izohi; faol bosqich navbat bilan almashadi.
  * Kompyuterda 4 ustun, planshetda 2 ustun, telefonda bitta ustun.
  */
 export function AdmissionSteps({
@@ -50,34 +49,7 @@ export function AdmissionSteps({
           </a>
         )}
       </div>
-      <ol
-        className="m-0 mt-10 grid list-none gap-8 p-0 tab:grid-cols-2 lap:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
-        style={{ '--n': Math.min(steps.length, 4) } as CSSProperties}
-      >
-        {steps.map((s, i) => (
-          <li
-            key={s.id ?? i}
-            data-reveal
-            className={`flex flex-col gap-3 border-t-2 pt-6 ${i === 0 ? 'border-accent' : 'border-line'}`}
-          >
-            <span
-              aria-hidden="true"
-              className={`text-[34px] leading-none font-extrabold tracking-[-.03em] tabular-nums tab:text-[44px] ${i === 0 ? 'text-accent' : 'text-[#c9ccd2]'}`}
-            >
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <span className="mt-1 text-xl leading-[1.3] font-extrabold hyphens-auto">
-              {s.title}
-            </span>
-            {s.text && <span className="text-base leading-[1.55] text-muted">{s.text}</span>}
-            {s.optional && optionalLabel && (
-              <span className="self-start rounded-md bg-[#F3F4F7] px-2.5 py-1 text-[13px] font-bold text-muted">
-                {optionalLabel}
-              </span>
-            )}
-          </li>
-        ))}
-      </ol>
+      <StepsCycle steps={steps} optionalLabel={optionalLabel} />
     </section>
   )
 }
