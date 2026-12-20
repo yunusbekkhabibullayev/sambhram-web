@@ -177,15 +177,14 @@ export function VideoReels({
                     loading="lazy"
                     decoding="async"
                     draggable={false}
-                    className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:scale-[1.04]"
+                    className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:scale-105"
                   />
                   <span className="absolute top-3.5 right-3.5 rounded-[20px] bg-[rgba(10,10,11,.6)] px-2.5 py-[5px] text-[13px] leading-[14px] font-bold tabular-nums">
                     {r.dur}
                   </span>
-                  <span className="absolute top-1/2 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-accent shadow-[0_8px_24px_-8px_rgba(10,10,11,.35)] transition-[scale] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-active:scale-[0.96] [@media(hover:hover)]:group-hover:scale-[1.08]">
-                    <span className="ml-1">
-                      <PlayIcon size={24} />
-                    </span>
+                  {/* Thompson'dagi kabi: oq doira, ichida o'tkir uchli qizil uchburchak */}
+                  <span className="absolute top-1/2 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white transition-[scale] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-active:scale-[0.96] [@media(hover:hover)]:group-hover:scale-110">
+                    <span className="ml-[3px] size-0 border-y-[10px] border-l-[16px] border-y-transparent border-l-accent" />
                   </span>
                   <span className="absolute inset-x-0 bottom-0 flex flex-col gap-0.5 bg-gradient-to-b from-transparent to-[rgba(10,10,11,.85)] px-5 pt-14 pb-5">
                     <span className="text-lg leading-tight font-extrabold">{r.name}</span>
