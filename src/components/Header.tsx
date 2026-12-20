@@ -294,9 +294,9 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
           <Brand />
           <nav
             aria-label={t('header.mainMenu')}
-            // 15px (tugma bilan bir xil), yarim qalin (600), bandlar orasida teng qat'iy oraliq,
-            // menyu logotip va tugma o'rtasida joylashadi; ruscha yorliqlar uzun — 13px
-            className={`flex min-w-0 flex-1 items-center justify-center font-semibold whitespace-nowrap text-ink ${locale === 'ru' ? 'gap-x-2.5 text-[13px]' : 'gap-x-3 text-[15px]'}`}
+            // Yarim qalin (600), bandlar orasida teng qat'iy oraliq, menyu logotip va tugma o'rtasida.
+            // Yorliqlar uzunligiga qarab: en 15px/20px, uz 14.5px/16px ("Professor-o‘qituvchilar"), ru 13px/10px
+            className={`flex min-w-0 flex-1 items-center justify-center font-semibold whitespace-nowrap text-ink ${locale === 'ru' ? 'gap-x-2.5 text-[13px]' : locale === 'en' ? 'gap-x-5 text-[15px]' : 'gap-x-4 text-[14.5px]'}`}
           >
             {NAV.map((n) => (
               <Link
