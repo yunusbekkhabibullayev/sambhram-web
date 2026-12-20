@@ -5,6 +5,7 @@ import Image from 'next/image'
 
 import { AdmissionSteps } from '@/components/AdmissionSteps'
 import { Typewriter } from '@/components/client/Typewriter'
+import { HistoryCycle } from '@/components/client/HistoryCycle'
 import { ApplySection } from '@/components/ApplySection'
 import { ArrowRight, ArrowUpRight } from '@/components/icons'
 import { CmsImage, Crumbs } from '@/components/ui'
@@ -269,49 +270,18 @@ export default async function AboutPage({ params }: Props) {
                   ))}
                 </div>
               )}
-              <ol
-                className="m-0 mt-6 grid list-none p-0 max-lap:min-w-[940px]"
-                style={{ gridTemplateColumns: `repeat(${history.length}, minmax(0, 1fr))` }}
-              >
-                {history.map((h, i) => {
-                  const key = i === founded
-                  const gap = i === founded - 1
-                  const last = i === history.length - 1
-                  return (
-                    <li key={h.id ?? i} className="relative flex flex-col gap-[18px] pr-7">
-                      <span
-                        className={`text-[34px] leading-none font-extrabold tab:text-[44px] tracking-[-.03em] tabular-nums ${key ? 'text-accent' : 'text-ink'}`}
-                      >
-                        {h.year || '[...]'}
-                      </span>
-                      <span aria-hidden="true" className="relative flex h-[22px] items-center">
-                        {!last && (
-                          <span
-                            className={`absolute top-1/2 right-0 left-[7px] h-0.5 -translate-y-1/2 ${gap ? 'bg-[repeating-linear-gradient(90deg,var(--color-accent)_0_6px,transparent_6px_12px)] opacity-45' : 'bg-accent/35'}`}
-                          />
-                        )}
-                        {gap && Number(history[founded].year) - Number(h.year) > 0 && (
-                          <span className="absolute top-1/2 left-1/2 -translate-1/2 rounded-full border border-line bg-white px-2.5 py-0.5 text-xs font-bold whitespace-nowrap text-subtle tabular-nums">
-                            {t('about.dHistGap', {
-                              n: Number(history[founded].year) - Number(h.year),
-                            })}
-                          </span>
-                        )}
-                        {key ? (
-                          <span className="relative size-[22px] rounded-full bg-accent shadow-[0_0_0_6px_#FDE3E7]" />
-                        ) : (
-                          <span className="relative size-3.5 rounded-full border-[3px] border-accent bg-white" />
-                        )}
-                      </span>
-                      <p
-                        className={`m-0 max-w-[34ch] text-base leading-[1.6] break-words ${key ? 'font-semibold text-ink' : 'text-muted'}`}
-                      >
-                        {h.text}
-                      </p>
-                    </li>
-                  )
-                })}
-              </ol>
+              <HistoryCycle
+                items={history}
+                founded={founded}
+                gapLabel={
+                  founded > 0 &&
+                  Number(history[founded]?.year) - Number(history[founded - 1]?.year) > 0
+                    ? t('about.dHistGap', {
+                        n: Number(history[founded].year) - Number(history[founded - 1].year),
+                      })
+                    : null
+                }
+              />
             </div>
           </section>
         )}
