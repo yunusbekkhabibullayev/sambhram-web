@@ -174,7 +174,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                 >
                   <Link
                     href={s.href ?? '/talim'}
-                    className="press flex h-[54px] items-center gap-2.5 short:h-[50px] rounded-xl bg-white pr-6 pl-7 text-base font-extrabold whitespace-nowrap text-ink shadow-[0_10px_24px_-12px_rgba(0,0,0,.6)] transition-colors duration-150 ease-out hover:bg-[#F3F4F6]"
+                    className="press flex h-[54px] items-center gap-2.5 short:h-[50px] rounded-xl border-[1.5px] border-white/80 bg-transparent pr-6 pl-7 text-[15px] font-bold whitespace-nowrap text-white transition-colors duration-150 ease-out hover:border-white hover:bg-white/10"
                   >
                     {s.cta ?? t('home.heroCta')}
                     <ArrowRight />

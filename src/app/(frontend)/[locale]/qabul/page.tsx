@@ -61,13 +61,6 @@ export default async function AdmissionPage({ params }: Props) {
             lead={a.lead}
           >
             <div className="flex flex-col items-start gap-3.5 min-[1280px]:items-end">
-              <span className="inline-flex h-9 items-center gap-2 rounded-full bg-soft px-3.5 text-sm font-bold text-ink">
-                <span
-                  aria-hidden="true"
-                  className={`size-2 rounded-full ${a.isOpen ? 'bg-[#16a34a]' : 'bg-subtle'}`}
-                />
-                {a.isOpen ? t('admission.statusOpen') : t('admission.statusClosed')}
-              </span>
               <div className="flex flex-wrap gap-3">
                 {a.isOpen && (
                   <a href="#ariza" className="btn btn-accent">
