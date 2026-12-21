@@ -1,6 +1,6 @@
 import type { getTranslations } from 'next-intl/server'
 
-import { ArrowRight, CheckIcon, DocIcon } from '@/components/icons'
+import { ArrowRight, CheckIcon } from '@/components/icons'
 import { Link } from '@/i18n/navigation'
 import { filled } from '@/lib/format'
 
@@ -71,19 +71,14 @@ export function GrantCard({
             </li>
           ))}
         </ul>
-        <div className="mt-1.5 flex flex-wrap gap-2.5 max-tab:[&>.btn]:h-auto max-tab:[&>.btn]:min-h-12 max-tab:[&>.btn]:w-full max-tab:[&>.btn]:py-3 max-tab:[&>.btn]:whitespace-normal">
-          <Link href={btn.href} className="group btn btn-accent">
+        <div className="mt-1.5 flex flex-wrap items-center gap-x-8 gap-y-3">
+          <Link href={btn.href} className="link-more">
             {btn.label}
-            <ArrowRight
-              width={18}
-              height={18}
-              aria-hidden="true"
-              className="transition-transform duration-150 ease-out group-hover:translate-x-[3px]"
-            />
+            <ArrowRight aria-hidden="true" />
           </Link>
-          <Link href="/ochiq-malumotlar?bolim=tuition" className="btn btn-line">
-            <DocIcon size={18} />
+          <Link href="/ochiq-malumotlar?bolim=tuition" className="link-more">
             {t('programs.grantRegs')}
+            <ArrowRight aria-hidden="true" />
           </Link>
         </div>
       </div>

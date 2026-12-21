@@ -11,7 +11,7 @@ import { VideoReels } from '@/components/client/VideoReels'
 import { HeroSlider } from '@/components/HeroSlider'
 
 import { ApplySection } from '@/components/ApplySection'
-import { ArrowRight, PhoneIcon, TelegramIcon } from '@/components/icons'
+import { ArrowRight, PhoneIcon } from '@/components/icons'
 import { CmsImage } from '@/components/ui'
 import { testimonials } from '@/data/testimonials'
 import { Link } from '@/i18n/navigation'
@@ -350,7 +350,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                               const list = s.items.filter((x) => programLevel.get(x) === lv)
                               return list.length > 0 ? (
                                 <div key={lv} className="flex flex-wrap items-center gap-2">
-                                  <span className="w-[108px] text-[13px] font-semibold tracking-[.06em] text-muted uppercase">
+                                  <span className="w-[136px] flex-none text-[13px] font-semibold tracking-[.06em] text-muted uppercase">
                                     {t(lv === 'master' ? 'common.master' : 'common.bachelor')}
                                   </span>
                                   {list.map((x) => (
@@ -553,8 +553,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                       475
                     </span>
                     <span className="flex flex-col gap-1">
-                      <span className="flex items-center gap-1.5 text-[15px] font-bold text-ink">
-                        <TelegramIcon size={16} className="text-accent" />
+                      <span className="text-[15px] font-bold text-ink">
                         {t('home.reelsVideos')}
                       </span>
                       <span className="text-[13px] text-[#6B7280]">{t('home.reelsSource')}</span>
@@ -576,9 +575,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                         className="transition-transform duration-200 group-hover:translate-x-0.5"
                       />
                     </span>
-                  </span>
-                  <span className="text-[13px] text-[#6B7280] tab:ml-2">
-                    {t('home.reelsChecked')}
                   </span>
                 </a>
               ) : null

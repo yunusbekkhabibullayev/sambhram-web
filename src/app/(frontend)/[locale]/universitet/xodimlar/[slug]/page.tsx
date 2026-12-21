@@ -367,7 +367,8 @@ export default async function StaffMemberPage({ params }: Props) {
 type Tr = Awaited<ReturnType<typeof getTranslations>>
 type Career = NonNullable<NonNullable<StaffMember['detail']>['career']>[number]
 
-/** Faoliyat qatori: chapda nuqta va chiziq, yil, lavozim va joy; eng yangisi qizil */
+/** Faoliyat qatori (rahbar sahifasidagi kabi): chapda davr, o'ngda lavozim va joy; ingichka chiziq bilan
+ * ajratilgan; eng yangisi qizil gradientda */
 function CareerRow({
   c,
   locale,
@@ -385,21 +386,16 @@ function CareerRow({
 }) {
   return (
     <li
-      className={`relative grid gap-1 pb-7 pl-7 tab:grid-cols-[110px_minmax(0,1fr)] tab:gap-5 ${className}`}
+      className={`grid gap-1.5 border-t border-line py-4 tab:grid-cols-[150px_minmax(0,1fr)] tab:gap-6 lap:py-[18px] ${last ? 'border-b' : ''} ${className}`}
     >
-      {!last && (
-        <span aria-hidden="true" className="absolute top-2.5 bottom-0 left-[5px] w-0.5 bg-line" />
-      )}
       <span
-        aria-hidden="true"
-        className={`absolute top-[5px] left-0 size-3 rounded-full border-2 border-accent ${first ? 'bg-accent' : 'bg-white'}`}
-      />
-      <span
-        className={`text-[15px] leading-normal font-bold tabular-nums ${first ? 'text-grad' : 'text-subtle'}`}
+        className={`text-[15px] leading-normal font-bold whitespace-nowrap tabular-nums ${first ? 'text-grad' : 'text-subtle'}`}
       >
         {c.period.replace('h.v.', present)}
       </span>
-      <span className="text-base leading-[1.45] font-semibold lap:text-[17px]">
+      <span
+        className={`text-base leading-[1.5] text-ink lap:text-[17px] ${first ? 'font-bold' : 'font-medium'}`}
+      >
         {c.text[locale]}
       </span>
     </li>
@@ -412,7 +408,7 @@ function AsideBlocks({ s, locale, t }: { s: StaffMember; locale: Locale; t: Tr }
   return (
     <>
       {d.subjects?.length ? (
-        <div className="flex flex-col gap-3.5 rounded-[10px] bg-soft p-5 lap:gap-[18px] lap:p-7">
+        <div className="flex flex-col gap-3.5 rounded-[10px] border border-line bg-white p-5 lap:gap-[18px] lap:p-7">
           <h2 className="m-0 text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
             {t('staff.subjects')}
           </h2>
@@ -420,16 +416,16 @@ function AsideBlocks({ s, locale, t }: { s: StaffMember; locale: Locale; t: Tr }
             {d.subjects.map((x) => (
               <li
                 key={x.uz}
-                className="rounded-[10px] bg-white px-3 py-[9px] text-sm leading-[1.2] font-semibold lap:px-3.5 lap:py-2.5 lap:text-[15px]"
+                className="rounded-lg bg-tint px-3 py-[9px] text-sm leading-[1.2] font-bold lap:px-3.5 lap:py-2.5 lap:text-[15px]"
               >
-                {x[locale]}
+                <span className="text-grad">{x[locale]}</span>
               </li>
             ))}
           </ul>
         </div>
       ) : null}
       {d.areas?.length ? (
-        <div className="flex flex-col gap-3.5 rounded-[10px] bg-soft p-5 lap:gap-[18px] lap:p-7">
+        <div className="flex flex-col gap-3.5 rounded-[10px] border border-line bg-white p-5 lap:gap-[18px] lap:p-7">
           <h2 className="m-0 text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
             {t('staff.areas')}
           </h2>
@@ -441,7 +437,7 @@ function AsideBlocks({ s, locale, t }: { s: StaffMember; locale: Locale; t: Tr }
               >
                 <span
                   aria-hidden="true"
-                  className="size-1.5 flex-none -translate-y-0.5 bg-accent"
+                  className="size-1.5 flex-none -translate-y-0.5 rounded-full bg-accent"
                 />
                 {x[locale]}
               </li>

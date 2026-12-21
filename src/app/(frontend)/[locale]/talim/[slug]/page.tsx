@@ -128,7 +128,7 @@ export default async function ProgramPage({ params }: Props) {
                     {t('program.downloadPlan')}
                   </a>
                 )}
-                <div className="flex items-center gap-4 max-tab:w-full max-tab:flex-wrap max-tab:justify-between tab:gap-7">
+                <div className="flex items-end gap-4 max-tab:w-full max-tab:flex-wrap max-tab:justify-between tab:gap-7">
                   <div className="flex flex-col gap-1">
                     <span className="text-[13px] text-subtle">{t('program.tuition')}</span>
                     {priceNum ? (
@@ -146,7 +146,8 @@ export default async function ProgramPage({ params }: Props) {
                       </span>
                     )}
                   </div>
-                  <Link href="/qabul#ariza" className="link-more">
+                  {/* Narx raqami bilan bir chiziqda (pastki chetidan tekislanadi) */}
+                  <Link href="/qabul#ariza" className="link-more h-[22px] leading-none">
                     {t('home.applyNow')}
                     <ArrowRight aria-hidden="true" />
                   </Link>
