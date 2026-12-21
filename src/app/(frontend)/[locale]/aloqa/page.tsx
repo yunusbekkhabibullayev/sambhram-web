@@ -258,7 +258,7 @@ export default async function ContactPage({ params }: Props) {
                     href={directionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-accent h-14 gap-2.5 px-7 text-base max-tab:w-full"
+                    className="btn btn-accent max-tab:w-full"
                   >
                     <NavigationIcon size={18} />
                     {t('contact.directions')}
@@ -276,7 +276,7 @@ export default async function ContactPage({ params }: Props) {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={l.aria}
-                        className="btn btn-line h-14 gap-2 px-6 text-base max-tab:flex-1"
+                        className="btn btn-line max-tab:flex-1"
                       >
                         {l.label}
                         <ArrowUpRight size={16} />

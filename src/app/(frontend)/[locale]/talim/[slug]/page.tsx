@@ -123,12 +123,7 @@ export default async function ProgramPage({ params }: Props) {
               </dl>
               <div className="flex flex-wrap items-center gap-3 max-tab:w-full tab:flex-none">
                 {pdf && (
-                  <a
-                    href={pdf}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-md btn-line gap-2.5"
-                  >
+                  <a href={pdf} target="_blank" rel="noopener noreferrer" className="btn btn-line">
                     <DocIcon size={18} />
                     {t('program.downloadPlan')}
                   </a>
@@ -151,10 +146,7 @@ export default async function ProgramPage({ params }: Props) {
                       </span>
                     )}
                   </div>
-                  <Link
-                    href="/qabul#ariza"
-                    className="group btn btn-accent gap-3 px-6 text-base max-tab:w-full"
-                  >
+                  <Link href="/qabul#ariza" className="group btn btn-accent max-tab:w-full">
                     {t('home.applyNow')}
                     <ArrowRight
                       width={18}

@@ -312,7 +312,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
           <Link
             href="/qabul#ariza"
             // Sahifadagi asosiy harakat — to'liq qizil
-            className={`sweep press inline-flex h-11 flex-none items-center justify-center rounded-xl bg-grad font-bold whitespace-nowrap text-white shadow-[0_6px_16px_-8px_rgba(179,19,43,.6)] transition-colors duration-150 ease-out hover:bg-grad-dark ${locale === 'ru' ? 'px-3.5 text-[13px]' : 'px-5 text-[15px]'}`}
+            className={`sweep press inline-flex h-12 flex-none items-center justify-center rounded-xl bg-grad font-bold whitespace-nowrap text-white shadow-[0_6px_16px_-8px_rgba(179,19,43,.6)] transition-colors duration-150 ease-out hover:bg-grad-dark ${locale === 'ru' ? 'px-3.5 text-[13px]' : 'px-5 text-[15px]'}`}
           >
             {t('nav.apply')}
           </Link>

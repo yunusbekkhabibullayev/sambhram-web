@@ -306,7 +306,7 @@
   "news": {
     "searchPlaceholder": "Search news",
     "filterLabel": "Filter by category",
-    "lead": "The latest from university life, research, admissions and sport.",
+    "lead": "The latest from campus life, research, admissions, international relations and sport. Browse events, announcements and our students’ achievements by category.",
     "categories": {
       "universitet": "University life",
       "ilm-fan": "Research",
@@ -589,7 +589,7 @@
     }
   },
   "staff": {
-    "lead": "Professors, associate professors and lecturers teaching across 3 faculties and 3 departments. Search by name or position.",
+    "lead": "Experienced professors, associate professors and lecturers teach across our 3 faculties and 3 departments, including international specialists from India. Explore each lecturer’s position, research area and the courses they teach — search by name or position.",
     "statAll": "faculty members",
     "statProf": "professors",
     "statDots": "associate professors",

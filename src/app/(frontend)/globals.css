@@ -312,17 +312,13 @@ html[data-a11y~='contrast'] .phd {
     @apply px-5 py-7 tab:p-8 lap:p-12;
   }
 
+  /* Barcha tugmalar bir xil: 48px balandlik, 12px burchak, 15px qalin matn (sarlavhadagi
+     "Hujjat topshirish" bilan bir xil) — sahifalarda o'lcham qayta berilmaydi */
   .btn {
-    @apply inline-flex h-[52px] items-center justify-center gap-2.5 rounded-[14px] px-[26px] font-bold whitespace-nowrap transition-opacity;
-  }
-  .btn-sm {
-    @apply h-11 px-5 text-sm;
-  }
-  .btn-md {
-    @apply h-12 px-[22px] text-sm;
+    @apply inline-flex h-12 items-center justify-center gap-2.5 rounded-xl px-6 text-[15px] font-bold whitespace-nowrap transition-opacity;
   }
   .btn-accent {
-    @apply bg-grad text-white;
+    @apply bg-grad text-white shadow-[0_6px_16px_-8px_rgba(179,19,43,.6)];
   }
   .btn-outline {
     @apply border-[1.5px] border-accent text-accent;

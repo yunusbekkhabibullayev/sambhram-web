@@ -306,7 +306,7 @@
   "news": {
     "searchPlaceholder": "Yangiliklardan qidirish",
     "filterLabel": "Turkum bo'yicha saralash",
-    "lead": "Universitet hayoti, ilm-fan, qabul va sportdagi so‘nggi voqealar.",
+    "lead": "Universitet hayoti, ilm-fan, qabul, xalqaro aloqalar va sportdagi so‘nggi voqealar. Tadbirlar, e’lonlar va talabalarimiz yutuqlari haqidagi xabarlarni turkum bo‘yicha saralab o‘qing.",
     "categories": {
       "universitet": "Universitet hayoti",
       "ilm-fan": "Ilm-fan",
@@ -589,7 +589,7 @@
     }
   },
   "staff": {
-    "lead": "3 fakultet va 3 kafedrada dars beradigan professor, dotsent va o‘qituvchilar. Ism yoki lavozim bo‘yicha toping.",
+    "lead": "Universitetimizning 3 fakulteti va 3 kafedrasida tajribali professor, dotsent va o‘qituvchilar dars beradi, ular orasida Hindistondan kelgan xorijiy mutaxassislar ham bor. Har bir o‘qituvchining lavozimi, ilmiy yo‘nalishi va dars beradigan fanlari bilan tanishing — ism yoki lavozim bo‘yicha qidiring.",
     "statAll": "professor-o‘qituvchi",
     "statProf": "professor",
     "statDots": "dotsent",

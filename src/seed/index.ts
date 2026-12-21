@@ -304,7 +304,7 @@ const run = async () => {
     intro: "Sambhram Universiteti — Jizzaxdagi xalqaro yo'nalishdagi oliy ta'lim muassasasi. Axborot texnologiyalari va biznes sohalarida bakalavr va magistrlar tayyorlaydi.",
     mission: '[Universitet missiyasi — 1–2 jumla]',
     vision: '[Universitetning 10 yillik maqsadi]',
-    values: 'Sifat. Innovatsiya. Istiqbol.',
+    values: 'Sifat, Innovatsiya, Istiqbol',
     history: ['[Universitet tashkil etildi]', '[Birinchi talabalar qabul qilindi]', '[Magistratura dasturlari ochildi]', '[Xalqaro hamkorlik shartnomalari]'].map((text) => ({ year: '[Yil]', text })),
     faculties: ['[Axborot texnologiyalari fakulteti]', '[Biznes va boshqaruv fakulteti]', "[Magistratura bo'limi]"].map((name) => ({ name })),
     departments: ['Qabul komissiyasi', 'Registrator ofisi', "O'quv-uslubiy boshqarma", "Xalqaro aloqalar bo'limi", 'Axborot-resurs markazi', 'Karyera markazi', "Ilmiy bo'lim", 'Buxgalteriya', 'Devonxona'].map((name) => ({ name })),

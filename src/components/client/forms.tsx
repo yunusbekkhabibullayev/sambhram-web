@@ -45,11 +45,7 @@ function Success({
       </span>
       <div className="text-2xl font-extrabold">{title}</div>
       <div className="max-w-[480px] text-[15px] leading-[1.6] text-muted">{text}</div>
-      <button
-        type="button"
-        onClick={onAgain}
-        className="btn btn-outline btn-md cursor-pointer bg-white"
-      >
+      <button type="button" onClick={onAgain} className="btn btn-outline cursor-pointer bg-white">
         {again}
       </button>
     </div>
@@ -293,7 +289,7 @@ function AdmissionFormInner({
           <button
             type="submit"
             disabled={pending}
-            className="btn btn-accent h-[60px] cursor-pointer rounded-[14px] px-8 text-lg disabled:opacity-60 max-tab:w-full"
+            className="btn btn-accent cursor-pointer disabled:opacity-60 max-tab:w-full"
           >
             {pending ? t('admission.sending') : t('admission.submit')}
           </button>
@@ -419,7 +415,7 @@ function ContactFormInner({
       <button
         type="submit"
         disabled={pending}
-        className="btn btn-accent h-14 cursor-pointer text-lg disabled:opacity-60"
+        className="btn btn-accent cursor-pointer disabled:opacity-60"
       >
         {pending ? t('admission.sending') : t('contact.submit')}
       </button>

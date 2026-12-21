@@ -87,7 +87,7 @@ export default async function AdmissionPage({ params }: Props) {
                   </h2>
                 </div>
                 {a.isOpen && (
-                  <a href="#ariza" className="btn btn-md btn-accent flex-none gap-2.5">
+                  <a href="#ariza" className="btn btn-accent flex-none">
                     {t('home.applyNow')}
                     <ArrowRight size={18} aria-hidden="true" />
                   </a>

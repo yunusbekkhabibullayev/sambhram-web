@@ -108,7 +108,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
                     key={c ?? 'all'}
                     href={href(c)}
                     aria-current={on ? 'page' : undefined}
-                    className={`relative -mb-px flex-none pb-4 text-base font-bold whitespace-nowrap transition-colors duration-150 ease-out after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-left after:bg-accent after:transition-transform after:duration-200 after:ease-[cubic-bezier(.23,1,.32,1)] ${on ? 'text-grad after:scale-x-100' : 'text-muted after:scale-x-0 hover:text-ink'}`}
+                    className={`relative -mb-px flex-none pb-4 text-[17px] font-bold lap:text-lg whitespace-nowrap transition-colors duration-150 ease-out after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-left after:bg-accent after:transition-transform after:duration-200 after:ease-[cubic-bezier(.23,1,.32,1)] ${on ? 'text-grad after:scale-x-100' : 'text-muted after:scale-x-0 hover:text-ink'}`}
                   >
                     {label}
                   </Link>

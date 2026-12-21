@@ -76,7 +76,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
           />
           <button
             type="submit"
-            className="btn btn-accent h-[52px] w-[52px] cursor-pointer p-0"
+            className="btn btn-accent w-12 cursor-pointer p-0"
             aria-label={t('search.placeholder')}
           >
             <SearchIcon />
