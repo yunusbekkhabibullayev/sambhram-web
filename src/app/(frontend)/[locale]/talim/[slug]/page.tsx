@@ -263,7 +263,7 @@ export default async function ProgramPage({ params }: Props) {
                             {x.degree}
                           </span>
                           <span
-                            className={`rounded-full px-2.5 py-[5px] text-xs font-bold ${master ? 'bg-accent/8' : 'bg-[#F1F2F5] text-muted'}`}
+                            className={`rounded-full px-2.5 py-[5px] text-xs font-bold ${master ? 'bg-accent/8' : 'bg-soft text-muted'}`}
                           >
                             <span className={master ? 'text-grad' : ''}>
                               {master ? t('common.master') : t('common.bachelor')}

@@ -142,7 +142,7 @@ export default async function StaffMemberPage({ params }: Props) {
                         href={url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-12 items-center justify-center gap-2 rounded-[10px] bg-soft px-5 text-[15px] font-bold transition-[background-color,transform] duration-150 hover:bg-[#E9EBF0] active:scale-[0.97] tab:h-[52px] tab:text-base"
+                        className="inline-flex h-12 items-center justify-center gap-2 rounded-[10px] bg-soft px-5 text-[15px] font-bold transition-[background-color,transform] duration-150 hover:bg-soft-hover active:scale-[0.97] tab:h-[52px] tab:text-base"
                       >
                         {label === 'Google Scholar' ? (
                           <span>

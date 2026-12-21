@@ -193,7 +193,7 @@ function AdmissionFormInner({
             {t('admission.level')}
             <Req />
           </legend>
-          <div className="grid h-16 grid-cols-2 gap-1.5 rounded-[14px] bg-[#F3F4F7] p-1.5">
+          <div className="grid h-16 grid-cols-2 gap-1.5 rounded-[14px] bg-soft p-1.5">
             {(['bachelor', 'master'] as const).map((l) => (
               <label
                 key={l}

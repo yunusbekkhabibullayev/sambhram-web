@@ -527,7 +527,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
                   hrefLang={l}
                   aria-current={on ? 'true' : undefined}
                   onClick={() => setPop(null)}
-                  className={`flex h-[42px] items-center gap-3 rounded-[10px] px-2.5 text-sm ${on ? 'bg-[#FDF0F2] font-bold text-[#8F0F22]' : 'font-medium text-[#1F2937]'}`}
+                  className={`flex h-[42px] items-center gap-3 rounded-[10px] px-2.5 text-sm ${on ? 'bg-tint font-bold text-[#8F0F22]' : 'font-medium text-[#1F2937]'}`}
                 >
                   <LangFlag locale={l} />
                   <span className="flex-1">{LANG_NAMES[l]}</span>
@@ -553,7 +553,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
                   onClick={() => toggleA11y(m)}
                   className="flex min-h-12 w-full cursor-pointer items-center gap-3 border-b border-[#F3F4F6] px-1 text-left"
                 >
-                  <span className="flex size-[34px] flex-none items-center justify-center rounded-[10px] bg-[#FDF0F2] font-bold text-accent">
+                  <span className="flex size-[34px] flex-none items-center justify-center rounded-[10px] bg-tint font-bold text-accent">
                     {m === 'large' ? (
                       <span className="text-grad text-[13px]">A+</span>
                     ) : (
@@ -574,7 +574,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
             <button
               type="button"
               onClick={() => toggleA11y('')}
-              className="press mt-2 h-[42px] cursor-pointer rounded-[10px] bg-[#F3F4F6] text-sm font-bold text-[#374151]"
+              className="press mt-2 h-[42px] cursor-pointer rounded-[10px] bg-soft text-sm font-bold text-[#374151]"
             >
               {t('header.a11yReset')}
             </button>
@@ -657,7 +657,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
             <form
               role="search"
               action={searchAction}
-              className="flex h-11 items-center gap-2 rounded-[10px] border border-[#E5E7EB] bg-[#F9FAFB] pr-1 pl-3"
+              className="flex h-11 items-center gap-2 rounded-[10px] border border-[#E5E7EB] bg-soft pr-1 pl-3"
             >
               <input
                 type="search"
@@ -684,7 +684,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
                     <Link
                       href={href}
                       aria-current={on ? 'page' : undefined}
-                      className={`press flex min-h-12 w-full items-center justify-between gap-2 rounded-xl px-3 py-3 text-left text-[15px] leading-[1.3] transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${on ? 'bg-[#FDF0F2] font-bold' : 'font-semibold text-[#111827]'}`}
+                      className={`press flex min-h-12 w-full items-center justify-between gap-2 rounded-xl px-3 py-3 text-left text-[15px] leading-[1.3] transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${on ? 'bg-tint font-bold' : 'font-semibold text-[#111827]'}`}
                     >
                       <span className={on ? 'text-grad' : ''}>{t(`nav.${key}`)}</span>
                       <ChevronRight

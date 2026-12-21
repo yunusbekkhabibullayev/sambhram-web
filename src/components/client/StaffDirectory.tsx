@@ -83,7 +83,7 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
                     setGroup(g.id)
                     setPage(1)
                   }}
-                  className={`inline-flex h-12 flex-none cursor-pointer items-center gap-2.5 rounded-[10px] pr-2.5 pl-5 text-base font-bold transition-[background-color,color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] max-tab:h-11 max-tab:pl-4 max-tab:text-[15px] ${on ? 'bg-grad text-white' : 'bg-soft text-ink hover:bg-[#E9EBF0]'}`}
+                  className={`inline-flex h-12 flex-none cursor-pointer items-center gap-2.5 rounded-[10px] pr-2.5 pl-5 text-base font-bold transition-[background-color,color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] max-tab:h-11 max-tab:pl-4 max-tab:text-[15px] ${on ? 'bg-grad text-white' : 'bg-soft text-ink hover:bg-soft-hover'}`}
                 >
                   {g.label}
                   <span

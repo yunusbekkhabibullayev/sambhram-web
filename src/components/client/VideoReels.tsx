@@ -168,7 +168,7 @@ export function VideoReels({
                     setOpen(i % items.length)
                   }}
                   aria-label={`${r.name} — ${labels.watch}, ${r.dur}`}
-                  className="group relative block h-[391px] w-[220px] overflow-hidden rounded-3xl bg-[#F0F0F2] text-left text-white tab:h-[444px] tab:w-[250px]"
+                  className="group relative block h-[391px] w-[220px] overflow-hidden rounded-3xl bg-soft text-left text-white tab:h-[444px] tab:w-[250px]"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img

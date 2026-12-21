@@ -9,6 +9,9 @@
 
   --color-ink: #0a0a0b;
   --color-soft: #f3f4f7;
+  /* kulrang blok hover holati va och pushti (qizil urg'uli) fon — butun saytda bittadan */
+  --color-soft-hover: #e9ebf0;
+  --color-tint: #fdf0f2;
   --color-line: #e4e7ec;
   --color-line2: #ecedf1;
   --color-muted: #4d4f55;
@@ -107,6 +110,8 @@ html[data-a11y~='contrast'] {
   --color-body: #000;
   --color-line: #000;
   --color-soft: #fff;
+  --color-soft-hover: #fff;
+  --color-tint: #fff;
 }
 html[data-a11y~='contrast'] .ph,
 html[data-a11y~='contrast'] .phd {
@@ -334,7 +339,7 @@ html[data-a11y~='contrast'] .phd {
   }
 
   .chip {
-    @apply inline-flex h-11 cursor-pointer items-center rounded-[10px] bg-soft px-4 text-sm font-semibold text-ink transition-colors hover:bg-[#E9EBF0];
+    @apply inline-flex h-11 cursor-pointer items-center rounded-[10px] bg-soft px-4 text-sm font-semibold text-ink transition-colors hover:bg-soft-hover;
   }
   .chip[aria-pressed='true'],
   .chip[aria-current='true'],
