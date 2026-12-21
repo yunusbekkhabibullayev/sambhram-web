@@ -99,7 +99,7 @@ export default async function ProgramPage({ params }: Props) {
                 ]}
               />
               <span className="flex items-center gap-2.5">
-                <span className="rounded-[10px] bg-grad px-3 py-1.5 text-sm font-bold text-white">
+                <span className="rounded-md bg-grad px-3 py-1.5 text-sm font-bold text-white">
                   {p.degree}
                 </span>
                 <span className="text-[15px] font-bold text-muted">
@@ -146,14 +146,9 @@ export default async function ProgramPage({ params }: Props) {
                       </span>
                     )}
                   </div>
-                  <Link href="/qabul#ariza" className="group btn btn-accent max-tab:w-full">
+                  <Link href="/qabul#ariza" className="link-more">
                     {t('home.applyNow')}
-                    <ArrowRight
-                      width={18}
-                      height={18}
-                      aria-hidden="true"
-                      className="transition-transform duration-150 ease-out group-hover:translate-x-[3px]"
-                    />
+                    <ArrowRight aria-hidden="true" />
                   </Link>
                 </div>
               </div>
@@ -196,8 +191,8 @@ export default async function ProgramPage({ params }: Props) {
                         key={s.id ?? i}
                         className="flex items-center gap-3 text-[17px] font-semibold text-ink"
                       >
-                        <span className="flex h-[26px] w-[26px] flex-none items-center justify-center rounded-full bg-accent/8 text-accent">
-                          <CheckIcon width={15} height={15} />
+                        <span className="check-dot">
+                          <CheckIcon />
                         </span>
                         {s.text}
                       </li>
@@ -214,9 +209,9 @@ export default async function ProgramPage({ params }: Props) {
                     {p.careers.map((c, i) => (
                       <li
                         key={c.id ?? i}
-                        className="rounded-[10px] bg-soft px-[17px] py-[11px] text-[15px] font-bold text-ink"
+                        className="rounded-[10px] bg-tint px-[17px] py-[11px] text-[15px] font-bold"
                       >
-                        {c.text}
+                        <span className="text-grad">{c.text}</span>
                       </li>
                     ))}
                   </ul>

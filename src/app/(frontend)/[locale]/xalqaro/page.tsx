@@ -260,34 +260,34 @@ export default async function InternationalPage({ params }: Props) {
           </div>
         </section>
 
-        {/* Kompyuter: hamkorlar — chapda sarlavha va davlatlar, o'ngda logotipli qatorlar, PDF o'ngda */}
+        {/* Hamkorlar: yuqorida sarlavha va davlatlar, pastda logotipli kartalar to'ri (4 ustun) */}
         {partners.docs.length > 0 && (
-          <section className="wrap section grid lap:grid-cols-[5fr_7fr] items-start gap-16">
-            <div className="flex flex-col gap-6">
+          <section className="wrap section flex flex-col gap-10">
+            <div className="grid items-end gap-6 lap:grid-cols-[5fr_7fr] lap:gap-16">
               {secHead(
                 t('nav.international'),
                 t('international.partners'),
                 t('international.partnersLead'),
               )}
               {countries.length > 0 && (
-                <div className="flex flex-col gap-3 border-t border-line pt-6">
+                <div className="flex flex-col gap-3 lap:items-end">
                   <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
                     {t('international.countries', { count: countries.length })}
                   </span>
-                  <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+                  <ul className="m-0 flex list-none flex-wrap gap-2 p-0 lap:justify-end">
                     {countries.map((c) => (
                       <li
                         key={c}
-                        className="inline-flex h-8 items-center rounded-lg bg-soft px-3 text-sm font-semibold text-ink"
+                        className="inline-flex h-8 items-center rounded-lg bg-tint px-3 text-sm font-semibold"
                       >
-                        {c}
+                        <span className="text-grad">{c}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
               )}
             </div>
-            <ul className="m-0 list-none border-b border-line p-0">
+            <ul className="m-0 grid list-none gap-4 p-0 tab:grid-cols-2 lap:grid-cols-4 lap:gap-5">
               {partners.docs.map((p) => {
                 const meta = [filled(p.country), filled(p.kind)].filter(Boolean).join(' · ')
                 const inner = (
@@ -296,42 +296,42 @@ export default async function InternationalPage({ params }: Props) {
                       <CmsImage
                         media={p.logo}
                         size="thumb"
-                        className="size-[52px] rounded-[10px] border border-line bg-white [&_img]:object-contain [&_img]:p-1.5"
-                        sizes="60px"
+                        className="size-16 rounded-[10px] border border-line bg-white [&_img]:object-contain [&_img]:p-2"
+                        sizes="64px"
                       />
                     ) : (
                       <span
                         aria-hidden="true"
-                        className="flex size-[52px] items-center justify-center rounded-[10px] border border-line bg-white text-sm font-bold text-accent"
+                        className="flex size-16 items-center justify-center rounded-[10px] border border-line bg-white text-base font-bold"
                       >
                         <span className="text-grad">{monogram(p.name)}</span>
                       </span>
                     )}
-                    <span className="flex min-w-0 flex-col gap-1">
+                    <span className="flex flex-col gap-1.5">
                       <span
-                        className={`text-[19px] leading-[1.3] font-bold ${p.url ? 'transition-colors duration-150 ease-out group-hover:text-grad' : ''}`}
+                        className={`text-lg leading-[1.3] font-bold ${p.url ? 'transition-colors duration-150 ease-out group-hover:text-grad' : ''}`}
                       >
                         {p.name}
                       </span>
                       {meta && (
-                        <span className="text-[15px] font-semibold text-subtle">{meta}</span>
+                        <span className="text-sm leading-[1.5] font-medium text-subtle">
+                          {meta}
+                        </span>
                       )}
                     </span>
-                    {p.url ? (
-                      <span className="flex items-center gap-1.5 text-sm font-bold whitespace-nowrap text-grad max-tab:col-start-2">
+                    {p.url && (
+                      <span className="mt-auto flex items-center gap-1.5 border-t border-line pt-4 text-sm font-bold text-grad">
                         {isPdfUrl(p.url) ? t('international.mou') : t('international.website')}
                         <ArrowUpRight
                           size={14}
                           className="transition-transform duration-150 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         />
                       </span>
-                    ) : (
-                      <span />
                     )}
                   </>
                 )
                 const cls =
-                  'group grid grid-cols-[52px_minmax(0,1fr)] items-center gap-x-4 gap-y-2 border-t border-line py-5 tab:grid-cols-[52px_minmax(0,1fr)_auto] tab:gap-5'
+                  'group flex h-full flex-col gap-5 rounded-[10px] border border-line bg-white p-6 transition-[border-color,box-shadow] duration-200 ease-out hover:border-[#f0c8cf] hover:shadow-[0_14px_32px_-22px_rgba(10,10,11,.35)]'
                 return (
                   <li key={p.id} data-reveal>
                     {p.url ? (
@@ -491,7 +491,7 @@ export default async function InternationalPage({ params }: Props) {
                           <CmsImage media={n.cover} zoom className="aspect-[4/3]" sizes="200px" />
                           <div className="flex flex-col gap-2">
                             <span className="text-sm font-semibold text-subtle">{n.date}</span>
-                            <h3 className="m-0 line-clamp-3 text-[19px] leading-[1.35] font-bold [overflow-wrap:anywhere] transition-colors duration-150 ease-out group-hover:text-grad">
+                            <h3 className="m-0 line-clamp-3 text-[17px] leading-[1.4] font-bold [overflow-wrap:anywhere] transition-colors duration-150 ease-out group-hover:text-grad">
                               {n.title}
                             </h3>
                           </div>

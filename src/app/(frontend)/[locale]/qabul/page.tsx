@@ -136,8 +136,8 @@ export default async function AdmissionPage({ params }: Props) {
                       >
                         {/* Belgi birinchi qator balandligida markazlanadi — matn bilan bir chiziqda */}
                         <span className="flex h-[1.5em] flex-none items-center">
-                          <span className="flex size-5 items-center justify-center rounded-full bg-grad text-white">
-                            <CheckIcon size={12} />
+                          <span className="check-dot">
+                            <CheckIcon />
                           </span>
                         </span>
                         <span className="min-w-0">{d.text}</span>

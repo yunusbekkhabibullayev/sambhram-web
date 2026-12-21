@@ -64,8 +64,8 @@ export function GrantCard({
         <ul className="m-0 flex list-none flex-col gap-2 p-0">
           {[t('programs.grantCond1'), t('programs.grantCond2')].map((c) => (
             <li key={c} className="flex items-center gap-2.5 text-[15px] font-semibold text-ink">
-              <span className="flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full bg-accent/8 text-accent">
-                <CheckIcon width={13} height={13} />
+              <span className="check-dot">
+                <CheckIcon />
               </span>
               {c}
             </li>

@@ -91,7 +91,7 @@ export function AdmissionForm({
 // Kompyuter ko'rinishidagi maydon va yorliq uslubi
 const dInput =
   'h-16 rounded-[14px] border-[#D9DDE3] px-5 text-lg transition-[border-color,box-shadow] duration-150 ease-out focus:border-accent focus:shadow-[0_0_0_4px_rgba(179,19,43,.12)] placeholder:text-[#9CA3AF]'
-const dLabel = 'field gap-2.5 text-base text-[#374151]'
+const dLabel = 'field gap-2.5 text-lg text-[#374151]'
 const Req = () => (
   <span aria-hidden="true" className="text-grad">
     {' '}
@@ -189,7 +189,7 @@ function AdmissionFormInner({
       {desktop ? (
         // Daraja: ikkita katta tugma (radio) — bitta bosish bilan tanlanadi
         <fieldset className="col-span-full m-0 flex flex-col gap-2.5 border-0 p-0">
-          <legend className="mb-2.5 p-0 text-base font-semibold text-[#374151]">
+          <legend className="mb-2.5 p-0 text-lg font-semibold text-[#374151]">
             {t('admission.level')}
             <Req />
           </legend>

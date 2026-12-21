@@ -129,6 +129,15 @@ html[data-a11y~='contrast'] .phd {
 }
 
 @layer components {
+  /* Ro'yxatlardagi belgi (✓): butun saytda bitta ko'rinish — och pushti doira, qizil belgi */
+  .check-dot {
+    @apply flex size-6 flex-none items-center justify-center rounded-full bg-tint text-accent;
+  }
+  .check-dot > svg {
+    width: 14px;
+    height: 14px;
+  }
+
   /* "Barchasi →" kabi matnli havola-tugma: butun saytda bir xil o'lcham (15px, 18px strelka) */
   .link-more {
     @apply inline-flex flex-none items-center gap-2 text-[15px] font-bold text-grad;
@@ -366,7 +375,7 @@ html[data-a11y~='contrast'] .phd {
     @apply border-accent;
   }
   .field {
-    @apply flex flex-col gap-2.5 text-[15px] font-semibold text-ink;
+    @apply flex flex-col gap-2.5 text-base font-semibold text-ink;
   }
 
   /* Rasm yo'q joylar uchun chiziqli fon */
