@@ -105,8 +105,8 @@ export default async function AboutPage({ params }: Props) {
                   key={i}
                   className={
                     i === 0
-                      ? 'm-0 text-[19px] leading-[1.65] font-medium text-ink'
-                      : 'm-0 text-lg leading-[1.7] text-muted'
+                      ? 'text-long m-0 text-[19px] leading-[1.65] font-medium text-ink'
+                      : 'text-long m-0 text-lg leading-[1.7] text-muted'
                   }
                 >
                   {keepNumbers(x)}

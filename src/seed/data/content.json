@@ -382,7 +382,7 @@
   "admission": {
     "isOpen": false,
     "title": "Qabul 2026",
-    "lead": "Hozircha yangi arizalar qabul qilinmayapti. Qabul ochilishi bilan shu sahifada ariza topshirish formasi paydo bo‘ladi — e’lon birinchi bo‘lib Telegram kanalimizda chiqadi.",
+    "lead": "Hozircha yangi arizalar qabul qilinmayapti. Quyidagi forma orqali oldindan ma’lumot qoldiring — qabul ochilishi bilan siz bilan bog‘lanamiz. E’lon birinchi bo‘lib Telegram kanalimizda chiqadi.",
     "steps": [
       ["Yo‘nalishni tanlang", "Fakultetlar va ta’lim dasturlari bilan oldindan tanishib chiqing."],
       ["Ariza topshiring", "Qabul ochilgach, onlayn ariza va hujjatlarni topshiring."],

@@ -294,7 +294,8 @@
     "stepOptional": "Zarur hollarda",
     "statusOpen": "Qabul ochiq",
     "statusClosed": "Qabul hozir yopiq",
-    "programsLink": "Ta’lim dasturlari"
+    "programsLink": "Ta’lim dasturlari",
+    "closedNote": "Qabul hozircha yopiq. Ma’lumotlaringizni hozir qoldiring — qabul ochilishi bilan siz bilan birinchi bo‘lib bog‘lanamiz."
   },
   "errors": {
     "required": "Bu maydonni to'ldiring",

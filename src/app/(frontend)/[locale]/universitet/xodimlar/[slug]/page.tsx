@@ -494,7 +494,7 @@ function BioText({ lines }: { lines: string[] }) {
       else blocks.push([item])
     } else blocks.push(l)
   }
-  const text = 'm-0 text-base leading-[1.7] text-ink/85 lap:text-lg lap:leading-[1.75]'
+  const text = 'text-long m-0 text-base leading-[1.7] text-ink/85 lap:text-lg lap:leading-[1.75]'
   return blocks.map((b, i) =>
     Array.isArray(b) ? (
       <ul key={i} className="m-0 flex list-none flex-col gap-2 p-0">

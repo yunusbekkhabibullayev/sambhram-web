@@ -186,7 +186,7 @@ function DesktopLeader({
               {bio.map((x, i) => (
                 <p
                   key={i}
-                  className={`m-0 text-[19px] leading-[1.7] ${i === 0 ? 'text-ink' : 'text-muted'}`}
+                  className={`text-long m-0 text-[19px] leading-[1.7] ${i === 0 ? 'text-ink' : 'text-muted'}`}
                 >
                   {x}
                 </p>

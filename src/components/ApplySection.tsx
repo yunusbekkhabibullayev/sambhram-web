@@ -13,9 +13,10 @@ import { telHref } from '@/lib/format'
  * ostida telefon kartasi. Kompyuterda (lap:) alohida blok: qadamlar paneli va forma kartasi.
  */
 export async function ApplySection({ locale }: { locale: Locale }) {
-  const [t, site, programs] = await Promise.all([
+  const [t, site, admission, programs] = await Promise.all([
     getTranslations({ locale }),
     getGlobal('site', locale),
+    getGlobal('admission', locale),
     list('programs', locale, { sort: 'order', depth: 0 }),
   ])
   const options: ProgramOption[] = programs.docs.map((p) => ({
@@ -85,7 +86,16 @@ export async function ApplySection({ locale }: { locale: Locale }) {
             </a>
           )}
         </div>
-        <div className="flex flex-col justify-center p-5 tab:p-14">
+        <div className="flex flex-col justify-center gap-6 p-5 tab:p-14">
+          {/* Qabul yopiq bo'lsa forma oldindan ro'yxatdan o'tish uchun ishlaydi — buni aniq aytamiz */}
+          {!admission.isOpen && (
+            <p
+              role="note"
+              className="m-0 rounded-[10px] bg-tint px-5 py-4 text-base leading-[1.55] font-medium text-ink"
+            >
+              {t('admission.closedNote')}
+            </p>
+          )}
           <AdmissionForm programs={options} desktop />
         </div>
       </div>

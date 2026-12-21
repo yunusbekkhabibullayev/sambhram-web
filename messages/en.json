@@ -294,7 +294,8 @@
     "stepOptional": "If required",
     "statusOpen": "Admissions open",
     "statusClosed": "Admissions closed",
-    "programsLink": "Study programmes"
+    "programsLink": "Study programmes",
+    "closedNote": "Admission is currently closed. Leave your details now — we will contact you first as soon as admission opens."
   },
   "errors": {
     "required": "Please fill in this field",

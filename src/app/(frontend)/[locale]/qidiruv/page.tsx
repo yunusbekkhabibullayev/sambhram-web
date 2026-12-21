@@ -2,16 +2,20 @@ import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { SearchIcon } from '@/components/icons'
-import { PageHero } from '@/components/ui'
+import { CmsImage, PageHero } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { list } from '@/lib/cms'
+import { cleanTitle, shortDate } from '@/lib/format'
 import { alternates } from '@/lib/seo'
 
 // Natija URL parametrlariga (?turkum, ?sahifa, ?q) bog'liq — har so'rovda yaratiladi
 export const dynamic = 'force-dynamic'
 
-type Props = { params: Promise<{ locale: Locale }>; searchParams: Promise<{ q?: string }> }
+type Props = {
+  params: Promise<{ locale: Locale }>
+  searchParams: Promise<{ q?: string; sahifa?: string }>
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
@@ -23,6 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
+const PER_PAGE = 10
+
 const hrefFor = (collection: string, slug?: string | null) =>
   collection === 'news' && slug
     ? `/yangiliklar/${slug}`
@@ -33,20 +39,49 @@ const hrefFor = (collection: string, slug?: string | null) =>
 export default async function SearchPage({ params, searchParams }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
-  const q = ((await searchParams).q ?? '').trim().slice(0, 100)
+  const sp = await searchParams
+  const q = (sp.q ?? '').trim().slice(0, 100)
+  const page = Math.max(1, Number.parseInt(sp.sahifa ?? '1', 10) || 1)
   const t = await getTranslations({ locale })
 
-  const results =
+  const found =
     q.length >= 2
-      ? (
-          await list('search', locale, {
-            where: { title: { like: q } },
-            sort: '-priority',
-            limit: 50,
-            depth: 0,
-          })
-        ).docs
-      : []
+      ? await list('search', locale, {
+          where: { title: { like: q } },
+          sort: '-priority',
+          limit: PER_PAGE,
+          page,
+          depth: 0,
+        })
+      : null
+  const results = found?.docs ?? []
+  const total = found?.totalDocs ?? 0
+  const totalPages = found?.totalPages ?? 0
+
+  // Yangilik natijalari uchun rasm, sana, turkum va qisqa matn — yangiliklarning o'zidan olinadi
+  const newsSlugs = results
+    .filter((r) => r.doc.relationTo === 'news' && r.slug)
+    .map((r) => r.slug as string)
+  const newsDocs = newsSlugs.length
+    ? (
+        await list('news', locale, {
+          where: { slug: { in: newsSlugs } },
+          limit: newsSlugs.length,
+          depth: 1,
+        })
+      ).docs
+    : []
+  const newsBySlug = new Map(newsDocs.map((n) => [n.slug, n]))
+
+  const href = (p: number) => {
+    const s = new URLSearchParams({ q })
+    if (p > 1) s.set('sahifa', String(p))
+    return `/qidiruv?${s.toString()}`
+  }
+  // Sahifa raqamlari: 1, oxirgi va joriy ±1; oraliqlar "…"
+  const pageNums = Array.from({ length: totalPages }, (_, i) => i + 1).filter(
+    (p) => p === 1 || p === totalPages || Math.abs(p - page) <= 1,
+  )
 
   return (
     <>
@@ -90,31 +125,101 @@ export default async function SearchPage({ params, searchParams }: Props) {
         ) : (
           <>
             <p className="mt-0 mb-6 text-lg font-semibold lap:text-xl" role="status">
-              {t('search.results', { q, count: results.length })}
+              {t('search.results', { q, count: total })}
             </p>
             {results.length === 0 ? (
               <p className="m-0 rounded-[20px] bg-soft p-8 text-lg text-muted lap:text-xl">
                 {t('search.empty')}
               </p>
             ) : (
-              <ul className="m-0 flex list-none flex-col p-0">
+              <ul className="m-0 flex list-none flex-col border-t border-line p-0">
                 {results.map((r) => {
                   const col = r.doc.relationTo
+                  const n = col === 'news' && r.slug ? newsBySlug.get(r.slug) : undefined
+                  const type = n ? t(`news.categories.${n.category}`) : t(`search.types.${col}`)
+                  const date = n ? shortDate(n.publishedAt, locale) : null
                   return (
                     <li key={r.id} className="border-b border-line">
                       <Link
                         href={hrefFor(col, r.slug)}
-                        className="flex flex-col gap-1 px-1 py-[18px]"
+                        className={`group grid items-center gap-6 py-6 ${n?.cover ? 'tab:grid-cols-[200px_minmax(0,1fr)]' : ''}`}
                       >
-                        <span className="text-xs font-semibold text-grad uppercase">
-                          {t(`search.types.${col}`)}
+                        {n?.cover && (
+                          <CmsImage
+                            media={n.cover}
+                            label={cleanTitle(n.title)}
+                            className="aspect-[4/3] max-tab:hidden [&_img]:transition-transform [&_img]:duration-300 group-hover:[&_img]:scale-[1.03]"
+                            sizes="200px"
+                          />
+                        )}
+                        <span className="flex min-w-0 flex-col gap-2">
+                          <span className="text-[13px] font-semibold tracking-[.02em] text-subtle uppercase">
+                            <span className="text-grad">{type}</span>
+                            {date && <> · {date}</>}
+                          </span>
+                          <span className="text-[19px] leading-[1.35] font-bold [overflow-wrap:anywhere] transition-colors duration-150 ease-out group-hover:text-grad">
+                            {cleanTitle(n?.title ?? r.title)}
+                          </span>
+                          {n?.excerpt && (
+                            <span className="line-clamp-2 text-base leading-[1.6] text-muted">
+                              {cleanTitle(n.excerpt)}
+                            </span>
+                          )}
                         </span>
-                        <span className="text-base font-semibold">{r.title}</span>
                       </Link>
                     </li>
                   )
                 })}
               </ul>
+            )}
+            {totalPages > 1 && (
+              <nav
+                aria-label={t('news.pages')}
+                className="mt-10 grid grid-cols-[1fr_auto_1fr] items-center"
+              >
+                {page > 1 ? (
+                  <Link
+                    href={href(page - 1)}
+                    className="justify-self-start text-[15px] font-bold text-ink transition-colors duration-150 ease-out hover:text-grad"
+                  >
+                    ← {t('news.prev')}
+                  </Link>
+                ) : (
+                  <span className="justify-self-start text-[15px] font-bold text-subtle/60">
+                    ← {t('news.prev')}
+                  </span>
+                )}
+                <div className="flex items-center gap-2">
+                  {pageNums.map((p, i) => (
+                    <span key={p} className="flex items-center gap-2">
+                      {i > 0 && p - pageNums[i - 1] > 1 && (
+                        <span aria-hidden="true" className="w-6 text-center font-bold text-subtle">
+                          …
+                        </span>
+                      )}
+                      <Link
+                        href={href(p)}
+                        aria-current={p === page ? 'page' : undefined}
+                        className={`flex h-11 min-w-11 items-center justify-center rounded-[10px] px-2 text-[15px] font-bold tabular-nums transition-colors duration-150 ease-out ${p === page ? 'bg-grad text-white' : 'border border-line hover:border-ink/40'}`}
+                      >
+                        {p}
+                      </Link>
+                    </span>
+                  ))}
+                </div>
+                {page < totalPages ? (
+                  <Link
+                    href={href(page + 1)}
+                    className="justify-self-end text-[15px] font-bold text-grad transition-colors duration-150 ease-out hover:text-ink"
+                  >
+                    {t('news.next')} →
+                  </Link>
+                ) : (
+                  <span className="justify-self-end text-[15px] font-bold text-subtle/60">
+                    {t('news.next')} →
+                  </span>
+                )}
+              </nav>
             )}
           </>
         )}
