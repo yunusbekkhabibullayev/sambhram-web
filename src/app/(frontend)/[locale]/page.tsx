@@ -534,6 +534,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               pause: t('home.reelsPause'),
               mute: t('home.reelsMute'),
               unmute: t('home.reelsUnmute'),
+              loading: t('home.reelsLoading'),
             }}
             header={
               <div className="flex flex-col gap-3">

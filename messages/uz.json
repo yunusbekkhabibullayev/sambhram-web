@@ -193,7 +193,8 @@
     "reelsPhotos": "Rasmlar",
     "reelsVideosLabel": "Videolar",
     "reelsOpen": "Kanalni ochish",
-    "reelsChecked": "Tekshirilgan: 20-dekabr 2026"
+    "reelsChecked": "Tekshirilgan: 20-dekabr 2026",
+    "reelsLoading": "Video yuklanmoqda"
   },
   "titles": {
     "about": ["Universitet ", "haqida"],

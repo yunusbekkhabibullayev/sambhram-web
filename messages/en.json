@@ -193,7 +193,8 @@
     "reelsPhotos": "Photos",
     "reelsVideosLabel": "Videos",
     "reelsOpen": "Open the channel",
-    "reelsChecked": "Last checked: 20 December 2026"
+    "reelsChecked": "Last checked: 20 December 2026",
+    "reelsLoading": "Loading video"
   },
   "titles": {
     "about": ["About the ", "university"],

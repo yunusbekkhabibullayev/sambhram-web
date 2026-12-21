@@ -193,7 +193,8 @@
     "reelsPhotos": "Фото",
     "reelsVideosLabel": "Видео",
     "reelsOpen": "Открыть канал",
-    "reelsChecked": "Проверено: 20 декабря 2026"
+    "reelsChecked": "Проверено: 20 декабря 2026",
+    "reelsLoading": "Видео загружается"
   },
   "titles": {
     "about": ["Об ", "университете"],

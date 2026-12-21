@@ -14,6 +14,7 @@ type Labels = {
   pause: string
   mute: string
   unmute: string
+  loading: string
 }
 
 const PlayIcon = ({ size }: { size: number }) => (
@@ -228,8 +229,10 @@ function Player({
   const closeBtn = useRef<HTMLButtonElement>(null)
   const touch = useRef<{ y: number; x: number } | null>(null)
   const [time, setTime] = useState({ cur: 0, dur: 0 })
-  const [playing, setPlaying] = useState(true)
+  const [playing, setPlaying] = useState(false)
   const [muted, setMuted] = useState(false)
+  // Video tarmoqdan kelguncha (birinchi kadr yoki bufer tugaganda) yuklanish belgisi ko'rinadi
+  const [loading, setLoading] = useState(true)
   const r = items[index]
   const go = useCallback(
     (d: 1 | -1) => setIndex((index + d + items.length) % items.length),
@@ -252,6 +255,20 @@ function Player({
       prevFocus?.focus()
     }
   }, [])
+
+  // Har bir video ochilganda ijro aniq boshlanadi: brauzer ovozli avtoijroni bloklasa,
+  // ovozsiz boshlanadi (aks holda faqat muqova rasmi qolib ketardi)
+  useEffect(() => {
+    const v = video.current
+    if (!v) return
+    v.play().catch((err: unknown) => {
+      if (err instanceof DOMException && err.name === 'NotAllowedError') {
+        v.muted = true
+        setMuted(true)
+        void v.play().catch(() => setPlaying(false))
+      }
+    })
+  }, [r.id])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -319,6 +336,10 @@ function Player({
           onClick={toggle}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
+          onLoadStart={() => setLoading(true)}
+          onWaiting={() => setLoading(true)}
+          onPlaying={() => setLoading(false)}
+          onCanPlay={() => setLoading(false)}
           onLoadedMetadata={(e) => setTime({ cur: 0, dur: e.currentTarget.duration })}
           onTimeUpdate={(e) =>
             setTime({ cur: e.currentTarget.currentTime, dur: e.currentTarget.duration || 0 })
@@ -326,6 +347,16 @@ function Player({
           onEnded={() => go(1)}
           className="size-full cursor-pointer object-cover max-tab:object-contain"
         />
+
+        {loading && (
+          <span
+            role="status"
+            aria-label={labels.loading}
+            className="pointer-events-none absolute inset-0 grid place-items-center bg-black/25"
+          >
+            <span className="size-12 animate-spin rounded-full border-4 border-white/30 border-t-white" />
+          </span>
+        )}
 
         {/* Boshqaruv paneli: play/pauza, vaqt chizig'i, vaqt va ovoz */}
         <div className="absolute inset-x-0 bottom-0 flex items-center gap-3 bg-gradient-to-b from-transparent to-black/55 px-3.5 pt-10 pb-3.5 max-tab:pb-[max(14px,env(safe-area-inset-bottom))]">
