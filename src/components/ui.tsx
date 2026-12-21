@@ -154,7 +154,7 @@ export const PageHero = ({
   h1?: boolean
 }) => (
   <section className="wrap pt-6">
-    <div className="box flex flex-wrap items-end justify-between gap-6 rounded-[28px] bg-soft lap:rounded-none lap:bg-transparent lap:p-0">
+    <div className="box flex flex-wrap items-end justify-between gap-6 rounded-[10px] bg-soft lap:rounded-none lap:bg-transparent lap:p-0">
       <div className="flex max-w-[760px] flex-col gap-4 lap:gap-[18px]">
         <Crumbs items={crumbs} />
         <AccentTitle parts={parts} heading={h1} />

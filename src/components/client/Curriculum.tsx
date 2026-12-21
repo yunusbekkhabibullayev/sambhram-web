@@ -30,7 +30,7 @@ export function Curriculum({ years }: { years: Year[] }) {
         {current?.courses.map((c, i) => (
           <li
             key={i}
-            className="flex justify-between gap-3 rounded-2xl border border-line px-5 py-[18px] text-lg"
+            className="flex justify-between gap-3 rounded-[10px] border border-line px-5 py-[18px] text-lg"
           >
             <span className="font-semibold">{c.name}</span>
             {c.credits && (

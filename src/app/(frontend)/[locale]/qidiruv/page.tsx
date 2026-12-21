@@ -128,7 +128,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
               {t('search.results', { q, count: total })}
             </p>
             {results.length === 0 ? (
-              <p className="m-0 rounded-[20px] bg-soft p-8 text-lg text-muted lap:text-xl">
+              <p className="m-0 rounded-[10px] bg-soft p-8 text-lg text-muted lap:text-xl">
                 {t('search.empty')}
               </p>
             ) : (

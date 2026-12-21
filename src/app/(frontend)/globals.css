@@ -15,7 +15,7 @@
   --color-line: #e4e7ec;
   --color-line2: #ecedf1;
   --color-muted: #4d4f55;
-  --color-subtle: #74777e;
+  --color-subtle: #676a71;
   --color-body: #2b2d31;
   --color-night: #2b2f38;
   --color-sun: #ffe3a3;
@@ -126,6 +126,14 @@ html[data-a11y~='contrast'] .phd {
 }
 
 @layer components {
+  /* Bo'lim belgisi: oldida qisqa qizil chiziq — butun saytda bir xil */
+  .eyebrow {
+    @apply flex w-fit items-center gap-3;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply h-0.5 w-7 flex-none bg-accent;
+  }
   /* Ro'yxatlardagi belgi (✓): butun saytda bitta ko'rinish — och pushti doira, qizil belgi */
   .check-dot {
     @apply flex size-6 flex-none items-center justify-center rounded-full bg-tint text-accent;
@@ -354,7 +362,7 @@ html[data-a11y~='contrast'] .phd {
   }
 
   .input {
-    @apply h-[60px] w-full rounded-[14px] border border-line bg-white px-5 text-[17px] font-medium text-ink outline-none transition-colors placeholder:font-normal placeholder:text-muted;
+    @apply h-[60px] w-full rounded-xl border border-line bg-white px-5 text-[17px] font-medium text-ink outline-none transition-colors placeholder:font-normal placeholder:text-muted;
   }
   @media (hover: hover) and (pointer: fine) {
     .input:hover {

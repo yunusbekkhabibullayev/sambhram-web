@@ -169,7 +169,7 @@ export function VideoReels({
                     setOpen(i % items.length)
                   }}
                   aria-label={`${r.name} — ${labels.watch}, ${r.dur}`}
-                  className="group relative block h-[391px] w-[220px] overflow-hidden rounded-3xl bg-soft text-left text-white tab:h-[444px] tab:w-[250px]"
+                  className="group relative block h-[391px] w-[220px] overflow-hidden rounded-[10px] bg-soft text-left text-white tab:h-[444px] tab:w-[250px]"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -180,7 +180,7 @@ export function VideoReels({
                     draggable={false}
                     className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:scale-105"
                   />
-                  <span className="absolute top-3.5 right-3.5 rounded-[20px] bg-[rgba(10,10,11,.6)] px-2.5 py-[5px] text-[13px] leading-[14px] font-bold tabular-nums">
+                  <span className="absolute top-3.5 right-3.5 rounded-[10px] bg-[rgba(10,10,11,.6)] px-2.5 py-[5px] text-[13px] leading-[14px] font-bold tabular-nums">
                     {r.dur}
                   </span>
                   {/* Thompson'dagi kabi: oq doira, ichida o'tkir uchli qizil uchburchak */}
@@ -310,7 +310,7 @@ function Player({
       </button>
 
       <div
-        className="relative overflow-hidden bg-black max-tab:size-full tab:aspect-[9/16] tab:h-[min(774px,calc(100dvh-126px))] tab:rounded-3xl"
+        className="relative overflow-hidden bg-black max-tab:size-full tab:aspect-[9/16] tab:h-[min(774px,calc(100dvh-126px))] tab:rounded-[10px]"
         onTouchStart={(e) => (touch.current = { y: e.touches[0].clientY, x: e.touches[0].clientX })}
         onTouchEnd={(e) => {
           const s = touch.current

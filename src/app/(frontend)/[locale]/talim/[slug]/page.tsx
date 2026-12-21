@@ -99,8 +99,8 @@ export default async function ProgramPage({ params }: Props) {
                 ]}
               />
               <span className="flex items-center gap-2.5">
-                <span className="rounded-md bg-grad px-3 py-1.5 text-sm font-bold text-white">
-                  {p.degree}
+                <span className="rounded-md bg-tint px-3 py-1.5 text-[15px] font-bold">
+                  <span className="text-grad">{p.degree}</span>
                 </span>
                 <span className="text-[15px] font-bold text-muted">
                   {levelLabel} · {t('program.yearsValue', { n: p.years })}
@@ -251,14 +251,14 @@ export default async function ProgramPage({ params }: Props) {
                     <li key={x.id}>
                       <Link
                         href={`/talim/${x.slug}`}
-                        className="group flex h-full flex-col gap-3.5 rounded-[20px] border border-line bg-white p-[22px] transition-[border-color,transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-accent/35 hover:shadow-[0_18px_36px_-24px_rgba(10,10,11,.4)] focus-visible:-translate-y-0.5 focus-visible:border-accent/35"
+                        className="group flex h-full flex-col gap-3.5 rounded-[10px] border border-line bg-white p-[22px] transition-[border-color,transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-accent/35 hover:shadow-[0_18px_36px_-24px_rgba(10,10,11,.4)] focus-visible:-translate-y-0.5 focus-visible:border-accent/35"
                       >
                         <span className="flex items-center justify-between gap-2.5">
                           <span className="text-[26px] leading-none font-extrabold tracking-[-.02em] text-ink">
                             {x.degree}
                           </span>
                           <span
-                            className={`rounded-full px-2.5 py-[5px] text-xs font-bold ${master ? 'bg-accent/8' : 'bg-soft text-muted'}`}
+                            className={`rounded-full px-2.5 py-[5px] text-[13px] font-bold ${master ? 'bg-accent/8' : 'bg-soft text-muted'}`}
                           >
                             <span className={master ? 'text-grad' : ''}>
                               {master ? t('common.master') : t('common.bachelor')}

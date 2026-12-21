@@ -59,7 +59,7 @@ const MOBILE_NAV = [
 const TOP_BTN =
   "relative flex size-8 flex-none cursor-pointer items-center justify-center rounded-lg text-white/90 transition-colors before:absolute before:-inset-1.5 before:content-['']"
 const POPUP =
-  'absolute top-[46px] z-30 rounded-[14px] bg-white p-2 text-ink shadow-[0_12px_32px_rgba(17,24,39,.18),0_0_0_1px_rgba(17,24,39,.04)] transition-[opacity,scale] duration-150 ease-out starting:scale-95 starting:opacity-0'
+  'absolute top-[46px] z-30 rounded-[10px] bg-white p-2 text-ink shadow-[0_12px_32px_rgba(17,24,39,.18),0_0_0_1px_rgba(17,24,39,.04)] transition-[opacity,scale] duration-150 ease-out starting:scale-95 starting:opacity-0'
 
 /** Tillar o'z nomi bilan */
 const LANG_NAMES = { uz: 'O‘zbekcha', en: 'English', ru: 'Русский' } as const
@@ -213,7 +213,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
                 {t('header.a11y')}
               </button>
               {a11yOpen && (
-                <div className="absolute top-full left-0 z-30 mt-1 flex w-56 flex-col gap-1 rounded-2xl border border-line bg-white p-2 shadow-lg">
+                <div className="absolute top-full left-0 z-30 mt-1 flex w-56 flex-col gap-1 rounded-[10px] border border-line bg-white p-2 shadow-lg">
                   {A11Y_MODES.map((m) => (
                     <button
                       key={m || 'reset'}
@@ -414,7 +414,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
               onClick={() => togglePop('lang')}
               aria-expanded={pop === 'lang'}
               aria-label={t('header.language')}
-              className={`relative flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-xs font-semibold transition-colors before:absolute before:inset-x-0 before:-inset-y-1.5 before:content-[''] ${pop === 'lang' ? 'bg-white/15' : ''}`}
+              className={`relative flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-[13px] font-semibold transition-colors before:absolute before:inset-x-0 before:-inset-y-1.5 before:content-[''] ${pop === 'lang' ? 'bg-white/15' : ''}`}
             >
               <GlobeIcon size={17} />
               {LANG_NAMES[locale as keyof typeof LANG_NAMES]}
@@ -435,7 +435,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
               />
             </span>
             <span className="flex min-w-0 flex-col gap-0.5 uppercase">
-              <span className="text-xs leading-[14px] font-semibold tracking-[.06em] text-[#FFC9D1]">
+              <span className="text-[13px] leading-[14px] font-semibold tracking-[.06em] text-[#FFC9D1]">
                 {t('header.brandCity')}
               </span>
               <span className="text-base leading-[19px] font-bold tracking-[-0.01em]">
@@ -740,7 +740,7 @@ function Brand({ compact = false }: { compact?: boolean }) {
         >
           {t('brandMark')}
         </span>
-        <span className="text-[11px] leading-none font-bold tracking-[.26em] text-ink">
+        <span className="text-[13px] leading-none font-bold tracking-[.26em] text-ink">
           {t('brandKind')}
         </span>
       </span>

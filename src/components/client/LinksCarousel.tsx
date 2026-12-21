@@ -16,10 +16,12 @@ export type LinkItem = { label: string; url: string; logo?: string }
  */
 export function LinksCarousel({
   title,
+  eyebrow,
   items,
   className = '',
 }: {
   title: string
+  eyebrow?: string
   items: LinkItem[]
   className?: string
 }) {
@@ -65,8 +67,15 @@ export function LinksCarousel({
 
   return (
     <div className={className} {...autoplay}>
-      <div className="mb-8 flex items-center justify-between gap-4">
-        <h3 className="m-0 text-2xl font-bold tab:text-[28px]">{title}</h3>
+      <div className="mb-10 flex items-end justify-between gap-4">
+        <div className="flex flex-col gap-3">
+          {eyebrow && (
+            <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
+              {eyebrow}
+            </span>
+          )}
+          <h2 className="h2">{title}</h2>
+        </div>
         {pages > 1 && (
           <div className="flex gap-2">
             <button
@@ -115,7 +124,7 @@ export function LinksCarousel({
                     className="h-auto max-h-20 w-auto max-w-20 object-contain"
                   />
                 ) : (
-                  <span className="flex size-[72px] items-center justify-center rounded-2xl bg-soft text-accent">
+                  <span className="flex size-[72px] items-center justify-center rounded-[10px] bg-soft text-accent">
                     <GlobeIcon size={30} />
                   </span>
                 )}

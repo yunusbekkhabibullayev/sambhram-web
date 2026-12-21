@@ -146,9 +146,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         {/* Qabul banneri (telefonda ko'rsatilmaydi) */}
         {admission.isOpen && (
           <section className="wrap section">
-            <div className="box flex flex-wrap items-center justify-between gap-7 rounded-[28px] bg-grad text-white">
+            <div className="box flex flex-wrap items-center justify-between gap-7 rounded-[10px] bg-grad text-white">
               <div className="flex flex-[1_1_340px] flex-col gap-3.5">
-                <span className="self-start rounded-full bg-sun px-3 py-1.5 text-xs font-bold text-sun-ink">
+                <span className="self-start rounded-full bg-sun px-3 py-1.5 text-[13px] font-bold text-sun-ink">
                   {t('home.admissionOpen')}
                 </span>
                 <h2 className="h2 font-extrabold">{admission.title}</h2>
@@ -204,7 +204,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             </figure>
             <div className="flex flex-col justify-center gap-7">
               <div className="flex flex-col gap-3.5">
-                <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
+                <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                   {t('home.aboutTitle')}
                 </span>
                 <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.1] font-extrabold tracking-[-0.025em] text-ink nav:text-[44px]">
@@ -220,7 +220,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     key={r.label}
                     className="grid grid-cols-[150px_minmax(0,1fr)] gap-6 border-t border-line py-4"
                   >
-                    <dt className="pt-[3px] text-xs font-semibold tracking-[.08em] text-[#6B7280] uppercase">
+                    <dt className="pt-[3px] text-[13px] font-semibold tracking-[.08em] text-[#6B7280] uppercase">
                       {r.label}
                     </dt>
                     <dd className="m-0 flex flex-col gap-[3px]">
@@ -238,11 +238,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   {t('home.aboutMore')}
                   <ArrowRight size={18} />
                 </Link>
-                <Link
-                  href="/universitet#rahbariyat"
-                  className="flex min-h-11 items-center text-[15px] font-bold text-grad transition-colors duration-150 ease-out hover:text-[#8F0F22]"
-                >
-                  {t('home.aboutLeadership')} ›
+                <Link href="/universitet#rahbariyat" className="link-more min-h-11">
+                  {t('home.aboutLeadership')}
+                  <ArrowRight size={18} />
                 </Link>
               </div>
             </div>
@@ -256,7 +254,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         {statMain && (
           <section className="wrap section flex flex-col gap-10">
             <div className="flex flex-col gap-3">
-              <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
+              <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                 {t('home.statsEyebrow')}
               </span>
               <h2 className="h2">{t('home.stats')}</h2>
@@ -267,7 +265,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             <div className="grid gap-5 tab:grid-cols-[7fr_5fr]">
               <div
                 data-reveal
-                className="flex flex-col gap-9 rounded-2xl bg-grad p-8 text-white lap:p-11 lap:pb-10"
+                className="flex flex-col gap-9 rounded-[10px] bg-grad p-8 text-white lap:p-11 lap:pb-10"
               >
                 <div className="flex flex-col gap-3">
                   {(() => {
@@ -335,7 +333,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                       <div
                         key={s.id}
                         data-reveal
-                        className="flex flex-col gap-3 rounded-2xl border border-line bg-white px-8 pt-7 pb-5"
+                        className="flex flex-col gap-3 rounded-[10px] border border-line bg-white px-8 pt-7 pb-5"
                       >
                         <p className="m-0 flex items-baseline gap-3">
                           <span
@@ -352,7 +350,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                               const list = s.items.filter((x) => programLevel.get(x) === lv)
                               return list.length > 0 ? (
                                 <div key={lv} className="flex flex-wrap items-center gap-2">
-                                  <span className="w-[108px] text-xs font-semibold tracking-[.06em] text-muted uppercase">
+                                  <span className="w-[108px] text-[13px] font-semibold tracking-[.06em] text-muted uppercase">
                                     {t(lv === 'master' ? 'common.master' : 'common.bachelor')}
                                   </span>
                                   {list.map((x) => (
@@ -401,7 +399,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             <div className="grid lap:grid-cols-[minmax(0,1fr)_400px] items-stretch gap-14 nav:grid-cols-[minmax(0,1fr)_460px] nav:gap-20">
               <div data-reveal className="flex flex-col justify-between gap-10 py-2">
                 <div className="flex flex-col gap-7">
-                  <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
+                  <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                     {t('home.rectorEyebrow')}
                   </span>
                   <svg
@@ -434,11 +432,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                       </span>
                       <span className="text-[15px] text-[#6B7280]">{t('home.rectorRole')}</span>
                     </span>
-                    <Link
-                      href="/universitet#rahbariyat"
-                      className="flex min-h-11 flex-none items-center text-[15px] font-bold text-grad transition-colors duration-150 ease-out hover:text-[#8F0F22]"
-                    >
-                      {t('home.aboutLeadership')} ›
+                    <Link href="/universitet#rahbariyat" className="link-more min-h-11">
+                      {t('home.aboutLeadership')}
+                      <ArrowRight size={18} />
                     </Link>
                   </div>
                 )}
@@ -464,7 +460,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           <div className="flex flex-col gap-10">
             <div className="flex items-end justify-between gap-10">
               <div className="flex flex-col gap-3">
-                <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
+                <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                   {t('home.programsEyebrow')}
                 </span>
                 <h2 className="h2">{t('home.programsHeading')}</h2>
@@ -487,8 +483,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     href={`/talim/${p.slug}`}
                     className="group grid grid-cols-[minmax(0,1fr)_44px] items-center gap-x-4 gap-y-2 px-4 py-5 tab:grid-cols-[96px_minmax(0,1fr)_44px] tab:gap-6 tab:px-5 tab:py-6 lap:grid-cols-[150px_minmax(0,1fr)_200px_44px] lap:gap-8 transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-tint focus-visible:bg-tint"
                   >
-                    <span className="justify-self-start text-lg font-bold tracking-[-0.01em] bg-[linear-gradient(90deg,#e11d3d_0.07%,#7e1022_78.51%)] bg-clip-text text-transparent max-tab:col-span-2 tab:text-[22px]">
-                      {p.degree}
+                    <span className="justify-self-start rounded-md bg-tint px-3 py-1.5 text-[15px] font-bold max-tab:col-span-2">
+                      <span className="text-grad">{p.degree}</span>
                     </span>
                     <span className="flex flex-col gap-1.5">
                       <span className="text-xl leading-snug font-bold text-ink">{p.title}</span>
@@ -538,7 +534,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             }}
             header={
               <div className="flex flex-col gap-3">
-                <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
+                <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                   {t('home.reelsEyebrow')}
                 </span>
                 <h2 className="h2">{t('home.reelsTitle')}</h2>
@@ -581,7 +577,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                       />
                     </span>
                   </span>
-                  <span className="text-xs text-[#6B7280] tab:ml-2">{t('home.reelsChecked')}</span>
+                  <span className="text-[13px] text-[#6B7280] tab:ml-2">
+                    {t('home.reelsChecked')}
+                  </span>
                 </a>
               ) : null
             }
@@ -597,7 +595,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             <div className="flex flex-col gap-10">
               <div className="flex items-end justify-between gap-10">
                 <div className="flex flex-col gap-3">
-                  <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
+                  <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                     {t('home.newsEyebrow')}
                   </span>
                   <h2 className="h2">{t('home.newsHeading')}</h2>
@@ -657,7 +655,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                           </span>
                           <span className="flex flex-col gap-2">
                             <span className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[13px] font-bold">
-                              <span className="text-xs tracking-[.06em] text-grad uppercase">
+                              <span className="text-[13px] tracking-[.06em] text-grad uppercase">
                                 {n.categoryLabel}
                               </span>
                               <span
@@ -689,7 +687,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               <div className="flex flex-col gap-10">
                 <div className="flex items-end justify-between gap-10">
                   <div className="flex flex-col gap-3">
-                    <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
+                    <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                       {t('home.partnersEyebrow')}
                     </span>
                     <h2 className="h2">{t('home.partnersTitle')}</h2>
@@ -734,7 +732,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             <div className="grid lap:grid-cols-[400px_minmax(0,1fr)] items-stretch gap-16 nav:grid-cols-[440px_minmax(0,1fr)] nav:gap-20">
               <div className="flex flex-col gap-8">
                 <div className="flex flex-col gap-3">
-                  <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
+                  <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                     {t('home.faqTag')}
                   </span>
                   <h2 className="h2">{t('home.faqHeading')}</h2>
@@ -742,7 +740,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     {t('home.faqLead')}
                   </p>
                 </div>
-                <div className="mt-auto flex flex-col gap-5 rounded-2xl bg-grad p-8 text-white">
+                <div className="mt-auto flex flex-col gap-5 rounded-[10px] bg-grad p-8 text-white">
                   <div className="flex flex-col gap-2.5">
                     <h3 className="m-0 text-2xl leading-[1.25] font-bold">
                       {t('home.faqAskTitle')}
@@ -798,7 +796,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         {/* Foydali havolalar (karsu.uz kabi): ariza bo'limidan keyin */}
         {usefulLinks.length > 0 && (
           <section className="wrap section max-tab:pt-8">
-            <LinksCarousel title={t('home.usefulLinks')} items={usefulLinks} />
+            <LinksCarousel
+              eyebrow={t('home.linksEyebrow')}
+              title={t('home.usefulLinks')}
+              items={usefulLinks}
+            />
           </section>
         )}
       </div>

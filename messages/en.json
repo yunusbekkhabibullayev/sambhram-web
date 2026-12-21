@@ -194,7 +194,8 @@
     "reelsVideosLabel": "Videos",
     "reelsOpen": "Open the channel",
     "reelsChecked": "Last checked: 20 December 2026",
-    "reelsLoading": "Loading video"
+    "reelsLoading": "Loading video",
+    "linksEyebrow": "Government resources"
   },
   "titles": {
     "about": ["About the ", "university"],
@@ -515,7 +516,11 @@
     "events": "Upcoming events",
     "eventsLead": "A calendar of career, cultural, academic and sports events.",
     "support": "STUDENT SUPPORT",
-    "contactUs": "Get in touch"
+    "contactUs": "Get in touch",
+    "campusTag": "Infrastructure",
+    "clubsTag": "Interests",
+    "sportTag": "Sport",
+    "eventsTag": "Calendar"
   },
   "openData": {
     "sections": "Sections",

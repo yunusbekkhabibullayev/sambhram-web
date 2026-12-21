@@ -30,7 +30,7 @@ export async function ApplySection({ locale }: { locale: Locale }) {
     <section id="ariza" className="wrap section scroll-mt-6">
       {/* Kompyuter: belgi, sarlavha va izoh; chapda (400px) "Qanday ishlaydi" — 3 qadam va telefon,
         o'ngda oq kartada forma; ikkala blok bir xil balandlikda */}
-      <div className="grid grid-cols-[minmax(0,1fr)] lap:grid-cols-[400px_minmax(0,1fr)] overflow-hidden rounded-3xl border border-[#E4E7EC] bg-white nav:grid-cols-[460px_minmax(0,1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] lap:grid-cols-[400px_minmax(0,1fr)] overflow-hidden rounded-[10px] border border-[#E4E7EC] bg-white nav:grid-cols-[460px_minmax(0,1fr)]">
         {/* Qizil panel: tepada sarlavha, o'rtada qadamlar (bo'sh joyni teng to'ldiradi, chiziq bilan bog'langan),
           pastda telefon kartasi */}
         <div className="flex flex-col gap-8 bg-grad px-5 py-8 text-white tab:px-9 tab:py-14 nav:px-12">
@@ -72,7 +72,7 @@ export async function ApplySection({ locale }: { locale: Locale }) {
           {site.phone && (
             <a
               href={telHref(site.phone)}
-              className="flex items-center gap-3 rounded-2xl bg-white/12 px-3 py-[18px] tab:gap-4 tab:px-4 nav:px-5 transition-colors duration-150 ease-out hover:bg-white/20"
+              className="flex items-center gap-3 rounded-[10px] bg-white/12 px-3 py-[18px] tab:gap-4 tab:px-4 nav:px-5 transition-colors duration-150 ease-out hover:bg-white/20"
             >
               <span className="flex size-12 flex-none items-center justify-center rounded-xl bg-white text-accent">
                 <PhoneIcon size={20} />

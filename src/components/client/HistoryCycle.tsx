@@ -98,7 +98,7 @@ export function HistoryCycle({
                 />
               )}
               {gap && gapLabel && (
-                <span className="absolute top-1/2 left-1/2 -translate-1/2 rounded-full border border-line bg-white px-2.5 py-0.5 text-xs font-bold whitespace-nowrap text-subtle tabular-nums">
+                <span className="absolute top-1/2 left-1/2 -translate-1/2 rounded-full border border-line bg-white px-2.5 py-0.5 text-[13px] font-bold whitespace-nowrap text-subtle tabular-nums">
                   {gapLabel}
                 </span>
               )}

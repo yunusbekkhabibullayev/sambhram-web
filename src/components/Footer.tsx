@@ -27,7 +27,7 @@ const q = (s: string) =>
 
 const dLink =
   'text-[15px] leading-[1.4] text-white/85 underline-offset-4 decoration-white/60 transition-colors duration-150 ease-out hover:text-white hover:underline focus-visible:text-white focus-visible:underline'
-const dHead = 'text-xs font-semibold tracking-[.1em] text-white/80 uppercase'
+const dHead = 'text-[13px] font-semibold tracking-[.1em] text-white/80 uppercase'
 const dIcon =
   'flex size-10 flex-none items-center justify-center rounded-[10px] bg-white/12 text-white'
 
@@ -42,7 +42,7 @@ export async function Footer({ locale }: { locale: Locale }) {
       {/* Telefonda footer butun kenglikda, burchaksiz; telefon va planshetda pastda pastki menyu uchun joy */}
       {/* Kompyuter: header'dagi logotip, yorliqli aloqa (ikonka + yorliq + qiymat), teng to'rli uch menyu,
         pastki qatorda © , ijtimoiy tarmoqlar va "Yuqoriga" */}
-      <div className="rounded-3xl bg-grad px-5 pt-8 tab:px-10 tab:pt-10 lap:px-14 lap:pt-14">
+      <div className="rounded-[10px] bg-grad px-5 pt-8 tab:px-10 tab:pt-10 lap:px-14 lap:pt-14">
         <div className="grid grid-cols-1 gap-x-6 gap-y-8 min-[400px]:grid-cols-2 tab:grid-cols-3 tab:gap-x-8 tab:gap-y-10 lap:grid-cols-[340px_repeat(3,minmax(0,1fr))] lap:gap-12 nav:grid-cols-[400px_repeat(3,minmax(0,1fr))]">
           {/* Planshetda logotip va aloqa butun qatorni egallaydi, uch menyu ostida yonma-yon */}
           <div className="flex flex-col gap-7 min-[400px]:col-span-2 tab:col-span-3 lap:col-span-1">
@@ -76,7 +76,7 @@ export async function Footer({ locale }: { locale: Locale }) {
                     <PhoneIcon size={18} />
                   </span>
                   <span className="flex flex-col gap-0.5">
-                    <span className="text-xs text-white/80">{t('footer.phoneLabel')}</span>
+                    <span className="text-[13px] text-white/80">{t('footer.phoneLabel')}</span>
                     <a
                       href={telHref(site.phone)}
                       className="self-start text-xl leading-snug font-bold tabular-nums underline-offset-4 hover:underline"
@@ -92,7 +92,7 @@ export async function Footer({ locale }: { locale: Locale }) {
                     <MailIcon size={18} />
                   </span>
                   <span className="flex flex-col gap-0.5">
-                    <span className="text-xs text-white/80">{t('footer.emailLabel')}</span>
+                    <span className="text-[13px] text-white/80">{t('footer.emailLabel')}</span>
                     <a
                       href={`mailto:${site.email}`}
                       className="self-start text-[15px] leading-snug font-semibold underline-offset-4 hover:underline"
@@ -108,7 +108,7 @@ export async function Footer({ locale }: { locale: Locale }) {
                     <PinIcon size={18} />
                   </span>
                   <span className="flex flex-col gap-0.5">
-                    <span className="text-xs text-white/80">{t('footer.addressLabel')}</span>
+                    <span className="text-[13px] text-white/80">{t('footer.addressLabel')}</span>
                     <address className="text-[15px] leading-snug font-semibold not-italic">
                       {site.address}
                     </address>
@@ -121,7 +121,7 @@ export async function Footer({ locale }: { locale: Locale }) {
                     <ClockIcon size={18} />
                   </span>
                   <span className="flex flex-col gap-0.5">
-                    <span className="text-xs text-white/80">{t('footer.hoursLabel')}</span>
+                    <span className="text-[13px] text-white/80">{t('footer.hoursLabel')}</span>
                     <span className="text-[15px] leading-snug font-semibold">{site.workHours}</span>
                   </span>
                 </li>

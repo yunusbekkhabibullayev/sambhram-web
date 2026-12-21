@@ -150,17 +150,17 @@ export default async function LifePage({ params }: Props) {
                     const dm = dayMonth(e.date, locale)
                     const inner = (
                       <>
-                        <span className="flex size-[60px] flex-none flex-col items-center justify-center rounded-[14px] bg-grad text-white">
+                        <span className="flex size-[60px] flex-none flex-col items-center justify-center rounded-[10px] bg-grad text-white">
                           <span className="text-[22px] leading-none font-bold">
                             {dm?.day ?? '—'}
                           </span>
-                          <span className="mt-0.5 text-[11px] font-semibold tracking-[.06em] uppercase opacity-85">
+                          <span className="mt-0.5 text-[13px] font-semibold tracking-[.06em] uppercase opacity-85">
                             {dm?.month ?? ''}
                           </span>
                         </span>
                         <span className="flex min-w-0 flex-col gap-1">
                           {e.kind && (
-                            <span className="text-xs font-semibold tracking-[.08em] text-grad uppercase">
+                            <span className="text-[13px] font-semibold tracking-[.08em] text-grad uppercase">
                               {e.kind}
                             </span>
                           )}
@@ -172,7 +172,7 @@ export default async function LifePage({ params }: Props) {
                     )
                     const href = cmsHref(e.link, locale)
                     const cls =
-                      'flex items-center gap-4 rounded-2xl border border-line bg-white p-3.5'
+                      'flex items-center gap-4 rounded-[10px] border border-line bg-white p-3.5'
                     return href ? (
                       <SmartLink
                         key={e.id}
@@ -218,8 +218,8 @@ export default async function LifePage({ params }: Props) {
               <section className="wrap section">
                 <div className="grid lap:grid-cols-[5fr_7fr] items-start gap-16">
                   <div className="flex flex-col gap-2.5">
-                    <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
-                      {t('nav.life')}
+                    <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
+                      {t('life.campusTag')}
                     </span>
                     <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
                       {t('life.campus')}
@@ -286,8 +286,8 @@ export default async function LifePage({ params }: Props) {
           <section className="wrap section">
             <div className="grid lap:grid-cols-[5fr_7fr] items-start gap-16">
               <div className="flex flex-col gap-2.5">
-                <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
-                  {t('nav.life')}
+                <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
+                  {t('life.clubsTag')}
                 </span>
                 <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
                   {t('life.clubs')}
@@ -314,7 +314,7 @@ export default async function LifePage({ params }: Props) {
                   >
                     <span
                       aria-hidden="true"
-                      className="text-2xl font-extrabold text-[#c9ccd2] tabular-nums"
+                      className="text-2xl font-extrabold text-[#8a8d94] tabular-nums"
                     >
                       {String(i + 1).padStart(2, '0')}
                     </span>
@@ -340,8 +340,8 @@ export default async function LifePage({ params }: Props) {
               <section className="wrap section">
                 <div className="mb-10 flex items-end justify-between gap-10">
                   <div className="flex flex-col gap-2.5">
-                    <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
-                      {t('nav.life')}
+                    <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
+                      {t('life.sportTag')}
                     </span>
                     <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
                       {t('life.sportTitle')}
@@ -417,8 +417,8 @@ export default async function LifePage({ params }: Props) {
             <div className="flex flex-col gap-2.5">
               {lifeEvents.length > 0 && (
                 <>
-                  <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
-                    {t('nav.life')}
+                  <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
+                    {t('life.eventsTag')}
                   </span>
                   <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
                     {t('life.events')}
@@ -432,7 +432,7 @@ export default async function LifePage({ params }: Props) {
                 <div
                   className={`flex flex-col gap-3 ${lifeEvents.length > 0 ? 'mt-6 border-t border-line pt-6' : ''}`}
                 >
-                  <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
+                  <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                     {t('life.support')}
                   </span>
                   {g.supportTitle && (

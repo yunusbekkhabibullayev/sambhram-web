@@ -32,10 +32,7 @@ const SELECTOR = [
   'main table',
   'main form',
   // Kartaga o'xshash bloklar (yumaloq burchakli), ro'yxat bandlari, tugmalar, xarita
-  'main [class*="rounded-3xl"]',
-  'main [class*="rounded-[28px]"]',
-  'main [class*="rounded-[20px]"]',
-  'main [class*="rounded-[22px]"]',
+  'main [class*="rounded-[10px]"]:is([class*="border"], [class*="bg-"])',
   'main li',
   'main h3',
   'main .btn',

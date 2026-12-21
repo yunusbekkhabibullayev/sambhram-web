@@ -90,7 +90,7 @@ export default async function ContactPage({ params }: Props) {
           </div>
           <div className="grid lap:grid-cols-[340px_minmax(0,1fr)] items-start gap-16">
             <div data-reveal className="flex flex-col gap-[18px]">
-              <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
+              <span className="text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                 {main.name}
               </span>
               {main.phone && (
@@ -146,7 +146,7 @@ export default async function ContactPage({ params }: Props) {
               <div className="flex flex-col">
                 <div
                   aria-hidden="true"
-                  className={`${ROW} pb-3 text-xs font-semibold tracking-[.12em] text-subtle uppercase`}
+                  className={`${ROW} pb-3 text-[13px] font-semibold tracking-[.12em] text-subtle uppercase`}
                 >
                   <span>{t('contact.colDept')}</span>
                   <span className="min-[1280px]:hidden">
@@ -203,7 +203,7 @@ export default async function ContactPage({ params }: Props) {
           >
             <div className="flex flex-col gap-8">
               <div className="flex flex-col gap-2.5">
-                <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
+                <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                   {t('nav.contact')}
                 </span>
                 <h2 className="m-0 text-[28px] leading-[1.12] font-extrabold tracking-[-.02em] tab:text-[40px]">

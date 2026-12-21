@@ -59,7 +59,7 @@ export function NewsGallery({ images }: { images: GalleryImage[] }) {
             </button>
             <span
               aria-live="polite"
-              className="absolute right-3 bottom-3 rounded-full bg-black/55 px-3 py-1 text-xs font-bold text-white tabular-nums max-tab:top-3 max-tab:bottom-auto max-tab:px-2.5 max-tab:text-[13px] max-tab:font-semibold"
+              className="absolute right-3 bottom-3 rounded-full bg-black/55 px-3 py-1 text-[13px] font-bold text-white tabular-nums max-tab:top-3 max-tab:bottom-auto max-tab:px-2.5 max-tab:text-[13px] max-tab:font-semibold"
             >
               {active + 1} / {images.length}
             </span>

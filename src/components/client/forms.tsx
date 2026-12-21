@@ -90,7 +90,7 @@ export function AdmissionForm({
 
 // Kompyuter ko'rinishidagi maydon va yorliq uslubi
 const dInput =
-  'h-16 rounded-[14px] border-[#D9DDE3] px-5 text-lg transition-[border-color,box-shadow] duration-150 ease-out focus:border-accent focus:shadow-[0_0_0_4px_rgba(179,19,43,.12)] placeholder:text-[#9CA3AF]'
+  'h-16 rounded-[10px] border-[#D9DDE3] px-5 text-lg transition-[border-color,box-shadow] duration-150 ease-out focus:border-accent focus:shadow-[0_0_0_4px_rgba(179,19,43,.12)] placeholder:text-[#9CA3AF]'
 const dLabel = 'field gap-2.5 text-lg text-[#374151]'
 const Req = () => (
   <span aria-hidden="true" className="text-grad">
@@ -123,7 +123,7 @@ function AdmissionFormInner({
     return (
       <Success
         className={
-          desktop ? 'min-h-[400px]' : 'min-h-[280px] flex-[2_1_400px] rounded-[20px] card p-8'
+          desktop ? 'min-h-[400px]' : 'min-h-[280px] flex-[2_1_400px] rounded-[10px] card p-8'
         }
         title={t('admission.successTitle')}
         text={t('admission.successText')}
@@ -193,7 +193,7 @@ function AdmissionFormInner({
             {t('admission.level')}
             <Req />
           </legend>
-          <div className="grid h-16 grid-cols-2 gap-1.5 rounded-[14px] bg-soft p-1.5">
+          <div className="grid h-16 grid-cols-2 gap-1.5 rounded-[10px] bg-soft p-1.5">
             {(['bachelor', 'master'] as const).map((l) => (
               <label
                 key={l}
@@ -261,7 +261,7 @@ function AdmissionFormInner({
           <button
             type="submit"
             disabled={pending}
-            className="flex h-16 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[14px] bg-grad text-lg font-bold text-white transition-colors duration-150 ease-out hover:bg-grad-dark disabled:opacity-60"
+            className="flex h-16 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[10px] bg-grad text-lg font-bold text-white transition-colors duration-150 ease-out hover:bg-grad-dark disabled:opacity-60"
           >
             {pending ? t('admission.sending') : t('admission.submit')}
             {!pending && (
@@ -328,7 +328,7 @@ function ContactFormInner({
   const err = (k: string) => (fe[k] ? t(`errors.${fe[k]}`) : undefined)
   const v = state.values ?? {}
   const [dept, setDept] = useState<string>(departments[0]?.value ?? 'admission')
-  const box = 'flex-[1_1_320px] rounded-[28px] border-[1.5px] border-line px-5 py-7 tab:p-10'
+  const box = 'flex-[1_1_320px] rounded-[10px] border-[1.5px] border-line px-5 py-7 tab:p-10'
 
   if (state.ok) {
     return (

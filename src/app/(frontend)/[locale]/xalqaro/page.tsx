@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
@@ -77,7 +76,9 @@ export default async function InternationalPage({ params }: Props) {
   // Kompyuter bo'limlari sarlavhasi: qizil yorliq, 40px sarlavha, 20px izoh
   const secHead = (eyebrow: string, title: string, lead?: string | null) => (
     <div className="flex flex-col gap-2.5">
-      <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">{eyebrow}</span>
+      <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
+        {eyebrow}
+      </span>
       <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
         {title}
       </h2>
@@ -102,10 +103,10 @@ export default async function InternationalPage({ params }: Props) {
   return (
     <>
       <div>
-        {/* Kompyuter (≥1101px): chapda sarlavha, o'ngda hamkor universitetlar logotiplari devori —
-            Ilm-fan sarlavhasidan (yangilik rasmi) farqli; eng so'nggi yangilik pastdagi bo'limda */}
+        {/* Kompyuter (≥1101px): chapda sarlavha, o'ngda asosiy raqamlar (2×2). Hamkorlar logotiplari
+            faqat pastdagi "Hamkor universitetlar" bo'limida — takrorlanmaydi */}
         <section
-          className={`wrap grid items-center gap-8 pt-6 tab:gap-14 ${partners.docs.length ? 'tab:grid-cols-2' : ''}`}
+          className={`wrap grid items-center gap-8 pt-6 tab:gap-14 ${stats.length ? 'tab:grid-cols-2' : ''}`}
           data-no-reveal
         >
           <div className="flex flex-col gap-[18px]">
@@ -115,98 +116,28 @@ export default async function InternationalPage({ params }: Props) {
             <AccentTitle parts={t.raw('titles.international')} />
             {g.intro && <p className="lead m-0 max-w-[760px]">{g.intro}</p>}
           </div>
-          {partners.docs.length > 0 && (
-            <div className="flex flex-col gap-4">
-              <div className="flex items-baseline justify-between gap-4">
-                <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
-                  {t('international.partners')}
-                </span>
-                {countries.length > 0 && (
-                  <span className="text-sm font-semibold text-subtle">
-                    {t('international.countries', { count: countries.length })}
-                  </span>
-                )}
-              </div>
-              <ul className="m-0 grid list-none grid-cols-4 border-t border-l border-line p-0">
-                {partners.docs.slice(0, 8).map((p) => {
-                  const country = (p.country ?? '').split(',')[0].trim()
-                  const inner = (
-                    <>
-                      {mediaUrl(p.logo) ? (
-                        <CmsImage
-                          media={p.logo}
-                          size="thumb"
-                          label={p.name}
-                          className="h-16 w-full bg-transparent [&_img]:object-contain"
-                          sizes="140px"
-                        />
-                      ) : (
-                        <span className="flex h-16 items-center text-xl font-bold text-grad">
-                          {monogram(p.name)}
-                        </span>
-                      )}
-                      {country && (
-                        <span className="text-[13px] font-semibold text-subtle">{country}</span>
-                      )}
-                    </>
-                  )
-                  const cls =
-                    'flex h-[150px] flex-col items-center justify-center gap-3 p-4 text-center'
-                  return (
-                    <li key={p.id} className="border-r border-b border-line" title={p.name}>
-                      {p.url ? (
-                        <SmartLink
-                          href={p.url}
-                          aria-label={p.name}
-                          className={`${cls} transition-colors duration-150 ease-out hover:bg-soft`}
-                        >
-                          {inner}
-                        </SmartLink>
-                      ) : (
-                        <div className={cls}>{inner}</div>
-                      )}
-                    </li>
-                  )
-                })}
-              </ul>
-            </div>
-          )}
-        </section>
-
-        {/* Kompyuter: raqamlar teng — bir qatorda, chiziq bilan ajratilgan (qizil karta o'rniga) */}
-        {stats.length > 0 && (
-          <section className="wrap section flex flex-col gap-10">
-            {secHead(
-              t('home.statsEyebrow'),
-              t('international.inNumbers'),
-              t('international.numbersLead'),
-            )}
-            <div
-              className="grid grid-cols-2 gap-y-8 max-tab:[&>*:nth-child(2n+1)]:border-l-0 max-tab:[&>*:nth-child(2n+1)]:pl-0 tab:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
-              style={{ '--n': stats.length } as CSSProperties}
+          {stats.length > 0 && (
+            <dl
+              aria-label={t('international.inNumbers')}
+              className="m-0 grid grid-cols-2 border-t border-l border-line"
             >
-              {stats.map((x, i) => (
+              {stats.slice(0, 4).map((x, i) => (
                 <div
                   key={x.id ?? i}
-                  data-reveal
-                  className={`flex min-w-0 flex-col gap-2.5 ${i ? 'border-l border-line pl-7' : ''} ${i < stats.length - 1 ? 'pr-7' : ''}`}
+                  className="flex min-h-[150px] flex-col-reverse justify-end gap-2.5 border-r border-b border-line p-6 lap:p-7"
                 >
-                  <span
+                  {x.label && <dt className="text-base leading-[1.45] text-muted">{x.label}</dt>}
+                  <dd
                     data-countup
-                    className="text-[44px] leading-none tab:text-[64px] font-extrabold tracking-[-.02em] text-grad tabular-nums"
+                    className="m-0 text-[44px] leading-none font-extrabold tracking-[-.02em] text-grad tabular-nums lap:text-[56px]"
                   >
                     {x.value}
-                  </span>
-                  {x.label && (
-                    <span className="text-[17px] leading-[1.5] break-words hyphens-auto text-muted">
-                      {x.label}
-                    </span>
-                  )}
+                  </dd>
                 </div>
               ))}
-            </div>
-          </section>
-        )}
+            </dl>
+          )}
+        </section>
 
         {/* Bo'lim haqida: chapda sarlavha va missiya/vizyon, o'ngda 01–09 faoliyat yo'nalishlari */}
         <section
@@ -246,7 +177,7 @@ export default async function InternationalPage({ params }: Props) {
                 >
                   <span
                     aria-hidden="true"
-                    className="text-xl font-bold text-[#c9ccd2] tabular-nums"
+                    className="text-xl font-bold text-[#8a8d94] tabular-nums"
                   >
                     {String(i + 1).padStart(2, '0')}
                   </span>
@@ -271,7 +202,7 @@ export default async function InternationalPage({ params }: Props) {
               )}
               {countries.length > 0 && (
                 <div className="flex flex-col gap-3 lap:items-end">
-                  <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
+                  <span className="text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                     {t('international.countries', { count: countries.length })}
                   </span>
                   <ul className="m-0 flex list-none flex-wrap gap-2 p-0 lap:justify-end">
@@ -371,7 +302,7 @@ export default async function InternationalPage({ params }: Props) {
                 >
                   <span
                     aria-hidden="true"
-                    className="text-2xl font-extrabold text-[#c9ccd2] tabular-nums"
+                    className="text-2xl font-extrabold text-[#8a8d94] tabular-nums"
                   >
                     {String(i + 1).padStart(2, '0')}
                   </span>

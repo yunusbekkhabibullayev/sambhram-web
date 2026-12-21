@@ -92,7 +92,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
       <div
         // Balandlik ekranga moslashadi: header (124px) + bo'shliqlar (40px) dan qolgan joy, 480–640px.
         // Shunda progress va tablar birinchi ekranda doim ko'rinadi.
-        className="relative h-[clamp(480px,calc(100svh-164px),560px)] overflow-hidden rounded-[20px] bg-night text-white lap:h-[clamp(480px,calc(100svh-164px),640px)]"
+        className="relative h-[clamp(480px,calc(100svh-164px),560px)] overflow-hidden rounded-[10px] bg-night text-white lap:h-[clamp(480px,calc(100svh-164px),640px)]"
         onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
         onTouchEnd={(e) => {
           if (touchX.current === null || !many) return
@@ -143,7 +143,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                 aria-live={active && manual ? 'polite' : 'off'}
               >
                 <span style={rise(0)} className={`${anim} flex items-center gap-2.5`}>
-                  <span className="flex h-7 items-center rounded-md bg-grad px-3 text-xs font-semibold tracking-[.08em] uppercase">
+                  <span className="flex h-7 items-center rounded-md bg-grad px-3 text-[13px] font-semibold tracking-[.08em] uppercase">
                     {t('home.heroBadge')}
                   </span>
                   {s.tag && (
@@ -281,7 +281,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                       <span className="flex min-w-0 flex-col gap-[3px]">
                         {s.tag && (
                           <span
-                            className={`truncate text-xs font-bold tabular-nums ${on ? 'text-white/85' : 'text-white/60'}`}
+                            className={`truncate text-[13px] font-bold tabular-nums ${on ? 'text-white/85' : 'text-white/60'}`}
                           >
                             {s.tag}
                           </span>

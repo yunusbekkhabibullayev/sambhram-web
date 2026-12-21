@@ -277,7 +277,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
           <section className="wrap section">
             <div className="grid lap:grid-cols-[5fr_7fr] items-center gap-16 border-t border-line pt-10">
               <div className="flex flex-col gap-2.5">
-                <span className="text-xs font-semibold tracking-[.12em] text-grad uppercase">
+                <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                   {t('news.socialEyebrow')}
                 </span>
                 <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">

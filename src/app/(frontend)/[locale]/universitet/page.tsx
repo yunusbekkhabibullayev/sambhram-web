@@ -397,7 +397,7 @@ export default async function AboutPage({ params }: Props) {
             </div>
             <table className="w-full border-collapse border-b border-line max-tab:table-fixed">
               <thead>
-                <tr className="text-left text-xs font-semibold tracking-[.1em] text-subtle uppercase">
+                <tr className="text-left text-[13px] font-semibold tracking-[.1em] text-subtle uppercase">
                   <th scope="col" className="w-10 pb-3.5 font-semibold tab:w-14">
                     №
                   </th>
@@ -476,7 +476,7 @@ export default async function AboutPage({ params }: Props) {
                             />
                           </a>
                         ) : (
-                          <span className="inline-block rounded-full bg-soft px-2.5 py-1.5 text-xs leading-tight font-bold text-subtle tab:px-3">
+                          <span className="inline-block rounded-full bg-soft px-2.5 py-1.5 text-[13px] leading-tight font-bold text-subtle tab:px-3">
                             {t('about.dDocPending')}
                           </span>
                         )}

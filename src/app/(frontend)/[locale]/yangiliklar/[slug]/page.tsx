@@ -174,7 +174,7 @@ export default async function ArticlePage({ params }: Props) {
           {/* Chap tomonda yopishqoq ulashish ustuni (faqat katta ekranda) */}
           <div className="hidden lap:block">
             <div className="sticky top-6 flex flex-col items-center gap-3">
-              <span className="mb-2 rotate-180 text-[11px] font-semibold tracking-[.14em] text-muted uppercase [writing-mode:vertical-rl]">
+              <span className="mb-2 rotate-180 text-[13px] font-semibold tracking-[.14em] text-muted uppercase [writing-mode:vertical-rl]">
                 {t('news.shareTitle')}
               </span>
               <ShareButtons url={url} title={title} labels={share} />
@@ -184,14 +184,14 @@ export default async function ArticlePage({ params }: Props) {
           <article className="flex min-w-0 flex-col gap-8">
             <header className="flex flex-col gap-5">
               {n.isNotice ? (
-                <span className="flex items-center gap-3 self-start text-xs font-semibold tracking-[.12em] text-grad uppercase">
+                <span className="flex items-center gap-3 self-start text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                   <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                   {tag}
                 </span>
               ) : (
                 <Link
                   href={`/yangiliklar?turkum=${n.category}`}
-                  className="-my-2 flex items-center gap-3 self-start py-2 text-xs font-semibold tracking-[.12em] text-grad uppercase transition-opacity hover:opacity-75"
+                  className="-my-2 flex items-center gap-3 self-start py-2 text-[13px] font-semibold tracking-[.12em] text-grad uppercase transition-opacity hover:opacity-75"
                 >
                   <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                   {tag}
@@ -263,13 +263,13 @@ export default async function ArticlePage({ params }: Props) {
                         href={`/yangiliklar/${x.slug}`}
                         className="group flex flex-col gap-1.5 py-4"
                       >
-                        <span className="text-xs font-semibold text-grad uppercase">
+                        <span className="text-[13px] font-semibold text-grad uppercase">
                           {shortDate(x.publishedAt, locale) ?? formatDate(x.publishedAt, locale)}
                         </span>
                         <span className="line-clamp-3 text-[15px] leading-[1.4] font-bold transition-colors group-hover:text-grad">
                           {cleanTitle(x.title)}
                         </span>
-                        <span className="text-xs text-muted">
+                        <span className="text-[13px] text-muted">
                           {t(`news.categories.${x.category}`)}
                         </span>
                       </Link>

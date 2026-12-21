@@ -194,7 +194,8 @@
     "reelsVideosLabel": "Videolar",
     "reelsOpen": "Kanalni ochish",
     "reelsChecked": "Tekshirilgan: 20-dekabr 2026",
-    "reelsLoading": "Video yuklanmoqda"
+    "reelsLoading": "Video yuklanmoqda",
+    "linksEyebrow": "Davlat resurslari"
   },
   "titles": {
     "about": ["Universitet ", "haqida"],
@@ -515,7 +516,11 @@
     "events": "Yaqin tadbirlar",
     "eventsLead": "Karyera, madaniyat, ilm-fan va sport tadbirlari taqvimi.",
     "support": "TALABALARGA YORDAM",
-    "contactUs": "Murojaat qilish"
+    "contactUs": "Murojaat qilish",
+    "campusTag": "Infratuzilma",
+    "clubsTag": "Qiziqishlar",
+    "sportTag": "Sport",
+    "eventsTag": "Taqvim"
   },
   "openData": {
     "sections": "Bo'limlar",

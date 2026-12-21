@@ -123,7 +123,7 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
                 </div>
                 <div className="flex min-w-0 flex-col gap-1.5">
                   {x.dept && (
-                    <span className="text-xs font-semibold tracking-[.06em] text-grad uppercase max-tab:text-[11px]">
+                    <span className="text-[13px] font-semibold tracking-[.06em] text-grad uppercase max-tab:text-[13px]">
                       {x.dept}
                     </span>
                   )}
