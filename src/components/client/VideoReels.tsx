@@ -2,8 +2,6 @@
 
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 
-import { RailDots } from './RailDots'
-
 import { ChevronLeft, ChevronRight, CloseIcon } from '@/components/icons'
 import type { Reel } from '@/data/testimonials'
 
@@ -132,41 +130,6 @@ export function VideoReels({
 
   const loop = [...items, ...items]
 
-  // Bitta video kartasi (lenta va telefon karuseli uchun umumiy)
-  const card = (r: Reel, i: number, copy = false) => (
-    <button
-      type="button"
-      tabIndex={copy ? -1 : 0}
-      onClick={(e) => {
-        if (drag.current?.moved) return e.preventDefault()
-        setOpen(i)
-      }}
-      aria-label={`${r.name} — ${labels.watch}, ${r.dur}`}
-      className="group relative block h-[391px] w-[220px] overflow-hidden rounded-[10px] bg-soft text-left text-white tab:h-[444px] tab:w-[250px]"
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={r.poster}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        draggable={false}
-        className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:scale-105"
-      />
-      <span className="absolute top-3.5 right-3.5 rounded-[10px] bg-[rgba(10,10,11,.6)] px-2.5 py-[5px] text-[13px] leading-[14px] font-bold tabular-nums">
-        {r.dur}
-      </span>
-      {/* Thompson'dagi kabi: oq doira, ichida o'tkir uchli qizil uchburchak */}
-      <span className="absolute top-1/2 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white transition-[scale] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-active:scale-[0.96] [@media(hover:hover)]:group-hover:scale-110">
-        <span className="ml-[3px] size-0 border-y-[10px] border-l-[16px] border-y-transparent border-l-accent" />
-      </span>
-      <span className="absolute inset-x-0 bottom-0 flex flex-col gap-0.5 bg-gradient-to-b from-transparent to-[rgba(10,10,11,.85)] px-5 pt-14 pb-5">
-        <span className="text-lg leading-tight font-extrabold max-tab:text-base">{r.name}</span>
-        <span className="text-[13px] leading-snug text-white/75">{r.sub}</span>
-      </span>
-    </button>
-  )
-
   return (
     <>
       <div className="wrap flex flex-col gap-5 tab:gap-6">
@@ -177,7 +140,7 @@ export function VideoReels({
       <div className="mx-auto mt-6 w-full max-w-[1280px] tab:mt-8 tab:px-8">
         <div
           ref={box}
-          className="overflow-hidden max-tab:hidden"
+          className="overflow-hidden"
           onMouseEnter={() => (paused.current = true)}
           onMouseLeave={() => (paused.current = false)}
           onFocus={() => (paused.current = true)}
@@ -198,28 +161,42 @@ export function VideoReels({
                 className="flex-none pr-3 tab:pr-5"
                 aria-hidden={i >= items.length || undefined}
               >
-                {card(r, i % items.length, i >= items.length)}
+                <button
+                  type="button"
+                  tabIndex={i >= items.length ? -1 : 0}
+                  onClick={(e) => {
+                    if (drag.current?.moved) return e.preventDefault()
+                    setOpen(i % items.length)
+                  }}
+                  aria-label={`${r.name} — ${labels.watch}, ${r.dur}`}
+                  className="group relative block h-[391px] w-[220px] overflow-hidden rounded-[10px] bg-soft text-left text-white tab:h-[444px] tab:w-[250px]"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={r.poster}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:scale-105"
+                  />
+                  <span className="absolute top-3.5 right-3.5 rounded-[10px] bg-[rgba(10,10,11,.6)] px-2.5 py-[5px] text-[13px] leading-[14px] font-bold tabular-nums">
+                    {r.dur}
+                  </span>
+                  {/* Thompson'dagi kabi: oq doira, ichida o'tkir uchli qizil uchburchak */}
+                  <span className="absolute top-1/2 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white transition-[scale] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-active:scale-[0.96] [@media(hover:hover)]:group-hover:scale-110">
+                    <span className="ml-[3px] size-0 border-y-[10px] border-l-[16px] border-y-transparent border-l-accent" />
+                  </span>
+                  <span className="absolute inset-x-0 bottom-0 flex flex-col gap-0.5 bg-gradient-to-b from-transparent to-[rgba(10,10,11,.85)] px-5 pt-14 pb-5">
+                    <span className="text-lg leading-tight font-extrabold max-tab:text-base">
+                      {r.name}
+                    </span>
+                    <span className="text-[13px] leading-snug text-white/75">{r.sub}</span>
+                  </span>
+                </button>
               </li>
             ))}
           </ul>
-        </div>
-      </div>
-
-      {/* Telefon: rahbariyatdagidek karusel — kartalar suriladi, o'zi keyingisiga o'tadi,
-        ostida nuqtalar va "1 / 6" */}
-      <div className="mt-6 flex flex-col gap-5 tab:hidden">
-        <ul
-          id="reels-rail"
-          className="m-0 flex snap-x snap-mandatory scroll-px-4 list-none gap-3 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {items.map((r, i) => (
-            <li key={r.id} className="flex-none snap-start">
-              {card(r, i)}
-            </li>
-          ))}
-        </ul>
-        <div className="px-4">
-          <RailDots target="reels-rail" count={items.length} autoplay={open === null ? 4500 : 0} />
         </div>
       </div>
 

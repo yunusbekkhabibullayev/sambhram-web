@@ -46,17 +46,17 @@ export function NewsGallery({ images }: { images: GalleryImage[] }) {
               type="button"
               onClick={() => go(-1)}
               aria-label={t('prevPhoto')}
-              className="absolute top-1/2 left-3 flex size-11 max-tab:left-2.5 max-tab:size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[10px] bg-grad text-white shadow-md transition-transform duration-150 active:scale-[0.97]"
+              className="absolute top-1/2 left-3 flex size-11 max-tab:left-2.5 max-tab:size-10 -translate-y-1/2 cursor-pointer items-center justify-center text-accent-bright drop-shadow-[0_1px_2px_rgba(255,255,255,.9)] transition-transform duration-150 active:scale-[0.97]"
             >
-              <ChevronLeft size={20} />
+              <ChevronLeft size={30} />
             </button>
             <button
               type="button"
               onClick={() => go(1)}
               aria-label={t('nextPhoto')}
-              className="absolute top-1/2 right-3 flex size-11 max-tab:right-2.5 max-tab:size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[10px] bg-grad text-white shadow-md transition-transform duration-150 active:scale-[0.97]"
+              className="absolute top-1/2 right-3 flex size-11 max-tab:right-2.5 max-tab:size-10 -translate-y-1/2 cursor-pointer items-center justify-center text-accent-bright drop-shadow-[0_1px_2px_rgba(255,255,255,.9)] transition-transform duration-150 active:scale-[0.97]"
             >
-              <ChevronRight size={20} />
+              <ChevronRight size={30} />
             </button>
             <span
               aria-live="polite"

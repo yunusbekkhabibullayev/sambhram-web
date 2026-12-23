@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import Image from 'next/image'
 
-import { RailDots } from '@/components/client/RailDots'
+import { MarqueeRail } from '@/components/client/MarqueeRail'
 import { AdmissionSteps } from '@/components/AdmissionSteps'
 import { Typewriter } from '@/components/client/Typewriter'
 import { HistoryCycle } from '@/components/client/HistoryCycle'
@@ -55,6 +55,32 @@ export default async function AboutPage({ params }: Props) {
   const values = a.valuesList ?? []
   // Rahbariyat (kompyuter): rektor rasmi gorizontal — boshqacha qirqiladi
   const rector = leaders.docs.find((l) => l.isRector) ?? leaders.docs[0]
+
+  // Rahbar kartasi (kompyuter ro'yxati va telefon lentasi uchun umumiy)
+  const leaderCard = (l: (typeof leaders.docs)[number]) => (
+    <li key={l.id}>
+      <Link
+        href={`/universitet/rahbariyat/${l.slug}`}
+        className="group flex flex-col gap-4 max-tab:gap-3"
+      >
+        <CmsImage
+          media={l.photo}
+          label={t('common.photo')}
+          className={`aspect-[4/5] ${l === rector ? '[&_img]:object-[45%_30%]' : '[&_img]:object-[50%_22%]'}`}
+          sizes="(max-width: 1280px) 20vw, 250px"
+          zoom
+        />
+        <span className="flex flex-col gap-1.5">
+          <b className="self-start text-lg leading-[1.3] font-bold text-ink group-hover:text-grad group-focus-visible:text-grad max-tab:text-base max-tab:font-semibold!">
+            {l.name}
+          </b>
+          <span className="text-[15px] leading-[1.45] text-muted max-tab:text-left max-tab:text-[13px] max-tab:text-subtle">
+            {l.position}
+          </span>
+        </span>
+      </Link>
+    </li>
+  )
   // "1 450" kabi raqamlar qatorga bo'linmasin
   // Tarix: 2021-yilgacha Hindiston (Bengaluru), 2021-yildan Jizzax
   const history = a.history ?? []
@@ -363,37 +389,16 @@ export default async function AboutPage({ params }: Props) {
                 </h2>
               </div>
               <ul
-                id="leaders-rail"
-                className="m-0 grid list-none grid-cols-2 items-start gap-4 p-0 max-tab:-mx-4 max-tab:mt-1 max-tab:flex max-tab:snap-x max-tab:snap-mandatory max-tab:scroll-px-4 max-tab:gap-3 max-tab:overflow-x-auto max-tab:px-4 max-tab:[scrollbar-width:none] max-tab:[&::-webkit-scrollbar]:hidden tab:grid-cols-3 tab:gap-6 lap:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
+                className="m-0 grid list-none grid-cols-2 items-start gap-4 p-0 max-tab:hidden tab:grid-cols-3 tab:gap-6 lap:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
                 style={{ '--n': Math.min(leaders.docs.length, 5) } as CSSProperties}
               >
-                {leaders.docs.map((l) => (
-                  <li key={l.id} className="max-tab:w-[232px] max-tab:flex-none max-tab:snap-start">
-                    <Link
-                      href={`/universitet/rahbariyat/${l.slug}`}
-                      className="group flex flex-col gap-4 max-tab:gap-3"
-                    >
-                      <CmsImage
-                        media={l.photo}
-                        label={t('common.photo')}
-                        className={`aspect-[4/5] ${l === rector ? '[&_img]:object-[45%_30%]' : '[&_img]:object-[50%_22%]'}`}
-                        sizes="(max-width: 1280px) 20vw, 250px"
-                        zoom
-                      />
-                      <span className="flex flex-col gap-1.5">
-                        <b className="self-start text-lg leading-[1.3] font-bold text-ink group-hover:text-grad group-focus-visible:text-grad max-tab:text-base max-tab:font-semibold!">
-                          {l.name}
-                        </b>
-                        <span className="text-[15px] leading-[1.45] text-muted max-tab:text-left max-tab:text-[13px] max-tab:text-subtle">
-                          {l.position}
-                        </span>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
+                {leaders.docs.map(leaderCard)}
               </ul>
-              <div className="tab:hidden">
-                <RailDots target="leaders-rail" count={leaders.docs.length} autoplay={4500} />
+              {/* Telefon: bosh sahifadagi videolar kabi to'xtovsiz sekin siljiydigan lenta */}
+              <div className="mt-1 tab:hidden">
+                <MarqueeRail count={leaders.docs.length}>
+                  {leaders.docs.map(leaderCard)}
+                </MarqueeRail>
               </div>
             </div>
           </section>
