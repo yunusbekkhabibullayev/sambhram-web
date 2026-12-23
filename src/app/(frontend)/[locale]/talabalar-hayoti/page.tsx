@@ -78,14 +78,15 @@ export default async function LifePage({ params }: Props) {
 
   return (
     <>
-      <div>
+      {/* life-page: telefonda oq fon va yengil qalinlik (globals.css) */}
+      <div className="life-page">
         {/* Kompyuter (≥1101px): sarlavha, ostida chapda rasm-karta (sarlavha rasm ustida),
             o'ngda yaqin tadbirlar. Planshetda eski banner (tab:hidden) */}
         <section className="wrap pt-6" data-no-reveal>
           <div className="flex max-w-[820px] flex-col gap-[18px]">
             <Crumbs items={[{ label: t('common.home'), href: '/' }, { label: t('nav.life') }]} />
             <AccentTitle parts={t.raw('titles.life')} />
-            {g.intro && <p className="lead m-0">{g.intro}</p>}
+            {g.intro && <p className="lead m-0 max-tab:text-base">{g.intro}</p>}
           </div>
           {(mediaUrl(g.image, 'hero') || lifeEvents.length > 0) && (
             <div
@@ -109,8 +110,8 @@ export default async function LifePage({ params }: Props) {
                             aria-hidden="true"
                             className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgba(10,10,11,.78),rgba(10,10,11,.25)_50%,rgba(10,10,11,0))]"
                           />
-                          <span className="absolute inset-x-8 bottom-7 flex flex-col gap-2.5 text-white">
-                            <span className="line-clamp-2 text-[32px] leading-[1.2] font-extrabold tracking-[-.015em]">
+                          <span className="absolute inset-x-8 bottom-7 flex flex-col gap-2.5 text-white max-tab:inset-x-5 max-tab:bottom-5">
+                            <span className="line-clamp-2 text-[32px] leading-[1.2] font-extrabold tracking-[-.015em] max-tab:text-xl">
                               {hero.title}
                             </span>
                             <span className="inline-flex items-center gap-1.5 text-[15px] font-bold text-white/90">
@@ -125,7 +126,8 @@ export default async function LifePage({ params }: Props) {
                       )}
                     </>
                   )
-                  const cls = 'group relative h-[440px] overflow-hidden'
+                  const cls =
+                    'group relative h-[440px] overflow-hidden max-tab:-mx-4 max-tab:h-[300px]'
                   return hero ? (
                     <Link href={`/yangiliklar/${hero.slug}`} className={cls}>
                       {card}
@@ -134,8 +136,9 @@ export default async function LifePage({ params }: Props) {
                     <div className={cls}>{card}</div>
                   )
                 })()}
+              {/* Telefonda yashirin: shu tadbirlar pastdagi "Tadbirlar" bo'limida ro'yxatda bor */}
               {lifeEvents.length > 0 && (
-                <div className="flex flex-col gap-3">
+                <div className="flex flex-col gap-3 max-tab:hidden">
                   <div className="mb-1 flex items-center justify-between gap-3">
                     <span className="inline-flex h-[30px] items-center gap-1.5 rounded-[10px] border border-accent/25 px-3 text-[13px] font-bold text-grad">
                       <CalendarIcon size={14} />
@@ -221,10 +224,10 @@ export default async function LifePage({ params }: Props) {
                     <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                       {t('life.campusTag')}
                     </span>
-                    <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
+                    <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em] max-tab:font-bold">
                       {t('life.campus')}
                     </h2>
-                    <p className="m-0 text-xl leading-[1.6] font-medium text-subtle">
+                    <p className="m-0 text-xl leading-[1.6] font-medium text-subtle max-tab:text-base max-tab:font-normal">
                       {t('life.campusLead')}
                     </p>
                     {main?.num && (
@@ -232,12 +235,14 @@ export default async function LifePage({ params }: Props) {
                         <span className="flex items-baseline gap-2">
                           <span
                             data-countup
-                            className="text-[44px] leading-none font-extrabold tab:text-[64px] tracking-[-.03em] text-grad"
+                            className="text-[44px] leading-none font-extrabold tabular-nums tab:text-[64px] tracking-[-.03em] text-grad max-tab:text-[32px]"
                           >
                             {main.num.value}
                           </span>
                           {main.num.unit && (
-                            <span className="text-[22px] font-bold">{main.num.unit}</span>
+                            <span className="text-[22px] font-bold max-tab:text-xl">
+                              {main.num.unit}
+                            </span>
                           )}
                         </span>
                         <span className="text-base text-muted">{main.f.title}</span>
@@ -251,7 +256,7 @@ export default async function LifePage({ params }: Props) {
                         <div
                           key={f.id ?? f.title}
                           data-reveal
-                          className="grid grid-cols-[52px_minmax(0,1fr)] items-center gap-5 border-t border-line py-[22px]"
+                          className="grid grid-cols-[52px_minmax(0,1fr)] items-center gap-5 border-t border-line py-[22px] max-tab:gap-4 max-tab:py-4"
                         >
                           {mediaUrl(f.image) ? (
                             <CmsImage
@@ -266,9 +271,14 @@ export default async function LifePage({ params }: Props) {
                             </span>
                           )}
                           <div className="flex min-w-0 flex-col gap-1">
-                            <h3 className="m-0 text-xl leading-[1.3] font-bold">{f.title}</h3>
+                            <h3 className="m-0 text-xl leading-[1.3] font-bold max-tab:text-base max-tab:font-semibold!">
+                              {f.title}
+                            </h3>
                             {text && (
-                              <p className="m-0 text-base leading-[1.55] text-muted">{text}</p>
+                              // Qisqa izohlar telefonda chapdan (ikki tomonga tekislansa bo'shliq katta bo'ladi)
+                              <p className="m-0 text-base leading-[1.55] text-muted max-tab:text-[15px] max-tab:text-left!">
+                                {text}
+                              </p>
                             )}
                           </div>
                         </div>
@@ -289,18 +299,20 @@ export default async function LifePage({ params }: Props) {
                 <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                   {t('life.clubsTag')}
                 </span>
-                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
+                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em] max-tab:font-bold">
                   {t('life.clubs')}
                 </h2>
-                <p className="m-0 text-xl leading-[1.6] font-medium text-subtle">
+                <p className="m-0 text-xl leading-[1.6] font-medium text-subtle max-tab:text-base max-tab:font-normal">
                   {t('life.clubsLead', { count: clubs.docs.length })}
                 </p>
                 <div className="mt-6 flex flex-col gap-3 border-t border-line pt-6">
-                  <h3 className="m-0 text-lg font-bold">{t('life.clubsJoinTitle')}</h3>
+                  <h3 className="m-0 text-lg font-bold max-tab:text-base">
+                    {t('life.clubsJoinTitle')}
+                  </h3>
                   <p className="m-0 text-base leading-[1.55] text-muted">
                     {t('life.clubsJoinText')}
                   </p>
-                  <Link href="/aloqa" className="link-more mt-1 self-start">
+                  <Link href="/aloqa" className="link-more mt-1 min-h-11 self-start">
                     {t('life.contactUs')} <ArrowRight size={18} />
                   </Link>
                 </div>
@@ -310,18 +322,22 @@ export default async function LifePage({ params }: Props) {
                   <li
                     key={c.id}
                     data-reveal
-                    className="grid grid-cols-[56px_minmax(0,1fr)] items-baseline gap-3 border-t border-line py-[22px]"
+                    className="grid grid-cols-[56px_minmax(0,1fr)] items-baseline gap-3 border-t border-line py-[22px] max-tab:grid-cols-[36px_minmax(0,1fr)] max-tab:py-4"
                   >
                     <span
                       aria-hidden="true"
-                      className="text-2xl font-extrabold text-[#8a8d94] tabular-nums"
+                      className="text-2xl font-extrabold text-[#8a8d94] tabular-nums max-tab:text-base max-tab:font-bold"
                     >
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <div className="flex min-w-0 flex-col gap-1">
-                      <h3 className="m-0 text-xl leading-[1.3] font-bold">{c.title}</h3>
+                      <h3 className="m-0 text-xl leading-[1.3] font-bold max-tab:text-base max-tab:font-semibold!">
+                        {c.title}
+                      </h3>
                       {c.description && (
-                        <p className="m-0 text-base leading-[1.55] text-muted">{c.description}</p>
+                        <p className="m-0 text-base leading-[1.55] text-muted max-tab:text-[15px] max-tab:text-left!">
+                          {c.description}
+                        </p>
                       )}
                     </div>
                   </li>
@@ -338,19 +354,19 @@ export default async function LifePage({ params }: Props) {
             const [lead, ...rest] = sport.docs.map((n) => toNewsItem(n, locale, t))
             return (
               <section className="wrap section">
-                <div className="mb-10 flex items-end justify-between gap-10">
+                <div className="mb-10 flex items-end justify-between gap-10 max-tab:mb-6 max-tab:flex-col max-tab:items-start max-tab:gap-2">
                   <div className="flex flex-col gap-2.5">
                     <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                       {t('life.sportTag')}
                     </span>
-                    <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
+                    <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em] max-tab:font-bold">
                       {t('life.sportTitle')}
                     </h2>
-                    <p className="m-0 text-xl leading-[1.6] font-medium text-subtle">
+                    <p className="m-0 text-xl leading-[1.6] font-medium text-subtle max-tab:text-base max-tab:font-normal">
                       {t('life.sportLead')}
                     </p>
                   </div>
-                  <Link href="/yangiliklar?turkum=sport" className="link-more">
+                  <Link href="/yangiliklar?turkum=sport" className="link-more min-h-11">
                     {t('life.allSport')} <ArrowRight size={18} />
                   </Link>
                 </div>
@@ -370,12 +386,14 @@ export default async function LifePage({ params }: Props) {
                       sizes="(max-width: 1280px) 58vw, 720px"
                     />
                     <div className="flex flex-col gap-2.5">
-                      <span className="text-sm font-semibold text-subtle">{lead.date}</span>
-                      <h3 className="m-0 line-clamp-3 text-[28px] leading-[1.25] font-extrabold tracking-[-.01em] transition-colors duration-150 ease-out group-hover:text-grad">
+                      <span className="text-sm font-semibold text-subtle max-tab:text-[13px]">
+                        {lead.date}
+                      </span>
+                      <h3 className="m-0 line-clamp-3 text-[28px] leading-[1.25] font-extrabold tracking-[-.01em] max-tab:text-xl max-tab:font-bold transition-colors duration-150 ease-out group-hover:text-grad">
                         {lead.title}
                       </h3>
                       {lead.excerpt && (
-                        <p className="m-0 line-clamp-2 text-[17px] leading-[1.6] text-muted">
+                        <p className="m-0 line-clamp-2 text-[17px] leading-[1.6] text-muted max-tab:text-[15px]">
                           {lead.excerpt}
                         </p>
                       )}
@@ -388,12 +406,14 @@ export default async function LifePage({ params }: Props) {
                           key={n.slug}
                           href={`/yangiliklar/${n.slug}`}
                           data-reveal
-                          className="group grid grid-cols-[160px_minmax(0,1fr)] items-start gap-5 border-t border-line py-[22px] min-[1280px]:grid-cols-[200px_minmax(0,1fr)]"
+                          className="group grid grid-cols-[160px_minmax(0,1fr)] items-start gap-5 border-t border-line py-[22px] max-tab:grid-cols-[112px_minmax(0,1fr)] max-tab:gap-4 max-tab:py-4 min-[1280px]:grid-cols-[200px_minmax(0,1fr)]"
                         >
                           <CmsImage media={n.cover} zoom className="aspect-[4/3]" sizes="200px" />
                           <div className="flex flex-col gap-2">
-                            <span className="text-sm font-semibold text-subtle">{n.date}</span>
-                            <h3 className="m-0 line-clamp-3 text-[19px] leading-[1.35] font-bold [overflow-wrap:anywhere] transition-colors duration-150 ease-out group-hover:text-grad">
+                            <span className="text-sm font-semibold text-subtle max-tab:text-[13px]">
+                              {n.date}
+                            </span>
+                            <h3 className="m-0 line-clamp-3 text-[19px] leading-[1.35] font-bold max-tab:text-base [overflow-wrap:anywhere] transition-colors duration-150 ease-out group-hover:text-grad">
                               {n.title}
                             </h3>
                           </div>
@@ -420,28 +440,30 @@ export default async function LifePage({ params }: Props) {
                   <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                     {t('life.eventsTag')}
                   </span>
-                  <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
+                  <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em] max-tab:font-bold">
                     {t('life.events')}
                   </h2>
-                  <p className="m-0 text-xl leading-[1.6] font-medium text-subtle">
+                  <p className="m-0 text-xl leading-[1.6] font-medium text-subtle max-tab:text-base max-tab:font-normal">
                     {t('life.eventsLead')}
                   </p>
                 </>
               )}
               {hasSupport && (
                 <div
-                  className={`flex flex-col gap-3 ${lifeEvents.length > 0 ? 'mt-6 border-t border-line pt-6' : ''}`}
+                  className={`flex flex-col gap-3 ${lifeEvents.length > 0 ? 'mt-6 border-t border-line pt-6 max-tab:hidden' : ''}`}
                 >
                   <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                     {t('life.support')}
                   </span>
                   {g.supportTitle && (
-                    <h3 className="m-0 text-[22px] leading-[1.3] font-bold">{g.supportTitle}</h3>
+                    <h3 className="m-0 text-[22px] leading-[1.3] font-bold max-tab:text-xl">
+                      {g.supportTitle}
+                    </h3>
                   )}
                   {g.supportText && (
                     <p className="m-0 text-base leading-[1.6] text-muted">{g.supportText}</p>
                   )}
-                  <Link href="/aloqa" className="link-more mt-1 self-start">
+                  <Link href="/aloqa" className="link-more mt-1 min-h-11 self-start">
                     {t('life.contactUs')} <ArrowRight size={18} />
                   </Link>
                 </div>
@@ -456,7 +478,7 @@ export default async function LifePage({ params }: Props) {
                   const inner = (
                     <>
                       <span className="flex flex-col items-center gap-1">
-                        <span className="text-[28px] tab:text-[40px] leading-none font-extrabold tracking-[-.02em] text-grad">
+                        <span className="text-[28px] tab:text-[40px] leading-none font-extrabold tracking-[-.02em] text-grad max-tab:text-[32px]">
                           {dm?.day ?? '—'}
                         </span>
                         <span className="text-[13px] font-semibold tracking-[.06em] whitespace-nowrap text-subtle uppercase">
@@ -470,7 +492,7 @@ export default async function LifePage({ params }: Props) {
                           {yw && <span className="text-subtle">{yw.weekday}</span>}
                         </span>
                         <span
-                          className={`text-xl leading-[1.35] font-bold ${href ? 'transition-colors duration-150 ease-out group-hover:text-grad' : ''}`}
+                          className={`text-xl leading-[1.35] font-bold max-tab:text-base max-tab:font-semibold! ${href ? 'transition-colors duration-150 ease-out group-hover:text-grad' : ''}`}
                         >
                           {e.title}
                         </span>
@@ -478,7 +500,7 @@ export default async function LifePage({ params }: Props) {
                     </>
                   )
                   const cls =
-                    'group grid grid-cols-[96px_minmax(0,1fr)] items-center gap-6 border-t border-line py-[22px]'
+                    'group grid grid-cols-[96px_minmax(0,1fr)] items-center gap-6 border-t border-line py-[22px] max-tab:grid-cols-[76px_minmax(0,1fr)] max-tab:gap-4 max-tab:py-4'
                   return href ? (
                     <SmartLink key={e.id} href={href} data-reveal className={cls}>
                       {inner}
@@ -489,6 +511,23 @@ export default async function LifePage({ params }: Props) {
                     </div>
                   )
                 })}
+              </div>
+            )}
+            {/* Telefon: "Talabalarga yordam" bloki tadbirlar ro'yxatidan keyin */}
+            {hasSupport && lifeEvents.length > 0 && (
+              <div className="flex flex-col gap-3 tab:hidden">
+                <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
+                  {t('life.support')}
+                </span>
+                {g.supportTitle && (
+                  <h3 className="m-0 text-xl leading-[1.3] font-bold">{g.supportTitle}</h3>
+                )}
+                {g.supportText && (
+                  <p className="m-0 text-base leading-[1.6] text-muted">{g.supportText}</p>
+                )}
+                <Link href="/aloqa" className="link-more mt-1 min-h-11 self-start">
+                  {t('life.contactUs')} <ArrowRight size={18} />
+                </Link>
               </div>
             )}
           </section>
