@@ -2,13 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-/** Yumshoq boshlanib, yumshoq to'xtaydigan harakat (ease-in-out) */
-const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)
-
 /**
  * Yon tomonga suriladigan ro'yxat ostidagi ko'rsatkich: nuqtalar (faoli uzunroq va qizil) va "1 / 5".
  * Ro'yxatni id bo'yicha topib, surilishiga qarab joriy kartani hisoblaydi.
- * `autoplay` berilsa, karusel kabi har `autoplay` ms da keyingi kartaga sekin o'tadi, oxiridan boshiga
+ * `autoplay` berilsa, karusel kabi har `autoplay` ms da keyingi kartaga silliq o'tadi, oxiridan boshiga
  * qaytadi. Foydalanuvchi tegsa to'xtaydi va bir oz kutib davom etadi; ekranda ko'rinmasa, tab yashirin
  * bo'lsa yoki `prefers-reduced-motion` yoqilgan bo'lsa aylanmaydi.
  */
@@ -45,27 +42,13 @@ export function RailDots({
 
     // --- Avtomatik o'tish ---
     let timer = 0
-    let frame = 0
     let visible = false
     let pausedUntil = 0
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    // Sekin o'tish: snap vaqtincha o'chiriladi, aks holda brauzer harakatni darhol "tortib" oladi
-    const slideTo = (left: number) => {
-      cancelAnimationFrame(frame)
-      const from = el.scrollLeft
-      const dist = left - from
-      const dur = 800
-      const t0 = performance.now()
-      el.style.scrollSnapType = 'none'
-      const tick = (now: number) => {
-        const p = Math.min(1, (now - t0) / dur)
-        el.scrollLeft = from + dist * ease(p)
-        if (p < 1) frame = requestAnimationFrame(tick)
-        else el.style.scrollSnapType = ''
-      }
-      frame = requestAnimationFrame(tick)
-    }
+    // Brauzerning o'z silliq surishi: kompozitorda ishlaydi va snap bilan to'qnashmaydi
+    // (kadrma-kadr scrollLeft o'zgartirish telefonda titrab, oxirida "sakrardi")
+    const slideTo = (left: number) => el.scrollTo({ left, behavior: 'smooth' })
 
     const next = () => {
       const max = el.scrollWidth - el.clientWidth
@@ -77,8 +60,6 @@ export function RailDots({
 
     // Foydalanuvchi o'zi sursa: harakat to'xtaydi, 6 soniyadan keyin davom etadi
     const hold = () => {
-      cancelAnimationFrame(frame)
-      el.style.scrollSnapType = ''
       pausedUntil = Date.now() + 6000
     }
 
@@ -99,8 +80,6 @@ export function RailDots({
       el.removeEventListener('wheel', hold)
       io.disconnect()
       window.clearInterval(timer)
-      cancelAnimationFrame(frame)
-      el.style.scrollSnapType = ''
     }
   }, [target, count, autoplay])
 
