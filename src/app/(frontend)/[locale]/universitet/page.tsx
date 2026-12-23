@@ -74,7 +74,7 @@ export default async function AboutPage({ params }: Props) {
             <Crumbs items={[{ label: t('common.home'), href: '/' }, { label: t('nav.about') }]} />
             <AccentTitle parts={t.raw('titles.about')} />
           </div>
-          <div className="relative h-[clamp(300px,calc(100svh-390px),480px)] overflow-hidden bg-soft max-tab:aspect-[4/3] max-tab:h-auto">
+          <div className="relative h-[clamp(300px,calc(100svh-390px),480px)] overflow-hidden bg-soft max-tab:-mx-4 max-tab:aspect-[4/3] max-tab:h-auto">
             {mediaUrl(a.image, 'hero') && (
               <Image
                 src={mediaUrl(a.image, 'hero')!}
@@ -160,7 +160,7 @@ export default async function AboutPage({ params }: Props) {
         {/* Kompyuter (≥1101px): missiya keng rasm ustida */}
         {a.mission && (
           <section className="wrap section">
-            <div className="relative h-[520px] overflow-hidden bg-ink text-white max-tab:flex max-tab:h-auto max-tab:min-h-[440px] max-tab:flex-col max-tab:justify-end">
+            <div className="relative h-[520px] overflow-hidden bg-ink text-white max-tab:-mx-4 max-tab:flex max-tab:h-auto max-tab:min-h-[440px] max-tab:flex-col max-tab:justify-end">
               {mediaUrl(a.missionImage, 'hero') && (
                 <Image
                   src={mediaUrl(a.missionImage, 'hero')!}
@@ -256,7 +256,7 @@ export default async function AboutPage({ params }: Props) {
         {/* Kompyuter: raqamlar tasmasi — qizil blokda kartasiz, 5 ta teng ustun, raqam va izoh */}
         {!!a.facts?.length && (
           <section className="wrap section">
-            <div className="relative overflow-hidden bg-grad px-4 pt-10 pb-10 text-white tab:px-10 tab:pt-14 tab:pb-[60px]">
+            <div className="relative overflow-hidden bg-grad px-4 pt-10 pb-10 text-white max-tab:-mx-4 tab:px-10 tab:pt-14 tab:pb-[60px]">
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute -top-[200px] -right-40 size-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,.12),rgba(255,255,255,0))]"
@@ -359,12 +359,12 @@ export default async function AboutPage({ params }: Props) {
                     {/* Telefonda ro'yxat qatori: chapda kichik rasm, o'ngda ism va lavozim */}
                     <Link
                       href={`/universitet/rahbariyat/${l.slug}`}
-                      className="group flex flex-col gap-4 max-tab:flex-row max-tab:items-center max-tab:py-3"
+                      className="group flex flex-col gap-4 max-tab:flex-row max-tab:items-center max-tab:gap-4 max-tab:py-3.5"
                     >
                       <CmsImage
                         media={l.photo}
                         label={t('common.photo')}
-                        className={`aspect-[4/5] max-tab:w-[84px] max-tab:flex-none ${l === rector ? '[&_img]:object-[45%_30%]' : '[&_img]:object-[50%_22%]'}`}
+                        className={`aspect-[4/5] max-tab:w-[104px] max-tab:flex-none ${l === rector ? '[&_img]:object-[45%_30%]' : '[&_img]:object-[50%_22%]'}`}
                         sizes="(max-width: 1280px) 20vw, 250px"
                         zoom
                       />
@@ -372,7 +372,7 @@ export default async function AboutPage({ params }: Props) {
                         <b className="self-start text-lg leading-[1.3] font-bold text-ink group-hover:text-grad group-focus-visible:text-grad max-tab:text-base">
                           {l.name}
                         </b>
-                        <span className="text-[15px] leading-[1.45] text-muted max-tab:text-[13px]">
+                        <span className="text-[15px] leading-[1.45] text-muted max-tab:text-justify max-tab:text-[13px] max-tab:hyphens-auto">
                           {l.position}
                         </span>
                       </span>
