@@ -20,7 +20,7 @@ import {
 
 import { telHref } from '@/lib/format'
 
-// Telefon va planshetda (≤1100px) faqat logotip va aloqa qismi ko'rsatiladi
+// Telefonda faqat logotip, aloqa va pastki qator (©, ijtimoiy tarmoqlar, "Yuqoriga"); menyular yashiriladi
 // Oddiy apostrofni to'g'ri belgiga: o‘/g‘ dan keyin ‘, qolganida ’ (Ta’lim, yo‘nalish)
 const q = (s: string) =>
   s.replace(/(?<=\p{L})'(?=\p{L})/gu, (_m, i: number) => (/[oOgG]/.test(s[i - 1]) ? '‘' : '’'))
@@ -38,11 +38,11 @@ export async function Footer({ locale }: { locale: Locale }) {
   const brandRest = brandRestWords.join(' ')
 
   return (
-    <footer className="mx-auto max-w-[1280px] px-4 pt-12 pb-4 text-white max-tab:pt-8 tab:px-8 tab:pt-[72px] tab:pb-6">
+    <footer className="mx-auto max-w-[1280px] px-4 pt-12 pb-4 text-white max-tab:px-0 max-tab:pt-8 max-tab:pb-0 tab:px-8 tab:pt-[72px] tab:pb-6">
       {/* Telefonda footer butun kenglikda, burchaksiz; telefon va planshetda pastda pastki menyu uchun joy */}
       {/* Kompyuter: header'dagi logotip, yorliqli aloqa (ikonka + yorliq + qiymat), teng to'rli uch menyu,
         pastki qatorda © , ijtimoiy tarmoqlar va "Yuqoriga" */}
-      <div className="rounded-[10px] bg-grad px-5 pt-8 tab:px-10 tab:pt-10 lap:px-14 lap:pt-14">
+      <div className="rounded-[10px] bg-grad px-5 pt-8 max-tab:rounded-none max-tab:px-4 tab:px-10 tab:pt-10 lap:px-14 lap:pt-14">
         <div className="grid grid-cols-1 gap-x-6 gap-y-8 min-[400px]:grid-cols-2 tab:grid-cols-3 tab:gap-x-8 tab:gap-y-10 lap:grid-cols-[340px_repeat(3,minmax(0,1fr))] lap:gap-12 nav:grid-cols-[400px_repeat(3,minmax(0,1fr))]">
           {/* Planshetda logotip va aloqa butun qatorni egallaydi, uch menyu ostida yonma-yon */}
           <div className="flex flex-col gap-7 min-[400px]:col-span-2 tab:col-span-3 lap:col-span-1">
@@ -128,7 +128,7 @@ export async function Footer({ locale }: { locale: Locale }) {
               )}
             </ul>
           </div>
-          <nav aria-label={t('footer.university')} className="flex flex-col gap-5">
+          <nav aria-label={t('footer.university')} className="flex flex-col gap-5 max-tab:hidden">
             <span className={dHead}>{t('footer.university')}</span>
             <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
               <li>
@@ -158,7 +158,7 @@ export async function Footer({ locale }: { locale: Locale }) {
               </li>
             </ul>
           </nav>
-          <nav aria-label={t('footer.applicants')} className="flex flex-col gap-5">
+          <nav aria-label={t('footer.applicants')} className="flex flex-col gap-5 max-tab:hidden">
             <span className={dHead}>{t('footer.applicants')}</span>
             <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
               <li>
@@ -183,7 +183,7 @@ export async function Footer({ locale }: { locale: Locale }) {
               </li>
             </ul>
           </nav>
-          <nav aria-label={t('footer.students')} className="flex flex-col gap-5">
+          <nav aria-label={t('footer.students')} className="flex flex-col gap-5 max-tab:hidden">
             <span className={dHead}>{t('footer.students')}</span>
             <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
               {site.hemisUrl && (
@@ -228,7 +228,7 @@ export async function Footer({ locale }: { locale: Locale }) {
             </ul>
           </nav>
         </div>
-        <div className="mt-12 flex h-20 items-center justify-between gap-6 border-t border-white/20">
+        <div className="mt-12 flex h-20 items-center justify-between gap-6 border-t border-white/20 max-tab:mt-8 max-tab:h-auto max-tab:flex-col max-tab:items-start max-tab:gap-4 max-tab:py-5">
           <span className="text-[13px] text-white/80">
             {t('footer.rights', { year: new Date().getFullYear() })}
           </span>
