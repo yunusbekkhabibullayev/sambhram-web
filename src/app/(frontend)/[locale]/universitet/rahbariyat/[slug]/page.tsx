@@ -79,7 +79,8 @@ function DesktopCareerRows({
         return (
           <li
             key={c.id ?? i}
-            className={`${className} grid-cols-[150px_minmax(0,1fr)] gap-5 border-t border-line py-[13px]`}
+            // Telefonda yil tepada, lavozim ostida to'liq kenglikda
+            className={`${className} grid-cols-[150px_minmax(0,1fr)] gap-5 border-t border-line py-[13px] max-tab:grid-cols-1 max-tab:gap-1`}
           >
             <span
               className={`text-[15px] font-bold whitespace-nowrap tabular-nums ${isCurrent ? 'text-grad' : 'text-subtle'}`}
@@ -99,7 +100,7 @@ function DesktopCareerRows({
 /** Bo'lim sarlavhasi — xodim sahifasidagi kabi */
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="m-0 text-[22px] leading-[1.2] font-extrabold tracking-[-.02em] lap:text-[28px]">
+    <h2 className="m-0 text-[22px] leading-[1.2] font-extrabold tracking-[-.02em] max-tab:text-[28px] max-tab:font-bold lap:text-[28px]">
       {children}
     </h2>
   )
@@ -128,9 +129,12 @@ function DesktopLeader({
   const current = recentCareer[recentCareer.length - 1]?.id
   const photo = typeof l.photo === 'object' ? l.photo : null
   const portrait = !!photo?.width && !!photo?.height && photo.width < photo.height
+  // Daraja qisqa ma'lumotda ham yozilgan bo'lsa, telefonda pushti blok takrorlanmaydi
+  const degreeInBio = !!l.degree && !!bio[0]?.includes(l.degree)
 
   return (
-    <div className="flex flex-col pb-4">
+    // leader-page: telefonda oq fon va yengil qalinlik (globals.css)
+    <div className="leader-page flex flex-col pb-4">
       <section className="wrap flex items-center justify-between gap-4 pt-6">
         <Crumbs
           items={[
@@ -151,7 +155,7 @@ function DesktopLeader({
 
       {/* Asosiy qism (xodim sahifasi bilan bir xil): portret va yonida lavozim, ism, daraja, qabul kunlari */}
       <section className="wrap grid gap-6 pt-6 tab:grid-cols-[minmax(0,300px)_minmax(0,1fr)] tab:gap-10 tab:pt-8 lap:grid-cols-[420px_minmax(0,1fr)] lap:gap-16">
-        <div className="relative aspect-[4/5] overflow-hidden bg-soft">
+        <div className="relative aspect-[4/5] overflow-hidden bg-soft max-tab:-mx-4 max-tab:aspect-square">
           <CmsImage
             media={l.photo}
             label={l.name}
@@ -166,26 +170,30 @@ function DesktopLeader({
               {l.position}
             </span>
           )}
-          <h1 className="m-0 text-[30px] leading-[1.12] font-extrabold tracking-[-.02em] tab:text-[40px] lap:text-[56px] lap:leading-[1.05] lap:tracking-[-.025em]">
+          <h1 className="m-0 text-[30px] leading-[1.12] font-extrabold tracking-[-.02em] max-tab:text-[28px] max-tab:font-bold tab:text-[40px] lap:text-[56px] lap:leading-[1.05] lap:tracking-[-.025em]">
             {l.name}
           </h1>
           {l.degree && (
-            <div className="flex flex-wrap gap-2">
-              <span className="rounded-lg bg-accent/8 px-3 py-2 text-sm font-bold">
+            <div className={`flex flex-wrap gap-2 ${degreeInBio ? 'max-tab:hidden' : ''}`}>
+              <span className="rounded-lg bg-accent/8 px-3 py-2 text-sm font-bold max-tab:text-[13px]">
                 <span className="text-grad">{l.degree}</span>
               </span>
             </div>
           )}
           {l.receptionHours && (
             <dl className="m-0 mt-2 flex flex-col gap-1.5 border-y border-line py-5 lap:mt-4 lap:py-7">
-              <dt className="text-sm text-subtle">{t('about.reception').replace(/:\s*$/, '')}</dt>
-              <dd className="m-0 text-xl font-bold tabular-nums lap:text-2xl">
+              <dt className="text-sm text-subtle max-tab:text-[13px]">
+                {t('about.reception').replace(/:\s*$/, '')}
+              </dt>
+              <dd className="m-0 text-xl font-bold tabular-nums max-tab:text-base max-tab:font-semibold! lap:text-2xl">
                 {l.receptionHours}
               </dd>
             </dl>
           )}
           {bio[0] && (
-            <p className="text-long m-0 max-w-[720px] text-lg leading-[1.7] text-muted">{bio[0]}</p>
+            <p className="text-long m-0 max-w-[720px] text-lg leading-[1.7] text-muted max-tab:text-left! max-tab:text-base">
+              {bio[0]}
+            </p>
           )}
         </div>
       </section>
@@ -198,7 +206,10 @@ function DesktopLeader({
               <section className="flex flex-col gap-4 lap:gap-5">
                 <SectionTitle>{t('about.biography')}</SectionTitle>
                 {bio.slice(1).map((x, i) => (
-                  <p key={i} className="text-long m-0 text-lg leading-[1.75] text-ink/85">
+                  <p
+                    key={i}
+                    className="text-long m-0 text-lg leading-[1.75] text-ink/85 max-tab:text-left! max-tab:text-base max-tab:leading-[1.7]"
+                  >
                     {x}
                   </p>
                 ))}
@@ -209,10 +220,13 @@ function DesktopLeader({
                 <SectionTitle>{t('about.responsibilities')}</SectionTitle>
                 <ul className="m-0 flex list-none flex-col gap-4 p-0">
                   {l.responsibilities.map((r, i) => (
-                    <li key={r.id ?? i} className="flex gap-3.5 text-lg leading-[1.6] text-ink">
+                    <li
+                      key={r.id ?? i}
+                      className="flex gap-3.5 text-lg leading-[1.6] text-ink max-tab:text-base"
+                    >
                       <span
                         aria-hidden="true"
-                        className="mt-[11px] size-1.5 flex-none rounded-full bg-accent"
+                        className="mt-[11px] size-1.5 flex-none rounded-full bg-accent max-tab:mt-[10px]"
                       />
                       {r.text}
                     </li>
@@ -265,7 +279,7 @@ function DesktopLeader({
               <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                 {t('about.leadership')}
               </span>
-              <h2 className="m-0 text-[34px] leading-[1.2] font-extrabold tracking-[-.015em] text-ink">
+              <h2 className="m-0 text-[34px] leading-[1.2] font-extrabold tracking-[-.015em] text-ink max-tab:text-[28px] max-tab:font-bold">
                 {t('about.otherLeaders')}
               </h2>
             </div>
