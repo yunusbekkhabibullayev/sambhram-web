@@ -166,9 +166,10 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
         locale={l}
         hrefLang={l}
         aria-current={l === locale ? 'true' : undefined}
-        className={`${cls} ${l === locale ? 'font-bold text-grad' : ''}`}
+        className={`${cls} ${l === locale ? 'font-bold' : ''}`}
       >
-        {localeLabels[l]}
+        {/* Gradient rang faqat yozuvda: tugma foni va ramkasi saqlanadi */}
+        <span className={l === locale ? 'text-grad' : ''}>{localeLabels[l]}</span>
       </Link>
     ))
 
@@ -631,48 +632,53 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
             aria-label={t('header.mobileMenu')}
             className="fixed inset-y-0 left-0 z-50 w-[315px] max-w-[88vw] overflow-y-auto overscroll-contain bg-white px-5 pb-[calc(28px+env(safe-area-inset-bottom))] shadow-[12px_0_32px_rgba(20,4,8,.22)] [scrollbar-width:none] transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] lap:hidden starting:-translate-x-full motion-reduce:transition-none"
           >
-            <div className="flex h-[76px] items-center gap-2.5 pt-[env(safe-area-inset-top)]">
+            {/* Tepasi saytning telefon sarlavhasi bilan bir xil: qizil fon, oq doiradagi gerb,
+                "JIZZAX" va ikki qatorda universitet nomi */}
+            <div className="-mx-5 flex h-[76px] items-center gap-2.5 bg-grad pt-[env(safe-area-inset-top)] pr-3 pl-5 text-white">
               <Link href="/" className="flex min-w-0 flex-1 items-center gap-3">
-                <Image
-                  src={roundLogo}
-                  alt=""
-                  unoptimized
-                  className="size-11 flex-none rounded-full object-cover shadow-[0_1px_4px_rgba(17,24,39,.18)]"
-                />
-                <span className="text-sm leading-tight font-bold text-[#8F0F22] uppercase">
-                  {brandFirst} <br />
-                  {brandRest}
+                <span className="size-12 flex-none rounded-full bg-white p-0.5 shadow-[0_2px_8px_rgba(0,0,0,.28)]">
+                  <Image
+                    src={roundLogo}
+                    alt=""
+                    unoptimized
+                    className="size-full rounded-full object-cover"
+                  />
+                </span>
+                <span className="flex min-w-0 flex-col gap-0.5 uppercase">
+                  <span className="text-[13px] leading-[14px] font-semibold tracking-[.06em] text-[#FFC9D1]">
+                    {t('header.brandCity')}
+                  </span>
+                  <span className="text-[15px] leading-[18px] font-bold tracking-[-0.01em]">
+                    {brandFirst} <br />
+                    {brandRest}
+                  </span>
                 </span>
               </Link>
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
                 aria-label={t('header.menuClose')}
-                className="press -mr-2 flex size-10 flex-none cursor-pointer items-center justify-center text-[#374151]"
+                className="press flex size-11 flex-none cursor-pointer items-center justify-center text-white"
               >
                 <CloseIcon size={20} />
               </button>
             </div>
 
+            {/* Qidiruv yangiliklar va xodimlar sahifalaridagi maydon kabi: 52px, belgi chapda kulrang */}
             <form
               role="search"
               action={searchAction}
-              className="flex h-11 items-center gap-2 rounded-[10px] border border-[#E5E7EB] bg-soft pr-1 pl-3"
+              className="mt-4 flex h-[52px] items-center gap-2.5 rounded-xl bg-soft px-4"
             >
+              <SearchIcon size={18} className="flex-none text-subtle" />
               <input
                 type="search"
                 name="q"
+                enterKeyHint="search"
                 aria-label={t('header.searchLabel')}
-                placeholder={`${t('header.searchLabel')}...`}
-                className="min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-[#9CA3AF]"
+                placeholder={t('header.searchLabel')}
+                className="h-full min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-subtle"
               />
-              <button
-                type="submit"
-                aria-label={t('header.searchButton')}
-                className="flex size-10 cursor-pointer items-center justify-center text-[#8F0F22]"
-              >
-                <SearchIcon size={17} />
-              </button>
             </form>
 
             {/* Har band o'z sahifasini ochadi (">" belgisi); faol band qizil matn va pushti fonda */}
@@ -697,19 +703,44 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
               })}
             </ul>
 
-            {phone && (
-              <div className="mt-5 flex flex-col gap-1 border-t border-[#F3F4F6] pt-4">
-                <span className="text-[13px] font-semibold text-[#6B7280]">
-                  {t('contact.departments.admission')}:
+            {/* Asosiy harakat: ariza topshirish (kompyuterdagi "Ariza topshirish" tugmasi kabi) */}
+            <Link
+              href="/qabul#ariza"
+              className="press mt-5 flex h-[52px] items-center justify-center rounded-[10px] bg-grad px-6 text-base font-bold text-white"
+            >
+              {t('nav.apply')}
+            </Link>
+
+            <div className="mt-6 flex flex-col gap-5 border-t border-line pt-5">
+              {phone && (
+                <div className="flex flex-col gap-1">
+                  <span className="text-[13px] font-semibold text-subtle">
+                    {t('contact.departments.admission')}
+                  </span>
+                  <a
+                    href={telHref(phone)}
+                    className="flex min-h-11 items-center gap-2.5 text-base font-semibold text-ink"
+                  >
+                    <PhoneIcon size={18} className="flex-none text-accent" />
+                    {phone}
+                  </a>
+                </div>
+              )}
+              <div className="flex flex-col gap-2">
+                <span className="text-[13px] font-semibold text-subtle">
+                  {t('header.language')}
                 </span>
-                <a
-                  href={telHref(phone)}
-                  className="text-[13px] leading-5 font-semibold tracking-[.02em] text-grad"
+                <div
+                  className="grid grid-cols-3 gap-2"
+                  role="group"
+                  aria-label={t('header.language')}
                 >
-                  {phone}
-                </a>
+                  {langSwitch(
+                    'flex min-h-11 items-center justify-center rounded-[10px] border border-line text-[15px] font-semibold aria-[current=true]:border-accent/40 aria-[current=true]:bg-tint',
+                  )}
+                </div>
               </div>
-            )}
+            </div>
           </nav>
         </>
       )}
