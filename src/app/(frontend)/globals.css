@@ -553,16 +553,6 @@ html[data-a11y~='contrast'] .phd {
   animation: hero-rise 0.4s var(--ease-out-soft) both;
   animation-delay: var(--d, 0ms);
 }
-/* Telefon: tanlangan dastur kartasi almashganda qisqa paydo bo'ladi */
-@keyframes prog-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-.prog-in {
-  animation: prog-in 0.22s var(--ease-out-soft);
-}
 
 @media (prefers-reduced-motion: reduce) {
   .js-reveal .reveal {
@@ -586,7 +576,6 @@ html[data-a11y~='contrast'] .phd {
   .sweep::after,
   .hero-push,
   .hero-rise,
-  .prog-in,
   .hero-progress {
     animation: none !important;
   }

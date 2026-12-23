@@ -6,7 +6,6 @@ import { type CarouselImage } from '@/components/client/ImageCarousel'
 import { type LinkItem, LinksCarousel } from '@/components/client/LinksCarousel'
 import { FaqAccordionDesktop } from '@/components/client/FaqAccordion'
 import { PartnersMarquee } from '@/components/client/PartnersMarquee'
-import { ProgramTabs } from '@/components/client/ProgramTabs'
 import { Typewriter } from '@/components/client/Typewriter'
 import { VideoReels } from '@/components/client/VideoReels'
 import { HeroSlider } from '@/components/HeroSlider'
@@ -516,25 +515,54 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   })}
                 </p>
               </div>
-              <Link href="/talim" className="link-more min-h-11">
+              <Link href="/talim" className="link-more min-h-11 max-tab:hidden">
                 {t('home.programsAll')}
                 <ArrowRight size={18} />
               </Link>
             </div>
-            {/* Telefon: kodlar qatori va tanlangan dastur kartasi */}
-            <div className="tab:hidden">
-              <ProgramTabs
-                label={t('home.programsEyebrow')}
-                items={programs.docs.map((p) => ({
-                  id: p.id,
-                  code: p.degree,
-                  title: p.title,
-                  summary: p.summary,
-                  href: `/talim/${p.slug}`,
-                  years: `${p.years} ${t('common.years')}`,
-                  level: `${p.level === 'master' ? t('common.master') : t('common.bachelor')} · ${t('home.programsForm')}`,
-                }))}
-              />
+            {/* Telefon: daraja bo'yicha guruhlangan ro'yxat — har qatorda kod, nom va strelka */}
+            <div className="flex flex-col gap-4 tab:hidden">
+              {(['bachelor', 'master'] as const).map((lv) => {
+                const group = programs.docs.filter((p) =>
+                  lv === 'master' ? p.level === 'master' : p.level !== 'master',
+                )
+                if (!group.length) return null
+                return (
+                  <div key={lv} className="flex flex-col gap-2.5">
+                    <span className="text-[13px] font-bold tracking-[.08em] text-muted uppercase">
+                      {t(lv === 'master' ? 'common.master' : 'common.bachelor')} · {group[0].years}{' '}
+                      {t('common.years')}
+                    </span>
+                    <ul className="keep-bg m-0 list-none overflow-hidden rounded-[10px] bg-white p-0">
+                      {group.map((p) => (
+                        <li key={p.id} className="border-t border-[#EEF0F3] first:border-t-0">
+                          <Link
+                            href={`/talim/${p.slug}`}
+                            className="press flex min-h-[72px] items-center gap-3.5 p-4"
+                          >
+                            <span className="flex flex-1 flex-col gap-1">
+                              <span className="text-[13px] font-bold text-accent">{p.degree}</span>
+                              <span className="text-base leading-snug font-bold text-ink">
+                                {p.title}
+                              </span>
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              className="flex size-10 flex-none items-center justify-center rounded-[10px] bg-tint text-accent"
+                            >
+                              <ArrowRight size={18} />
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )
+              })}
+              <Link href="/talim" className="link-more min-h-11 self-start">
+                {t('home.programsAll')}
+                <ArrowRight size={18} />
+              </Link>
             </div>
             <ul className="m-0 list-none border-b border-line p-0 max-tab:hidden">
               {programs.docs.map((p) => (
