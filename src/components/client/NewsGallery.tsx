@@ -46,7 +46,7 @@ export function NewsGallery({ images }: { images: GalleryImage[] }) {
               type="button"
               onClick={() => go(-1)}
               aria-label={t('prevPhoto')}
-              className="absolute top-1/2 left-3 flex size-11 max-tab:left-2.5 max-tab:size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-ink shadow-md transition-colors hover:bg-white hover:text-accent"
+              className="absolute top-1/2 left-3 flex size-11 max-tab:left-2.5 max-tab:size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[10px] bg-grad text-white shadow-md transition-transform duration-150 active:scale-[0.97]"
             >
               <ChevronLeft size={20} />
             </button>
@@ -54,13 +54,13 @@ export function NewsGallery({ images }: { images: GalleryImage[] }) {
               type="button"
               onClick={() => go(1)}
               aria-label={t('nextPhoto')}
-              className="absolute top-1/2 right-3 flex size-11 max-tab:right-2.5 max-tab:size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-ink shadow-md transition-colors hover:bg-white hover:text-accent"
+              className="absolute top-1/2 right-3 flex size-11 max-tab:right-2.5 max-tab:size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[10px] bg-grad text-white shadow-md transition-transform duration-150 active:scale-[0.97]"
             >
               <ChevronRight size={20} />
             </button>
             <span
               aria-live="polite"
-              className="absolute right-3 bottom-3 rounded-full bg-black/55 px-3 py-1 text-[13px] font-bold text-white tabular-nums max-tab:top-3 max-tab:bottom-auto max-tab:px-2.5 max-tab:text-[13px] max-tab:font-semibold"
+              className="absolute right-3 bottom-3 rounded-md bg-black/55 px-3 py-1 text-[13px] font-bold text-white tabular-nums max-tab:top-3 max-tab:bottom-auto max-tab:px-2.5 max-tab:text-[13px] max-tab:font-semibold"
             >
               {active + 1} / {images.length}
             </span>
