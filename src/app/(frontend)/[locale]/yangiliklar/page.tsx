@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
-import { ArrowRight } from '@/components/icons'
+import { ArrowRight, ArrowUpRight, InstagramIcon, TelegramIcon } from '@/components/icons'
+import { NewsCategorySelect } from '@/components/client/NewsCategorySelect'
 
 import { CmsImage, PageHero, SmartLink } from '@/components/ui'
 import { NEWS_CATEGORIES } from '@/collections/content'
@@ -79,10 +80,31 @@ export default async function NewsListPage({ params, searchParams }: Props) {
   const pageNums = Array.from({ length: news.totalPages }, (_, i) => i + 1).filter(
     (p) => p === 1 || p === news.totalPages || Math.abs(p - page) <= 1,
   )
+  // Telefonda ro'yxat: belgi, nom va manzil ("t.me/…", "@…")
+  const handle = (u: string, at: boolean) => {
+    const path = u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, '')
+    return at ? `@${path.split('/').pop()}` : path
+  }
   const socials = [
-    site.socials?.telegram && { href: site.socials.telegram, label: t('news.telegram') },
-    site.socials?.instagram && { href: site.socials.instagram, label: 'Instagram' },
-  ].filter((x): x is { href: string; label: string } => !!x)
+    site.socials?.telegram && {
+      href: site.socials.telegram,
+      label: t('news.telegram'),
+      handle: handle(site.socials.telegram, false),
+      Icon: TelegramIcon,
+    },
+    site.socials?.instagram && {
+      href: site.socials.instagram,
+      label: 'Instagram',
+      handle: handle(site.socials.instagram, true),
+      Icon: InstagramIcon,
+    },
+  ].filter(
+    (x): x is { href: string; label: string; handle: string; Icon: typeof TelegramIcon } => !!x,
+  )
+  const catOptions = [
+    { c: undefined as string | undefined, label: t('common.all') },
+    ...CATS.map((c) => ({ c, label: t(`news.categories.${c}`) })),
+  ]
 
   const crumbs = [{ label: t('common.home'), href: '/' }, { label: t('nav.news') }]
 
@@ -94,23 +116,27 @@ export default async function NewsListPage({ params, searchParams }: Props) {
       <div className="news-page">
         <PageHero crumbs={crumbs} parts={t.raw('titles.news')} lead={t('news.lead')} flat />
         <section className="wrap pt-8">
-          <div className="flex items-end justify-between gap-8 border-b border-line max-tab:border-b-0">
+          {/* Telefon: turkum tanlash maydonida (B variant) */}
+          <div className="tab:hidden">
+            <NewsCategorySelect
+              label={t('news.category')}
+              value={href(cat)}
+              options={catOptions.map((o) => ({ value: href(o.c), label: o.label }))}
+            />
+          </div>
+          <div className="flex items-end justify-between gap-8 border-b border-line max-tab:hidden">
             <nav
               aria-label={t('news.filterLabel')}
-              // Telefon: barcha turkumlar ko'rinadi — ikki qatorga o'raladigan tugmachalar
-              className="flex min-w-0 gap-6 overflow-x-auto [scrollbar-width:none] max-tab:flex-wrap max-tab:gap-2 max-tab:overflow-visible tab:gap-8"
+              className="flex min-w-0 gap-6 overflow-x-auto [scrollbar-width:none] tab:gap-8"
             >
-              {[
-                { c: undefined, label: t('common.all') },
-                ...CATS.map((c) => ({ c, label: t(`news.categories.${c}`) })),
-              ].map(({ c, label }) => {
+              {catOptions.map(({ c, label }) => {
                 const on = cat === c
                 return (
                   <Link
                     key={c ?? 'all'}
                     href={href(c)}
                     aria-current={on ? 'page' : undefined}
-                    className={`relative -mb-px flex-none pb-4 text-[17px] font-bold lap:text-lg whitespace-nowrap max-tab:mb-0 max-tab:inline-flex max-tab:h-10 max-tab:items-center max-tab:rounded-full max-tab:border max-tab:px-3.5 max-tab:pb-0 max-tab:text-[15px] max-tab:after:hidden transition-colors duration-150 ease-out after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-left after:bg-accent after:transition-transform after:duration-200 after:ease-[cubic-bezier(.23,1,.32,1)] ${on ? 'text-grad after:scale-x-100 max-tab:border-accent' : 'text-muted after:scale-x-0 hover:text-ink max-tab:border-line'}`}
+                    className={`relative -mb-px flex-none pb-4 text-[17px] font-bold lap:text-lg whitespace-nowrap transition-colors duration-150 ease-out after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-left after:bg-accent after:transition-transform after:duration-200 after:ease-[cubic-bezier(.23,1,.32,1)] ${on ? 'text-grad after:scale-x-100' : 'text-muted after:scale-x-0 hover:text-ink'}`}
                   >
                     {label}
                   </Link>
@@ -290,7 +316,27 @@ export default async function NewsListPage({ params, searchParams }: Props) {
                   {t('news.socialLead')}
                 </p>
               </div>
-              <div className="flex flex-wrap gap-3 lap:justify-end">
+              {/* Telefon: ro'yxat — belgi, nom va manzil, strelka (D variant) */}
+              <ul className="m-0 list-none border-t border-line p-0 tab:hidden">
+                {socials.map((x) => (
+                  <li key={x.href} className="border-b border-line">
+                    <SmartLink
+                      href={x.href}
+                      className="grid grid-cols-[44px_minmax(0,1fr)_20px] items-center gap-3.5 py-3.5"
+                    >
+                      <span className="flex size-11 items-center justify-center rounded-full bg-tint text-accent">
+                        <x.Icon size={18} />
+                      </span>
+                      <span className="flex min-w-0 flex-col gap-0.5">
+                        <span className="text-base font-semibold">{x.label}</span>
+                        <span className="truncate text-[13px] text-subtle">{x.handle}</span>
+                      </span>
+                      <ArrowUpRight size={18} className="text-accent" />
+                    </SmartLink>
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-wrap gap-3 max-tab:hidden lap:justify-end">
                 {socials.map((x) => (
                   <SmartLink
                     key={x.href}

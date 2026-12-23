@@ -307,6 +307,7 @@
     "demo": "Bu demo versiya: ariza va xabarlar hozircha qabul qilinmaydi. Iltimos, telefon orqali bog'laning."
   },
   "news": {
+    "category": "Turkum",
     "searchPlaceholder": "Yangiliklardan qidirish",
     "filterLabel": "Turkum bo'yicha saralash",
     "lead": "Universitet hayoti, ilm-fan, qabul, xalqaro aloqalar va sportdagi so‘nggi voqealar. Tadbirlar, e’lonlar va talabalarimiz yutuqlari haqidagi xabarlarni turkum bo‘yicha saralab o‘qing.",

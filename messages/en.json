@@ -307,6 +307,7 @@
     "demo": "This is a demo version: applications and messages are not accepted yet. Please contact us by phone."
   },
   "news": {
+    "category": "Category",
     "searchPlaceholder": "Search news",
     "filterLabel": "Filter by category",
     "lead": "The latest from campus life, research, admissions, international relations and sport. Browse events, announcements and our students’ achievements by category.",
