@@ -135,7 +135,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   return (
     <>
       {/* Bosh sahifaning yagona h1 i (ko'rinmaydi): slayd sarlavhalari h2 */}
-      <h1 className="sr-only">{t('header.brandName')}</h1>
+      <h1 className="home-page sr-only">{t('header.brandName')}</h1>
       {/* Planshet va kompyuter: bo'limlar tartibi misol saytdagidek: hero → qabul → biz haqimizda →
           raqamlar → rektor → yo'nalishlar → yangiliklar → hamkorlar → savollar → ariza → foydali havolalar */}
       <div className="flex flex-col">
@@ -533,7 +533,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                       {t(lv === 'master' ? 'common.master' : 'common.bachelor')} · {group[0].years}{' '}
                       {t('common.years')}
                     </span>
-                    <ul className="keep-bg m-0 list-none overflow-hidden rounded-[10px] bg-white p-0">
+                    <ul className="keep-bg m-0 list-none overflow-hidden rounded-[10px] border border-line bg-white p-0">
                       {group.map((p) => (
                         <li key={p.id} className="border-t border-[#EEF0F3] first:border-t-0">
                           <Link

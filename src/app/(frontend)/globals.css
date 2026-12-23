@@ -99,6 +99,20 @@ body {
     border-color: transparent;
     background-color: #fff;
   }
+  /* Bosh sahifa telefonda ham butunlay oq: oq kartalar kulrang fon o'rniga ingichka chegara bilan
+     ajraladi, ichki kulrang tugmalar (savol-javob "+") kulrangligicha qoladi */
+  body:has(.home-page) {
+    background: #fff;
+  }
+  body:has(.home-page) main .bg-soft:not(.bg-soft .bg-soft) {
+    background-color: var(--color-soft);
+  }
+  body:has(.home-page)
+    main
+    [class*='rounded-'][class*='border-line']:not(.input, .chip, .btn, .keep-bg),
+  body:has(.home-page) main .home-card {
+    border: 1px solid var(--color-line);
+  }
 }
 
 /* Maxsus imkoniyatlar rejimlari (Header'dagi tugma boshqaradi) */
