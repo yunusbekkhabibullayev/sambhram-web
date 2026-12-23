@@ -392,7 +392,7 @@ export default async function AboutPage({ params }: Props) {
                 ))}
               </ul>
               <div className="tab:hidden">
-                <RailDots target="leaders-rail" count={leaders.docs.length} />
+                <RailDots target="leaders-rail" count={leaders.docs.length} autoplay={4000} />
               </div>
             </div>
           </section>
