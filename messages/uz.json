@@ -526,6 +526,7 @@
   "openData": {
     "sections": "Bo'limlar",
     "uploaded": "PDF · Joylangan: {date}",
+    "published": "Joylangan: {date}",
     "download": "Yuklab olish",
     "empty": "Bu bo'limda hozircha hujjat yo'q.",
     "rateTitle": "Axborot ochiqligini baholang",

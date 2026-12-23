@@ -526,6 +526,7 @@
   "openData": {
     "sections": "Sections",
     "uploaded": "PDF · Published: {date}",
+    "published": "Published: {date}",
     "download": "Download",
     "empty": "No documents in this section yet.",
     "rateTitle": "Rate our transparency",

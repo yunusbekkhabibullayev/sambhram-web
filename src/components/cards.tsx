@@ -76,7 +76,7 @@ export const DocRow = ({
         </div>
         <div className="min-w-0">
           <div className="text-base font-semibold">{title}</div>
-          {meta && <div className="mt-0.5 text-[15px] text-subtle">{meta}</div>}
+          {meta && <div className="mt-0.5 text-[15px] text-subtle max-tab:text-[13px]">{meta}</div>}
         </div>
       </div>
       {!href && pending && (
@@ -85,8 +85,9 @@ export const DocRow = ({
         </span>
       )}
       {href && (
+        // Telefonda faqat strelka (nom yonida, bir qatorda); "Ko'rish" so'zi ekran o'quvchi uchun
         <span className="flex flex-none items-center gap-1.5 text-sm font-bold text-grad">
-          {action}
+          <span className="max-tab:sr-only">{action}</span>
           <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
         </span>
       )}
@@ -100,7 +101,7 @@ export const DocRow = ({
       rel="noopener noreferrer"
       data-reveal
       // Ustiga borilganda qator foni kulrang bo'ladi, matn biroz o'ngga suriladi, strelka siljiydi
-      className={`group ${cls} transition-[background-color,padding] duration-300 hover:bg-soft hover:px-4 motion-reduce:transition-none`}
+      className={`group ${cls} max-tab:flex-nowrap! transition-[background-color,padding] duration-300 hover:bg-soft hover:px-4 motion-reduce:transition-none`}
     >
       {inner}
     </a>

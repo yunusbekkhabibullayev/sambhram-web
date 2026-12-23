@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { DocRow } from '@/components/cards'
+import { NewsCategorySelect } from '@/components/client/NewsCategorySelect'
 
 import { PageHero, SmartLink } from '@/components/ui'
 import { DOCUMENT_CATEGORIES } from '@/collections/content'
@@ -48,18 +49,33 @@ export default async function OpenDataPage({ params, searchParams }: Props) {
 
   return (
     <>
-      <div>
+      {/* opendata-page: telefonda oq fon va yengil qalinlik (globals.css) */}
+      <div className="opendata-page">
         <PageHero
           crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.openData') }]}
           parts={t.raw('titles.openData')}
           lead={g.intro}
+          flat
         />
 
-        <section className="wrap section flex flex-wrap items-start gap-8">
+        <section className="wrap section flex flex-wrap items-start gap-8 max-tab:gap-6 max-tab:pt-8">
+          {/* Telefon: bo'lim bitta tanlash maydonida — hujjatlar birinchi ekranda ko'rinadi */}
+          <div className="w-full tab:hidden">
+            <NewsCategorySelect
+              label={t('openData.sections')}
+              value={
+                CATS.indexOf(cat) === 0 ? '/ochiq-malumotlar' : `/ochiq-malumotlar?bolim=${cat}`
+              }
+              options={CATS.map((c, i) => ({
+                value: i === 0 ? '/ochiq-malumotlar' : `/ochiq-malumotlar?bolim=${c}`,
+                label: `${t(`openData.categories.${c}`)} (${counts[c]})`,
+              }))}
+            />
+          </div>
           <nav
             data-reveal
             aria-label={t('openData.sections')}
-            className="flex flex-[1_1_260px] flex-col gap-1 lap:sticky lap:top-6 lap:max-w-[300px]"
+            className="flex flex-[1_1_260px] flex-col gap-1 max-tab:hidden lap:sticky lap:top-6 lap:max-w-[300px]"
           >
             <h2 className="m-0 mb-3 text-sm font-bold tracking-[.06em] text-muted uppercase">
               {t('openData.sections')}
@@ -80,7 +96,7 @@ export default async function OpenDataPage({ params, searchParams }: Props) {
             ))}
           </nav>
           <div className="min-w-0 flex-[3_1_480px]">
-            <h2 className="h2s mb-2">{t(`openData.categories.${cat}`)}</h2>
+            <h2 className="h2s mb-2 max-tab:text-[28px]">{t(`openData.categories.${cat}`)}</h2>
             {current.length === 0 ? (
               <p className="m-0 rounded-[10px] bg-soft p-8 text-lg text-muted lap:text-xl">
                 {t('openData.empty')}
@@ -92,7 +108,10 @@ export default async function OpenDataPage({ params, searchParams }: Props) {
                   title={d.title}
                   meta={
                     d.publishedAt
-                      ? t('openData.uploaded', { date: formatDate(d.publishedAt, locale) })
+                      ? // "PDF" faqat yuklangan faylda; tashqi havola (lex.uz va h.k.) uchun yozilmaydi
+                        t(mediaUrl(d.file) ? 'openData.uploaded' : 'openData.published', {
+                          date: formatDate(d.publishedAt, locale),
+                        })
                       : undefined
                   }
                   href={mediaUrl(d.file) || d.url}
