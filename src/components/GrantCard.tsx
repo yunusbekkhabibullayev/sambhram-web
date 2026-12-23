@@ -52,7 +52,7 @@ export function GrantCard({
         <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
           {t('programs.grantsTitle')}
         </span>
-        <h2 className="m-0 text-2xl leading-[1.15] tab:text-[30px] font-extrabold text-ink min-[1280px]:text-[34px]">
+        <h2 className="m-0 text-2xl leading-[1.15] tab:text-[30px] font-extrabold text-ink max-tab:text-[28px] max-tab:font-bold min-[1280px]:text-[34px]">
           {grantPct
             ? t.rich('programs.grantHead', {
                 pct: grantPct,
@@ -60,7 +60,7 @@ export function GrantCard({
               })
             : t('programs.grantsTitle')}
         </h2>
-        <p className="m-0 text-[17px] leading-[1.6] text-muted">{note}</p>
+        <p className="m-0 text-[17px] leading-[1.6] text-muted max-tab:text-base">{note}</p>
         <ul className="m-0 flex list-none flex-col gap-2 p-0">
           {[t('programs.grantCond1'), t('programs.grantCond2')].map((c) => (
             <li key={c} className="flex items-center gap-2.5 text-[15px] font-semibold text-ink">
@@ -71,12 +71,12 @@ export function GrantCard({
             </li>
           ))}
         </ul>
-        <div className="mt-1.5 flex flex-wrap items-center gap-x-8 gap-y-3">
-          <Link href={btn.href} className="link-more">
+        <div className="mt-1.5 flex flex-wrap items-center gap-x-8 gap-y-3 max-tab:gap-y-0">
+          <Link href={btn.href} className="link-more min-h-11">
             {btn.label}
             <ArrowRight aria-hidden="true" />
           </Link>
-          <Link href="/ochiq-malumotlar?bolim=tuition" className="link-more">
+          <Link href="/ochiq-malumotlar?bolim=tuition" className="link-more min-h-11">
             {t('programs.grantRegs')}
             <ArrowRight aria-hidden="true" />
           </Link>

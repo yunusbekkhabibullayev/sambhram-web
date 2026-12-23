@@ -47,14 +47,15 @@ export default async function ProgramsPage({ params }: Props) {
   return (
     <>
       {/* Kompyuter (≥1101px): sarlavha va katalog-jadval (kartalar + narxlar bitta ro'yxatda) */}
-      <div>
+      {/* programs-page: telefonda oq fon va yengil qalinlik (globals.css) */}
+      <div className="programs-page">
         <section className="wrap pt-6">
           <div className="flex max-w-[760px] flex-col gap-[18px]">
             <Crumbs
               items={[{ label: t('common.home'), href: '/' }, { label: t('nav.programs') }]}
             />
             <AccentTitle parts={t.raw('titles.programs')} />
-            <p className="lead m-0">{t('programs.lead')}</p>
+            <p className="lead m-0 max-tab:text-base">{t('programs.lead')}</p>
           </div>
         </section>
         <ProgramsCatalog rows={rows} note={t('programs.tuitionLead')} />
