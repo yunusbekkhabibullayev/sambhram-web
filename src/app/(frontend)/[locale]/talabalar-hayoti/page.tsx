@@ -276,7 +276,7 @@ export default async function LifePage({ params }: Props) {
                             </h3>
                             {text && (
                               // Qisqa izohlar telefonda chapdan (ikki tomonga tekislansa bo'shliq katta bo'ladi)
-                              <p className="m-0 text-base leading-[1.55] text-muted max-tab:text-[15px] max-tab:text-left!">
+                              <p className="m-0 text-base leading-[1.55] text-muted max-tab:text-[15px]">
                                 {text}
                               </p>
                             )}
@@ -335,7 +335,7 @@ export default async function LifePage({ params }: Props) {
                         {c.title}
                       </h3>
                       {c.description && (
-                        <p className="m-0 text-base leading-[1.55] text-muted max-tab:text-[15px] max-tab:text-left!">
+                        <p className="m-0 text-base leading-[1.55] text-muted max-tab:text-[15px]">
                           {c.description}
                         </p>
                       )}

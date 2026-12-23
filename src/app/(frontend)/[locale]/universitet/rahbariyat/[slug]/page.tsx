@@ -191,7 +191,7 @@ function DesktopLeader({
             </dl>
           )}
           {bio[0] && (
-            <p className="text-long m-0 max-w-[720px] text-lg leading-[1.7] text-muted max-tab:text-left! max-tab:text-base">
+            <p className="text-long m-0 max-w-[720px] text-lg leading-[1.7] text-muted max-tab:text-base">
               {bio[0]}
             </p>
           )}
@@ -208,7 +208,7 @@ function DesktopLeader({
                 {bio.slice(1).map((x, i) => (
                   <p
                     key={i}
-                    className="text-long m-0 text-lg leading-[1.75] text-ink/85 max-tab:text-left! max-tab:text-base max-tab:leading-[1.7]"
+                    className="text-long m-0 text-lg leading-[1.75] text-ink/85 max-tab:text-base max-tab:leading-[1.7]"
                   >
                     {x}
                   </p>

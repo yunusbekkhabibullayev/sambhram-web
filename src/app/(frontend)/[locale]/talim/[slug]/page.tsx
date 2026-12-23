@@ -111,11 +111,7 @@ export default async function ProgramPage({ params }: Props) {
                 <span className="sr-only">{p.degree} — </span>
                 {p.title}
               </h1>
-              {p.summary && (
-                <p className="lead m-0 max-w-[760px] max-tab:text-left! max-tab:text-base">
-                  {p.summary}
-                </p>
-              )}
+              {p.summary && <p className="lead m-0 max-w-[760px] max-tab:text-base">{p.summary}</p>}
             </div>
             <div className="mt-7 flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
               {/* Telefonda 2×2 to'r: "O'rinlar" yolg'iz qolmaydi */}

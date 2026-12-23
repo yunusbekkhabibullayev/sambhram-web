@@ -100,10 +100,9 @@ body {
     text-align: justify;
     hyphens: auto;
   }
-  /* Yangilik matni telefonda chapdan, 16px: uzun matnda ikki chetga tekislash so'zlar orasida
-     katta bo'shliq qoldiradi; paragraflar orasi ixchamroq (sovrinlar kabi qisqa qatorlar) */
+  /* Maqola matni telefonda 16px (ikki chetga tekislangan, yuqoridagi qoida); paragraflar orasi
+     ixchamroq (sovrinlar kabi qisqa qatorlar) */
   main .prose-uz p {
-    text-align: left;
     font-size: 1rem;
     line-height: 1.7;
   }
