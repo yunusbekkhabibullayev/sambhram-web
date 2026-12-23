@@ -162,7 +162,8 @@ export default async function ArticlePage({ params }: Props) {
         // JSON matni — HTML sifatida emas; "<" qochiriladi
         dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }}
       />
-      <section className="wrap pt-6 pb-4">
+      {/* article-page: telefonda oq fon va yengil qalinlik (globals.css) */}
+      <section className="article-page wrap pt-6 pb-4">
         <Crumbs
           items={[
             { label: t('common.home'), href: '/' },
@@ -197,7 +198,7 @@ export default async function ArticlePage({ params }: Props) {
                   {tag}
                 </Link>
               )}
-              <h1 className="m-0 text-[26px] leading-[1.2] font-extrabold tracking-tight tab:text-[32px] lap:text-[38px]">
+              <h1 className="m-0 text-[26px] leading-[1.2] font-extrabold tracking-tight max-tab:text-[28px] max-tab:font-bold tab:text-[32px] lap:text-[38px]">
                 {title}
               </h1>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] text-muted">
@@ -255,7 +256,9 @@ export default async function ArticlePage({ params }: Props) {
           {latest.docs.length > 0 && (
             <aside className="self-start lap:sticky lap:top-6">
               <div className="border-t-2 border-accent pt-5">
-                <h2 className="m-0 mb-1 text-lg font-extrabold">{t('news.latest')}</h2>
+                <h2 className="m-0 mb-1 text-lg font-extrabold max-tab:text-[28px] max-tab:font-bold">
+                  {t('news.latest')}
+                </h2>
                 <ul className="m-0 list-none p-0">
                   {latest.docs.map((x) => (
                     <li key={x.id} className="border-b border-line last:border-0">

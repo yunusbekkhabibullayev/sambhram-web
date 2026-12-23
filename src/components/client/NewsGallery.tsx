@@ -23,7 +23,8 @@ export function NewsGallery({ images }: { images: GalleryImage[] }) {
   return (
     <div className="flex flex-col gap-3" data-no-reveal>
       <div
-        className="relative aspect-[16/10] overflow-hidden bg-soft max-tab:aspect-[4/3]"
+        // Telefonda rasm ekran kengligida va 16:9 nisbatda — yon tomonlari (rasmdagi yozuv) qirqilmaydi
+        className="relative aspect-[16/10] overflow-hidden bg-soft max-tab:-mx-4 max-tab:aspect-video"
         onKeyDown={(e) => {
           if (!many) return
           if (e.key === 'ArrowLeft') go(-1)

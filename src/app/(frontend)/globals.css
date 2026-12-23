@@ -100,6 +100,16 @@ body {
     text-align: justify;
     hyphens: auto;
   }
+  /* Yangilik matni telefonda chapdan, 16px: uzun matnda ikki chetga tekislash so'zlar orasida
+     katta bo'shliq qoldiradi; paragraflar orasi ixchamroq (sovrinlar kabi qisqa qatorlar) */
+  main .prose-uz p {
+    text-align: left;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  main .prose-uz > * + * {
+    margin-top: 0.875rem;
+  }
   /* .keep-bg: o'z foni bor bloklar (masalan qizil bo'limdagi shaffof kartalar) oqarmaydi */
   main [class*='rounded-'][class*='border-line']:not(.input, .chip, .btn, .keep-bg) {
     border-color: transparent;
@@ -116,7 +126,8 @@ body {
     .international-page,
     .staff-page,
     .news-page,
-    .contact-page
+    .contact-page,
+    .article-page
   ) {
     background: #fff;
   }
@@ -129,7 +140,8 @@ body {
       .international-page,
       .staff-page,
       .news-page,
-      .contact-page
+      .contact-page,
+      .article-page
     )
     main
     .bg-soft:not(.bg-soft .bg-soft) {
@@ -144,7 +156,8 @@ body {
       .international-page,
       .staff-page,
       .news-page,
-      .contact-page
+      .contact-page,
+      .article-page
     )
     main
     [class*='rounded-'][class*='border-line']:not(.input, .chip, .btn, .keep-bg),
@@ -157,7 +170,8 @@ body {
       .international-page,
       .staff-page,
       .news-page,
-      .contact-page
+      .contact-page,
+      .article-page
     )
     main
     .home-card {
@@ -174,7 +188,8 @@ body {
       .international-page,
       .staff-page,
       .news-page,
-      .contact-page
+      .contact-page,
+      .article-page
     )
     main
     :is(.font-bold, .font-extrabold, .font-black):not(
@@ -196,7 +211,8 @@ body {
       .international-page,
       .staff-page,
       .news-page,
-      .contact-page
+      .contact-page,
+      .article-page
     )
     main
     :is(.font-bold, .font-extrabold)[class*='text-xl'] {
