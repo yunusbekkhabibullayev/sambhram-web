@@ -70,7 +70,8 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
           />
         </label>
         <div className="flex items-center justify-between gap-4 max-tab:flex-col max-tab:items-stretch">
-          <div className="flex min-w-0 gap-2 overflow-x-auto [scrollbar-width:none] max-tab:-mx-4 max-tab:w-[calc(100%+2rem)] max-tab:px-4">
+          {/* Telefon: to'rt tugma 2×2 to'rda — hammasi ko'rinadi, yon tomonga surilmaydi */}
+          <div className="flex min-w-0 gap-2 overflow-x-auto [scrollbar-width:none] max-tab:grid max-tab:grid-cols-2">
             {labels.groups.map((g) => {
               const n = g.id === 'all' ? items.length : items.filter((x) => x.group === g.id).length
               const on = group === g.id
@@ -83,11 +84,11 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
                     setGroup(g.id)
                     setPage(1)
                   }}
-                  className={`inline-flex h-12 flex-none cursor-pointer items-center gap-2.5 rounded-[10px] pr-2.5 pl-5 text-base font-bold transition-[background-color,color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] max-tab:h-11 max-tab:pl-4 max-tab:text-[15px] ${on ? 'bg-grad text-white' : 'bg-soft text-ink hover:bg-soft-hover'}`}
+                  className={`inline-flex h-12 flex-none cursor-pointer items-center gap-2.5 rounded-[10px] pr-2.5 pl-5 text-base font-bold transition-[background-color,color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] max-tab:h-11 max-tab:justify-center max-tab:px-1 max-tab:text-[15px] max-tab:whitespace-nowrap ${on ? 'bg-grad text-white' : 'bg-soft text-ink hover:bg-soft-hover'}`}
                 >
                   {g.label}
                   <span
-                    className={`inline-flex h-7 min-w-7 items-center justify-center rounded-[7px] px-1.5 text-sm tabular-nums ${on ? 'bg-white/20 text-white' : 'bg-white text-subtle'}`}
+                    className={`inline-flex h-7 min-w-7 items-center justify-center rounded-[7px] px-1.5 text-sm tabular-nums max-tab:hidden ${on ? 'bg-white/20 text-white' : 'bg-white text-subtle'}`}
                   >
                     {n}
                   </span>
@@ -95,7 +96,7 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
               )
             })}
           </div>
-          <p className="m-0 text-base text-subtle" aria-live="polite">
+          <p className="m-0 text-base text-subtle max-tab:text-[15px]" aria-live="polite">
             <b className="text-ink tabular-nums">{shown.length}</b> {labels.found}
           </p>
         </div>
@@ -121,17 +122,18 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
                     className="block size-full object-cover object-[50%_22%] transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:scale-[1.04]"
                   />
                 </div>
-                <div className="flex min-w-0 flex-col gap-1.5">
+                <div className="flex min-w-0 flex-col gap-1.5 max-tab:gap-1">
+                  {/* Telefonda kafedra ism va lavozimdan keyin: ism har qatorda bir joyda turadi */}
                   {x.dept && (
-                    <span className="text-[13px] font-semibold tracking-[.06em] text-grad uppercase max-tab:text-[13px]">
+                    <span className="text-[13px] font-semibold tracking-[.06em] text-grad uppercase max-tab:order-3 max-tab:tracking-[.04em]">
                       {x.dept}
                     </span>
                   )}
-                  <span className="text-xl leading-[1.3] font-bold tracking-[-.01em] transition-colors duration-150 group-hover:text-grad max-tab:text-[17px]">
+                  <span className="text-xl leading-[1.3] font-bold tracking-[-.01em] transition-colors duration-150 group-hover:text-grad max-tab:text-base max-tab:font-semibold!">
                     {x.name}
                   </span>
                   {x.meta && (
-                    <span className="text-[15px] font-semibold text-subtle max-tab:text-sm">
+                    <span className="text-[15px] font-semibold text-subtle max-tab:order-2 max-tab:text-[13px]">
                       {x.meta}
                     </span>
                   )}
@@ -151,7 +153,7 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
             type="button"
             disabled={cur === 1}
             onClick={() => go(cur - 1)}
-            className="cursor-pointer justify-self-start text-[15px] font-bold text-ink transition-colors duration-150 ease-out hover:text-grad disabled:cursor-default disabled:text-subtle/60"
+            className="min-h-11 cursor-pointer justify-self-start text-[15px] font-bold text-ink transition-colors duration-150 ease-out hover:text-grad disabled:cursor-default disabled:text-subtle/60"
           >
             ← {labels.prev}
           </button>
@@ -178,7 +180,7 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
             type="button"
             disabled={cur === total}
             onClick={() => go(cur + 1)}
-            className="cursor-pointer justify-self-end text-[15px] font-bold text-grad transition-colors duration-150 ease-out hover:text-ink disabled:cursor-default disabled:text-subtle/60"
+            className="min-h-11 cursor-pointer justify-self-end text-[15px] font-bold text-grad transition-colors duration-150 ease-out hover:text-ink disabled:cursor-default disabled:text-subtle/60"
           >
             {labels.next} →
           </button>

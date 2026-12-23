@@ -14,7 +14,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = await getTranslations({ locale })
   return {
     alternates: alternates(locale, '/universitet/xodimlar'),
-    title: t.raw('titles.staff').join(''),
+    // Ruscha sarlavhadagi yumshoq chiziqcha (\u00ad) faqat sahifada kerak, brauzer sarlavhasida emas
+    title: (t.raw('titles.staff') as string[]).join('').replace(/\u00ad/g, ''),
     description: t('staff.lead'),
   }
 }
@@ -42,7 +43,8 @@ export default async function StaffPage({ params }: Props) {
   ]
 
   return (
-    <div>
+    // staff-page: telefonda oq fon va yengil qalinlik (globals.css)
+    <div className="staff-page">
       <PageHero
         crumbs={[
           { label: t('common.home'), href: '/' },
@@ -51,6 +53,7 @@ export default async function StaffPage({ params }: Props) {
         ]}
         parts={t.raw('titles.staff')}
         lead={t('staff.lead')}
+        flat
       />
       {/* To'rt raqam bir qatorda, chiziqlar bilan ajratilgan (Xalqaro sahifasidagi kabi) */}
       <section className="wrap pt-10 lap:pt-12">
@@ -60,7 +63,7 @@ export default async function StaffPage({ params }: Props) {
               key={s.l}
               className={`flex min-w-0 flex-col gap-2 pr-4 ${i % 2 ? 'border-l border-line pl-5' : ''} ${i ? 'tab:border-l tab:border-line tab:pl-7' : ''}`}
             >
-              <span className="text-[40px] leading-none font-extrabold tracking-[-.02em] text-grad tabular-nums tab:text-[56px]">
+              <span className="text-[40px] leading-none font-extrabold tracking-[-.02em] text-grad tabular-nums tab:text-[56px] max-tab:text-[32px]">
                 {s.v}
               </span>
               <span className="text-[15px] leading-[1.4] text-subtle tab:text-[17px]">{s.l}</span>
