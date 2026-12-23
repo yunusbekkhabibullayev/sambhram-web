@@ -262,11 +262,6 @@
     "onPage": "На странице"
   },
   "admission": {
-    "formStep": "Шаг {n}: {title}",
-    "formStep1": "О вас",
-    "formStep2": "Уровень и направление",
-    "formNext": "Продолжить",
-    "formBack": "Назад",
     "steps": "Этапы поступления",
     "dates": "Важные даты",
     "documents": "Необходимые документы",

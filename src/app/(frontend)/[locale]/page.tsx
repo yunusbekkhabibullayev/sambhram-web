@@ -212,7 +212,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   {t('home.aboutName')}
                 </h2>
               </div>
-              <p className="m-0 max-w-[40ch] text-[20px] leading-[1.55] font-semibold text-pretty text-[#1F2937] max-tab:text-base">
+              <p className="m-0 max-w-[40ch] text-[20px] leading-[1.55] font-semibold text-pretty text-[#1F2937] max-tab:text-base max-tab:font-normal">
                 {t('home.aboutLead')}
               </p>
               <dl className="m-0 border-b border-line">

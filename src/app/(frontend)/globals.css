@@ -113,6 +113,23 @@ body {
   body:has(.home-page) main .home-card {
     border: 1px solid var(--color-line);
   }
+  /* Bosh sahifa telefonda: yengilroq qalinlik. Karta nomlari, havolalar, tugmalar va yorliqlar 600;
+     20px li ajratilgan sarlavhalar 700; 800 faqat katta raqamlar va sarlavhalarda (h1/h2) qoladi */
+  body:has(.home-page)
+    main
+    :is(.font-bold, .font-extrabold, .font-black):not(
+      h1,
+      h2,
+      .h2,
+      .tabular-nums.font-extrabold,
+      [class*='text-[28px]'],
+      [class*='text-xl']
+    ) {
+    font-weight: 600;
+  }
+  body:has(.home-page) main :is(.font-bold, .font-extrabold)[class*='text-xl'] {
+    font-weight: 700;
+  }
 }
 
 /* Maxsus imkoniyatlar rejimlari (Header'dagi tugma boshqaradi) */

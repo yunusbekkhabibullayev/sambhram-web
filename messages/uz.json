@@ -262,11 +262,6 @@
     "onPage": "Sahifada"
   },
   "admission": {
-    "formStep": "{n}-qadam: {title}",
-    "formStep1": "Siz haqingizda",
-    "formStep2": "Daraja va yo‘nalish",
-    "formNext": "Davom etish",
-    "formBack": "Orqaga",
     "steps": "Qabul bosqichlari",
     "dates": "Muhim sanalar",
     "documents": "Kerakli hujjatlar",
