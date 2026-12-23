@@ -271,21 +271,30 @@ export default async function AboutPage({ params }: Props) {
                 </h2>
               </div>
               <ul
-                className="relative m-0 grid list-none grid-cols-2 gap-y-9 p-0 max-tab:[&>li:nth-child(2n+1)]:border-l-0 tab:grid-cols-3 tab:max-lap:[&>li:nth-child(3n+1)]:border-l-0 lap:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
+                className="relative m-0 grid list-none grid-cols-2 gap-y-9 p-0 max-tab:gap-x-4 max-tab:gap-y-6 max-tab:rounded-[10px] max-tab:border max-tab:border-white/20 max-tab:bg-white/10 max-tab:p-5 tab:grid-cols-3 tab:max-lap:[&>li:nth-child(3n+1)]:border-l-0 lap:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
                 style={{ '--n': a.facts.length } as CSSProperties}
               >
                 {a.facts.map((f, i) => {
                   const m = (f.value ?? '').match(/^(.*?)(\+?)$/)
+                  // Telefon: bosh sahifadagi "Raqamlarda" kabi — shaffof karta ichida birinchi raqam katta,
+                  // chiziq ostida qolganlari 2 ustunda
+                  const lead = i === 0
                   return (
                     <li
                       key={f.id ?? i}
-                      className={`flex flex-col gap-3 px-3 tab:px-6 ${i > 0 ? 'border-l border-white/[.18]' : ''}`}
+                      className={`flex flex-col gap-3 px-3 max-tab:px-0 tab:px-6 ${i > 0 ? 'border-l border-white/[.18] max-tab:gap-2 max-tab:border-l-0' : ''} ${lead ? 'max-tab:col-span-2 max-tab:border-b max-tab:border-white/25 max-tab:pb-6' : ''}`}
                     >
-                      <span className="text-[32px] leading-none font-extrabold tab:text-[clamp(38px,3vw,48px)] tracking-[-.035em] whitespace-nowrap tabular-nums">
+                      <span
+                        className={`text-[32px] leading-none font-extrabold ${lead ? 'max-tab:text-[48px] max-tab:leading-[.9]' : ''} tab:text-[clamp(38px,3vw,48px)] tracking-[-.035em] whitespace-nowrap tabular-nums`}
+                      >
                         <span data-countup>{m?.[1] ?? f.value}</span>
-                        {m?.[2] && <span className="text-accent-light">{m[2]}</span>}
+                        {m?.[2] && (
+                          <span className="text-accent-light max-tab:text-white">{m[2]}</span>
+                        )}
                       </span>
-                      <span className="text-[13px] leading-[1.4] [overflow-wrap:anywhere] text-white/80 hyphens-auto tab:text-base">
+                      <span
+                        className={`text-[13px] leading-[1.4] [overflow-wrap:anywhere] text-white/80 hyphens-auto tab:text-base ${lead ? 'max-tab:text-base max-tab:text-white/90' : 'max-tab:text-[15px] max-tab:text-white/85'}`}
+                      >
                         {f.label}
                       </span>
                     </li>
