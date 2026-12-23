@@ -63,9 +63,9 @@ export async function generateMetadata({
 
 const a11yScript =
   `try{var a=localStorage.getItem('a11y');if(a)document.documentElement.dataset.a11y=a}catch(e){}` +
-  // Rejim (yorug'/qorong'i/tizim): chizilishdan oldin qo'yiladi — oq rang "miltillamaydi".
-  // Tanlov bo'lmasa (yoki "system") qurilma sozlamasiga qaraladi va u o'zgarsa kuzatiladi.
-  `;(function(){var d=document.documentElement,m=window.matchMedia('(prefers-color-scheme: dark)');function s(){var t;try{t=localStorage.getItem('theme')}catch(e){}d.dataset.theme=t==='dark'||t==='light'?t:m.matches?'dark':'light'}s();m.addEventListener('change',s)})()`
+  // Qorong'i rejim chizilishdan oldin qo'yiladi (oq rang "miltillamaydi"). Odatiy — doim yorug'
+  // (qurilma sozlamasiga qaralmaydi); qorong'i faqat foydalanuvchi o'zi yoqqan bo'lsa.
+  `;try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='dark'?'dark':'light'}catch(e){}`
 
 export default async function LocaleLayout({
   children,

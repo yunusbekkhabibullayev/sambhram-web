@@ -16,6 +16,7 @@ import {
   ChevronRight,
   CloseIcon,
   ContrastIcon,
+  MoonIcon,
   EyeIcon,
   GlobeIcon,
   InfoIcon,
@@ -74,8 +75,6 @@ type Props = {
   socials?: Socials
 }
 
-const A11Y_MODES = ['large', 'contrast', ''] as const
-
 /** Bir nechta rejim birga yoqilishi mumkin: data-a11y="large contrast" */
 const setA11y = (mode: string) => {
   if (mode) document.documentElement.dataset.a11y = mode
@@ -88,61 +87,15 @@ const setA11y = (mode: string) => {
   }
 }
 
-type Theme = 'light' | 'dark' | 'system'
-
-const readTheme = (): Theme => {
+/** Qorong'i rejim: saqlangan tanlov (odatiy — yorug'). <head> skripti ham shu kalitni o'qiydi */
+const setDarkTheme = (on: boolean) => {
+  document.documentElement.dataset.theme = on ? 'dark' : 'light'
   try {
-    const v = localStorage.getItem('theme')
-    return v === 'light' || v === 'dark' ? v : 'system'
+    if (on) localStorage.setItem('theme', 'dark')
+    else localStorage.removeItem('theme')
   } catch {
-    return 'system'
+    /* localStorage yopiq bo'lishi mumkin */
   }
-}
-
-const applyTheme = (v: Theme) => {
-  const dark =
-    v === 'dark' || (v === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-}
-
-/** Yorug' / qorong'i / tizim. "Tizim" — qurilma sozlamasi (o'zgarsa <head> skripti kuzatadi) */
-function ThemeSwitch() {
-  const t = useTranslations('header')
-  // Faqat oyna ochilganda (brauzerda) chiziladi — saqlangan tanlov darhol o'qiladi
-  const [theme, setTheme] = useState<Theme>(readTheme)
-  const choose = (v: Theme) => {
-    setTheme(v)
-    try {
-      if (v === 'system') localStorage.removeItem('theme')
-      else localStorage.setItem('theme', v)
-    } catch {
-      /* localStorage yopiq bo'lishi mumkin */
-    }
-    applyTheme(v)
-  }
-  return (
-    <div className="flex flex-col gap-2 px-1 pb-2">
-      <span className="text-[13px] font-semibold text-subtle">{t('theme')}</span>
-      <div
-        role="radiogroup"
-        aria-label={t('theme')}
-        className="grid grid-cols-3 gap-1 rounded-[10px] bg-soft p-1"
-      >
-        {(['light', 'dark', 'system'] as const).map((v) => (
-          <button
-            key={v}
-            type="button"
-            role="radio"
-            aria-checked={theme === v}
-            onClick={() => choose(v)}
-            className={`h-9 cursor-pointer rounded-lg text-[13px] font-semibold transition-colors ${theme === v ? 'bg-paper text-accent shadow-[0_1px_3px_rgba(0,0,0,.12)]' : 'text-muted hover:text-ink'}`}
-          >
-            {t(v === 'light' ? 'themeLight' : v === 'dark' ? 'themeDark' : 'themeSystem')}
-          </button>
-        ))}
-      </div>
-    </div>
-  )
 }
 
 export function Header({ phone, email, address, hemisUrl, socials }: Props) {
@@ -158,6 +111,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
   // Telefondagi yuqori panel oynalari: aloqa, til, maxsus imkoniyatlar
   const [pop, setPop] = useState<'info' | 'lang' | 'a11y' | null>(null)
   const [a11y, setA11yList] = useState<string[]>([])
+  const [dark, setDark] = useState(false)
 
   // Sahifa almashganda menyu va qidiruvni yopamiz (render paytida, effect'siz).
   const [prevPath, setPrevPath] = useState(pathname)
@@ -168,18 +122,82 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
     setPop(null)
   }
 
+  // Oyna ochilganda joriy holat o'qiladi (qorong'i rejim va maxsus imkoniyatlar)
+  const readA11y = () => {
+    setA11yList((document.documentElement.dataset.a11y ?? '').split(' ').filter(Boolean))
+    setDark(document.documentElement.dataset.theme === 'dark')
+  }
+
   const togglePop = (p: 'info' | 'lang' | 'a11y') => {
-    if (p === 'a11y')
-      setA11yList((document.documentElement.dataset.a11y ?? '').split(' ').filter(Boolean))
+    if (p === 'a11y') readA11y()
     setSearchOpen(false)
     setPop((v) => (v === p ? null : p))
   }
 
   const toggleA11y = (m: string) => {
+    if (m === 'dark') {
+      setDark(!dark)
+      return setDarkTheme(!dark)
+    }
     const next = !m ? [] : a11y.includes(m) ? a11y.filter((x) => x !== m) : [...a11y, m]
     setA11yList(next)
     setA11y(next.join(' '))
+    // "Odatiy ko'rinish" qorong'i rejimni ham o'chiradi
+    if (!m) {
+      setDark(false)
+      setDarkTheme(false)
+    }
   }
+
+  // Maxsus imkoniyatlar: qorong'i rejim, katta shrift, kontrast — bir xil tugmali qatorlar
+  // (telefon yuqori paneli va kompyuter menyusida bir xil)
+  const a11yRows = (
+    <>
+      {(['dark', 'large', 'contrast'] as const).map((m) => {
+        const on = m === 'dark' ? dark : a11y.includes(m)
+        return (
+          <button
+            key={m}
+            type="button"
+            role="switch"
+            aria-checked={on}
+            onClick={() => toggleA11y(m)}
+            className="flex min-h-12 w-full cursor-pointer items-center gap-3 border-b border-line2 px-1 text-left"
+          >
+            <span className="flex size-[34px] flex-none items-center justify-center rounded-[10px] bg-tint font-bold text-accent">
+              {m === 'large' ? (
+                <span className="text-grad text-[13px]">A+</span>
+              ) : m === 'contrast' ? (
+                <ContrastIcon size={18} />
+              ) : (
+                <MoonIcon size={18} />
+              )}
+            </span>
+            <span className="flex-1 text-sm font-semibold text-ink">
+              {m === 'large'
+                ? t('header.a11yLarge')
+                : m === 'contrast'
+                  ? t('header.a11yContrast')
+                  : t('header.themeDark')}
+            </span>
+            {/* O'chiq holatda iz aniq kulrang — oq doiracha ko'rinib turadi */}
+            <span
+              className={`flex h-6 w-10 flex-none rounded-full p-[3px] transition-colors duration-200 ${on ? 'justify-end bg-grad' : 'justify-start bg-subtle/45'}`}
+            >
+              <span className="size-[18px] rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,.25)]" />
+            </span>
+          </button>
+        )
+      })}
+      <button
+        type="button"
+        onClick={() => toggleA11y('')}
+        className="press mt-2 h-[42px] cursor-pointer rounded-[10px] bg-soft text-sm font-bold text-body"
+      >
+        {t('header.a11yReset')}
+      </button>
+    </>
+  )
 
   useEffect(() => {
     if (!pop) return
@@ -263,7 +281,10 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
             <div className="relative">
               <button
                 type="button"
-                onClick={() => setA11yOpen((v) => !v)}
+                onClick={() => {
+                  readA11y()
+                  setA11yOpen((v) => !v)
+                }}
                 aria-expanded={a11yOpen}
                 className="flex h-11 cursor-pointer items-center gap-2 transition-colors hover:text-grad"
               >
@@ -271,27 +292,8 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
                 {t('header.a11y')}
               </button>
               {a11yOpen && (
-                <div className="absolute top-full left-0 z-30 mt-1 flex w-60 flex-col gap-1 rounded-[10px] border border-line bg-paper p-2 shadow-lg">
-                  <div className="pt-1">
-                    <ThemeSwitch />
-                  </div>
-                  {A11Y_MODES.map((m) => (
-                    <button
-                      key={m || 'reset'}
-                      type="button"
-                      onClick={() => {
-                        setA11y(m)
-                        setA11yOpen(false)
-                      }}
-                      className="min-h-11 cursor-pointer rounded-xl px-3 text-left text-sm font-semibold hover:bg-soft"
-                    >
-                      {m === 'large'
-                        ? t('header.a11yLarge')
-                        : m === 'contrast'
-                          ? t('header.a11yContrast')
-                          : t('header.a11yReset')}
-                    </button>
-                  ))}
+                <div className="absolute top-full left-0 z-30 mt-1 flex w-[286px] flex-col gap-1.5 rounded-[10px] border border-line bg-paper p-4 shadow-lg">
+                  {a11yRows}
                 </div>
               )}
             </div>
@@ -603,43 +605,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
             className={`${POPUP} right-3 flex w-[286px] origin-top-right flex-col gap-1.5 p-4 tab:right-8`}
           >
             <span className="mb-1.5 text-[15px] font-bold text-accent-ink">{t('header.a11y')}</span>
-            <ThemeSwitch />
-            {(['large', 'contrast'] as const).map((m) => {
-              const on = a11y.includes(m)
-              return (
-                <button
-                  key={m}
-                  type="button"
-                  role="switch"
-                  aria-checked={on}
-                  onClick={() => toggleA11y(m)}
-                  className="flex min-h-12 w-full cursor-pointer items-center gap-3 border-b border-line2 px-1 text-left"
-                >
-                  <span className="flex size-[34px] flex-none items-center justify-center rounded-[10px] bg-tint font-bold text-accent">
-                    {m === 'large' ? (
-                      <span className="text-grad text-[13px]">A+</span>
-                    ) : (
-                      <ContrastIcon size={18} />
-                    )}
-                  </span>
-                  <span className="flex-1 text-sm font-semibold text-ink">
-                    {m === 'large' ? t('header.a11yLarge') : t('header.a11yContrast')}
-                  </span>
-                  <span
-                    className={`flex h-6 w-10 flex-none rounded-full p-[3px] transition-colors duration-200 ${on ? 'justify-end bg-grad' : 'justify-start bg-line'}`}
-                  >
-                    <span className="size-[18px] rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,.2)]" />
-                  </span>
-                </button>
-              )
-            })}
-            <button
-              type="button"
-              onClick={() => toggleA11y('')}
-              className="press mt-2 h-[42px] cursor-pointer rounded-[10px] bg-soft text-sm font-bold text-body"
-            >
-              {t('header.a11yReset')}
-            </button>
+            {a11yRows}
           </div>
         )}
       </div>

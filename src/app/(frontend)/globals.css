@@ -266,24 +266,28 @@ html[data-a11y~='contrast'] .phd {
   outline: 2px solid #000;
 }
 
-/* Qorong'i rejim: bordo-qora fon, iliq och matn. Qizil tugmalar, sarlavha paneli va qizil bloklar
-   (bg-grad) o'zgarmaydi; qizil matn qorong'i fonda o'qilishi uchun yorqinroq (#EC4459).
-   data-theme sahifa chizilishidan oldin <head> dagi skript bilan qo'yiladi (ThemeScript). */
+/* Qorong'i rejim (karsu.uz kabi): qora emas, neytral grafit — qavat-qavat (sahifa < bo'lim < karta),
+   rang faqat bizning qizil. Qizil tugmalar, sarlavha paneli va qizil bloklar (bg-grad) o'zgarmaydi;
+   qizil matn qorong'i fonda o'qilishi uchun yorqinroq (#F45B6E). Sayt doim yorug' ochiladi —
+   data-theme="dark" faqat foydalanuvchi "Maxsus imkoniyatlar"da yoqsa qo'yiladi (<head> skripti). */
 html[data-theme='dark'] {
   color-scheme: dark;
-  --color-paper: #160a0d;
-  --color-canvas: #160a0d;
-  --color-ink: #f2e9eb;
-  --color-body: #d9cace;
-  --color-muted: #b8a5aa;
-  --color-subtle: #9c878d;
-  --color-soft: #22121a;
-  --color-soft-hover: #2c1820;
-  --color-tint: #3a1520;
-  --color-line: #3a1e26;
-  --color-line2: #2e171e;
-  --color-accent: #ec4459;
-  --color-accent-ink: #ff6b80;
+  --color-paper: #26272d;
+  --color-canvas: #18191d;
+  --color-ink: #ececee;
+  --color-body: #d4d5d9;
+  --color-muted: #b4b6bc;
+  --color-subtle: #a1a3aa;
+  --color-soft: #1f2025;
+  --color-soft-hover: #2e2f36;
+  --color-tint: #3a2328;
+  --color-line: #34353c;
+  --color-line2: #2c2d33;
+  --color-accent: #f45b6e;
+  --color-accent-ink: #ff7a8a;
+}
+html[data-theme='dark'] body {
+  background: #18191d;
 }
 html[data-theme='dark'][data-a11y~='contrast'] {
   --color-body: #fff;
@@ -292,7 +296,7 @@ html[data-theme='dark'][data-a11y~='contrast'] {
   --color-line: #fff;
 }
 html[data-theme='dark'] .text-grad {
-  background-image: linear-gradient(90deg, #ff6b80 0%, #ec4459 100%);
+  background-image: linear-gradient(90deg, #ff7a8a 0%, #f45b6e 100%);
 }
 html[data-theme='dark'] .cms-img,
 html[data-theme='dark'] .ph {
