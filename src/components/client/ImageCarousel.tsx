@@ -29,7 +29,7 @@ export function ImageCarousel({
   })
   if (!images.length) return null
   const btn =
-    'flex size-12 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-accent bg-white text-accent shadow-md transition-colors hover:bg-grad hover:text-white tab:size-14'
+    'flex size-12 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-accent bg-paper text-accent shadow-md transition-colors hover:bg-grad hover:text-white tab:size-14'
 
   return (
     <div className={`relative overflow-hidden bg-soft ${className}`} {...autoplay}>

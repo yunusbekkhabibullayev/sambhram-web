@@ -110,7 +110,7 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
                 >
                   {g.label}
                   <span
-                    className={`inline-flex h-7 min-w-7 items-center justify-center rounded-[7px] px-1.5 text-sm tabular-nums max-tab:hidden ${on ? 'bg-white/20 text-white' : 'bg-white text-subtle'}`}
+                    className={`inline-flex h-7 min-w-7 items-center justify-center rounded-[7px] px-1.5 text-sm tabular-nums max-tab:hidden ${on ? 'bg-white/20 text-white' : 'bg-paper text-subtle'}`}
                   >
                     {n}
                   </span>
@@ -142,7 +142,7 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
                     className="block size-full object-cover object-[50%_22%] transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:scale-[1.04]"
                   />
                   {x.phd && (
-                    <span className="absolute bottom-2 left-2 inline-flex h-6 items-center rounded-md bg-white px-2 text-[13px] font-semibold tab:hidden">
+                    <span className="absolute bottom-2 left-2 inline-flex h-6 items-center rounded-md bg-paper px-2 text-[13px] font-semibold tab:hidden">
                       PhD
                     </span>
                   )}

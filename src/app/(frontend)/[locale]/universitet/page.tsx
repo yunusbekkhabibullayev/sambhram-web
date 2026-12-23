@@ -187,7 +187,7 @@ export default async function AboutPage({ params }: Props) {
         {/* Kompyuter (≥1101px): missiya keng rasm ustida */}
         {a.mission && (
           <section className="wrap section">
-            <div className="relative h-[520px] overflow-hidden bg-ink text-white max-tab:-mx-4 max-tab:flex max-tab:h-auto max-tab:min-h-[440px] max-tab:flex-col max-tab:justify-end">
+            <div className="relative h-[520px] overflow-hidden bg-night text-white max-tab:-mx-4 max-tab:flex max-tab:h-auto max-tab:min-h-[440px] max-tab:flex-col max-tab:justify-end">
               {mediaUrl(a.missionImage, 'hero') && (
                 <Image
                   src={mediaUrl(a.missionImage, 'hero')!}

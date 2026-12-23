@@ -175,7 +175,7 @@ export default async function LifePage({ params }: Props) {
                     )
                     const href = cmsHref(e.link, locale)
                     const cls =
-                      'flex items-center gap-4 rounded-[10px] border border-line bg-white p-3.5'
+                      'flex items-center gap-4 rounded-[10px] border border-line bg-paper p-3.5'
                     return href ? (
                       <SmartLink
                         key={e.id}
@@ -326,7 +326,7 @@ export default async function LifePage({ params }: Props) {
                   >
                     <span
                       aria-hidden="true"
-                      className="text-2xl font-extrabold text-[#8a8d94] tabular-nums max-tab:text-base max-tab:font-bold"
+                      className="text-2xl font-extrabold text-subtle tabular-nums max-tab:text-base max-tab:font-bold"
                     >
                       {String(i + 1).padStart(2, '0')}
                     </span>

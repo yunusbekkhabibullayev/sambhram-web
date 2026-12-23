@@ -187,7 +187,7 @@ export default async function InternationalPage({ params }: Props) {
                 >
                   <span
                     aria-hidden="true"
-                    className="text-xl font-bold text-[#8a8d94] tabular-nums max-tab:text-base"
+                    className="text-xl font-bold text-subtle tabular-nums max-tab:text-base"
                   >
                     {String(i + 1).padStart(2, '0')}
                   </span>
@@ -247,7 +247,7 @@ export default async function InternationalPage({ params }: Props) {
                     ) : (
                       <span
                         aria-hidden="true"
-                        className="flex size-16 items-center justify-center rounded-[10px] border border-line bg-white text-base font-bold max-tab:row-span-2 max-tab:size-12"
+                        className="flex size-16 items-center justify-center rounded-[10px] border border-line bg-paper text-base font-bold max-tab:row-span-2 max-tab:size-12"
                       >
                         <span className="text-grad">{monogram(p.name)}</span>
                       </span>
@@ -277,7 +277,7 @@ export default async function InternationalPage({ params }: Props) {
                 )
                 const cls =
                   // Telefon: kartasiz ro'yxat qatori — logotip chapda, nom/mamlakat va havola o'ngda
-                  'group flex h-full flex-col gap-5 rounded-[10px] border border-line bg-white p-6 transition-[border-color,box-shadow] duration-200 ease-out hover:border-[#f0c8cf] hover:shadow-[0_14px_32px_-22px_rgba(10,10,11,.35)] max-tab:grid max-tab:grid-cols-[48px_minmax(0,1fr)] max-tab:items-center max-tab:gap-x-4 max-tab:gap-y-1.5 max-tab:rounded-none max-tab:border-x-0! max-tab:border-b-0! max-tab:px-0 max-tab:py-4 max-tab:shadow-none'
+                  'group flex h-full flex-col gap-5 rounded-[10px] border border-line bg-paper p-6 transition-[border-color,box-shadow] duration-200 ease-out hover:border-accent/30 hover:shadow-[0_14px_32px_-22px_rgba(10,10,11,.35)] max-tab:grid max-tab:grid-cols-[48px_minmax(0,1fr)] max-tab:items-center max-tab:gap-x-4 max-tab:gap-y-1.5 max-tab:rounded-none max-tab:border-x-0! max-tab:border-b-0! max-tab:px-0 max-tab:py-4 max-tab:shadow-none'
                 return (
                   <li key={p.id} data-reveal>
                     {p.url ? (
@@ -317,7 +317,7 @@ export default async function InternationalPage({ params }: Props) {
                 >
                   <span
                     aria-hidden="true"
-                    className="text-2xl font-extrabold text-[#8a8d94] tabular-nums max-tab:text-base max-tab:font-bold"
+                    className="text-2xl font-extrabold text-subtle tabular-nums max-tab:text-base max-tab:font-bold"
                   >
                     {String(i + 1).padStart(2, '0')}
                   </span>

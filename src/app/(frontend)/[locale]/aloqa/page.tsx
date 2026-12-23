@@ -302,7 +302,7 @@ export default async function ContactPage({ params }: Props) {
                 />
               )}
               {/* Xarita ustida universitet belgisi — o'ng yuqorida, Google belgisini yopmaydi */}
-              <div className="pointer-events-none absolute top-4 right-4 flex items-center gap-3 bg-white py-3 pr-5 pl-3 shadow-[0_12px_32px_-16px_rgba(10,10,11,.4)] max-tab:hidden tab:top-6 tab:right-6">
+              <div className="pointer-events-none absolute top-4 right-4 flex items-center gap-3 bg-paper py-3 pr-5 pl-3 shadow-[0_12px_32px_-16px_rgba(10,10,11,.4)] max-tab:hidden tab:top-6 tab:right-6">
                 <Image
                   src={roundLogo}
                   alt=""

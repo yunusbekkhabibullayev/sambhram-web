@@ -248,7 +248,7 @@ export async function Footer({ locale }: { locale: Locale }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex size-10 items-center justify-center rounded-[10px] bg-white/12 text-white transition-colors duration-150 ease-out hover:bg-white hover:text-accent"
+                  className="flex size-10 items-center justify-center rounded-[10px] bg-white/12 text-white transition-colors duration-150 ease-out hover:bg-white hover:text-[#b3132b]"
                 >
                   <Icon size={18} />
                 </a>
@@ -256,7 +256,7 @@ export async function Footer({ locale }: { locale: Locale }) {
             )}
             <a
               href="#"
-              className="sweep ml-2 flex h-10 items-center gap-2 rounded-[10px] border border-white/35 px-4 text-sm font-semibold transition-colors duration-150 ease-out hover:bg-white hover:text-accent"
+              className="sweep ml-2 flex h-10 items-center gap-2 rounded-[10px] border border-white/35 px-4 text-sm font-semibold transition-colors duration-150 ease-out hover:bg-white hover:text-[#b3132b]"
             >
               {t('footer.toTop')}
               <svg

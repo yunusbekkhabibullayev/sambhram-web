@@ -45,7 +45,7 @@ function Success({
       </span>
       <div className="text-2xl font-extrabold">{title}</div>
       <div className="max-w-[480px] text-[15px] leading-[1.6] text-muted">{text}</div>
-      <button type="button" onClick={onAgain} className="btn btn-outline cursor-pointer bg-white">
+      <button type="button" onClick={onAgain} className="btn btn-outline cursor-pointer bg-paper">
         {again}
       </button>
     </div>
@@ -90,8 +90,8 @@ export function AdmissionForm({
 
 // Kompyuter ko'rinishidagi maydon va yorliq uslubi
 const dInput =
-  'h-16 rounded-[10px] border-[#D9DDE3] px-5 text-lg max-tab:h-[52px] max-tab:px-4 max-tab:text-base transition-[border-color,box-shadow] duration-150 ease-out focus:border-accent focus:shadow-[0_0_0_4px_rgba(179,19,43,.12)] placeholder:text-[#9CA3AF]'
-const dLabel = 'field gap-2.5 text-lg text-[#374151] max-tab:gap-2 max-tab:text-[15px]'
+  'h-16 rounded-[10px] border-line px-5 text-lg max-tab:h-[52px] max-tab:px-4 max-tab:text-base transition-[border-color,box-shadow] duration-150 ease-out focus:border-accent focus:shadow-[0_0_0_4px_rgba(179,19,43,.12)] placeholder:text-subtle'
+const dLabel = 'field gap-2.5 text-lg text-body max-tab:gap-2 max-tab:text-[15px]'
 const Req = () => (
   <span aria-hidden="true" className="text-grad">
     {' '}
@@ -204,7 +204,7 @@ function AdmissionFormInner({
       {desktop ? (
         // Daraja: ikkita katta tugma (radio) — bitta bosish bilan tanlanadi; telefonda tagi chizilgan tablar
         <fieldset className={`col-span-full m-0 flex flex-col gap-2.5 border-0 p-0 ${o.level}`}>
-          <legend className="mb-2.5 p-0 text-lg font-semibold text-[#374151] max-tab:mb-2 max-tab:text-[15px]">
+          <legend className="mb-2.5 p-0 text-lg font-semibold text-body max-tab:mb-2 max-tab:text-[15px]">
             {t('admission.level')}
             <Req />
           </legend>
@@ -212,7 +212,7 @@ function AdmissionFormInner({
             {(['bachelor', 'master'] as const).map((l) => (
               <label
                 key={l}
-                className="group flex cursor-pointer items-center justify-center rounded-[10px] text-lg font-semibold text-[#4B5563] max-tab:text-[15px] transition-[background-color,color,box-shadow] duration-150 ease-out hover:text-ink has-[:checked]:bg-white has-[:checked]:font-bold has-[:checked]:shadow-[0_1px_3px_rgba(16,24,40,.12)] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent max-tab:-mb-px max-tab:rounded-none max-tab:border-b-2 max-tab:border-transparent max-tab:has-[:checked]:border-accent max-tab:has-[:checked]:bg-transparent max-tab:has-[:checked]:shadow-none"
+                className="group flex cursor-pointer items-center justify-center rounded-[10px] text-lg font-semibold text-muted max-tab:text-[15px] transition-[background-color,color,box-shadow] duration-150 ease-out hover:text-ink has-[:checked]:bg-paper has-[:checked]:font-bold has-[:checked]:shadow-[0_1px_3px_rgba(16,24,40,.12)] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent max-tab:-mb-px max-tab:rounded-none max-tab:border-b-2 max-tab:border-transparent max-tab:has-[:checked]:border-accent max-tab:has-[:checked]:bg-transparent max-tab:has-[:checked]:shadow-none"
               >
                 <input
                   type="radio"

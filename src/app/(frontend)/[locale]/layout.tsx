@@ -61,7 +61,11 @@ export async function generateMetadata({
   }
 }
 
-const a11yScript = `try{var a=localStorage.getItem('a11y');if(a)document.documentElement.dataset.a11y=a}catch(e){}`
+const a11yScript =
+  `try{var a=localStorage.getItem('a11y');if(a)document.documentElement.dataset.a11y=a}catch(e){}` +
+  // Rejim (yorug'/qorong'i/tizim): chizilishdan oldin qo'yiladi — oq rang "miltillamaydi".
+  // Tanlov bo'lmasa (yoki "system") qurilma sozlamasiga qaraladi va u o'zgarsa kuzatiladi.
+  `;(function(){var d=document.documentElement,m=window.matchMedia('(prefers-color-scheme: dark)');function s(){var t;try{t=localStorage.getItem('theme')}catch(e){}d.dataset.theme=t==='dark'||t==='light'?t:m.matches?'dark':'light'}s();m.addEventListener('change',s)})()`
 
 export default async function LocaleLayout({
   children,
@@ -91,7 +95,7 @@ export default async function LocaleLayout({
       <body style={{ '--accent': accent } as CSSProperties}>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-3 focus:font-bold"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-paper focus:text-ink focus:px-4 focus:py-3 focus:font-bold"
         >
           {t('skip')}
         </a>

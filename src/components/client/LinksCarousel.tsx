@@ -63,7 +63,7 @@ export function LinksCarousel({
   })
 
   const arrow =
-    'flex size-11 cursor-pointer items-center justify-center rounded-xl border border-line bg-white text-ink transition-colors hover:border-accent hover:text-accent disabled:cursor-default disabled:opacity-40 disabled:hover:border-line disabled:hover:text-ink'
+    'flex size-11 cursor-pointer items-center justify-center rounded-xl border border-line bg-paper text-ink transition-colors hover:border-accent hover:text-accent disabled:cursor-default disabled:opacity-40 disabled:hover:border-line disabled:hover:text-ink'
 
   return (
     <div className={className} {...autoplay}>

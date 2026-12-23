@@ -194,11 +194,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   className="object-cover object-[62%_50%] contrast-[1.06] saturate-[1.08]"
                 />
               )}
-              <span className="absolute bottom-0 left-0 flex items-center gap-2.5 bg-white px-[18px] py-3.5">
+              <span className="absolute bottom-0 left-0 flex items-center gap-2.5 bg-paper px-[18px] py-3.5">
                 <b className="text-[28px] leading-none font-extrabold tracking-[-0.02em] text-grad tabular-nums max-tab:text-[32px]">
                   2021
                 </b>
-                <span className="max-w-[90px] text-[13px] leading-[1.3] font-semibold text-[#374151]">
+                <span className="max-w-[90px] text-[13px] leading-[1.3] font-semibold text-body">
                   {t('home.aboutSince')}
                 </span>
               </span>
@@ -212,7 +212,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   {t('home.aboutName')}
                 </h2>
               </div>
-              <p className="m-0 max-w-[40ch] text-[20px] leading-[1.55] font-semibold text-pretty text-[#1F2937] max-tab:text-base max-tab:font-normal">
+              <p className="m-0 max-w-[40ch] text-[20px] leading-[1.55] font-semibold text-pretty text-ink max-tab:text-base max-tab:font-normal">
                 {t('home.aboutLead')}
               </p>
               <dl className="m-0 border-b border-line">
@@ -221,12 +221,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     key={r.label}
                     className="grid grid-cols-[150px_minmax(0,1fr)] gap-6 border-t border-line py-4 max-tab:grid-cols-[108px_minmax(0,1fr)] max-tab:gap-3 max-tab:py-3.5"
                   >
-                    <dt className="pt-[3px] text-[13px] font-semibold tracking-[.08em] text-[#6B7280] uppercase">
+                    <dt className="pt-[3px] text-[13px] font-semibold tracking-[.08em] text-subtle uppercase">
                       {r.label}
                     </dt>
                     <dd className="m-0 flex flex-col gap-[3px]">
                       <b className="text-[17px] font-bold text-ink max-tab:text-base">{r.value}</b>
-                      <span className="text-sm text-[#6B7280] max-tab:text-[13px]">{r.note}</span>
+                      <span className="text-sm text-subtle max-tab:text-[13px]">{r.note}</span>
                     </dd>
                   </div>
                 ))}
@@ -259,7 +259,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 {t('home.statsEyebrow')}
               </span>
               <h2 className="h2">{t('home.stats')}</h2>
-              <p className="m-0 max-w-[60ch] text-[17px] leading-relaxed text-pretty text-[#4B5563] max-tab:text-base max-tab:text-white/85">
+              <p className="m-0 max-w-[60ch] text-[17px] leading-relaxed text-pretty text-muted max-tab:text-base max-tab:text-white/85">
                 {t('home.statsLead')}
               </p>
             </div>
@@ -334,7 +334,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                       <div
                         key={s.id}
                         data-reveal
-                        className="keep-bg flex flex-col gap-3 rounded-[10px] border border-line bg-white px-8 pt-7 pb-5 max-tab:border-white/20 max-tab:bg-white/10 max-tab:text-white max-tab:px-5 max-tab:pt-5 max-tab:pb-4"
+                        className="keep-bg flex flex-col gap-3 rounded-[10px] border border-line bg-paper px-8 pt-7 pb-5 max-tab:border-white/20 max-tab:bg-white/10 max-tab:text-white max-tab:px-5 max-tab:pt-5 max-tab:pb-4"
                       >
                         <p className="m-0 flex items-baseline gap-3 max-tab:gap-2">
                           <span
@@ -375,7 +375,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                             {s.items.map((x, i) => (
                               <li
                                 key={x}
-                                className="flex items-center gap-2.5 border-t border-line py-2 text-[15px] font-semibold text-[#374151] max-tab:border-white/20 max-tab:py-2.5 max-tab:text-white"
+                                className="flex items-center gap-2.5 border-t border-line py-2 text-[15px] font-semibold text-body max-tab:border-white/20 max-tab:py-2.5 max-tab:text-white"
                               >
                                 <span className="w-[22px] flex-none font-bold text-grad tabular-nums max-tab:bg-none! max-tab:text-white/70!">
                                   {String(i + 1).padStart(2, '0')}
@@ -442,7 +442,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     {quoteHead}
                   </blockquote>
                   {quoteRest && (
-                    <p className="m-0 text-[15px] leading-[1.65] text-[#4B5563]">{quoteRest}</p>
+                    <p className="m-0 text-[15px] leading-[1.65] text-muted">{quoteRest}</p>
                   )}
                 </div>
               )}
@@ -474,7 +474,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     </blockquote>
                   )}
                   {quoteRest && (
-                    <p className="m-0 max-w-[58ch] text-lg leading-[1.65] text-[#4B5563] max-tab:text-base nav:text-xl">
+                    <p className="m-0 max-w-[58ch] text-lg leading-[1.65] text-muted max-tab:text-base nav:text-xl">
                       {quoteRest}
                     </p>
                   )}
@@ -485,7 +485,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                       <span className="text-lg leading-tight font-bold text-ink">
                         {rector.name}
                       </span>
-                      <span className="text-[15px] text-[#6B7280]">{t('home.rectorRole')}</span>
+                      <span className="text-[15px] text-subtle">{t('home.rectorRole')}</span>
                     </span>
                     <Link href="/universitet#rahbariyat" className="link-more min-h-11">
                       {t('home.aboutLeadership')}
@@ -519,7 +519,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   {t('home.programsEyebrow')}
                 </span>
                 <h2 className="h2">{t('home.programsHeading')}</h2>
-                <p className="m-0 max-w-[62ch] text-[17px] leading-relaxed text-pretty text-[#4B5563] max-tab:text-base">
+                <p className="m-0 max-w-[62ch] text-[17px] leading-relaxed text-pretty text-muted max-tab:text-base">
                   {t('home.programsIntro', {
                     bachelor: programs.docs.filter((p) => p.level !== 'master').length,
                     master: programs.docs.filter((p) => p.level === 'master').length,
@@ -544,9 +544,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                       {t(lv === 'master' ? 'common.master' : 'common.bachelor')} · {group[0].years}{' '}
                       {t('common.years')}
                     </span>
-                    <ul className="keep-bg m-0 list-none overflow-hidden rounded-[10px] border border-line bg-white p-0">
+                    <ul className="keep-bg m-0 list-none overflow-hidden rounded-[10px] border border-line bg-paper p-0">
                       {group.map((p) => (
-                        <li key={p.id} className="border-t border-[#EEF0F3] first:border-t-0">
+                        <li key={p.id} className="border-t border-line2 first:border-t-0">
                           <Link
                             href={`/talim/${p.slug}`}
                             className="press flex min-h-[72px] items-center gap-3.5 p-4"
@@ -588,16 +588,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     <span className="flex flex-col gap-1.5">
                       <span className="text-xl leading-snug font-bold text-ink">{p.title}</span>
                       {p.summary && (
-                        <span className="text-[15px] leading-normal text-[#4B5563]">
-                          {p.summary}
-                        </span>
+                        <span className="text-[15px] leading-normal text-muted">{p.summary}</span>
                       )}
                     </span>
                     <span className="flex flex-col gap-0.5 max-lap:hidden">
                       <span className="text-base font-bold text-ink tabular-nums">
                         {p.years} {t('common.years')}
                       </span>
-                      <span className="text-sm text-[#6B7280]">
+                      <span className="text-sm text-subtle">
                         {p.level === 'master' ? t('common.master') : t('common.bachelor')} ·{' '}
                         {t('home.programsForm')}
                       </span>
@@ -655,12 +653,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                       <span className="text-[15px] font-bold text-ink">
                         {t('home.reelsVideos')}
                       </span>
-                      <span className="text-[13px] text-[#6B7280]">{t('home.reelsSource')}</span>
+                      <span className="text-[13px] text-subtle">{t('home.reelsSource')}</span>
                     </span>
                   </span>
                   <span aria-hidden="true" className="h-px bg-line tab:h-10 tab:w-px" />
                   <span className="flex flex-col gap-1">
-                    <span className="text-sm text-[#4B5563] max-tab:text-[13px]">
+                    <span className="text-sm text-muted max-tab:text-[13px]">
                       {t('home.reelsSubs')}: <strong className="text-ink">1 160+</strong>
                       <span aria-hidden="true"> · </span>
                       {t('home.reelsPhotos')}: <strong className="text-ink">5 660+</strong>
@@ -694,7 +692,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     {t('home.newsEyebrow')}
                   </span>
                   <h2 className="h2">{t('home.newsHeading')}</h2>
-                  <p className="m-0 max-w-[62ch] text-[17px] leading-relaxed text-pretty text-[#4B5563] max-tab:text-base">
+                  <p className="m-0 max-w-[62ch] text-[17px] leading-relaxed text-pretty text-muted max-tab:text-base">
                     {t('home.newsLead')}
                   </p>
                 </div>
@@ -719,14 +717,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                       <span className="text-[13px] tracking-[.06em] text-grad uppercase">
                         {mainNews.categoryLabel}
                       </span>
-                      <span aria-hidden="true" className="size-[3px] rounded-full bg-[#9CA3AF]" />
-                      <span className="font-semibold text-[#6B7280]">{mainNews.date}</span>
+                      <span aria-hidden="true" className="size-[3px] rounded-full bg-subtle" />
+                      <span className="font-semibold text-subtle">{mainNews.date}</span>
                     </span>
                     <span className="text-[30px] leading-[1.22] font-extrabold tracking-[-0.015em] text-balance text-ink max-tab:text-xl transition-colors duration-150 group-hover:text-grad group-focus-visible:text-grad">
                       {newsTitle(mainNews.title)}
                     </span>
                     {mainNews.excerpt && (
-                      <span className="line-clamp-2 text-[17px] leading-relaxed text-[#4B5563] max-tab:text-[15px]">
+                      <span className="line-clamp-2 text-[17px] leading-relaxed text-muted max-tab:text-[15px]">
                         {newsTitle(mainNews.excerpt)}
                       </span>
                     )}
@@ -755,9 +753,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                               </span>
                               <span
                                 aria-hidden="true"
-                                className="size-[3px] rounded-full bg-[#9CA3AF]"
+                                className="size-[3px] rounded-full bg-subtle"
                               />
-                              <span className="font-semibold text-[#6B7280]">{n.date}</span>
+                              <span className="font-semibold text-subtle">{n.date}</span>
                             </span>
                             <span className="line-clamp-3 text-lg leading-[1.35] font-bold text-ink max-tab:text-base transition-colors duration-150 group-hover:text-grad group-focus-visible:text-grad">
                               {newsTitle(n.title)}
@@ -786,7 +784,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                       {t('home.partnersEyebrow')}
                     </span>
                     <h2 className="h2">{t('home.partnersTitle')}</h2>
-                    <p className="m-0 max-w-[62ch] text-[17px] leading-relaxed text-pretty text-[#4B5563] max-tab:text-base">
+                    <p className="m-0 max-w-[62ch] text-[17px] leading-relaxed text-pretty text-muted max-tab:text-base">
                       {t('home.partnersLead', {
                         countries: new Set(
                           partners.docs
@@ -803,12 +801,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   </Link>
                 </div>
                 {/* Telefon: ro'yxat — logotip, nom, mamlakat; memorandum bo'lsa strelka bilan PDF ochiladi */}
-                <ul className="m-0 list-none border-b border-[#EEF0F3] p-0 tab:hidden">
+                <ul className="m-0 list-none border-b border-line2 p-0 tab:hidden">
                   {partners.docs.map((p) => {
                     const logo = mediaUrl(p.logo)
                     const body = (
                       <>
-                        <span className="flex size-[52px] flex-none items-center justify-center rounded-xl border border-line bg-white">
+                        <span className="flex size-[52px] flex-none items-center justify-center rounded-xl border border-line bg-paper">
                           {logo ? (
                             <Image
                               src={logo}
@@ -838,7 +836,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                       </>
                     )
                     return (
-                      <li key={p.id} className="border-t border-[#EEF0F3]">
+                      <li key={p.id} className="border-t border-line2">
                         {p.url ? (
                           <a
                             href={p.url}
@@ -890,7 +888,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     {t('home.faqTag')}
                   </span>
                   <h2 className="h2">{t('home.faqHeading')}</h2>
-                  <p className="m-0 text-[17px] leading-relaxed text-pretty text-[#4B5563] max-tab:text-base">
+                  <p className="m-0 text-[17px] leading-relaxed text-pretty text-muted max-tab:text-base">
                     {t('home.faqLead')}
                   </p>
                 </div>
@@ -935,7 +933,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   <div className="flex flex-col gap-3">
                     <a
                       href="#ariza"
-                      className="flex h-[52px] items-center justify-center gap-2.5 rounded-xl bg-white text-[15px] font-bold text-accent transition-colors duration-150 ease-out hover:bg-tint"
+                      className="flex h-[52px] items-center justify-center gap-2.5 rounded-xl bg-white text-[15px] font-bold text-[#b3132b] transition-colors duration-150 ease-out hover:bg-tint"
                     >
                       <span className="text-grad">{t('home.applyNow')}</span>
                       <ArrowRight size={18} />
@@ -962,7 +960,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 />
                 <Link
                   href="/qabul"
-                  className="mt-6 inline-flex min-h-11 items-center gap-2 self-start text-[15px] font-bold text-grad transition-colors duration-150 ease-out hover:text-[#8F0F22] max-tab:hidden"
+                  className="mt-6 inline-flex min-h-11 items-center gap-2 self-start text-[15px] font-bold text-grad transition-colors duration-150 ease-out hover:text-accent-ink max-tab:hidden"
                 >
                   {t('home.faqMore')}
                   <ArrowRight size={18} />

@@ -67,7 +67,7 @@ export function ProgramsCatalog({ rows, note }: { rows: CatalogRow[]; note?: str
               >
                 {o.label}
                 <span
-                  className={`min-w-[22px] rounded-md px-1.5 py-0.5 text-center text-[13px] tabular-nums max-tab:hidden ${on ? 'bg-white/20' : 'bg-white text-muted'}`}
+                  className={`min-w-[22px] rounded-md px-1.5 py-0.5 text-center text-[13px] tabular-nums max-tab:hidden ${on ? 'bg-white/20' : 'bg-paper text-muted'}`}
                 >
                   {o.n}
                 </span>

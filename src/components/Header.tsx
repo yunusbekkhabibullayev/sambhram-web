@@ -59,7 +59,7 @@ const MOBILE_NAV = [
 const TOP_BTN =
   "relative flex size-8 flex-none cursor-pointer items-center justify-center rounded-lg text-white/90 transition-colors before:absolute before:-inset-1.5 before:content-['']"
 const POPUP =
-  'absolute top-[46px] z-30 rounded-[10px] bg-white p-2 text-ink shadow-[0_12px_32px_rgba(17,24,39,.18),0_0_0_1px_rgba(17,24,39,.04)] transition-[opacity,scale] duration-150 ease-out starting:scale-95 starting:opacity-0'
+  'absolute top-[46px] z-30 rounded-[10px] bg-paper p-2 text-ink shadow-[0_12px_32px_rgba(17,24,39,.18),0_0_0_1px_rgba(17,24,39,.04)] transition-[opacity,scale] duration-150 ease-out starting:scale-95 starting:opacity-0'
 
 /** Tillar o'z nomi bilan */
 const LANG_NAMES = { uz: 'O‘zbekcha', en: 'English', ru: 'Русский' } as const
@@ -86,6 +86,63 @@ const setA11y = (mode: string) => {
   } catch {
     /* localStorage yopiq bo'lishi mumkin */
   }
+}
+
+type Theme = 'light' | 'dark' | 'system'
+
+const readTheme = (): Theme => {
+  try {
+    const v = localStorage.getItem('theme')
+    return v === 'light' || v === 'dark' ? v : 'system'
+  } catch {
+    return 'system'
+  }
+}
+
+const applyTheme = (v: Theme) => {
+  const dark =
+    v === 'dark' || (v === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+}
+
+/** Yorug' / qorong'i / tizim. "Tizim" — qurilma sozlamasi (o'zgarsa <head> skripti kuzatadi) */
+function ThemeSwitch() {
+  const t = useTranslations('header')
+  // Faqat oyna ochilganda (brauzerda) chiziladi — saqlangan tanlov darhol o'qiladi
+  const [theme, setTheme] = useState<Theme>(readTheme)
+  const choose = (v: Theme) => {
+    setTheme(v)
+    try {
+      if (v === 'system') localStorage.removeItem('theme')
+      else localStorage.setItem('theme', v)
+    } catch {
+      /* localStorage yopiq bo'lishi mumkin */
+    }
+    applyTheme(v)
+  }
+  return (
+    <div className="flex flex-col gap-2 px-1 pb-2">
+      <span className="text-[13px] font-semibold text-subtle">{t('theme')}</span>
+      <div
+        role="radiogroup"
+        aria-label={t('theme')}
+        className="grid grid-cols-3 gap-1 rounded-[10px] bg-soft p-1"
+      >
+        {(['light', 'dark', 'system'] as const).map((v) => (
+          <button
+            key={v}
+            type="button"
+            role="radio"
+            aria-checked={theme === v}
+            onClick={() => choose(v)}
+            className={`h-9 cursor-pointer rounded-lg text-[13px] font-semibold transition-colors ${theme === v ? 'bg-paper text-accent shadow-[0_1px_3px_rgba(0,0,0,.12)]' : 'text-muted hover:text-ink'}`}
+          >
+            {t(v === 'light' ? 'themeLight' : v === 'dark' ? 'themeDark' : 'themeSystem')}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
 }
 
 export function Header({ phone, email, address, hemisUrl, socials }: Props) {
@@ -175,7 +232,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
 
   return (
     // Telefonda logotip qatori yuqorida qotib turadi; 41px yuqori panel esa suriladi
-    <div className="bg-white max-lap:sticky max-lap:-top-[41px] max-lap:z-40 max-lap:bg-grad">
+    <div className="bg-paper max-lap:sticky max-lap:-top-[41px] max-lap:z-40 max-lap:bg-grad">
       {/* Yuqori panel — desktop */}
       {/* Chiziq kontent kengligida (hero bilan bir xil), padding'ga chiqmaydi */}
       <div className="wrap hidden nav:block">
@@ -214,7 +271,10 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
                 {t('header.a11y')}
               </button>
               {a11yOpen && (
-                <div className="absolute top-full left-0 z-30 mt-1 flex w-56 flex-col gap-1 rounded-[10px] border border-line bg-white p-2 shadow-lg">
+                <div className="absolute top-full left-0 z-30 mt-1 flex w-60 flex-col gap-1 rounded-[10px] border border-line bg-paper p-2 shadow-lg">
+                  <div className="pt-1">
+                    <ThemeSwitch />
+                  </div>
                   {A11Y_MODES.map((m) => (
                     <button
                       key={m || 'reset'}
@@ -281,7 +341,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
               type="button"
               onClick={() => setSearchOpen(false)}
               aria-label={t('header.closeSearch')}
-              className="press flex size-12 flex-none cursor-pointer items-center justify-center rounded-xl border border-line bg-white transition-colors duration-150 ease-out hover:border-ink/30"
+              className="press flex size-12 flex-none cursor-pointer items-center justify-center rounded-xl border border-line bg-paper transition-colors duration-150 ease-out hover:border-ink/30"
             >
               <CloseIcon />
             </button>
@@ -495,7 +555,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
                   key={href}
                   href={href}
                   {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="flex min-h-10 items-center gap-3 rounded-lg px-2.5 text-sm font-medium text-[#1F2937] transition-colors active:bg-soft"
+                  className="flex min-h-10 items-center gap-3 rounded-lg px-2.5 text-sm font-medium text-ink transition-colors active:bg-soft"
                 >
                   <Icon size={18} className="flex-none text-accent" />
                   {label}
@@ -504,7 +564,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
             {address && (
               <Link
                 href="/aloqa"
-                className="flex min-h-10 items-center gap-3 rounded-lg px-2.5 py-2 text-sm font-medium text-[#1F2937] transition-colors active:bg-soft"
+                className="flex min-h-10 items-center gap-3 rounded-lg px-2.5 py-2 text-sm font-medium text-ink transition-colors active:bg-soft"
               >
                 <PinIcon size={18} className="flex-none text-accent" />
                 {address}
@@ -528,7 +588,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
                   hrefLang={l}
                   aria-current={on ? 'true' : undefined}
                   onClick={() => setPop(null)}
-                  className={`flex h-[42px] items-center gap-3 rounded-[10px] px-2.5 text-sm ${on ? 'bg-tint font-bold text-[#8F0F22]' : 'font-medium text-[#1F2937]'}`}
+                  className={`flex h-[42px] items-center gap-3 rounded-[10px] px-2.5 text-sm ${on ? 'bg-tint font-bold text-accent-ink' : 'font-medium text-ink'}`}
                 >
                   <LangFlag locale={l} />
                   <span className="flex-1">{LANG_NAMES[l]}</span>
@@ -542,7 +602,8 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
           <div
             className={`${POPUP} right-3 flex w-[286px] origin-top-right flex-col gap-1.5 p-4 tab:right-8`}
           >
-            <span className="mb-1.5 text-[15px] font-bold text-[#8F0F22]">{t('header.a11y')}</span>
+            <span className="mb-1.5 text-[15px] font-bold text-accent-ink">{t('header.a11y')}</span>
+            <ThemeSwitch />
             {(['large', 'contrast'] as const).map((m) => {
               const on = a11y.includes(m)
               return (
@@ -552,7 +613,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
                   role="switch"
                   aria-checked={on}
                   onClick={() => toggleA11y(m)}
-                  className="flex min-h-12 w-full cursor-pointer items-center gap-3 border-b border-[#F3F4F6] px-1 text-left"
+                  className="flex min-h-12 w-full cursor-pointer items-center gap-3 border-b border-line2 px-1 text-left"
                 >
                   <span className="flex size-[34px] flex-none items-center justify-center rounded-[10px] bg-tint font-bold text-accent">
                     {m === 'large' ? (
@@ -561,11 +622,11 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
                       <ContrastIcon size={18} />
                     )}
                   </span>
-                  <span className="flex-1 text-sm font-semibold text-[#1F2937]">
+                  <span className="flex-1 text-sm font-semibold text-ink">
                     {m === 'large' ? t('header.a11yLarge') : t('header.a11yContrast')}
                   </span>
                   <span
-                    className={`flex h-6 w-10 flex-none rounded-full p-[3px] transition-colors duration-200 ${on ? 'justify-end bg-grad' : 'justify-start bg-[#D1D5DB]'}`}
+                    className={`flex h-6 w-10 flex-none rounded-full p-[3px] transition-colors duration-200 ${on ? 'justify-end bg-grad' : 'justify-start bg-line'}`}
                   >
                     <span className="size-[18px] rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,.2)]" />
                   </span>
@@ -575,7 +636,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
             <button
               type="button"
               onClick={() => toggleA11y('')}
-              className="press mt-2 h-[42px] cursor-pointer rounded-[10px] bg-soft text-sm font-bold text-[#374151]"
+              className="press mt-2 h-[42px] cursor-pointer rounded-[10px] bg-soft text-sm font-bold text-body"
             >
               {t('header.a11yReset')}
             </button>
@@ -595,7 +656,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
               key={n.key}
               href={n.href}
               aria-current={isActive(n.href) ? 'page' : undefined}
-              className={`flex min-h-[52px] items-center justify-between border-b border-[#F0F1F4] text-[17px] font-bold`}
+              className={`flex min-h-[52px] items-center justify-between border-b border-line2 text-[17px] font-bold`}
             >
               <span className={isActive(n.href) ? 'text-grad' : ''}>{t(`nav.${n.key}`)}</span>
               <ChevronRight size={16} className="text-subtle" />
@@ -630,7 +691,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
           <nav
             id="mobile-menu"
             aria-label={t('header.mobileMenu')}
-            className="fixed inset-y-0 left-0 z-50 w-[315px] max-w-[88vw] overflow-y-auto overscroll-contain bg-white px-5 pb-[calc(28px+env(safe-area-inset-bottom))] shadow-[12px_0_32px_rgba(20,4,8,.22)] [scrollbar-width:none] transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] lap:hidden starting:-translate-x-full motion-reduce:transition-none"
+            className="fixed inset-y-0 left-0 z-50 w-[315px] max-w-[88vw] overflow-y-auto overscroll-contain bg-paper px-5 pb-[calc(28px+env(safe-area-inset-bottom))] shadow-[12px_0_32px_rgba(20,4,8,.22)] [scrollbar-width:none] transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] lap:hidden starting:-translate-x-full motion-reduce:transition-none"
           >
             {/* Tepasi qizil fonda: oq doiradagi gerb va ikki qatorda universitet nomi */}
             <div className="-mx-5 flex h-[76px] items-center gap-2.5 bg-grad pt-[env(safe-area-inset-top)] pr-3 pl-5 text-white">
@@ -684,12 +745,12 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
                     <Link
                       href={href}
                       aria-current={on ? 'page' : undefined}
-                      className={`press flex min-h-12 w-full items-center justify-between gap-2 rounded-xl px-3 py-3 text-left text-[15px] leading-[1.3] transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${on ? 'bg-tint font-bold' : 'font-semibold text-[#111827]'}`}
+                      className={`press flex min-h-12 w-full items-center justify-between gap-2 rounded-xl px-3 py-3 text-left text-[15px] leading-[1.3] transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${on ? 'bg-tint font-bold' : 'font-semibold text-ink'}`}
                     >
                       <span className={on ? 'text-grad' : ''}>{t(`nav.${key}`)}</span>
                       <ChevronRight
                         size={16}
-                        className={`flex-none ${on ? 'text-accent' : 'text-[#9CA3AF]'}`}
+                        className={`flex-none ${on ? 'text-accent' : 'text-subtle'}`}
                       />
                     </Link>
                   </li>

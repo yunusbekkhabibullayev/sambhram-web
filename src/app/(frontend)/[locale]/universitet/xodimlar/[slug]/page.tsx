@@ -415,7 +415,7 @@ function AsideBlocks({ s, locale, t }: { s: StaffMember; locale: Locale; t: Tr }
   return (
     <>
       {d.subjects?.length ? (
-        <div className="flex flex-col gap-3.5 rounded-[10px] border border-line bg-white p-5 max-tab:rounded-none max-tab:border-x-0! max-tab:border-b-0! max-tab:px-0 max-tab:pb-0 lap:gap-[18px] lap:p-7">
+        <div className="flex flex-col gap-3.5 rounded-[10px] border border-line bg-paper p-5 max-tab:rounded-none max-tab:border-x-0! max-tab:border-b-0! max-tab:px-0 max-tab:pb-0 lap:gap-[18px] lap:p-7">
           <h2 className="m-0 text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
             {t('staff.subjects')}
           </h2>
@@ -444,7 +444,7 @@ function AsideBlocks({ s, locale, t }: { s: StaffMember; locale: Locale; t: Tr }
         </div>
       ) : null}
       {d.areas?.length ? (
-        <div className="flex flex-col gap-3.5 rounded-[10px] border border-line bg-white p-5 max-tab:rounded-none max-tab:border-x-0! max-tab:border-b-0! max-tab:px-0 max-tab:pb-0 lap:gap-[18px] lap:p-7">
+        <div className="flex flex-col gap-3.5 rounded-[10px] border border-line bg-paper p-5 max-tab:rounded-none max-tab:border-x-0! max-tab:border-b-0! max-tab:px-0 max-tab:pb-0 lap:gap-[18px] lap:p-7">
           <h2 className="m-0 text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
             {t('staff.areas')}
           </h2>

@@ -265,7 +265,7 @@ export default async function ProgramPage({ params }: Props) {
                     <li key={x.id}>
                       <Link
                         href={`/talim/${x.slug}`}
-                        className="group flex h-full flex-col gap-3.5 rounded-[10px] border border-line bg-white p-[22px] max-tab:gap-2.5 max-tab:p-4 transition-[border-color,transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-accent/35 hover:shadow-[0_18px_36px_-24px_rgba(10,10,11,.4)] focus-visible:-translate-y-0.5 focus-visible:border-accent/35"
+                        className="group flex h-full flex-col gap-3.5 rounded-[10px] border border-line bg-paper p-[22px] max-tab:gap-2.5 max-tab:p-4 transition-[border-color,transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-accent/35 hover:shadow-[0_18px_36px_-24px_rgba(10,10,11,.4)] focus-visible:-translate-y-0.5 focus-visible:border-accent/35"
                       >
                         <span className="flex items-center justify-between gap-2.5">
                           <span className="text-[26px] leading-none font-extrabold tracking-[-.02em] text-ink max-tab:text-xl max-tab:font-bold">
@@ -282,7 +282,7 @@ export default async function ProgramPage({ params }: Props) {
                         <span className="min-h-[2.7em] text-base leading-[1.35] font-semibold text-muted max-tab:min-h-0 max-tab:text-[15px]">
                           {x.title}
                         </span>
-                        <span className="mt-auto flex items-center justify-between gap-2.5 border-t border-[#EEF0F3] pt-3.5 max-tab:pt-2.5">
+                        <span className="mt-auto flex items-center justify-between gap-2.5 border-t border-line2 pt-3.5 max-tab:pt-2.5">
                           <span className="flex flex-col gap-0.5">
                             <span className="text-sm font-bold text-ink max-tab:text-[15px]">
                               {t('program.yearsValue', { n: x.years })}

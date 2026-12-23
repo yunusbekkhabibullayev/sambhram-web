@@ -37,7 +37,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                   {i + 1}
                 </span>
                 <span
-                  className={`flex-1 transition-colors group-hover:text-[#a30d26] ${isOpen ? 'text-[#a30d26]' : ''}`}
+                  className={`flex-1 transition-colors group-hover:text-accent-ink ${isOpen ? 'text-accent-ink' : ''}`}
                 >
                   {f.question}
                 </span>
@@ -108,7 +108,7 @@ export function FaqAccordionDesktop({ items }: { items: FaqItem[] }) {
                 onClick={() => setOpen(isOpen ? null : i)}
                 className="group grid w-full cursor-pointer grid-cols-[36px_minmax(0,1fr)_40px] items-center gap-4 py-6 text-left outline-none max-tab:grid-cols-[minmax(0,1fr)_24px] max-tab:gap-3 max-tab:py-[18px]"
               >
-                <span className="text-sm font-bold text-[#9CA3AF] tabular-nums max-tab:hidden">
+                <span className="text-sm font-bold text-subtle tabular-nums max-tab:hidden">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span
@@ -121,7 +121,7 @@ export function FaqAccordionDesktop({ items }: { items: FaqItem[] }) {
                   className={`flex size-10 items-center justify-center rounded-[10px] transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none max-tab:size-6 max-tab:bg-none! max-tab:bg-transparent! ${
                     isOpen
                       ? 'bg-grad text-white max-tab:text-accent'
-                      : 'bg-soft text-ink group-hover:text-accent group-focus-visible:text-accent max-tab:text-[#676A71]'
+                      : 'bg-soft text-ink group-hover:text-accent group-focus-visible:text-accent max-tab:text-subtle'
                   }`}
                 >
                   {/* Telefon: "+" o'rniga pastga qaragan strelka, ochiqda tepaga aylanadi */}
@@ -160,7 +160,7 @@ export function FaqAccordionDesktop({ items }: { items: FaqItem[] }) {
               className={`grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
             >
               <div className="overflow-hidden" inert={!isOpen}>
-                <p className="m-0 max-w-[68ch] pb-7 pl-[52px] text-lg leading-[1.7] whitespace-pre-line text-[#374151] max-tab:pb-[18px] max-tab:pl-0 max-tab:text-[15px] max-tab:leading-relaxed lap:text-[19px]">
+                <p className="m-0 max-w-[68ch] pb-7 pl-[52px] text-lg leading-[1.7] whitespace-pre-line text-body max-tab:pb-[18px] max-tab:pl-0 max-tab:text-[15px] max-tab:leading-relaxed lap:text-[19px]">
                   {fixQuotes(f.answer)}
                 </p>
               </div>

@@ -160,7 +160,7 @@ function Row({
 function Logo({ p }: { p: PartnerItem }) {
   const mark = partnerMark(p.name)
   const inner = (
-    <span className="flex h-[84px] items-center gap-4 rounded-[10px] border border-[#EEF0F3] bg-white pr-6 pl-3 transition-colors group-hover:border-accent/40">
+    <span className="flex h-[84px] items-center gap-4 rounded-[10px] border border-line2 bg-paper pr-6 pl-3 transition-colors group-hover:border-accent/40">
       {p.logo ? (
         <span className="flex h-14 w-20 flex-none items-center justify-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -198,7 +198,7 @@ function Logo({ p }: { p: PartnerItem }) {
 function WideCard({ p }: { p: PartnerItem }) {
   const mark = partnerMark(p.name)
   const inner = (
-    <span className="grid h-[120px] w-[340px] grid-cols-[72px_minmax(0,1fr)] items-center gap-4 rounded-[10px] border border-line bg-white px-5 transition-colors duration-150 ease-out group-hover:border-accent group-focus-visible:border-accent">
+    <span className="grid h-[120px] w-[340px] grid-cols-[72px_minmax(0,1fr)] items-center gap-4 rounded-[10px] border border-line bg-paper px-5 transition-colors duration-150 ease-out group-hover:border-accent group-focus-visible:border-accent">
       <span className="flex size-[72px] items-center justify-center rounded-xl bg-soft p-2.5">
         {p.logo ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -215,7 +215,7 @@ function WideCard({ p }: { p: PartnerItem }) {
       </span>
       <span className="flex min-w-0 flex-col gap-1">
         {p.country && (
-          <span className="text-[13px] font-semibold tracking-[.08em] text-[#6B7280] uppercase">
+          <span className="text-[13px] font-semibold tracking-[.08em] text-subtle uppercase">
             {p.country}
           </span>
         )}

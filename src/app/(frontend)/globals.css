@@ -7,6 +7,11 @@
 @theme {
   --font-sans: var(--font-montserrat), system-ui, -apple-system, 'Segoe UI', sans-serif;
 
+  /* Sahifa va kartalar foni (qorong'i rejimda bordo-qora); telefonda kulrang sahifa foni */
+  --color-paper: #fff;
+  --color-canvas: #f4f4f6;
+  /* Oq fon ustidagi to'q qizil matn (hover, faol holat) */
+  --color-accent-ink: #8f0f22;
   --color-ink: #0a0a0b;
   --color-soft: #f3f4f7;
   /* kulrang blok hover holati va och pushti (qizil urg'uli) fon — butun saytda bittadan */
@@ -62,7 +67,7 @@ html {
 
 body {
   margin: 0;
-  background: #fff;
+  background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
@@ -85,10 +90,10 @@ body {
    Ichma-ich kulrang bloklar (oq karta ichidagisi) o'zgarmaydi. */
 @media (width < 45.0625rem) {
   body {
-    background: #f4f4f6;
+    background: var(--color-canvas);
   }
-  main .bg-soft:not(.bg-soft .bg-soft, .card .bg-soft, .bg-white .bg-soft) {
-    background-color: #fff;
+  main .bg-soft:not(.bg-soft .bg-soft, .card .bg-soft, .bg-white .bg-soft, .bg-paper .bg-soft) {
+    background-color: var(--color-paper);
   }
   main .card {
     border-color: transparent;
@@ -112,7 +117,7 @@ body {
   /* .keep-bg: o'z foni bor bloklar (masalan qizil bo'limdagi shaffof kartalar) oqarmaydi */
   main [class*='rounded-'][class*='border-line']:not(.input, .chip, .btn, .keep-bg) {
     border-color: transparent;
-    background-color: #fff;
+    background-color: var(--color-paper);
   }
   /* Bosh sahifa va "Universitet" sahifasi telefonda ham butunlay oq: oq kartalar kulrang fon o'rniga ingichka chegara bilan
      ajraladi, ichki kulrang tugmalar (savol-javob "+") kulrangligicha qoladi */
@@ -132,7 +137,7 @@ body {
     .opendata-page,
     .staffdetail-page
   ) {
-    background: #fff;
+    background: var(--color-paper);
   }
   body:has(
       .home-page,
@@ -247,7 +252,7 @@ body {
 html[data-a11y~='large'] body {
   zoom: 1.15;
 }
-html[data-a11y~='contrast'] {
+html[data-a11y~='contrast']:not([data-theme='dark']) {
   --color-muted: #000;
   --color-subtle: #1a1a1a;
   --color-body: #000;
@@ -259,6 +264,39 @@ html[data-a11y~='contrast'] {
 html[data-a11y~='contrast'] .ph,
 html[data-a11y~='contrast'] .phd {
   outline: 2px solid #000;
+}
+
+/* Qorong'i rejim: bordo-qora fon, iliq och matn. Qizil tugmalar, sarlavha paneli va qizil bloklar
+   (bg-grad) o'zgarmaydi; qizil matn qorong'i fonda o'qilishi uchun yorqinroq (#EC4459).
+   data-theme sahifa chizilishidan oldin <head> dagi skript bilan qo'yiladi (ThemeScript). */
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --color-paper: #160a0d;
+  --color-canvas: #160a0d;
+  --color-ink: #f2e9eb;
+  --color-body: #d9cace;
+  --color-muted: #b8a5aa;
+  --color-subtle: #9c878d;
+  --color-soft: #22121a;
+  --color-soft-hover: #2c1820;
+  --color-tint: #3a1520;
+  --color-line: #3a1e26;
+  --color-line2: #2e171e;
+  --color-accent: #ec4459;
+  --color-accent-ink: #ff6b80;
+}
+html[data-theme='dark'][data-a11y~='contrast'] {
+  --color-body: #fff;
+  --color-muted: #fff;
+  --color-subtle: #f2e9eb;
+  --color-line: #fff;
+}
+html[data-theme='dark'] .text-grad {
+  background-image: linear-gradient(90deg, #ff6b80 0%, #ec4459 100%);
+}
+html[data-theme='dark'] .cms-img,
+html[data-theme='dark'] .ph {
+  background-color: var(--color-soft);
 }
 
 /* Ikki chetga tekislash faqat uzun matnlarda (maqola, dastur haqida, biografiya, qisqacha
@@ -302,7 +340,7 @@ html[data-a11y~='contrast'] .phd {
 
   /* Karta: oq fon, och kulrang ingichka chegara va yumshoq soya */
   .card {
-    @apply border border-line bg-white;
+    @apply border border-line bg-paper;
     box-shadow:
       0 1px 2px rgb(10 10 11 / 0.04),
       0 12px 32px -24px rgb(10 10 11 / 0.35);
@@ -485,14 +523,15 @@ html[data-a11y~='contrast'] .phd {
   .btn-outline {
     @apply border-[1.5px] border-accent text-accent;
   }
+  /* Qizil yoki qorong'i fon ustidagi oq tugma — ikkala rejimda ham oq, matni to'q */
   .btn-white {
-    @apply bg-white text-ink;
+    @apply bg-white text-[#0a0a0b];
   }
   .btn-glass {
     @apply border-[1.5px] border-white/70 text-white;
   }
   .btn-line {
-    @apply border-[1.5px] border-line bg-white text-ink;
+    @apply border-[1.5px] border-line bg-paper text-ink;
   }
 
   .chip {
@@ -505,7 +544,7 @@ html[data-a11y~='contrast'] .phd {
   }
 
   .input {
-    @apply h-[60px] w-full rounded-xl border border-line bg-white px-5 text-[17px] font-medium text-ink outline-none transition-colors placeholder:font-normal placeholder:text-muted;
+    @apply h-[60px] w-full rounded-xl border border-line bg-paper px-5 text-[17px] font-medium text-ink outline-none transition-colors placeholder:font-normal placeholder:text-muted;
   }
   @media (hover: hover) and (pointer: fine) {
     .input:hover {

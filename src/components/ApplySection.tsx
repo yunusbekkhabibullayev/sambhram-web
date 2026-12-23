@@ -36,11 +36,11 @@ export async function ApplySection({ locale }: { locale: Locale }) {
           {t('admission.applyTag')}
         </span>
         <h2 className="h2">{t('about.applyTitle')}</h2>
-        <p className="m-0 text-base leading-relaxed text-pretty text-[#4B5563]">
+        <p className="m-0 text-base leading-relaxed text-pretty text-muted">
           {t('admission.step1Text')}
         </p>
       </div>
-      <div className="grid grid-cols-[minmax(0,1fr)] lap:grid-cols-[400px_minmax(0,1fr)] overflow-hidden rounded-[10px] border border-[#E4E7EC] bg-white max-tab:overflow-visible max-tab:rounded-none max-tab:border-0 nav:grid-cols-[460px_minmax(0,1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] lap:grid-cols-[400px_minmax(0,1fr)] overflow-hidden rounded-[10px] border border-line bg-paper max-tab:overflow-visible max-tab:rounded-none max-tab:border-0 nav:grid-cols-[460px_minmax(0,1fr)]">
         {/* Qizil panel: tepada sarlavha, o'rtada qadamlar (bo'sh joyni teng to'ldiradi, chiziq bilan bog'langan),
           pastda telefon kartasi */}
         <div className="flex flex-col gap-8 bg-grad px-5 py-8 text-white max-tab:hidden tab:px-9 tab:py-14 nav:px-12">
@@ -84,7 +84,7 @@ export async function ApplySection({ locale }: { locale: Locale }) {
               href={telHref(site.phone)}
               className="flex items-center gap-3 rounded-[10px] bg-white/12 px-3 py-[18px] tab:gap-4 tab:px-4 nav:px-5 transition-colors duration-150 ease-out hover:bg-white/20"
             >
-              <span className="flex size-12 flex-none items-center justify-center rounded-xl bg-white text-accent">
+              <span className="flex size-12 flex-none items-center justify-center rounded-xl bg-white text-[#b3132b]">
                 <PhoneIcon size={20} />
               </span>
               <span className="flex flex-col gap-0.5">
@@ -101,7 +101,7 @@ export async function ApplySection({ locale }: { locale: Locale }) {
           {!admission.isOpen && (
             <p
               role="note"
-              className="m-0 flex gap-2.5 rounded-[10px] bg-tint px-5 py-4 text-base leading-[1.55] font-medium text-ink max-tab:px-3.5 max-tab:py-3 max-tab:text-[15px] max-tab:text-[#7A1020]"
+              className="m-0 flex gap-2.5 rounded-[10px] bg-tint px-5 py-4 text-base leading-[1.55] font-medium text-ink max-tab:px-3.5 max-tab:py-3 max-tab:text-[15px] max-tab:text-accent-ink"
             >
               {t('admission.closedNote')}
             </p>

@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const shareBtn =
-  'flex size-11 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:border-accent hover:bg-grad hover:text-white'
+  'flex size-11 items-center justify-center rounded-full border border-line bg-paper text-ink transition-colors hover:border-accent hover:bg-grad hover:text-white'
 /** Telefonda: pushti dumaloq tugma */
 
 /** Telegram, Facebook va havolani nusxalash tugmalari. */

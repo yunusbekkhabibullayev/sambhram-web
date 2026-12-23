@@ -102,13 +102,13 @@ export function HistoryCycle({
                 />
               )}
               {gap && gapLabel && (
-                <span className="absolute top-1/2 left-1/2 -translate-1/2 rounded-full border border-line bg-white px-2.5 py-0.5 text-[13px] font-bold whitespace-nowrap text-subtle tabular-nums max-tab:top-[calc(100%+4px)] max-tab:left-[34px] max-tab:translate-0">
+                <span className="absolute top-1/2 left-1/2 -translate-1/2 rounded-full border border-line bg-paper px-2.5 py-0.5 text-[13px] font-bold whitespace-nowrap text-subtle tabular-nums max-tab:top-[calc(100%+4px)] max-tab:left-[34px] max-tab:translate-0">
                   {gapLabel}
                 </span>
               )}
               <span className="relative flex size-[22px] items-center max-tab:justify-center">
                 <span
-                  className={`rounded-full transition-all duration-300 ease-out ${on ? 'size-[22px] bg-accent shadow-[0_0_0_6px_#FDE3E7]' : 'size-3.5 border-[3px] border-accent bg-white'}`}
+                  className={`rounded-full transition-all duration-300 ease-out ${on ? 'size-[22px] bg-accent shadow-[0_0_0_6px_#FDE3E7]' : 'size-3.5 border-[3px] border-accent bg-paper'}`}
                 />
               </span>
             </span>
