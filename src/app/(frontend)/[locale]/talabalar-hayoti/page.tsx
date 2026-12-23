@@ -8,6 +8,7 @@ import {
   BookOpenIcon,
   BuildingIcon,
   CalendarIcon,
+  ChevronRight,
   MonitorIcon,
   RobotIcon,
 } from '@/components/icons'
@@ -218,8 +219,8 @@ export default async function LifePage({ params }: Props) {
             })
             const main = items.find((x) => x.num)
             return (
-              <section className="wrap section">
-                <div className="grid lap:grid-cols-[5fr_7fr] items-start gap-16">
+              <section className="wrap section max-tab:bg-canvas">
+                <div className="grid lap:grid-cols-[5fr_7fr] items-start gap-16 max-tab:gap-8">
                   <div className="flex flex-col gap-2.5">
                     <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                       {t('life.campusTag')}
@@ -249,14 +250,15 @@ export default async function LifePage({ params }: Props) {
                       </div>
                     )}
                   </div>
-                  <div className="border-b border-line">
+                  {/* Telefon: har bir obyekt alohida oq karta (yumaloq, yengil soya, o'ngda strelka) */}
+                  <div className="border-b border-line max-tab:flex max-tab:flex-col max-tab:gap-3 max-tab:border-b-0">
                     {items.map(({ f, Icon, num }) => {
                       const text = num ? num.text : f.text
                       return (
                         <div
                           key={f.id ?? f.title}
                           data-reveal
-                          className="grid grid-cols-[52px_minmax(0,1fr)] items-center gap-5 border-t border-line py-[22px] max-tab:gap-4 max-tab:py-4"
+                          className="grid grid-cols-[52px_minmax(0,1fr)] items-center gap-5 border-t border-line py-[22px] max-tab:grid-cols-[52px_minmax(0,1fr)_auto] max-tab:gap-4 max-tab:rounded-2xl max-tab:border-t-0 max-tab:bg-paper max-tab:p-4 max-tab:shadow-[0_6px_20px_rgba(17,24,39,.07)]"
                         >
                           {mediaUrl(f.image) ? (
                             <CmsImage
@@ -276,11 +278,12 @@ export default async function LifePage({ params }: Props) {
                             </h3>
                             {text && (
                               // Qisqa izohlar telefonda chapdan (ikki tomonga tekislansa bo'shliq katta bo'ladi)
-                              <p className="m-0 text-base leading-[1.55] text-muted max-tab:text-[15px]">
+                              <p className="m-0 text-base leading-[1.55] text-muted max-tab:text-[15px] max-tab:text-left! max-tab:hyphens-none!">
                                 {text}
                               </p>
                             )}
                           </div>
+                          <ChevronRight size={20} className="text-subtle tab:hidden" />
                         </div>
                       )
                     })}
