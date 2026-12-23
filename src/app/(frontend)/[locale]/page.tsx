@@ -426,12 +426,22 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 </div>
               )}
               {quoteHead && (
-                <div className="flex flex-col gap-3.5 border-l-[3px] border-accent pl-4">
+                <div className="flex flex-col gap-3.5">
+                  {/* Telefon: chap chiziq o'rniga qizil qo'shtirnoq (kompyuterdagidek) */}
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 77 60"
+                    width="36"
+                    height="28"
+                    className="fill-accent"
+                  >
+                    <path d="M0 60V36.5C0 17.6 9.4 5.4 28.2 0l3.6 7.2C21.4 11.2 16.3 18 15.6 27.6H32V60H0Zm45 0V36.5C45 17.6 54.4 5.4 73.2 0l3.6 7.2C66.4 11.2 61.3 18 60.6 27.6H77V60H45Z" />
+                  </svg>
                   <blockquote className="m-0 text-xl leading-[1.3] font-extrabold tracking-[-0.015em] text-pretty text-ink">
                     {quoteHead}
                   </blockquote>
                   {quoteRest && (
-                    <p className="m-0 text-[15px] leading-relaxed text-[#4B5563]">{quoteRest}</p>
+                    <p className="m-0 text-[15px] leading-[1.65] text-[#4B5563]">{quoteRest}</p>
                   )}
                 </div>
               )}
