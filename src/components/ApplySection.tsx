@@ -109,7 +109,7 @@ export async function ApplySection({ locale }: { locale: Locale }) {
           <AdmissionForm programs={options} desktop />
           {/* Telefon: savollar uchun raqam formadan keyin, bir qatorda markazda */}
           {site.phone && (
-            <p className="m-0 text-center text-sm text-[#4B5563] tab:hidden">
+            <p className="m-0 text-center text-[15px] text-[#4B5563] tab:hidden">
               {t('admission.phoneLabel')}:{' '}
               <a href={telHref(site.phone)} className="font-bold whitespace-nowrap text-accent">
                 {site.phone}

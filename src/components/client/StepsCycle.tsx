@@ -82,7 +82,7 @@ export function StepsCycle({
             )}
             <span
               aria-hidden="true"
-              className={`text-[34px] leading-none font-extrabold tracking-[-.03em] tabular-nums transition-colors duration-300 ease-out tab:text-[44px] ${on ? 'text-grad' : 'text-[#c9ccd2] max-tab:text-[#9CA3AF]'}`}
+              className={`text-[32px] leading-none font-extrabold tracking-[-.03em] tabular-nums transition-colors duration-300 ease-out tab:text-[44px] ${on ? 'text-grad' : 'text-[#c9ccd2] max-tab:text-[#9CA3AF]'}`}
             >
               {String(i + 1).padStart(2, '0')}
             </span>
