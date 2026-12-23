@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import Image from 'next/image'
 
+import { RailDots } from '@/components/client/RailDots'
 import { AdmissionSteps } from '@/components/AdmissionSteps'
 import { Typewriter } from '@/components/client/Typewriter'
 import { HistoryCycle } from '@/components/client/HistoryCycle'
@@ -348,8 +349,9 @@ export default async function AboutPage({ params }: Props) {
 
         {leaders.docs.length > 0 && (
           <section id="rahbariyat" className="wrap section scroll-mt-6">
-            {/* Kompyuter: bir qatorda teng kartalar */}
-            <div className="flex flex-col gap-10">
+            {/* Kompyuter: bir qatorda teng kartalar. Telefon: yon tomonga suriladigan kartalar,
+              ostida nuqtalar va "1 / 5" */}
+            <div className="flex flex-col gap-10 max-tab:gap-5">
               <div className="flex flex-col gap-3.5">
                 <span className="flex items-center gap-3 text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                   <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
@@ -360,28 +362,28 @@ export default async function AboutPage({ params }: Props) {
                 </h2>
               </div>
               <ul
-                className="m-0 grid list-none grid-cols-2 items-start gap-4 p-0 max-tab:grid-cols-1 max-tab:gap-8 tab:grid-cols-3 tab:gap-6 lap:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
+                id="leaders-rail"
+                className="m-0 grid list-none grid-cols-2 items-start gap-4 p-0 max-tab:-mx-4 max-tab:mt-1 max-tab:flex max-tab:snap-x max-tab:snap-mandatory max-tab:scroll-px-4 max-tab:gap-3 max-tab:overflow-x-auto max-tab:px-4 max-tab:[scrollbar-width:none] max-tab:[&::-webkit-scrollbar]:hidden tab:grid-cols-3 tab:gap-6 lap:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
                 style={{ '--n': Math.min(leaders.docs.length, 5) } as CSSProperties}
               >
                 {leaders.docs.map((l) => (
-                  <li key={l.id}>
-                    {/* Telefonda bitta ustun: ekran kengligidagi katta rasm, ostida ism va lavozim */}
+                  <li key={l.id} className="max-tab:w-[232px] max-tab:flex-none max-tab:snap-start">
                     <Link
                       href={`/universitet/rahbariyat/${l.slug}`}
-                      className="group flex flex-col gap-4 max-tab:gap-3.5"
+                      className="group flex flex-col gap-4 max-tab:gap-3"
                     >
                       <CmsImage
                         media={l.photo}
                         label={t('common.photo')}
-                        className={`aspect-[4/5] max-tab:aspect-[4/3] ${l === rector ? '[&_img]:object-[45%_30%]' : '[&_img]:object-[50%_22%]'}`}
+                        className={`aspect-[4/5] ${l === rector ? '[&_img]:object-[45%_30%]' : '[&_img]:object-[50%_22%]'}`}
                         sizes="(max-width: 1280px) 20vw, 250px"
                         zoom
                       />
                       <span className="flex flex-col gap-1.5">
-                        <b className="self-start text-lg leading-[1.3] font-bold text-ink group-hover:text-grad group-focus-visible:text-grad max-tab:text-xl max-tab:font-semibold!">
+                        <b className="self-start text-lg leading-[1.3] font-bold text-ink group-hover:text-grad group-focus-visible:text-grad max-tab:text-base max-tab:font-semibold!">
                           {l.name}
                         </b>
-                        <span className="text-[15px] leading-[1.45] text-muted max-tab:text-left max-tab:text-[15px]">
+                        <span className="text-[15px] leading-[1.45] text-muted max-tab:text-left max-tab:text-[13px] max-tab:text-subtle">
                           {l.position}
                         </span>
                       </span>
@@ -389,6 +391,9 @@ export default async function AboutPage({ params }: Props) {
                   </li>
                 ))}
               </ul>
+              <div className="tab:hidden">
+                <RailDots target="leaders-rail" count={leaders.docs.length} />
+              </div>
             </div>
           </section>
         )}
