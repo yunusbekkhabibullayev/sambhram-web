@@ -112,7 +112,7 @@ export function FaqAccordionDesktop({ items }: { items: FaqItem[] }) {
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span
-                  className={`text-[19px] leading-[1.35] font-bold max-tab:text-base transition-colors duration-150 ease-out group-hover:text-grad group-focus-visible:text-grad ${isOpen ? 'text-grad' : 'text-ink'}`}
+                  className={`text-[19px] leading-[1.35] font-bold max-tab:text-lg transition-colors duration-150 ease-out group-hover:text-grad group-focus-visible:text-grad ${isOpen ? 'text-grad' : 'text-ink'}`}
                 >
                   {fixQuotes(f.question)}
                 </span>
