@@ -1,7 +1,7 @@
 /**
  * Bazasiz demo rejimi: kontent src/data/snapshot.json'dan o'qiladi (npm run snapshot bilan yaratiladi).
  * Payload'ning find() natijasiga o'xshash javob qaytaradi; sahifalarda ishlatiladigan filtrlar qo'llab-quvvatlanadi:
- * and / or, equals, not_equals, in, not_in, exists, like.
+ * and / or, equals, not_equals, in, not_in, exists, like, greater_than_equal, less_than.
  */
 import fs from 'fs'
 import path from 'path'
@@ -45,6 +45,11 @@ const matchField = (value: unknown, cond: Record<string, unknown>): boolean =>
           .filter(Boolean)
           .every((w) => text.includes(w))
       }
+      // Sana (ISO matn) yoki son bo'yicha oraliq — yangiliklarni yil bo'yicha saralash uchun
+      case 'greater_than_equal':
+        return value != null && String(value) >= String(arg)
+      case 'less_than':
+        return value != null && String(value) < String(arg)
       default:
         throw new Error(`[snapshot] qo'llab-quvvatlanmaydigan filtr: ${op}`)
     }

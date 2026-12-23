@@ -18,6 +18,8 @@ type Labels = {
   found: string
   empty: string
   groups: { id: string; label: string }[]
+  /** Telefondagi tanlash maydoni yorlig'i */
+  position: string
   prev: string
   next: string
   pages: string
@@ -70,8 +72,25 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
           />
         </label>
         <div className="flex items-center justify-between gap-4 max-tab:flex-col max-tab:items-stretch">
-          {/* Telefon: to'rt tugma 2×2 to'rda — hammasi ko'rinadi, yon tomonga surilmaydi */}
-          <div className="flex min-w-0 gap-2 overflow-x-auto [scrollbar-width:none] max-tab:grid max-tab:grid-cols-2">
+          {/* Telefon: lavozim bitta tanlash maydonida (soni bilan) */}
+          <label className="flex flex-col gap-2 tab:hidden">
+            <span className="text-[13px] font-semibold text-subtle">{labels.position}</span>
+            <select
+              className="input select h-[52px] px-4 text-[15px]"
+              value={group}
+              onChange={(e) => {
+                setGroup(e.target.value)
+                setPage(1)
+              }}
+            >
+              {labels.groups.map((g) => (
+                <option key={g.id} value={g.id}>
+                  {`${g.label} (${g.id === 'all' ? items.length : items.filter((x) => x.group === g.id).length})`}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div className="flex min-w-0 gap-2 overflow-x-auto [scrollbar-width:none] max-tab:hidden">
             {labels.groups.map((g) => {
               const n = g.id === 'all' ? items.length : items.filter((x) => x.group === g.id).length
               const on = group === g.id

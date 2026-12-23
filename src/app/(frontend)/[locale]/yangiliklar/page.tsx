@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { ArrowRight, ArrowUpRight, InstagramIcon, TelegramIcon } from '@/components/icons'
-import { NewsCategorySelect } from '@/components/client/NewsCategorySelect'
+import { NewsFilters } from '@/components/client/NewsFilters'
 
 import { CmsImage, PageHero, SmartLink } from '@/components/ui'
 import { NEWS_CATEGORIES } from '@/collections/content'
@@ -15,7 +15,7 @@ import { alternates } from '@/lib/seo'
 
 type Props = {
   params: Promise<{ locale: Locale }>
-  searchParams: Promise<{ turkum?: string; sahifa?: string }>
+  searchParams: Promise<{ turkum?: string; sahifa?: string; q?: string; yil?: string }>
 }
 
 // Natija URL parametrlariga (?turkum, ?sahifa, ?q) bog'liq — har so'rovda yaratiladi
@@ -39,24 +39,45 @@ export default async function NewsListPage({ params, searchParams }: Props) {
   const sp = await searchParams
   const cat = sp.turkum && CATS.includes(sp.turkum) ? sp.turkum : undefined
   const page = Math.max(1, Number.parseInt(sp.sahifa ?? '1', 10) || 1)
+  // Telefondagi filtr: nom bo'yicha qidiruv (?q) va yil (?yil)
+  const q = (sp.q ?? '').trim().slice(0, 100)
+  const year = /^\d{4}$/.test(sp.yil ?? '') ? sp.yil! : ''
+  const filtered = !!(cat || q || year)
   const [t, site] = await Promise.all([getTranslations({ locale }), getGlobal('site', locale)])
   const published = { _status: { equals: 'published' } } as const
 
   // E'lonlar alohida blokda ko'rsatilmaydi — ular oddiy yangiliklar qatorida chiqadi
   const news = await list('news', locale, {
     where: {
-      and: [published, ...(cat ? [{ category: { equals: cat } }] : [])],
+      and: [
+        published,
+        ...(cat ? [{ category: { equals: cat } }] : []),
+        ...(q ? [{ title: { like: q } }] : []),
+        ...(year
+          ? [
+              { publishedAt: { greater_than_equal: `${year}-01-01T00:00:00.000Z` } },
+              { publishedAt: { less_than: `${Number(year) + 1}-01-01T00:00:00.000Z` } },
+            ]
+          : []),
+      ],
     },
     sort: '-publishedAt',
     limit: PER_PAGE,
     page,
   })
+  // Yil tanlovi uchun: yangiliklar bor yillar (yangidan eskiga)
+  const dated = await list('news', locale, { where: published, sort: '-publishedAt', limit: 1000 })
+  const years = [
+    ...new Set(dated.docs.map((d) => d.publishedAt?.slice(0, 4)).filter((y): y is string => !!y)),
+  ]
 
   const href = (c?: string, p?: number) => {
-    const q = new URLSearchParams()
-    if (c) q.set('turkum', c)
-    if (p && p > 1) q.set('sahifa', String(p))
-    const s = q.toString()
+    const u = new URLSearchParams()
+    if (q) u.set('q', q)
+    if (c) u.set('turkum', c)
+    if (year) u.set('yil', year)
+    if (p && p > 1) u.set('sahifa', String(p))
+    const s = u.toString()
     return s ? `/yangiliklar?${s}` : '/yangiliklar'
   }
 
@@ -74,7 +95,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
     meta: metaOf(i),
   }))
   // 1-sahifada (turkum tanlanmaganda): bosh xabar + yonida 2 ta so'nggi, qolganlari kartalarda
-  const top = page === 1 && !cat ? desk.slice(0, 3) : []
+  const top = page === 1 && !filtered ? desk.slice(0, 3) : []
   const grid = desk.slice(top.length)
   // Sahifa raqamlari: 1, oxirgi va joriy ±1; oraliqlar "…"
   const pageNums = Array.from({ length: news.totalPages }, (_, i) => i + 1).filter(
@@ -116,12 +137,21 @@ export default async function NewsListPage({ params, searchParams }: Props) {
       <div className="news-page">
         <PageHero crumbs={crumbs} parts={t.raw('titles.news')} lead={t('news.lead')} flat />
         <section className="wrap pt-8">
-          {/* Telefon: turkum tanlash maydonida (B variant) */}
+          {/* Telefon: qidiruv, turkum va yil */}
           <div className="tab:hidden">
-            <NewsCategorySelect
-              label={t('news.category')}
-              value={href(cat)}
-              options={catOptions.map((o) => ({ value: href(o.c), label: o.label }))}
+            <NewsFilters
+              labels={{
+                search: t('news.searchPlaceholder'),
+                category: t('news.category'),
+                year: t('news.year'),
+                allYears: t('news.allYears'),
+                reset: t('news.reset'),
+              }}
+              q={q}
+              cat={cat ?? ''}
+              year={year}
+              cats={catOptions.map((o) => ({ value: o.c ?? '', label: o.label }))}
+              years={years}
             />
           </div>
           <div className="flex items-end justify-between gap-8 border-b border-line max-tab:hidden">
@@ -154,7 +184,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
         <section className="wrap flex flex-col gap-14 pt-12">
           {desk.length === 0 ? (
             <p className="m-0 rounded-[10px] bg-soft p-8 text-center text-xl text-muted">
-              {t('news.empty')}
+              {q || year ? t('news.notFound') : t('news.empty')}
             </p>
           ) : (
             <>

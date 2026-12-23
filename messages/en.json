@@ -307,6 +307,10 @@
     "demo": "This is a demo version: applications and messages are not accepted yet. Please contact us by phone."
   },
   "news": {
+    "year": "Year",
+    "allYears": "All years",
+    "reset": "Clear filters",
+    "notFound": "Nothing found.",
     "category": "Category",
     "searchPlaceholder": "Search news",
     "filterLabel": "Filter by category",
@@ -598,6 +602,7 @@
     }
   },
   "staff": {
+    "position": "Position",
     "lead": "Experienced professors, associate professors and lecturers teach across our 3 faculties and 3 departments, including international specialists from India. Explore each lecturer’s position, research area and the courses they teach — search by name or position.",
     "statAll": "faculty members",
     "statProf": "professors",

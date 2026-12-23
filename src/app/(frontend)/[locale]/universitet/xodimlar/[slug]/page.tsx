@@ -56,12 +56,15 @@ export default async function StaffMemberPage({ params }: Props) {
   const chips = [s.phd && t('staff.phdFull'), d.position && role].filter(Boolean) as string[]
   const career = d.career ?? []
   const shortCareer = 5
+  // Lavozimda fakultet/kafedra nomi bo'lsa, telefonda u alohida yorliqda takrorlanmaydi
+  const unitInPosition = !!unit && position.includes(unit)
   const hasAside = !!(d.subjects?.length || d.areas?.length || d.unit || d.country || d.office)
   const hasBody = !!(d.bio?.length || d.articles?.length || career.length)
   const colleagues = colleaguesOf(s)
 
   return (
-    <div className="pb-20 lap:pb-24">
+    // staffdetail-page: telefonda oq fon va yengil qalinlik (globals.css)
+    <div className="staffdetail-page pb-20 lap:pb-24">
       <section className="wrap flex items-center justify-between gap-4 pt-6">
         <Crumbs
           items={[
@@ -82,7 +85,7 @@ export default async function StaffMemberPage({ params }: Props) {
 
       {/* Asosiy qism: portret va yonida lavozim, ism, daraja, aloqa, ko'rsatkichlar */}
       <section className="wrap grid gap-6 pt-6 tab:grid-cols-[minmax(0,300px)_minmax(0,1fr)] tab:gap-10 tab:pt-8 lap:grid-cols-[420px_minmax(0,1fr)] lap:gap-16">
-        <div className="aspect-[4/5] overflow-hidden bg-soft">
+        <div className="aspect-[4/5] overflow-hidden bg-soft max-tab:-mx-4 max-tab:aspect-square">
           {/* eslint-disable-next-line @next/next/no-img-element -- portretlar rasmiy saytdan */}
           <img
             src={s.photo}
@@ -98,7 +101,7 @@ export default async function StaffMemberPage({ params }: Props) {
                 {position}
               </span>
             )}
-            <h1 className="m-0 text-[30px] leading-[1.12] font-extrabold tracking-[-.02em] tab:text-[40px] lap:text-[56px] lap:leading-[1.05] lap:tracking-[-.025em]">
+            <h1 className="m-0 text-[30px] leading-[1.12] font-extrabold tracking-[-.02em] max-tab:text-[28px] max-tab:font-bold tab:text-[40px] lap:text-[56px] lap:leading-[1.05] lap:tracking-[-.025em]">
               {s.name}
             </h1>
             {(chips.length > 0 || unit) && (
@@ -112,7 +115,9 @@ export default async function StaffMemberPage({ params }: Props) {
                   </span>
                 ))}
                 {unit && (
-                  <span className="rounded-lg bg-soft px-3 py-2 text-sm font-semibold text-subtle max-tab:px-2.5 max-tab:py-1.5 max-tab:text-[13px]">
+                  <span
+                    className={`rounded-lg bg-soft px-3 py-2 text-sm font-semibold text-subtle max-tab:px-2.5 max-tab:py-1.5 max-tab:text-[13px] ${unitInPosition ? 'max-tab:hidden' : ''}`}
+                  >
                     {unit}
                   </span>
                 )}
@@ -171,7 +176,9 @@ export default async function StaffMemberPage({ params }: Props) {
                   key={label.uz}
                   className={`flex flex-col-reverse gap-1.5 ${i ? 'border-l border-line pl-3.5 tab:pl-7' : ''}`}
                 >
-                  <dt className="text-sm leading-[1.4] text-subtle">{label[locale]}</dt>
+                  <dt className="text-sm leading-[1.4] text-subtle max-tab:text-[13px]">
+                    {label[locale]}
+                  </dt>
                   <dd className="m-0 text-[32px] leading-none font-extrabold tracking-[-.02em] text-grad tabular-nums lap:text-[56px]">
                     {v}
                   </dd>
@@ -189,7 +196,7 @@ export default async function StaffMemberPage({ params }: Props) {
           <div className="flex min-w-0 flex-col gap-12 lap:gap-[72px]">
             {d.bio?.length ? (
               <div className="flex flex-col gap-4 lap:gap-5">
-                <h2 className="m-0 text-[22px] leading-[1.2] font-extrabold tracking-[-.02em] lap:text-[28px]">
+                <h2 className="m-0 text-[22px] leading-[1.2] font-extrabold tracking-[-.02em] max-tab:text-[28px] max-tab:font-bold lap:text-[28px]">
                   {t('staff.bio')}
                 </h2>
                 <BioText lines={d.bio.flatMap((p) => p[locale].split('\n'))} />
@@ -206,7 +213,7 @@ export default async function StaffMemberPage({ params }: Props) {
             {d.articles?.length ? (
               <div className="flex flex-col gap-4 lap:gap-6">
                 <div className="flex flex-wrap items-end justify-between gap-3">
-                  <h2 className="m-0 text-[22px] leading-[1.2] font-extrabold tracking-[-.02em] lap:text-[28px]">
+                  <h2 className="m-0 text-[22px] leading-[1.2] font-extrabold tracking-[-.02em] max-tab:text-[28px] max-tab:font-bold lap:text-[28px]">
                     {t('staff.articles')}
                   </h2>
                   {scholar && (
@@ -234,7 +241,7 @@ export default async function StaffMemberPage({ params }: Props) {
                         <span className="text-base leading-[1.45] font-bold lap:text-lg">
                           {a.title}
                         </span>
-                        <span className="flex flex-wrap items-center gap-2 text-sm text-subtle">
+                        <span className="flex flex-wrap items-center gap-2 text-sm text-subtle max-tab:text-[13px]">
                           {a.source}
                           {a.index && (
                             <span className="rounded-md bg-soft px-2 py-[3px] text-[13px] font-semibold">
@@ -251,7 +258,7 @@ export default async function StaffMemberPage({ params }: Props) {
 
             {career.length ? (
               <div className="flex flex-col gap-5 lap:gap-7">
-                <h2 className="m-0 text-[22px] leading-[1.2] font-extrabold tracking-[-.02em] lap:text-[28px]">
+                <h2 className="m-0 text-[22px] leading-[1.2] font-extrabold tracking-[-.02em] max-tab:text-[28px] max-tab:font-bold lap:text-[28px]">
                   {t('staff.career')}
                 </h2>
                 <ol className="m-0 list-none p-0">
@@ -308,7 +315,7 @@ export default async function StaffMemberPage({ params }: Props) {
               <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                 {t('staff.colleaguesEyebrow')}
               </span>
-              <h2 className="m-0 text-[22px] leading-[1.2] font-extrabold tracking-[-.02em] lap:text-4xl">
+              <h2 className="m-0 text-[22px] leading-[1.2] font-extrabold tracking-[-.02em] max-tab:text-[28px] max-tab:font-bold lap:text-4xl">
                 {t('staff.colleagues')}
               </h2>
             </div>
@@ -338,10 +345,10 @@ export default async function StaffMemberPage({ params }: Props) {
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <span className="text-[17px] leading-[1.3] font-bold transition-colors duration-150 group-hover:text-grad lap:text-[19px]">
+                    <span className="text-[17px] leading-[1.3] font-bold transition-colors duration-150 group-hover:text-grad max-tab:text-base lap:text-[19px]">
                       {x.name}
                     </span>
-                    <span className="text-sm text-subtle">
+                    <span className="text-sm text-subtle max-tab:text-[13px]">
                       {[x.role && t(`staff.roles.${x.role}`), x.phd && 'PhD']
                         .filter(Boolean)
                         .join(' · ')}
@@ -394,7 +401,7 @@ function CareerRow({
         {c.period.replace('h.v.', present)}
       </span>
       <span
-        className={`text-base leading-[1.5] text-ink lap:text-[17px] ${first ? 'font-bold' : 'font-medium'}`}
+        className={`text-base leading-[1.5] text-ink lap:text-[17px] ${first ? 'font-bold' : 'font-medium max-tab:font-normal'}`}
       >
         {c.text[locale]}
       </span>
@@ -408,11 +415,23 @@ function AsideBlocks({ s, locale, t }: { s: StaffMember; locale: Locale; t: Tr }
   return (
     <>
       {d.subjects?.length ? (
-        <div className="flex flex-col gap-3.5 rounded-[10px] border border-line bg-white p-5 lap:gap-[18px] lap:p-7">
+        <div className="flex flex-col gap-3.5 rounded-[10px] border border-line bg-white p-5 max-tab:rounded-none max-tab:border-x-0! max-tab:border-b-0! max-tab:px-0 max-tab:pb-0 lap:gap-[18px] lap:p-7">
           <h2 className="m-0 text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
             {t('staff.subjects')}
           </h2>
-          <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+          {/* Telefon: fanlar nuqtali ro'yxatda — ilmiy yo'nalishlar bilan bir xil */}
+          <ul className="m-0 flex list-none flex-col gap-2.5 p-0 tab:hidden">
+            {d.subjects.map((x) => (
+              <li key={x.uz} className="flex items-baseline gap-3 text-[15px] leading-normal">
+                <span
+                  aria-hidden="true"
+                  className="size-1.5 flex-none -translate-y-0.5 rounded-full bg-accent"
+                />
+                {x[locale]}
+              </li>
+            ))}
+          </ul>
+          <ul className="m-0 flex list-none flex-wrap gap-2 p-0 max-tab:hidden">
             {d.subjects.map((x) => (
               <li
                 key={x.uz}
@@ -425,7 +444,7 @@ function AsideBlocks({ s, locale, t }: { s: StaffMember; locale: Locale; t: Tr }
         </div>
       ) : null}
       {d.areas?.length ? (
-        <div className="flex flex-col gap-3.5 rounded-[10px] border border-line bg-white p-5 lap:gap-[18px] lap:p-7">
+        <div className="flex flex-col gap-3.5 rounded-[10px] border border-line bg-white p-5 max-tab:rounded-none max-tab:border-x-0! max-tab:border-b-0! max-tab:px-0 max-tab:pb-0 lap:gap-[18px] lap:p-7">
           <h2 className="m-0 text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
             {t('staff.areas')}
           </h2>
@@ -446,9 +465,12 @@ function AsideBlocks({ s, locale, t }: { s: StaffMember; locale: Locale; t: Tr }
         </div>
       ) : null}
       {(d.unit || d.country || d.office) && (
-        <dl className="m-0 flex flex-col gap-4 rounded-[10px] border border-line px-5 py-5 lap:px-7 lap:py-6">
+        <dl
+          className={`m-0 flex flex-col gap-4 rounded-[10px] border border-line px-5 py-5 max-tab:rounded-none max-tab:border-x-0! max-tab:border-b-0! max-tab:px-0 max-tab:pb-0 lap:px-7 lap:py-6 ${!d.country && !d.office ? 'max-tab:hidden' : ''}`}
+        >
           {d.unit && (
-            <div className="flex flex-col gap-1">
+            // Telefonda takror: fakultet lavozimda yoki ism ostidagi yorliqda bor
+            <div className="flex flex-col gap-1 max-tab:hidden">
               <dt className="text-[13px] text-subtle">
                 {t(d.unitKind === 'dept' ? 'staff.dept' : 'staff.faculty')}
               </dt>

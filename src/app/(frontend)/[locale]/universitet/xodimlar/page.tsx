@@ -76,6 +76,7 @@ export default async function StaffPage({ params }: Props) {
           items={items}
           labels={{
             search: t('staff.search'),
+            position: t('staff.position'),
             found: t('staff.found'),
             empty: t('staff.empty'),
             prev: t('news.prev'),
