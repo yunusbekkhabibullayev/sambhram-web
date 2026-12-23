@@ -19,6 +19,7 @@ import type { Locale } from '@/i18n/locales'
 import { getGlobal, list, mediaAlt, mediaUrl } from '@/lib/cms'
 import { displayTitle, telHref } from '@/lib/format'
 import { toNewsItem } from '@/lib/mappers'
+import { partnerMark } from '@/lib/partners'
 import { alternates } from '@/lib/seo'
 
 export async function generateMetadata({
@@ -238,7 +239,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   {t('home.aboutMore')}
                   <ArrowRight size={18} />
                 </Link>
-                <Link href="/universitet#rahbariyat" className="link-more min-h-11">
+                <Link href="/universitet#rahbariyat" className="link-more min-h-11 max-tab:hidden">
                   {t('home.aboutLeadership')}
                   <ArrowRight size={18} />
                 </Link>
@@ -778,7 +779,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             <>
               {/* Kompyuter: bitta qatorli lenta, chetlari so'nadi; bir xil kartalar (logotip, mamlakat,
                 to'liq nom), bosilganda memorandum PDF; kursor yoki fokusda to'xtaydi */}
-              <div className="flex flex-col gap-10">
+              <div className="flex flex-col gap-10 max-tab:gap-6">
                 <div className="flex items-end justify-between gap-10">
                   <div className="flex flex-col gap-3">
                     <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
@@ -796,22 +797,81 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                       })}
                     </p>
                   </div>
-                  <Link href="/xalqaro" className="link-more min-h-11">
+                  <Link href="/xalqaro" className="link-more min-h-11 max-tab:hidden">
                     {t('home.partnersAll')}
                     <ArrowRight size={18} />
                   </Link>
                 </div>
-                <PartnersMarquee
-                  single
-                  label={t('home.partnersTitle')}
-                  items={partners.docs.map((p) => ({
-                    id: p.id,
-                    name: p.name,
-                    logo: mediaUrl(p.logo),
-                    url: p.url || null,
-                    country: p.country,
-                  }))}
-                />
+                {/* Telefon: ro'yxat — logotip, nom, mamlakat; memorandum bo'lsa strelka bilan PDF ochiladi */}
+                <ul className="m-0 list-none border-b border-[#EEF0F3] p-0 tab:hidden">
+                  {partners.docs.map((p) => {
+                    const logo = mediaUrl(p.logo)
+                    const body = (
+                      <>
+                        <span className="flex size-[52px] flex-none items-center justify-center rounded-xl border border-line bg-white">
+                          {logo ? (
+                            <Image
+                              src={logo}
+                              alt=""
+                              width={36}
+                              height={36}
+                              unoptimized
+                              className="size-9 object-contain"
+                            />
+                          ) : (
+                            <span className="text-base font-bold text-accent">
+                              {partnerMark(p.name)}
+                            </span>
+                          )}
+                        </span>
+                        <span className="flex flex-1 flex-col gap-0.5">
+                          <span className="text-[15px] leading-snug font-semibold text-ink">
+                            {p.name}
+                          </span>
+                          {p.country && <span className="text-[13px] text-muted">{p.country}</span>}
+                        </span>
+                        {p.url && (
+                          <span aria-hidden="true" className="flex-none text-accent">
+                            <ArrowRight size={18} />
+                          </span>
+                        )}
+                      </>
+                    )
+                    return (
+                      <li key={p.id} className="border-t border-[#EEF0F3]">
+                        {p.url ? (
+                          <a
+                            href={p.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="press flex items-center gap-3.5 py-3.5"
+                          >
+                            {body}
+                          </a>
+                        ) : (
+                          <div className="flex items-center gap-3.5 py-3.5">{body}</div>
+                        )}
+                      </li>
+                    )
+                  })}
+                </ul>
+                <Link href="/xalqaro" className="link-more -mt-4 min-h-11 self-start tab:hidden">
+                  {t('home.partnersAll')}
+                  <ArrowRight size={18} />
+                </Link>
+                <div className="max-tab:hidden">
+                  <PartnersMarquee
+                    single
+                    label={t('home.partnersTitle')}
+                    items={partners.docs.map((p) => ({
+                      id: p.id,
+                      name: p.name,
+                      logo: mediaUrl(p.logo),
+                      url: p.url || null,
+                      country: p.country,
+                    }))}
+                  />
+                </div>
               </div>
             </>
           </section>
