@@ -327,23 +327,23 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 )}
               </div>
               {statLists.length > 0 && (
-                <div className="flex flex-col gap-5 max-tab:grid max-tab:grid-cols-2 max-tab:gap-2 [&>*:last-child]:flex-1">
+                <div className="flex flex-col gap-5 max-tab:gap-2 [&>*:last-child]:flex-1">
                   {statLists.map((s) => {
                     const grouped = s.items.every((x) => programLevel.has(x))
                     return (
                       <div
                         key={s.id}
                         data-reveal
-                        className="flex flex-col gap-3 rounded-[10px] border border-line bg-white px-8 pt-7 pb-5 max-tab:border-0 max-tab:px-3.5 max-tab:pt-4 max-tab:pb-3"
+                        className="keep-bg flex flex-col gap-3 rounded-[10px] border border-line bg-white px-8 pt-7 pb-5 max-tab:border-white/20 max-tab:bg-white/10 max-tab:text-white max-tab:px-5 max-tab:pt-5 max-tab:pb-4"
                       >
                         <p className="m-0 flex items-baseline gap-3 max-tab:gap-2">
                           <span
                             data-countup
-                            className="inline-block text-5xl leading-none font-extrabold tracking-[-0.03em] text-grad tabular-nums max-tab:text-[34px]"
+                            className="inline-block text-5xl leading-none font-extrabold tracking-[-0.03em] text-grad tabular-nums max-tab:bg-none! max-tab:text-[40px] max-tab:text-white!"
                           >
                             {s.value}
                           </span>
-                          <span className="text-lg font-bold text-ink max-tab:text-[15px]">
+                          <span className="text-lg font-bold text-ink max-tab:text-[15px] max-tab:text-white">
                             {s.unit}
                           </span>
                         </p>
@@ -353,15 +353,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                               const list = s.items.filter((x) => programLevel.get(x) === lv)
                               return list.length > 0 ? (
                                 <div key={lv} className="flex flex-wrap items-center gap-2">
-                                  <span className="w-[136px] flex-none text-[13px] font-semibold tracking-[.06em] text-muted uppercase max-tab:w-full max-tab:text-xs">
+                                  <span className="w-[136px] flex-none text-[13px] font-semibold tracking-[.06em] text-muted uppercase max-tab:w-full max-tab:text-white/75">
                                     {t(lv === 'master' ? 'common.master' : 'common.bachelor')}
                                   </span>
                                   {list.map((x) => (
                                     <span
                                       key={x}
-                                      className="inline-flex h-[34px] items-center rounded-lg bg-tint px-3 text-sm font-bold text-accent max-tab:h-7 max-tab:rounded-md max-tab:px-2 max-tab:text-[13px]"
+                                      className="inline-flex h-[34px] items-center rounded-lg bg-tint px-3 text-sm font-bold text-accent max-tab:h-8 max-tab:bg-white/15 max-tab:px-2.5"
                                     >
-                                      <span className="text-grad">{x}</span>
+                                      <span className="text-grad max-tab:bg-none! max-tab:text-white!">
+                                        {x}
+                                      </span>
                                     </span>
                                   ))}
                                 </div>
@@ -369,13 +371,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                             })}
                           </div>
                         ) : (
-                          <ol className="m-0 list-none border-b border-line p-0">
+                          <ol className="m-0 list-none border-b border-line p-0 max-tab:border-white/20">
                             {s.items.map((x, i) => (
                               <li
                                 key={x}
-                                className="flex items-center gap-2.5 border-t border-line py-2 text-[15px] font-semibold text-[#374151] max-tab:items-start max-tab:gap-1.5 max-tab:text-[13px] max-tab:leading-snug"
+                                className="flex items-center gap-2.5 border-t border-line py-2 text-[15px] font-semibold text-[#374151] max-tab:border-white/20 max-tab:py-2.5 max-tab:text-white"
                               >
-                                <span className="w-[22px] flex-none font-bold text-grad tabular-nums max-tab:w-[18px]">
+                                <span className="w-[22px] flex-none font-bold text-grad tabular-nums max-tab:bg-none! max-tab:text-white/70!">
                                   {String(i + 1).padStart(2, '0')}
                                 </span>
                                 {x}

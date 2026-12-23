@@ -94,7 +94,8 @@ body {
     border-color: transparent;
     box-shadow: none;
   }
-  main [class*='rounded-'][class*='border-line']:not(.input, .chip, .btn) {
+  /* .keep-bg: o'z foni bor bloklar (masalan qizil bo'limdagi shaffof kartalar) oqarmaydi */
+  main [class*='rounded-'][class*='border-line']:not(.input, .chip, .btn, .keep-bg) {
     border-color: transparent;
     background-color: #fff;
   }
