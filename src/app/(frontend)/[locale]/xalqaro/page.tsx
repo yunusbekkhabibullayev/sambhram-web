@@ -79,10 +79,14 @@ export default async function InternationalPage({ params }: Props) {
       <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
         {eyebrow}
       </span>
-      <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
+      <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em] max-tab:font-bold">
         {title}
       </h2>
-      {lead && <p className="m-0 text-xl leading-[1.6] font-medium text-subtle">{lead}</p>}
+      {lead && (
+        <p className="m-0 text-xl leading-[1.6] font-medium text-subtle max-tab:text-base max-tab:font-normal">
+          {lead}
+        </p>
+      )}
     </div>
   )
   const officeRows = [
@@ -102,7 +106,8 @@ export default async function InternationalPage({ params }: Props) {
 
   return (
     <>
-      <div>
+      {/* international-page: telefonda oq fon va yengil qalinlik (globals.css) */}
+      <div className="international-page">
         {/* Kompyuter (≥1101px): chapda sarlavha, o'ngda asosiy raqamlar (2×2). Hamkorlar logotiplari
             faqat pastdagi "Hamkor universitetlar" bo'limida — takrorlanmaydi */}
         <section
@@ -114,7 +119,7 @@ export default async function InternationalPage({ params }: Props) {
               items={[{ label: t('common.home'), href: '/' }, { label: t('nav.international') }]}
             />
             <AccentTitle parts={t.raw('titles.international')} />
-            {g.intro && <p className="lead m-0 max-w-[760px]">{g.intro}</p>}
+            {g.intro && <p className="lead m-0 max-w-[760px] max-tab:text-base">{g.intro}</p>}
           </div>
           {stats.length > 0 && (
             <dl
@@ -124,12 +129,17 @@ export default async function InternationalPage({ params }: Props) {
               {stats.slice(0, 4).map((x, i) => (
                 <div
                   key={x.id ?? i}
-                  className="flex min-h-[150px] flex-col-reverse justify-end gap-2.5 border-r border-b border-line p-6 lap:p-7"
+                  // Telefonda faqat dastlabki ikkitasi: o'qituvchilar soni pastdagi bo'limda bor
+                  className={`flex min-h-[150px] flex-col-reverse justify-end gap-2.5 border-r border-b border-line p-6 lap:p-7 max-tab:min-h-0 max-tab:p-5 ${i > 1 ? 'max-tab:hidden' : ''}`}
                 >
-                  {x.label && <dt className="text-base leading-[1.45] text-muted">{x.label}</dt>}
+                  {x.label && (
+                    <dt className="text-base leading-[1.45] text-muted max-tab:text-[15px]">
+                      {x.label}
+                    </dt>
+                  )}
                   <dd
                     data-countup
-                    className="m-0 text-[44px] leading-none font-extrabold tracking-[-.02em] text-grad tabular-nums lap:text-[56px]"
+                    className="m-0 text-[44px] leading-none font-extrabold tracking-[-.02em] text-grad tabular-nums lap:text-[56px] max-tab:text-[32px]"
                   >
                     {x.value}
                   </dd>
@@ -159,7 +169,7 @@ export default async function InternationalPage({ params }: Props) {
                   <dt className="text-[13px] font-semibold tracking-[.06em] text-grad uppercase">
                     {k}
                   </dt>
-                  <dd className="m-0 text-lg leading-[1.6] text-ink">{v}</dd>
+                  <dd className="m-0 text-lg leading-[1.6] text-ink max-tab:text-base">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -177,13 +187,17 @@ export default async function InternationalPage({ params }: Props) {
                 >
                   <span
                     aria-hidden="true"
-                    className="text-xl font-bold text-[#8a8d94] tabular-nums"
+                    className="text-xl font-bold text-[#8a8d94] tabular-nums max-tab:text-base"
                   >
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <span className="flex flex-col gap-1">
-                    <span className="text-lg leading-[1.35] font-bold">{title}</span>
-                    <span className="text-base leading-[1.55] text-muted">{text}</span>
+                    <span className="text-lg leading-[1.35] font-bold max-tab:text-base">
+                      {title}
+                    </span>
+                    <span className="text-base leading-[1.55] text-muted max-tab:text-[15px]">
+                      {text}
+                    </span>
                   </span>
                 </li>
               ))}
@@ -209,7 +223,7 @@ export default async function InternationalPage({ params }: Props) {
                     {countries.map((c) => (
                       <li
                         key={c}
-                        className="inline-flex h-8 items-center rounded-lg bg-tint px-3 text-sm font-semibold"
+                        className="inline-flex h-8 items-center rounded-lg bg-tint px-3 text-sm font-semibold max-tab:text-[13px]"
                       >
                         <span className="text-grad">{c}</span>
                       </li>
@@ -218,7 +232,7 @@ export default async function InternationalPage({ params }: Props) {
                 </div>
               )}
             </div>
-            <ul className="m-0 grid list-none gap-4 p-0 tab:grid-cols-2 lap:grid-cols-4 lap:gap-5">
+            <ul className="m-0 grid list-none gap-4 p-0 tab:grid-cols-2 lap:grid-cols-4 lap:gap-5 max-tab:gap-0 max-tab:border-b max-tab:border-line">
               {partners.docs.map((p) => {
                 const meta = [filled(p.country), filled(p.kind)].filter(Boolean).join(' · ')
                 const inner = (
@@ -227,31 +241,31 @@ export default async function InternationalPage({ params }: Props) {
                       <CmsImage
                         media={p.logo}
                         size="thumb"
-                        className="size-16 rounded-[10px] border border-line bg-white [&_img]:object-contain [&_img]:p-2"
+                        className="size-16 rounded-[10px] border border-line bg-white [&_img]:object-contain [&_img]:p-2 max-tab:row-span-2 max-tab:size-12 max-tab:[&_img]:p-1.5"
                         sizes="64px"
                       />
                     ) : (
                       <span
                         aria-hidden="true"
-                        className="flex size-16 items-center justify-center rounded-[10px] border border-line bg-white text-base font-bold"
+                        className="flex size-16 items-center justify-center rounded-[10px] border border-line bg-white text-base font-bold max-tab:row-span-2 max-tab:size-12"
                       >
                         <span className="text-grad">{monogram(p.name)}</span>
                       </span>
                     )}
-                    <span className="flex flex-col gap-1.5">
+                    <span className="flex flex-col gap-1.5 max-tab:min-w-0 max-tab:gap-0.5">
                       <span
-                        className={`text-lg leading-[1.3] font-bold ${p.url ? 'transition-colors duration-150 ease-out group-hover:text-grad' : ''}`}
+                        className={`text-lg leading-[1.3] font-bold max-tab:text-base ${p.url ? 'transition-colors duration-150 ease-out group-hover:text-grad' : ''}`}
                       >
                         {p.name}
                       </span>
                       {meta && (
-                        <span className="text-sm leading-[1.5] font-medium text-subtle">
+                        <span className="text-sm leading-[1.5] font-medium text-subtle max-tab:text-[13px]">
                           {meta}
                         </span>
                       )}
                     </span>
                     {p.url && (
-                      <span className="mt-auto flex items-center gap-1.5 border-t border-line pt-4 text-sm font-bold text-grad">
+                      <span className="mt-auto flex items-center gap-1.5 border-t border-line pt-4 text-sm font-bold text-grad max-tab:col-start-2 max-tab:mt-0 max-tab:border-t-0 max-tab:pt-0 max-tab:text-[13px]">
                         {isPdfUrl(p.url) ? t('international.mou') : t('international.website')}
                         <ArrowUpRight
                           size={14}
@@ -262,7 +276,8 @@ export default async function InternationalPage({ params }: Props) {
                   </>
                 )
                 const cls =
-                  'group flex h-full flex-col gap-5 rounded-[10px] border border-line bg-white p-6 transition-[border-color,box-shadow] duration-200 ease-out hover:border-[#f0c8cf] hover:shadow-[0_14px_32px_-22px_rgba(10,10,11,.35)]'
+                  // Telefon: kartasiz ro'yxat qatori — logotip chapda, nom/mamlakat va havola o'ngda
+                  'group flex h-full flex-col gap-5 rounded-[10px] border border-line bg-white p-6 transition-[border-color,box-shadow] duration-200 ease-out hover:border-[#f0c8cf] hover:shadow-[0_14px_32px_-22px_rgba(10,10,11,.35)] max-tab:grid max-tab:grid-cols-[48px_minmax(0,1fr)] max-tab:items-center max-tab:gap-x-4 max-tab:gap-y-1.5 max-tab:rounded-none max-tab:border-x-0! max-tab:border-b-0! max-tab:px-0 max-tab:py-4 max-tab:shadow-none'
                 return (
                   <li key={p.id} data-reveal>
                     {p.url ? (
@@ -289,7 +304,7 @@ export default async function InternationalPage({ params }: Props) {
                 t('international.programs'),
                 t('international.programsLead'),
               )}
-              <a href="#xalqaro-bolim" className="link-more self-start">
+              <a href="#xalqaro-bolim" className="link-more min-h-11 self-start">
                 {t('international.contactOffice')} <ArrowRight size={18} />
               </a>
             </div>
@@ -298,17 +313,24 @@ export default async function InternationalPage({ params }: Props) {
                 <li
                   key={p.id ?? i}
                   data-reveal
-                  className={`grid items-start gap-4 border-t border-line py-[22px] ${mediaUrl(p.image) ? 'grid-cols-[40px_minmax(0,1fr)] tab:grid-cols-[56px_minmax(0,1fr)_200px]' : 'grid-cols-[40px_minmax(0,1fr)] tab:grid-cols-[56px_minmax(0,1fr)]'}`}
+                  className={`grid items-start gap-4 border-t border-line py-[22px] max-tab:gap-x-3 max-tab:gap-y-2 max-tab:py-5 ${mediaUrl(p.image) ? 'grid-cols-[40px_minmax(0,1fr)] tab:grid-cols-[56px_minmax(0,1fr)_200px]' : 'grid-cols-[40px_minmax(0,1fr)] tab:grid-cols-[56px_minmax(0,1fr)]'}`}
                 >
                   <span
                     aria-hidden="true"
-                    className="text-2xl font-extrabold text-[#8a8d94] tabular-nums"
+                    className="text-2xl font-extrabold text-[#8a8d94] tabular-nums max-tab:text-base max-tab:font-bold"
                   >
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <div className="flex flex-col gap-1.5">
-                    <h3 className="m-0 text-xl font-bold">{p.title}</h3>
-                    {p.text && <p className="m-0 text-base leading-[1.6] text-muted">{p.text}</p>}
+                  {/* Telefon: izoh raqam ostidan boshlanib to'liq kenglikda */}
+                  <div className="flex flex-col gap-1.5 max-tab:contents">
+                    <h3 className="m-0 text-xl font-bold max-tab:text-base max-tab:font-semibold!">
+                      {p.title}
+                    </h3>
+                    {p.text && (
+                      <p className="m-0 text-base leading-[1.6] text-muted max-tab:col-span-2 max-tab:text-[15px]">
+                        {p.text}
+                      </p>
+                    )}
                   </div>
                   {mediaUrl(p.image) && (
                     <CmsImage
@@ -342,13 +364,13 @@ export default async function InternationalPage({ params }: Props) {
                   <div
                     key={e.id}
                     data-reveal
-                    className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-6 border-t border-line py-[22px]"
+                    className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-6 border-t border-line py-[22px] max-tab:grid-cols-[56px_minmax(0,1fr)] max-tab:items-start max-tab:gap-4 max-tab:py-5"
                   >
                     <span className="flex flex-col items-center gap-1">
-                      <span className="text-[28px] leading-none font-extrabold tracking-[-.02em] text-grad tab:text-[40px]">
+                      <span className="text-[28px] leading-none font-extrabold tracking-[-.02em] text-grad tab:text-[40px] max-tab:text-[32px]">
                         {dm?.day ?? '—'}
                       </span>
-                      <span className="text-[13px] font-semibold tracking-[.06em] whitespace-nowrap text-subtle uppercase">
+                      <span className="text-[13px] font-semibold tracking-[.06em] whitespace-nowrap text-subtle uppercase max-tab:text-center max-tab:whitespace-normal">
                         {dm?.month} {yw?.year}
                       </span>
                     </span>
@@ -358,7 +380,9 @@ export default async function InternationalPage({ params }: Props) {
                           {e.kind}
                         </span>
                       )}
-                      <span className="text-xl leading-[1.35] font-bold">{e.title}</span>
+                      <span className="text-xl leading-[1.35] font-bold max-tab:text-base max-tab:font-semibold!">
+                        {e.title}
+                      </span>
                     </span>
                   </div>
                 )
@@ -373,13 +397,13 @@ export default async function InternationalPage({ params }: Props) {
             const [lead, ...rest] = newsItems
             return (
               <section className="wrap section">
-                <div className="mb-10 flex items-end justify-between gap-10">
+                <div className="mb-10 flex items-end justify-between gap-10 max-tab:mb-6 max-tab:flex-col max-tab:items-start max-tab:gap-2">
                   {secHead(
                     t('nav.international'),
                     t('international.newsTitle'),
                     t('international.newsLead'),
                   )}
-                  <Link href="/yangiliklar?turkum=xalqaro" className="link-more">
+                  <Link href="/yangiliklar?turkum=xalqaro" className="link-more min-h-11">
                     {t('international.allNews')} <ArrowRight size={18} />
                   </Link>
                 </div>
@@ -399,12 +423,14 @@ export default async function InternationalPage({ params }: Props) {
                       sizes="(max-width: 1280px) 58vw, 720px"
                     />
                     <div className="flex flex-col gap-2.5">
-                      <span className="text-sm font-semibold text-subtle">{lead.date}</span>
-                      <h3 className="m-0 line-clamp-3 text-[28px] leading-[1.25] font-extrabold tracking-[-.01em] transition-colors duration-150 ease-out group-hover:text-grad">
+                      <span className="text-sm font-semibold text-subtle max-tab:text-[13px]">
+                        {lead.date}
+                      </span>
+                      <h3 className="m-0 line-clamp-3 text-[28px] leading-[1.25] font-extrabold tracking-[-.01em] max-tab:text-xl max-tab:font-bold transition-colors duration-150 ease-out group-hover:text-grad">
                         {lead.title}
                       </h3>
                       {lead.excerpt && (
-                        <p className="m-0 line-clamp-2 text-[17px] leading-[1.6] text-muted">
+                        <p className="m-0 line-clamp-2 text-[17px] leading-[1.6] text-muted max-tab:text-[15px]">
                           {lead.excerpt}
                         </p>
                       )}
@@ -417,12 +443,14 @@ export default async function InternationalPage({ params }: Props) {
                           key={n.slug}
                           href={`/yangiliklar/${n.slug}`}
                           data-reveal
-                          className="group grid grid-cols-[160px_minmax(0,1fr)] items-start gap-5 border-t border-line py-[22px] min-[1280px]:grid-cols-[200px_minmax(0,1fr)]"
+                          className="group grid grid-cols-[160px_minmax(0,1fr)] items-start gap-5 border-t border-line py-[22px] max-tab:grid-cols-[112px_minmax(0,1fr)] max-tab:gap-4 max-tab:py-4 min-[1280px]:grid-cols-[200px_minmax(0,1fr)]"
                         >
                           <CmsImage media={n.cover} zoom className="aspect-[4/3]" sizes="200px" />
                           <div className="flex flex-col gap-2">
-                            <span className="text-sm font-semibold text-subtle">{n.date}</span>
-                            <h3 className="m-0 line-clamp-3 text-[17px] leading-[1.4] font-bold [overflow-wrap:anywhere] transition-colors duration-150 ease-out group-hover:text-grad">
+                            <span className="text-sm font-semibold text-subtle max-tab:text-[13px]">
+                              {n.date}
+                            </span>
+                            <h3 className="m-0 line-clamp-3 text-[17px] leading-[1.4] font-bold max-tab:text-base [overflow-wrap:anywhere] transition-colors duration-150 ease-out group-hover:text-grad">
                               {n.title}
                             </h3>
                           </div>
@@ -446,7 +474,7 @@ export default async function InternationalPage({ params }: Props) {
               t('international.facultyTitle'),
               t('international.facultyText'),
             )}
-            <Link href="/universitet/xodimlar" className="link-more self-start">
+            <Link href="/universitet/xodimlar" className="link-more min-h-11 self-start">
               {t('international.facultyLink')} <ArrowRight size={18} />
             </Link>
           </div>
@@ -459,11 +487,11 @@ export default async function InternationalPage({ params }: Props) {
               >
                 <span
                   data-countup
-                  className="text-[44px] leading-none font-extrabold tracking-[-.02em] text-grad tabular-nums tab:text-[64px]"
+                  className="text-[44px] leading-none font-extrabold tracking-[-.02em] text-grad tabular-nums tab:text-[64px] max-tab:text-[32px]"
                 >
                   {v}
                 </span>
-                <span className="text-[15px] leading-[1.5] break-words hyphens-auto text-muted tab:text-[17px]">
+                <span className="text-[15px] leading-[1.5] break-words hyphens-auto text-muted tab:text-[17px] max-tab:text-[13px]">
                   {l}
                 </span>
               </div>
@@ -480,11 +508,11 @@ export default async function InternationalPage({ params }: Props) {
           <div className="flex flex-col gap-6">
             {secHead(t('international.contactEyebrow'), t('international.office'), g.foreignNote)}
             <div className="flex flex-wrap gap-x-8 gap-y-3">
-              <Link href="/qabul" className="link-more">
+              <Link href="/qabul" className="link-more min-h-11">
                 {t('international.admissionRules')} <ArrowRight size={18} />
               </Link>
               {english && (
-                <SmartLink href={english} className="link-more">
+                <SmartLink href={english} className="link-more min-h-11">
                   {t('international.english')}
                   <ArrowUpRight size={18} />
                 </SmartLink>
@@ -497,16 +525,17 @@ export default async function InternationalPage({ params }: Props) {
                 <div
                   key={r.k}
                   data-reveal
-                  className="grid grid-cols-[180px_minmax(0,1fr)] items-baseline gap-6 border-t border-line py-5"
+                  className="grid grid-cols-[180px_minmax(0,1fr)] items-baseline gap-6 border-t border-line py-5 max-tab:grid-cols-1 max-tab:gap-1 max-tab:py-4"
                 >
                   <dt className="text-[13px] font-semibold tracking-[.06em] text-subtle uppercase">
                     {r.k}
                   </dt>
-                  <dd className="m-0 text-xl font-bold [overflow-wrap:anywhere]">
+                  {/* Telefon: yorliq tepada, qiymat to'liq kenglikda */}
+                  <dd className="m-0 text-xl font-bold [overflow-wrap:anywhere] max-tab:text-base max-tab:font-semibold!">
                     {r.href ? (
                       <a
                         href={r.href}
-                        className="transition-colors duration-150 ease-out hover:text-grad"
+                        className="transition-colors duration-150 ease-out hover:text-grad max-tab:inline-flex max-tab:min-h-11 max-tab:items-center"
                       >
                         {r.v}
                       </a>
