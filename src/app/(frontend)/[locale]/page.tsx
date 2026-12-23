@@ -401,7 +401,47 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             {/* Kompyuter: "Rektor murojaati" belgisi, kichik qizil qo'shtirnoq, iqtibos ekranga kirganda
               harfma-harf yoziladi (qizil gradient, miltillovchi kursor — planshetdagidek); matn bloki rasm balandligiga cho'ziladi va pastda chiziq ustida
               imzo hamda "Rahbariyat" havolasi turadi. Portret 16px burchak, rektor ramka markazida */}
-            <div className="grid lap:grid-cols-[minmax(0,1fr)_400px] items-stretch gap-14 nav:grid-cols-[minmax(0,1fr)_460px] nav:gap-20">
+            {/* Telefon: tepada katta surat (ism va lavozim surat ustida), ostida qizil chiziqli iqtibos */}
+            <div className="flex flex-col gap-5 tab:hidden">
+              <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
+                {t('home.rectorEyebrow')}
+              </span>
+              {rector && (
+                <div className="relative aspect-[4/5] overflow-hidden bg-[#2a211c]">
+                  <CmsImage
+                    media={rector.photo}
+                    size="hero"
+                    dark
+                    label={rector.name ?? ''}
+                    className="absolute inset-0 [&_img]:object-[42%_25%]"
+                    sizes="100vw"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-[linear-gradient(0deg,rgba(10,6,8,.85)_0%,rgba(10,6,8,.35)_32%,rgba(10,6,8,0)_55%)]"
+                  />
+                  <span className="absolute inset-x-5 bottom-5 flex flex-col gap-1 text-white">
+                    <span className="text-[22px] leading-tight font-extrabold">{rector.name}</span>
+                    <span className="text-sm text-white/85">{t('home.rectorRole')}</span>
+                  </span>
+                </div>
+              )}
+              {quoteHead && (
+                <div className="flex flex-col gap-3.5 border-l-[3px] border-accent pl-4">
+                  <blockquote className="m-0 text-[21px] leading-[1.3] font-extrabold tracking-[-0.015em] text-pretty text-ink">
+                    {quoteHead}
+                  </blockquote>
+                  {quoteRest && (
+                    <p className="m-0 text-[15px] leading-relaxed text-[#4B5563]">{quoteRest}</p>
+                  )}
+                </div>
+              )}
+              <Link href="/universitet#rahbariyat" className="link-more min-h-11 self-start">
+                {t('home.aboutLeadership')}
+                <ArrowRight size={18} />
+              </Link>
+            </div>
+            <div className="grid lap:grid-cols-[minmax(0,1fr)_400px] items-stretch gap-14 max-tab:hidden nav:grid-cols-[minmax(0,1fr)_460px] nav:gap-20">
               <div data-reveal className="flex flex-col justify-between gap-10 py-2">
                 <div className="flex flex-col gap-7">
                   <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
@@ -431,14 +471,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 </div>
                 {rector && (
                   <div className="flex items-center justify-between gap-6 border-t border-line pt-6 max-tab:flex-wrap max-tab:gap-3">
-                    {/* Telefon: katta portret o'rniga ism yonida kichik dumaloq surat */}
-                    <CmsImage
-                      media={rector.photo}
-                      size="thumb"
-                      label={rector.name ?? ''}
-                      className="size-14 flex-none rounded-full bg-[#2a211c] tab:hidden [&_img]:object-[42%_30%]"
-                      sizes="56px"
-                    />
                     <span className="flex flex-col gap-1 max-tab:flex-1">
                       <span className="text-lg leading-tight font-bold text-ink">
                         {rector.name}
