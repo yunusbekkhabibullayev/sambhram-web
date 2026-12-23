@@ -145,6 +145,7 @@ export const PageHero = ({
   lead,
   children,
   h1 = true,
+  flat = false,
 }: {
   crumbs: Crumb[]
   parts: [string, string]
@@ -152,13 +153,17 @@ export const PageHero = ({
   children?: ReactNode
   /** false — sahifada boshqa variantning <h1> i bor */
   h1?: boolean
+  /** Telefonda kartasiz (oq sahifalarda): fon, burchak va ichki bo'shliq yo'q, matn 16px */
+  flat?: boolean
 }) => (
   <section className="wrap pt-6">
-    <div className="box flex flex-wrap items-end justify-between gap-6 rounded-[10px] bg-soft lap:rounded-none lap:bg-transparent lap:p-0">
+    <div
+      className={`box flex flex-wrap items-end justify-between gap-6 rounded-[10px] bg-soft lap:rounded-none lap:bg-transparent lap:p-0 ${flat ? 'max-tab:rounded-none max-tab:bg-transparent! max-tab:p-0' : ''}`}
+    >
       <div className="flex max-w-[760px] flex-col gap-4 lap:gap-[18px]">
         <Crumbs items={crumbs} />
         <AccentTitle parts={parts} heading={h1} />
-        {lead && <p className="lead">{lead}</p>}
+        {lead && <p className={`lead ${flat ? 'max-tab:text-base' : ''}`}>{lead}</p>}
       </div>
       {children}
     </div>

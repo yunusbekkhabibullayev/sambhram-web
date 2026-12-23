@@ -107,21 +107,23 @@ body {
   }
   /* Bosh sahifa va "Universitet" sahifasi telefonda ham butunlay oq: oq kartalar kulrang fon o'rniga ingichka chegara bilan
      ajraladi, ichki kulrang tugmalar (savol-javob "+") kulrangligicha qoladi */
-  body:has(.home-page, .about-page, .programs-page) {
+  body:has(.home-page, .about-page, .programs-page, .admission-page) {
     background: #fff;
   }
-  body:has(.home-page, .about-page, .programs-page) main .bg-soft:not(.bg-soft .bg-soft) {
+  body:has(.home-page, .about-page, .programs-page, .admission-page)
+    main
+    .bg-soft:not(.bg-soft .bg-soft) {
     background-color: var(--color-soft);
   }
-  body:has(.home-page, .about-page, .programs-page)
+  body:has(.home-page, .about-page, .programs-page, .admission-page)
     main
     [class*='rounded-'][class*='border-line']:not(.input, .chip, .btn, .keep-bg),
-  body:has(.home-page, .about-page, .programs-page) main .home-card {
+  body:has(.home-page, .about-page, .programs-page, .admission-page) main .home-card {
     border: 1px solid var(--color-line);
   }
   /* Bosh sahifa telefonda: yengilroq qalinlik. Karta nomlari, havolalar, tugmalar va yorliqlar 600;
      20px li ajratilgan sarlavhalar 700; 800 faqat katta raqamlar va sarlavhalarda (h1/h2) qoladi */
-  body:has(.home-page, .about-page, .programs-page)
+  body:has(.home-page, .about-page, .programs-page, .admission-page)
     main
     :is(.font-bold, .font-extrabold, .font-black):not(
       h1,
@@ -133,7 +135,7 @@ body {
     ) {
     font-weight: 600;
   }
-  body:has(.home-page, .about-page, .programs-page)
+  body:has(.home-page, .about-page, .programs-page, .admission-page)
     main
     :is(.font-bold, .font-extrabold)[class*='text-xl'] {
     font-weight: 700;

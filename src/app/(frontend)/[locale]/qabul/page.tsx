@@ -51,7 +51,8 @@ export default async function AdmissionPage({ params }: Props) {
 
   return (
     <>
-      <div>
+      {/* admission-page: telefonda oq fon va yengil qalinlik (globals.css) */}
+      <div className="admission-page">
         {/* Kompyuter (≥1101px): sarlavha, bosqichlar, sanalar va hujjatlar — Ta'lim uslubida (A variant).
             Planshet uchun pastdagi eski bloklar (tab:hidden) o'zgarmagan */}
         <div>
@@ -59,6 +60,7 @@ export default async function AdmissionPage({ params }: Props) {
             crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.admission') }]}
             parts={titleParts}
             lead={a.lead}
+            flat
           >
             <div className="flex flex-col items-start gap-3.5 min-[1280px]:items-end">
               <div className="flex flex-wrap gap-3">
@@ -67,7 +69,7 @@ export default async function AdmissionPage({ params }: Props) {
                     {t('admission.submit')}
                   </a>
                 )}
-                <Link href="/talim" className="link-more self-center">
+                <Link href="/talim" className="link-more min-h-11 self-center">
                   {t('admission.programsLink')}
                   <ArrowRight size={18} aria-hidden="true" />
                 </Link>
@@ -82,7 +84,7 @@ export default async function AdmissionPage({ params }: Props) {
                   <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                     {t('admission.applyTag')}
                   </span>
-                  <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
+                  <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em] max-tab:font-bold">
                     {t('admission.steps')}
                   </h2>
                 </div>
@@ -103,16 +105,19 @@ export default async function AdmissionPage({ params }: Props) {
             >
               {dates.length > 0 && (
                 <div data-reveal className="flex flex-col gap-5">
-                  <h2 className="m-0 text-[28px] leading-[1.2] font-extrabold tracking-[-.015em]">
+                  <h2 className="m-0 text-[28px] leading-[1.2] font-extrabold tracking-[-.015em] max-tab:font-bold">
                     {t('admission.dates')}
                   </h2>
                   <dl className="m-0 border-b border-line">
                     {dates.map((d, i) => (
                       <div
                         key={d.id ?? i}
-                        className="flex items-baseline justify-between gap-4 border-t border-line py-[18px] text-[17px]"
+                        className="flex items-baseline justify-between gap-4 border-t border-line py-[18px] text-[17px] max-tab:py-4 max-tab:text-[15px]"
                       >
-                        <dt className="font-medium text-muted">{d.label}</dt>
+                        {/* Telefonda uzun nom ikki qatorga o'tadi, sana doim o'ngda */}
+                        <dt className="font-medium text-muted max-tab:min-w-0 max-tab:flex-1 max-tab:font-normal">
+                          {d.label}
+                        </dt>
                         <dd className="m-0 flex-none font-bold text-ink">
                           {d.date || t('common.tbd')}
                         </dd>
@@ -123,7 +128,7 @@ export default async function AdmissionPage({ params }: Props) {
               )}
               {documents.length > 0 && (
                 <div data-reveal className="flex flex-col gap-5">
-                  <h2 className="m-0 text-[28px] leading-[1.2] font-extrabold tracking-[-.015em]">
+                  <h2 className="m-0 text-[28px] leading-[1.2] font-extrabold tracking-[-.015em] max-tab:font-bold">
                     {t('admission.documents')}
                   </h2>
                   <ul
@@ -132,7 +137,7 @@ export default async function AdmissionPage({ params }: Props) {
                     {documents.map((d, i) => (
                       <li
                         key={d.id ?? i}
-                        className="flex gap-3.5 border-t border-line py-[18px] text-[17px] leading-[1.5] font-medium"
+                        className="flex gap-3.5 border-t border-line py-[18px] text-[17px] leading-[1.5] font-medium max-tab:py-4 max-tab:text-[15px]"
                       >
                         {/* Belgi birinchi qator balandligida markazlanadi — matn bilan bir chiziqda */}
                         <span className="flex h-[1.5em] flex-none items-center">
@@ -171,10 +176,10 @@ export default async function AdmissionPage({ params }: Props) {
                 <span className="eyebrow mb-3 text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                   {t('home.faqEyebrow')}
                 </span>
-                <h2 className="m-0 mb-3 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
+                <h2 className="m-0 mb-3 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em] max-tab:font-bold">
                   {t('admission.faq')}
                 </h2>
-                <p className="m-0 text-xl leading-[1.6] font-medium text-subtle">
+                <p className="m-0 text-xl leading-[1.6] font-medium text-subtle max-tab:text-base max-tab:font-normal">
                   {t('home.faqLead')}
                 </p>
                 {site.phone && (
@@ -184,7 +189,7 @@ export default async function AdmissionPage({ params }: Props) {
                     </span>
                     <a
                       href={telHref(site.phone)}
-                      className="inline-flex items-center gap-2.5 self-start text-2xl font-extrabold tabular-nums transition-colors duration-150 ease-out hover:text-grad"
+                      className="inline-flex items-center gap-2.5 self-start text-2xl font-extrabold tabular-nums max-tab:min-h-11 max-tab:text-xl max-tab:font-bold transition-colors duration-150 ease-out hover:text-grad"
                     >
                       <PhoneIcon size={20} />
                       {site.phone}
