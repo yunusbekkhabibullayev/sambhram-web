@@ -87,7 +87,8 @@ export default async function ProgramPage({ params }: Props) {
   return (
     <>
       {/* Kompyuter (≥1101px): kulrang sarlavha, o'ngda yopishib turuvchi ma'lumot kartasi (D variant) */}
-      <div>
+      {/* program-page: telefonda oq fon va yengil qalinlik (globals.css) */}
+      <div className="program-page">
         <div className="wrap pt-6" data-no-reveal>
           <section>
             <div className="flex flex-col gap-[18px]">
@@ -110,14 +111,21 @@ export default async function ProgramPage({ params }: Props) {
                 <span className="sr-only">{p.degree} — </span>
                 {p.title}
               </h1>
-              {p.summary && <p className="lead m-0 max-w-[760px]">{p.summary}</p>}
+              {p.summary && (
+                <p className="lead m-0 max-w-[760px] max-tab:text-left! max-tab:text-base">
+                  {p.summary}
+                </p>
+              )}
             </div>
             <div className="mt-7 flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
-              <dl className="m-0 flex flex-wrap gap-x-10 gap-y-4">
+              {/* Telefonda 2×2 to'r: "O'rinlar" yolg'iz qolmaydi */}
+              <dl className="m-0 flex flex-wrap gap-x-10 gap-y-4 max-tab:grid max-tab:w-full max-tab:grid-cols-2 max-tab:gap-x-4">
                 {bandFacts.map((f) => (
                   <div key={f.k} className="flex flex-col gap-1">
                     <dt className="text-[13px] text-subtle">{f.k}</dt>
-                    <dd className="m-0 text-[17px] font-bold whitespace-nowrap text-ink">{f.v}</dd>
+                    <dd className="m-0 text-[17px] font-bold whitespace-nowrap text-ink max-tab:text-base">
+                      {f.v}
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -133,10 +141,10 @@ export default async function ProgramPage({ params }: Props) {
                     <span className="text-[13px] text-subtle">{t('program.tuition')}</span>
                     {priceNum ? (
                       <span className="flex items-baseline gap-1.5 whitespace-nowrap">
-                        <span className="text-[22px] leading-none font-bold text-ink tabular-nums">
+                        <span className="text-[22px] leading-none font-bold text-ink tabular-nums max-tab:text-[28px]">
                           {priceNum}
                         </span>
-                        <span className="text-sm font-semibold text-muted">
+                        <span className="text-sm font-semibold text-muted max-tab:text-[13px]">
                           {t('common.pricePerYear')}
                         </span>
                       </span>
@@ -147,7 +155,15 @@ export default async function ProgramPage({ params }: Props) {
                     )}
                   </div>
                   {/* Narx raqami bilan bir chiziqda (pastki chetidan tekislanadi) */}
-                  <Link href="/qabul#ariza" className="link-more h-[22px] leading-none">
+                  <Link
+                    href="/qabul#ariza"
+                    className="link-more h-[22px] leading-none max-tab:hidden"
+                  >
+                    {t('home.applyNow')}
+                    <ArrowRight aria-hidden="true" />
+                  </Link>
+                  {/* Telefon: asosiy harakat — to'liq kenglikdagi tugma */}
+                  <Link href="/qabul#ariza" className="btn btn-accent w-full tab:hidden">
                     {t('home.applyNow')}
                     <ArrowRight aria-hidden="true" />
                   </Link>
@@ -156,7 +172,8 @@ export default async function ProgramPage({ params }: Props) {
             </div>
             <nav
               aria-label={t('program.onPage')}
-              className="mt-7 flex gap-6 overflow-x-auto border-t border-line [scrollbar-width:none] tab:gap-8"
+              // Telefonda yashirin: sahifa qisqa, uchinchi band sig'maydi
+              className="mt-7 flex gap-6 overflow-x-auto border-t border-line [scrollbar-width:none] max-tab:hidden tab:gap-8"
             >
               {tabs.map((x) => (
                 <a
@@ -173,7 +190,7 @@ export default async function ProgramPage({ params }: Props) {
           <div>
             <div className="flex max-w-[880px] min-w-0 flex-col gap-12 pt-12">
               <section id="d-about" className="flex scroll-mt-6 flex-col gap-4">
-                <h2 className="m-0 text-[28px] font-extrabold tracking-[-.015em] text-ink">
+                <h2 className="m-0 text-[28px] font-extrabold tracking-[-.015em] text-ink max-tab:font-bold">
                   {t('program.about')}
                 </h2>
                 <RichText
@@ -183,14 +200,14 @@ export default async function ProgramPage({ params }: Props) {
               </section>
               {!!p.skills?.length && (
                 <section id="d-learn" className="flex scroll-mt-6 flex-col gap-[18px]">
-                  <h2 className="m-0 text-[28px] font-extrabold tracking-[-.015em] text-ink">
+                  <h2 className="m-0 text-[28px] font-extrabold tracking-[-.015em] text-ink max-tab:font-bold">
                     {t('program.learn')}
                   </h2>
-                  <ul className="m-0 grid list-none grid-cols-2 gap-x-7 gap-y-4 p-0">
+                  <ul className="m-0 grid list-none grid-cols-2 gap-x-7 gap-y-4 p-0 max-tab:grid-cols-1 max-tab:gap-y-3">
                     {p.skills.map((s, i) => (
                       <li
                         key={s.id ?? i}
-                        className="flex items-center gap-3 text-[17px] font-semibold text-ink"
+                        className="flex items-center gap-3 text-[17px] font-semibold text-ink max-tab:items-start max-tab:text-base"
                       >
                         <span className="check-dot">
                           <CheckIcon />
@@ -203,7 +220,7 @@ export default async function ProgramPage({ params }: Props) {
               )}
               {!!p.careers?.length && (
                 <section id="d-careers" className="flex scroll-mt-6 flex-col gap-[18px]">
-                  <h2 className="m-0 text-[28px] font-extrabold tracking-[-.015em] text-ink">
+                  <h2 className="m-0 text-[28px] font-extrabold tracking-[-.015em] text-ink max-tab:font-bold">
                     {t('program.careers')}
                   </h2>
                   <ul className="m-0 flex list-none flex-wrap gap-2.5 p-0">
@@ -220,7 +237,7 @@ export default async function ProgramPage({ params }: Props) {
               )}
               {years.length > 0 && (
                 <section className="flex flex-col gap-2">
-                  <h2 className="m-0 text-[28px] font-extrabold tracking-[-.015em] text-ink">
+                  <h2 className="m-0 text-[28px] font-extrabold tracking-[-.015em] text-ink max-tab:font-bold">
                     {t('program.curriculum')}
                   </h2>
                   <p className="mt-0 mb-3 text-base text-subtle">{t('program.sampleNote')}</p>
@@ -232,13 +249,13 @@ export default async function ProgramPage({ params }: Props) {
         </div>
 
         {others.length > 0 && (
-          <section id="d-other" className="wrap section scroll-mt-6">
-            <div className="flex flex-col gap-5 border-t border-line pt-12">
+          <section id="d-other" className="wrap section scroll-mt-6 max-tab:pt-12">
+            <div className="flex flex-col gap-5 border-t border-line pt-12 max-tab:pt-8">
               <div className="flex items-end justify-between gap-6">
-                <h2 className="m-0 text-[28px] font-extrabold tracking-[-.015em] text-ink">
+                <h2 className="m-0 text-[28px] font-extrabold tracking-[-.015em] text-ink max-tab:font-bold">
                   {t('program.otherTitle')}
                 </h2>
-                <Link href="/talim" className="link-more">
+                <Link href="/talim" className="link-more min-h-11 flex-none">
                   {t('program.allPrograms')} <ArrowRight />
                 </Link>
               </div>
@@ -252,10 +269,10 @@ export default async function ProgramPage({ params }: Props) {
                     <li key={x.id}>
                       <Link
                         href={`/talim/${x.slug}`}
-                        className="group flex h-full flex-col gap-3.5 rounded-[10px] border border-line bg-white p-[22px] transition-[border-color,transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-accent/35 hover:shadow-[0_18px_36px_-24px_rgba(10,10,11,.4)] focus-visible:-translate-y-0.5 focus-visible:border-accent/35"
+                        className="group flex h-full flex-col gap-3.5 rounded-[10px] border border-line bg-white p-[22px] max-tab:gap-2.5 max-tab:p-4 transition-[border-color,transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-accent/35 hover:shadow-[0_18px_36px_-24px_rgba(10,10,11,.4)] focus-visible:-translate-y-0.5 focus-visible:border-accent/35"
                       >
                         <span className="flex items-center justify-between gap-2.5">
-                          <span className="text-[26px] leading-none font-extrabold tracking-[-.02em] text-ink">
+                          <span className="text-[26px] leading-none font-extrabold tracking-[-.02em] text-ink max-tab:text-xl max-tab:font-bold">
                             {x.degree}
                           </span>
                           <span
@@ -266,12 +283,12 @@ export default async function ProgramPage({ params }: Props) {
                             </span>
                           </span>
                         </span>
-                        <span className="min-h-[2.7em] text-base leading-[1.35] font-semibold text-muted">
+                        <span className="min-h-[2.7em] text-base leading-[1.35] font-semibold text-muted max-tab:min-h-0 max-tab:text-[15px]">
                           {x.title}
                         </span>
-                        <span className="mt-auto flex items-center justify-between gap-2.5 border-t border-[#EEF0F3] pt-3.5">
+                        <span className="mt-auto flex items-center justify-between gap-2.5 border-t border-[#EEF0F3] pt-3.5 max-tab:pt-2.5">
                           <span className="flex flex-col gap-0.5">
-                            <span className="text-sm font-bold text-ink">
+                            <span className="text-sm font-bold text-ink max-tab:text-[15px]">
                               {t('program.yearsValue', { n: x.years })}
                             </span>
                             {x.price && (
