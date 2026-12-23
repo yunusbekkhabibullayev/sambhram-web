@@ -114,7 +114,8 @@ body {
     .admission-page,
     .life-page,
     .international-page,
-    .staff-page
+    .staff-page,
+    .news-page
   ) {
     background: #fff;
   }
@@ -125,7 +126,8 @@ body {
       .admission-page,
       .life-page,
       .international-page,
-      .staff-page
+      .staff-page,
+      .news-page
     )
     main
     .bg-soft:not(.bg-soft .bg-soft) {
@@ -138,7 +140,8 @@ body {
       .admission-page,
       .life-page,
       .international-page,
-      .staff-page
+      .staff-page,
+      .news-page
     )
     main
     [class*='rounded-'][class*='border-line']:not(.input, .chip, .btn, .keep-bg),
@@ -149,7 +152,8 @@ body {
       .admission-page,
       .life-page,
       .international-page,
-      .staff-page
+      .staff-page,
+      .news-page
     )
     main
     .home-card {
@@ -164,7 +168,8 @@ body {
       .admission-page,
       .life-page,
       .international-page,
-      .staff-page
+      .staff-page,
+      .news-page
     )
     main
     :is(.font-bold, .font-extrabold, .font-black):not(
@@ -184,7 +189,8 @@ body {
       .admission-page,
       .life-page,
       .international-page,
-      .staff-page
+      .staff-page,
+      .news-page
     )
     main
     :is(.font-bold, .font-extrabold)[class*='text-xl'] {

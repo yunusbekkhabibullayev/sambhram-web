@@ -90,13 +90,15 @@ export default async function NewsListPage({ params, searchParams }: Props) {
     <>
       {/* Kompyuter (≥1101px, S variant): turkumlar — chiziqli tab; bosh xabar + 2 ta so'nggi;
           3 ustunli kartalar; oldingi/keyingi sahifalash; pastda ijtimoiy tarmoqlar */}
-      <div>
-        <PageHero crumbs={crumbs} parts={t.raw('titles.news')} lead={t('news.lead')} />
+      {/* news-page: telefonda oq fon va yengil qalinlik (globals.css) */}
+      <div className="news-page">
+        <PageHero crumbs={crumbs} parts={t.raw('titles.news')} lead={t('news.lead')} flat />
         <section className="wrap pt-8">
-          <div className="flex items-end justify-between gap-8 border-b border-line">
+          <div className="flex items-end justify-between gap-8 border-b border-line max-tab:border-b-0">
             <nav
               aria-label={t('news.filterLabel')}
-              className="flex min-w-0 gap-6 overflow-x-auto [scrollbar-width:none] max-tab:-mx-4 max-tab:px-4 tab:gap-8"
+              // Telefon: barcha turkumlar ko'rinadi — ikki qatorga o'raladigan tugmachalar
+              className="flex min-w-0 gap-6 overflow-x-auto [scrollbar-width:none] max-tab:flex-wrap max-tab:gap-2 max-tab:overflow-visible tab:gap-8"
             >
               {[
                 { c: undefined, label: t('common.all') },
@@ -108,7 +110,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
                     key={c ?? 'all'}
                     href={href(c)}
                     aria-current={on ? 'page' : undefined}
-                    className={`relative -mb-px flex-none pb-4 text-[17px] font-bold lap:text-lg whitespace-nowrap transition-colors duration-150 ease-out after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-left after:bg-accent after:transition-transform after:duration-200 after:ease-[cubic-bezier(.23,1,.32,1)] ${on ? 'text-grad after:scale-x-100' : 'text-muted after:scale-x-0 hover:text-ink'}`}
+                    className={`relative -mb-px flex-none pb-4 text-[17px] font-bold lap:text-lg whitespace-nowrap max-tab:mb-0 max-tab:inline-flex max-tab:h-10 max-tab:items-center max-tab:rounded-full max-tab:border max-tab:px-3.5 max-tab:pb-0 max-tab:text-[15px] max-tab:after:hidden transition-colors duration-150 ease-out after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-left after:bg-accent after:transition-transform after:duration-200 after:ease-[cubic-bezier(.23,1,.32,1)] ${on ? 'text-grad after:scale-x-100 max-tab:border-accent' : 'text-muted after:scale-x-0 hover:text-ink max-tab:border-line'}`}
                   >
                     {label}
                   </Link>
@@ -132,7 +134,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
             <>
               {top.length > 0 && (
                 <div
-                  className={`grid items-start gap-10 ${top.length > 1 ? 'lap:grid-cols-[7fr_5fr]' : ''}`}
+                  className={`grid items-start gap-10 max-tab:gap-8 ${top.length > 1 ? 'lap:grid-cols-[7fr_5fr]' : ''}`}
                 >
                   <Link
                     href={`/yangiliklar/${top[0].slug}`}
@@ -152,35 +154,36 @@ export default async function NewsListPage({ params, searchParams }: Props) {
                       {top[0].meta.cat && ' · '}
                       {top[0].meta.date}
                     </span>
-                    <h2 className="m-0 text-[32px] leading-[1.2] font-extrabold tracking-[-.01em] transition-colors duration-150 ease-out group-hover:text-grad">
+                    <h2 className="m-0 text-[32px] leading-[1.2] font-extrabold tracking-[-.01em] max-tab:text-xl max-tab:font-bold transition-colors duration-150 ease-out group-hover:text-grad">
                       {top[0].title}
                     </h2>
                     {top[0].excerpt && (
-                      <p className="m-0 line-clamp-3 max-w-[65ch] text-[17px] leading-[1.6] text-muted">
+                      <p className="m-0 line-clamp-3 max-w-[65ch] text-[17px] leading-[1.6] text-muted max-tab:text-[15px]">
                         {top[0].excerpt}
                       </p>
                     )}
                   </Link>
+                  {/* Telefon: ikkinchi va uchinchi xabar ham pastdagi kartalar kabi (rasm, sana, sarlavha) */}
                   {top.length > 1 && (
-                    <div className="border-b border-line">
+                    <div className="border-b border-line max-tab:flex max-tab:flex-col max-tab:gap-8 max-tab:border-b-0">
                       {top.slice(1).map((n) => (
                         <Link
                           key={n.slug}
                           href={`/yangiliklar/${n.slug}`}
                           data-reveal
-                          className="group grid grid-cols-[160px_minmax(0,1fr)] items-center gap-5 border-t border-line py-5 transition-transform duration-150 ease-out active:scale-[.99] min-[1280px]:grid-cols-[200px_minmax(0,1fr)]"
+                          className="group grid grid-cols-[160px_minmax(0,1fr)] items-center gap-5 border-t border-line py-5 max-tab:flex max-tab:flex-col max-tab:items-stretch max-tab:gap-3 max-tab:border-t-0 max-tab:py-0 transition-transform duration-150 ease-out active:scale-[.99] min-[1280px]:grid-cols-[200px_minmax(0,1fr)]"
                         >
                           <CmsImage
                             media={n.cover}
                             label={n.title}
-                            className="aspect-[4/3] [&_img]:transition-transform [&_img]:duration-300 [&_img]:ease-[cubic-bezier(.23,1,.32,1)] group-hover:[&_img]:scale-[1.03]"
+                            className="aspect-[4/3] max-tab:aspect-[16/10] [&_img]:transition-transform [&_img]:duration-300 [&_img]:ease-[cubic-bezier(.23,1,.32,1)] group-hover:[&_img]:scale-[1.03]"
                             sizes="200px"
                           />
                           <span className="flex min-w-0 flex-col gap-2">
                             <span className="text-[13px] font-semibold tracking-[.02em] text-subtle uppercase">
                               <span className="text-grad">{n.meta.cat}</span> · {n.meta.date}
                             </span>
-                            <span className="line-clamp-3 text-[19px] leading-[1.35] font-bold [overflow-wrap:anywhere] transition-colors duration-150 ease-out group-hover:text-grad">
+                            <span className="line-clamp-3 text-[19px] leading-[1.35] font-bold [overflow-wrap:anywhere] max-tab:text-base transition-colors duration-150 ease-out group-hover:text-grad">
                               {n.title}
                             </span>
                           </span>
@@ -212,7 +215,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
                         {n.meta.cat && ' · '}
                         {n.meta.date}
                       </span>
-                      <h3 className="m-0 line-clamp-2 text-[19px] leading-[1.3] font-bold [overflow-wrap:anywhere] transition-colors duration-150 ease-out group-hover:text-grad">
+                      <h3 className="m-0 line-clamp-2 text-[19px] leading-[1.3] font-bold [overflow-wrap:anywhere] max-tab:line-clamp-3 max-tab:text-base transition-colors duration-150 ease-out group-hover:text-grad">
                         {n.title}
                       </h3>
                     </Link>
@@ -230,13 +233,13 @@ export default async function NewsListPage({ params, searchParams }: Props) {
               {news.hasPrevPage ? (
                 <Link
                   href={href(cat, page - 1)}
-                  className="justify-self-start text-[15px] font-bold text-ink transition-colors duration-150 ease-out hover:text-grad"
+                  className="inline-flex min-h-11 items-center gap-1.5 justify-self-start max-tab:min-w-11 max-tab:justify-center max-tab:text-xl text-[15px] font-bold whitespace-nowrap text-ink transition-colors duration-150 ease-out hover:text-grad"
                 >
-                  ← {t('news.prev')}
+                  ←<span className="max-tab:sr-only"> {t('news.prev')}</span>
                 </Link>
               ) : (
-                <span className="justify-self-start text-[15px] font-bold text-subtle/60">
-                  ← {t('news.prev')}
+                <span className="inline-flex min-h-11 items-center gap-1.5 justify-self-start max-tab:min-w-11 max-tab:justify-center max-tab:text-xl text-[15px] font-bold whitespace-nowrap text-subtle/60">
+                  ←<span className="max-tab:sr-only"> {t('news.prev')}</span>
                 </span>
               )}
               <div className="flex items-center gap-2">
@@ -260,13 +263,13 @@ export default async function NewsListPage({ params, searchParams }: Props) {
               {news.hasNextPage ? (
                 <Link
                   href={href(cat, page + 1)}
-                  className="justify-self-end text-[15px] font-bold text-grad transition-colors duration-150 ease-out hover:text-ink"
+                  className="inline-flex min-h-11 items-center gap-1.5 justify-self-end max-tab:min-w-11 max-tab:justify-center max-tab:text-xl text-[15px] font-bold whitespace-nowrap text-grad transition-colors duration-150 ease-out hover:text-ink"
                 >
-                  {t('news.next')} →
+                  <span className="max-tab:sr-only">{t('news.next')} </span>→
                 </Link>
               ) : (
-                <span className="justify-self-end text-[15px] font-bold text-subtle/60">
-                  {t('news.next')} →
+                <span className="inline-flex min-h-11 items-center gap-1.5 justify-self-end max-tab:min-w-11 max-tab:justify-center max-tab:text-xl text-[15px] font-bold whitespace-nowrap text-subtle/60">
+                  <span className="max-tab:sr-only">{t('news.next')} </span>→
                 </span>
               )}
             </nav>
@@ -275,15 +278,15 @@ export default async function NewsListPage({ params, searchParams }: Props) {
 
         {socials.length > 0 && (
           <section className="wrap section">
-            <div className="grid lap:grid-cols-[5fr_7fr] items-center gap-16 border-t border-line pt-10">
+            <div className="grid lap:grid-cols-[5fr_7fr] items-center gap-16 border-t border-line pt-10 max-tab:gap-6">
               <div className="flex flex-col gap-2.5">
                 <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                   {t('news.socialEyebrow')}
                 </span>
-                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em]">
+                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em] max-tab:font-bold">
                   {t('news.socialTitle')}
                 </h2>
-                <p className="m-0 text-xl leading-[1.6] font-medium text-subtle">
+                <p className="m-0 text-xl leading-[1.6] font-medium text-subtle max-tab:text-base max-tab:font-normal">
                   {t('news.socialLead')}
                 </p>
               </div>
