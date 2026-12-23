@@ -6,6 +6,7 @@ import { type CarouselImage } from '@/components/client/ImageCarousel'
 import { type LinkItem, LinksCarousel } from '@/components/client/LinksCarousel'
 import { FaqAccordionDesktop } from '@/components/client/FaqAccordion'
 import { PartnersMarquee } from '@/components/client/PartnersMarquee'
+import { ProgramTabs } from '@/components/client/ProgramTabs'
 import { Typewriter } from '@/components/client/Typewriter'
 import { VideoReels } from '@/components/client/VideoReels'
 import { HeroSlider } from '@/components/HeroSlider'
@@ -139,7 +140,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       {/* Planshet va kompyuter: bo'limlar tartibi misol saytdagidek: hero → qabul → biz haqimizda →
           raqamlar → rektor → yo'nalishlar → yangiliklar → hamkorlar → savollar → ariza → foydali havolalar */}
       <div className="flex flex-col">
-        <section className="wrap pt-4">
+        <section className="wrap pt-4 max-tab:px-0 max-tab:pt-0">
           <HeroSlider slides={slides} />
         </section>
 
@@ -180,10 +181,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         {/* Biz haqimizda: chapda belgi, sarlavha, bitta abzats, uchta fakt va tugmalar; o'ngda bitta statik rasm.
             Karusel yo'q — sahifada faqat hero harakatlanadi. Ikkinchi abzatsdagi raqamlar "Universitet raqamlarda"da bor. */}
         {aboutParagraphs.length > 0 && (
-          <section className="wrap section grid lap:grid-cols-[440px_minmax(0,1fr)] items-stretch gap-14 nav:grid-cols-[520px_minmax(0,1fr)] nav:gap-20">
+          <section className="wrap section grid lap:grid-cols-[440px_minmax(0,1fr)] items-stretch gap-14 max-tab:gap-6 nav:grid-cols-[520px_minmax(0,1fr)] nav:gap-20">
             {/* Kompyuter: rasm chapda (rektor bo'limida o'ngda — navbatma-navbat), o'ngda belgi,
               universitet nomi, bitta gaplik lead, uch qatorli faktlar va to'liq qizil tugma */}
-            <figure className="relative m-0 min-h-[520px] overflow-hidden bg-soft nav:min-h-[560px]">
+            <figure className="relative m-0 min-h-[520px] overflow-hidden bg-soft max-tab:aspect-[4/3] max-tab:min-h-0 nav:min-h-[560px]">
               {aboutImage && (
                 <Image
                   src={aboutImage.src}
@@ -202,7 +203,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 </span>
               </span>
             </figure>
-            <div className="flex flex-col justify-center gap-7">
+            <div className="flex flex-col justify-center gap-7 max-tab:gap-5">
               <div className="flex flex-col gap-3.5">
                 <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                   {t('home.aboutTitle')}
@@ -211,14 +212,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   {t('home.aboutName')}
                 </h2>
               </div>
-              <p className="m-0 max-w-[40ch] text-[20px] leading-[1.55] font-semibold text-pretty text-[#1F2937]">
+              <p className="m-0 max-w-[40ch] text-[20px] leading-[1.55] font-semibold text-pretty text-[#1F2937] max-tab:text-[17px]">
                 {t('home.aboutLead')}
               </p>
               <dl className="m-0 border-b border-line">
                 {aboutRows.map((r) => (
                   <div
                     key={r.label}
-                    className="grid grid-cols-[150px_minmax(0,1fr)] gap-6 border-t border-line py-4"
+                    className="grid grid-cols-[150px_minmax(0,1fr)] gap-6 border-t border-line py-4 max-tab:grid-cols-[108px_minmax(0,1fr)] max-tab:gap-3 max-tab:py-3.5"
                   >
                     <dt className="pt-[3px] text-[13px] font-semibold tracking-[.08em] text-[#6B7280] uppercase">
                       {r.label}
@@ -230,10 +231,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   </div>
                 ))}
               </dl>
-              <div className="flex flex-wrap items-center gap-6">
+              <div className="flex flex-wrap items-center gap-6 max-tab:gap-2">
                 <Link
                   href="/universitet"
-                  className="sweep press flex h-[52px] items-center gap-2.5 rounded-xl bg-grad px-6 text-[15px] font-bold text-white shadow-[0_6px_14px_-6px_rgba(179,19,43,.5)] transition-colors duration-150 ease-out hover:bg-grad-dark"
+                  className="sweep press flex h-[52px] items-center gap-2.5 max-tab:w-full max-tab:justify-center rounded-xl bg-grad px-6 text-[15px] font-bold text-white shadow-[0_6px_14px_-6px_rgba(179,19,43,.5)] transition-colors duration-150 ease-out hover:bg-grad-dark"
                 >
                   {t('home.aboutMore')}
                   <ArrowRight size={18} />
@@ -252,20 +253,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         {/* Kompyuter: chapda qizil karta (talabalar, o'qituvchilar), o'ngda ikki oq karta
           (fakultetlar ro'yxati, darajasi bo'yicha dasturlar). Raqam va birlik bir qatorda */}
         {statMain && (
-          <section className="wrap section flex flex-col gap-10">
+          <section className="wrap section flex flex-col gap-10 max-tab:mt-14 max-tab:gap-6 max-tab:bg-grad max-tab:pt-10 max-tab:pb-8 max-tab:text-white">
             <div className="flex flex-col gap-3">
-              <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
+              <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase max-tab:bg-none! max-tab:text-white! max-tab:before:bg-white">
                 {t('home.statsEyebrow')}
               </span>
               <h2 className="h2">{t('home.stats')}</h2>
-              <p className="m-0 max-w-[60ch] text-[17px] leading-relaxed text-pretty text-[#4B5563]">
+              <p className="m-0 max-w-[60ch] text-[17px] leading-relaxed text-pretty text-[#4B5563] max-tab:text-[15px] max-tab:text-white/85">
                 {t('home.statsLead')}
               </p>
             </div>
             <div className="grid gap-5 tab:grid-cols-[7fr_5fr]">
               <div
                 data-reveal
-                className="flex flex-col gap-9 rounded-[10px] bg-grad p-8 text-white lap:p-11 lap:pb-10"
+                className="flex flex-col gap-9 rounded-[10px] bg-grad p-8 text-white max-tab:gap-6 max-tab:border max-tab:border-white/20 max-tab:bg-white/10 max-tab:bg-none! max-tab:p-5 lap:p-11 lap:pb-10"
               >
                 <div className="flex flex-col gap-3">
                   {(() => {
@@ -275,13 +276,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                         <p className="m-0 flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
                           <span
                             data-countup
-                            className="inline-block text-[64px] leading-[.9] whitespace-nowrap tab:text-[96px] font-extrabold tracking-[-0.04em] tabular-nums"
+                            className="inline-block text-[56px] leading-[.9] whitespace-nowrap tab:text-[96px] font-extrabold tracking-[-0.04em] tabular-nums"
                           >
                             {statMain.value}
                           </span>
                           {l && <span className="text-[22px] font-bold">{l.unit}</span>}
                         </p>
-                        <p className="m-0 max-w-[44ch] text-[19px] leading-[1.55] text-white/90">
+                        <p className="m-0 max-w-[44ch] text-[19px] leading-[1.55] text-white/90 max-tab:text-base">
                           {l ? l.items.join(', ') : cap(statMain.label)}
                         </p>
                       </>
@@ -289,16 +290,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   })()}
                 </div>
                 {statPeople.length > 0 && (
-                  <div className="mt-auto grid grid-cols-2 gap-7 border-t border-white/25 pt-7">
+                  <div className="mt-auto grid grid-cols-2 gap-7 border-t border-white/25 pt-7 max-tab:gap-4 max-tab:pt-5">
                     {statPeople.map((s, i) => (
                       <div key={s.id} className="flex flex-col gap-2">
                         <span
                           data-countup
-                          className="inline-block text-5xl leading-none font-extrabold tracking-[-0.03em] tabular-nums"
+                          className="inline-block text-5xl leading-none font-extrabold tracking-[-0.03em] tabular-nums max-tab:text-[36px]"
                         >
                           {s.value}
                         </span>
-                        <span className="text-[16px] leading-normal text-white/85">
+                        <span className="text-[16px] leading-normal text-white/85 max-tab:text-sm">
                           {cap(s.label)}
                         </span>
                         {i === 1 && statShare > 0 && (
@@ -326,23 +327,25 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 )}
               </div>
               {statLists.length > 0 && (
-                <div className="flex flex-col gap-5 [&>*:last-child]:flex-1">
+                <div className="flex flex-col gap-5 max-tab:grid max-tab:grid-cols-2 max-tab:gap-2 [&>*:last-child]:flex-1">
                   {statLists.map((s) => {
                     const grouped = s.items.every((x) => programLevel.has(x))
                     return (
                       <div
                         key={s.id}
                         data-reveal
-                        className="flex flex-col gap-3 rounded-[10px] border border-line bg-white px-8 pt-7 pb-5"
+                        className="flex flex-col gap-3 rounded-[10px] border border-line bg-white px-8 pt-7 pb-5 max-tab:border-0 max-tab:px-3.5 max-tab:pt-4 max-tab:pb-3"
                       >
-                        <p className="m-0 flex items-baseline gap-3">
+                        <p className="m-0 flex items-baseline gap-3 max-tab:gap-2">
                           <span
                             data-countup
-                            className="inline-block text-5xl leading-none font-extrabold tracking-[-0.03em] text-grad tabular-nums"
+                            className="inline-block text-5xl leading-none font-extrabold tracking-[-0.03em] text-grad tabular-nums max-tab:text-[34px]"
                           >
                             {s.value}
                           </span>
-                          <span className="text-lg font-bold text-ink">{s.unit}</span>
+                          <span className="text-lg font-bold text-ink max-tab:text-[15px]">
+                            {s.unit}
+                          </span>
                         </p>
                         {grouped ? (
                           <div className="flex flex-col gap-2.5">
@@ -350,13 +353,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                               const list = s.items.filter((x) => programLevel.get(x) === lv)
                               return list.length > 0 ? (
                                 <div key={lv} className="flex flex-wrap items-center gap-2">
-                                  <span className="w-[136px] flex-none text-[13px] font-semibold tracking-[.06em] text-muted uppercase">
+                                  <span className="w-[136px] flex-none text-[13px] font-semibold tracking-[.06em] text-muted uppercase max-tab:w-full max-tab:text-xs">
                                     {t(lv === 'master' ? 'common.master' : 'common.bachelor')}
                                   </span>
                                   {list.map((x) => (
                                     <span
                                       key={x}
-                                      className="inline-flex h-[34px] items-center rounded-lg bg-tint px-3 text-sm font-bold text-accent"
+                                      className="inline-flex h-[34px] items-center rounded-lg bg-tint px-3 text-sm font-bold text-accent max-tab:h-7 max-tab:rounded-md max-tab:px-2 max-tab:text-[13px]"
                                     >
                                       <span className="text-grad">{x}</span>
                                     </span>
@@ -370,9 +373,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                             {s.items.map((x, i) => (
                               <li
                                 key={x}
-                                className="flex items-center gap-2.5 border-t border-line py-2 text-[15px] font-semibold text-[#374151]"
+                                className="flex items-center gap-2.5 border-t border-line py-2 text-[15px] font-semibold text-[#374151] max-tab:items-start max-tab:gap-1.5 max-tab:text-[13px] max-tab:leading-snug"
                               >
-                                <span className="w-[22px] font-bold text-grad tabular-nums">
+                                <span className="w-[22px] flex-none font-bold text-grad tabular-nums max-tab:w-[18px]">
                                   {String(i + 1).padStart(2, '0')}
                                 </span>
                                 {x}
@@ -411,7 +414,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     <path d="M0 60V36.5C0 17.6 9.4 5.4 28.2 0l3.6 7.2C21.4 11.2 16.3 18 15.6 27.6H32V60H0Zm45 0V36.5C45 17.6 54.4 5.4 73.2 0l3.6 7.2C66.4 11.2 61.3 18 60.6 27.6H77V60H45Z" />
                   </svg>
                   {quoteHead && (
-                    <blockquote className="m-0 text-4xl leading-[1.22] font-bold tracking-[-0.02em] text-balance text-ink nav:text-[40px] nav:leading-[1.2]">
+                    <blockquote className="m-0 text-4xl leading-[1.22] font-bold tracking-[-0.02em] text-balance text-ink max-tab:text-[26px] nav:text-[40px] nav:leading-[1.2]">
                       <Typewriter
                         text={quoteHead}
                         className="bg-[linear-gradient(90deg,#e11d3d_0.07%,#7e1022_78.51%)] bg-clip-text text-transparent"
@@ -419,14 +422,22 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     </blockquote>
                   )}
                   {quoteRest && (
-                    <p className="m-0 max-w-[58ch] text-lg leading-[1.65] text-[#4B5563] nav:text-xl">
+                    <p className="m-0 max-w-[58ch] text-lg leading-[1.65] text-[#4B5563] max-tab:text-base nav:text-xl">
                       {quoteRest}
                     </p>
                   )}
                 </div>
                 {rector && (
-                  <div className="flex items-center justify-between gap-6 border-t border-line pt-6">
-                    <span className="flex flex-col gap-1">
+                  <div className="flex items-center justify-between gap-6 border-t border-line pt-6 max-tab:flex-wrap max-tab:gap-3">
+                    {/* Telefon: katta portret o'rniga ism yonida kichik dumaloq surat */}
+                    <CmsImage
+                      media={rector.photo}
+                      size="thumb"
+                      label={rector.name ?? ''}
+                      className="size-14 flex-none rounded-full bg-[#2a211c] tab:hidden [&_img]:object-[42%_30%]"
+                      sizes="56px"
+                    />
+                    <span className="flex flex-col gap-1 max-tab:flex-1">
                       <span className="text-lg leading-tight font-bold text-ink">
                         {rector.name}
                       </span>
@@ -439,7 +450,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   </div>
                 )}
               </div>
-              <div data-reveal>
+              <div data-reveal className="max-tab:hidden">
                 <CmsImage
                   media={rector?.photo}
                   dark
@@ -457,7 +468,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         <section id="dasturlar" className="wrap section max-tab:pt-8">
           {/* Kompyuter: belgi, sarlavha va bir gaplik izoh, o'ngda "Barcha dasturlar"; ostida dasturlar
             ro'yxati — kod, nom va tavsif, muddat, o'q. Hover: qator och pushti, o'q qizil */}
-          <div className="flex flex-col gap-10">
+          <div className="flex flex-col gap-10 max-tab:gap-6">
             <div className="flex items-end justify-between gap-10">
               <div className="flex flex-col gap-3">
                 <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
@@ -476,7 +487,22 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 <ArrowRight size={18} />
               </Link>
             </div>
-            <ul className="m-0 list-none border-b border-line p-0">
+            {/* Telefon: kodlar qatori va tanlangan dastur kartasi */}
+            <div className="tab:hidden">
+              <ProgramTabs
+                label={t('home.programsEyebrow')}
+                items={programs.docs.map((p) => ({
+                  id: p.id,
+                  code: p.degree,
+                  title: p.title,
+                  summary: p.summary,
+                  href: `/talim/${p.slug}`,
+                  years: `${p.years} ${t('common.years')}`,
+                  level: `${p.level === 'master' ? t('common.master') : t('common.bachelor')} · ${t('home.programsForm')}`,
+                }))}
+              />
+            </div>
+            <ul className="m-0 list-none border-b border-line p-0 max-tab:hidden">
               {programs.docs.map((p) => (
                 <li key={p.id} className="border-t border-line">
                   <Link
@@ -604,7 +630,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   <ArrowRight size={18} />
                 </Link>
               </div>
-              <div className="grid lap:grid-cols-[minmax(0,1fr)_440px] items-stretch gap-12 nav:grid-cols-[minmax(0,1fr)_520px] nav:gap-14">
+              <div className="grid lap:grid-cols-[minmax(0,1fr)_440px] items-stretch gap-12 max-tab:gap-4 nav:grid-cols-[minmax(0,1fr)_520px] nav:gap-14">
                 <Link href={`/yangiliklar/${mainNews.slug}`} className="group flex flex-col gap-5">
                   <span className="block aspect-[16/10] overflow-hidden">
                     <CmsImage
@@ -623,11 +649,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                       <span aria-hidden="true" className="size-[3px] rounded-full bg-[#9CA3AF]" />
                       <span className="font-semibold text-[#6B7280]">{mainNews.date}</span>
                     </span>
-                    <span className="text-[30px] leading-[1.22] font-extrabold tracking-[-0.015em] text-balance text-ink transition-colors duration-150 group-hover:text-grad group-focus-visible:text-grad">
+                    <span className="text-[30px] leading-[1.22] font-extrabold tracking-[-0.015em] text-balance text-ink max-tab:text-[22px] transition-colors duration-150 group-hover:text-grad group-focus-visible:text-grad">
                       {newsTitle(mainNews.title)}
                     </span>
                     {mainNews.excerpt && (
-                      <span className="line-clamp-2 text-[17px] leading-relaxed text-[#4B5563]">
+                      <span className="line-clamp-2 text-[17px] leading-relaxed text-[#4B5563] max-tab:text-[15px]">
                         {newsTitle(mainNews.excerpt)}
                       </span>
                     )}
@@ -639,7 +665,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                       <li key={n.slug} className="flex flex-1 items-center border-t border-line">
                         <Link
                           href={`/yangiliklar/${n.slug}`}
-                          className="group grid w-full grid-cols-[148px_minmax(0,1fr)] items-center gap-5 py-5 nav:grid-cols-[168px_minmax(0,1fr)]"
+                          className="group grid w-full grid-cols-[148px_minmax(0,1fr)] items-center gap-5 py-5 max-tab:grid-cols-[112px_minmax(0,1fr)] max-tab:gap-3.5 max-tab:py-4 nav:grid-cols-[168px_minmax(0,1fr)]"
                         >
                           <span className="block aspect-[3/2] overflow-hidden">
                             <CmsImage
@@ -660,7 +686,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                               />
                               <span className="font-semibold text-[#6B7280]">{n.date}</span>
                             </span>
-                            <span className="line-clamp-3 text-lg leading-[1.35] font-bold text-ink transition-colors duration-150 group-hover:text-grad group-focus-visible:text-grad">
+                            <span className="line-clamp-3 text-lg leading-[1.35] font-bold text-ink max-tab:text-base transition-colors duration-150 group-hover:text-grad group-focus-visible:text-grad">
                               {newsTitle(n.title)}
                             </span>
                           </span>
@@ -725,8 +751,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           <section id="faq" className="wrap section scroll-mt-6 max-tab:scroll-mt-24 max-tab:pt-8">
             {/* Kompyuter: chapda (440px) sarlavha qismi va pastda tekis qizil karta, o'ngda savollar
               (birinchisi ochiq) va "Qabul bo'limi →"; ikkala ustun bir xil balandlikda tugaydi */}
-            <div className="grid lap:grid-cols-[400px_minmax(0,1fr)] items-stretch gap-16 nav:grid-cols-[440px_minmax(0,1fr)] nav:gap-20">
-              <div className="flex flex-col gap-8">
+            <div className="grid lap:grid-cols-[400px_minmax(0,1fr)] items-stretch gap-16 max-lap:gap-6 nav:grid-cols-[440px_minmax(0,1fr)] nav:gap-20">
+              <div className="flex flex-col gap-8 max-lap:contents">
                 <div className="flex flex-col gap-3">
                   <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                     {t('home.faqTag')}
@@ -736,7 +762,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     {t('home.faqLead')}
                   </p>
                 </div>
-                <div className="mt-auto flex flex-col gap-5 rounded-[10px] bg-grad p-8 text-white">
+                <div className="mt-auto flex flex-col gap-5 rounded-[10px] bg-grad p-8 text-white max-lap:order-last max-tab:p-6">
                   <div className="flex flex-col gap-2.5">
                     <h3 className="m-0 text-2xl leading-[1.25] font-bold">
                       {t('home.faqAskTitle')}

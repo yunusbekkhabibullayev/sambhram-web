@@ -92,7 +92,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
       <div
         // Balandlik ekranga moslashadi: header (124px) + bo'shliqlar (40px) dan qolgan joy, 480–640px.
         // Shunda progress va tablar birinchi ekranda doim ko'rinadi.
-        className="relative h-[clamp(480px,calc(100svh-164px),560px)] overflow-hidden rounded-[10px] bg-night text-white lap:h-[clamp(480px,calc(100svh-164px),640px)]"
+        className="relative h-[clamp(480px,calc(100svh-164px),560px)] overflow-hidden rounded-[10px] bg-night text-white max-tab:h-[clamp(520px,calc(100svh-113px),680px)] max-tab:rounded-none lap:h-[clamp(480px,calc(100svh-164px),640px)]"
         onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
         onTouchEnd={(e) => {
           if (touchX.current === null || !many) return
@@ -133,17 +133,22 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-[300px] bg-[linear-gradient(0deg,rgba(10,6,8,.9)_0%,rgba(10,6,8,.74)_22%,rgba(10,6,8,.46)_48%,rgba(10,6,8,.16)_76%,rgba(10,6,8,0)_100%)] short:h-[240px]"
+                className="absolute inset-x-0 bottom-0 h-[300px] bg-[linear-gradient(0deg,rgba(10,6,8,.9)_0%,rgba(10,6,8,.74)_22%,rgba(10,6,8,.46)_48%,rgba(10,6,8,.16)_76%,rgba(10,6,8,0)_100%)] max-tab:h-[70%] short:h-[240px]"
+              />
+              {/* Telefon: butun rasm biroz to'qroq — matn pastda, rasm ustida o'qiladi */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-[rgba(10,6,8,.22)] tab:hidden"
               />
 
               {/* Matn bloki: meta → sarlavha → tugmalar ketma-ket; tepadagi chekinish bilan tablar orasidagi
                   maydonning o'rtasida turadi (tepada tiqilib, pastda bo'sh joy qolmaydi) */}
               <div
-                className={`absolute top-6 left-5 flex w-[calc(100%-40px)] flex-col justify-center gap-4 tab:top-10 tab:left-10 tab:w-[min(680px,64%)] tab:gap-5 lap:top-[72px] lap:left-[72px] short:top-12 short:left-12 short:gap-4 ${many ? 'bottom-14 tab:bottom-[124px] lap:bottom-[128px] short:bottom-[98px]' : 'bottom-10 lap:bottom-[72px] short:bottom-12'}`}
+                className={`absolute top-6 left-5 flex w-[calc(100%-40px)] flex-col justify-center gap-4 tab:top-10 tab:left-10 tab:w-[min(680px,64%)] tab:gap-5 lap:top-[72px] lap:left-[72px] short:top-12 short:left-12 short:gap-4 ${many ? 'bottom-14 tab:bottom-[124px] lap:bottom-[128px] short:bottom-[98px]' : 'bottom-10 lap:bottom-[72px] short:bottom-12'} max-tab:top-auto max-tab:bottom-7 max-tab:gap-3.5`}
                 aria-live={active && manual ? 'polite' : 'off'}
               >
                 <span style={rise(0)} className={`${anim} flex items-center gap-2.5`}>
-                  <span className="flex h-7 items-center rounded-md bg-grad px-3 text-[13px] font-semibold tracking-[.08em] uppercase">
+                  <span className="flex h-7 items-center rounded-md bg-grad px-3 text-[13px] font-semibold tracking-[.08em] uppercase max-tab:hidden">
                     {t('home.heroBadge')}
                   </span>
                   {s.tag && (
@@ -154,7 +159,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                 </span>
                 <Title
                   style={rise(1)}
-                  className={`${anim} m-0 line-clamp-4 max-w-[560px] text-[28px] leading-[1.1] tab:text-[38px] font-extrabold tracking-[-0.025em] text-balance [text-shadow:0_2px_24px_rgba(0,0,0,.35)] lap:max-w-[760px] lap:text-[46px] lap:leading-[1.08] short:max-w-[640px] short:text-[40px]`}
+                  className={`${anim} m-0 line-clamp-4 max-w-[560px] text-[28px] max-tab:line-clamp-3 leading-[1.1] tab:text-[38px] font-extrabold tracking-[-0.025em] text-balance [text-shadow:0_2px_24px_rgba(0,0,0,.35)] lap:max-w-[760px] lap:text-[46px] lap:leading-[1.08] short:max-w-[640px] short:text-[40px]`}
                 >
                   {s.a}
                   <span className="text-grad-bright [text-shadow:none]">{s.b}</span>
@@ -170,18 +175,18 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                 )}
                 <span
                   style={rise(3)}
-                  className={`${anim} mt-2 flex flex-wrap items-center gap-x-[22px] gap-y-1 short:mt-1`}
+                  className={`${anim} mt-2 flex flex-wrap items-center gap-x-[22px] gap-y-1 max-tab:mt-1 short:mt-1`}
                 >
                   <Link
                     href={s.href ?? '/talim'}
-                    className="sweep press flex h-[54px] items-center gap-2.5 short:h-[50px] rounded-xl border-[1.5px] border-white/80 bg-transparent pr-6 pl-7 text-[15px] font-bold whitespace-nowrap text-white transition-colors duration-150 ease-out hover:border-white hover:bg-white/10"
+                    className="sweep press flex h-[54px] items-center gap-2.5 short:h-[50px] rounded-xl border-[1.5px] border-white/80 bg-transparent pr-6 pl-7 text-[15px] font-bold whitespace-nowrap text-white max-tab:h-12 max-tab:rounded-none max-tab:pr-5 max-tab:pl-6 max-tab:tracking-[.04em] max-tab:uppercase transition-colors duration-150 ease-out hover:border-white hover:bg-white/10"
                   >
                     {s.cta ?? t('home.heroCta')}
                     <ArrowRight />
                   </Link>
                   <Link
                     href="/yangiliklar"
-                    className="flex min-h-11 items-center gap-1.5 text-[15px] font-bold whitespace-nowrap text-white/90 transition-colors duration-150 ease-out hover:text-white"
+                    className="flex min-h-11 items-center gap-1.5 max-tab:hidden text-[15px] font-bold whitespace-nowrap text-white/90 transition-colors duration-150 ease-out hover:text-white"
                   >
                     {t('home.heroAll')}
                     <ChevronRight size={16} />
@@ -195,7 +200,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
         {many && (
           <>
             {/* Barcha boshqaruvlar bitta pillda — har qanday kenglikda karta ichida */}
-            <div className="absolute top-6 right-6 z-10 flex items-center gap-1 rounded-full border border-white/18 bg-[rgba(10,6,8,.38)] py-1 pr-1 pl-4 backdrop-blur-md lap:top-10 lap:right-10 short:top-6 short:right-6">
+            <div className="absolute top-6 right-6 z-10 flex items-center gap-1 rounded-full max-tab:hidden border border-white/18 bg-[rgba(10,6,8,.38)] py-1 pr-1 pl-4 backdrop-blur-md lap:top-10 lap:right-10 short:top-6 short:right-6">
               <span aria-hidden="true" className="mr-2 text-sm font-bold tabular-nums">
                 {pad(i + 1)}
                 <span className="opacity-55"> / {pad(slides.length)}</span>
@@ -225,6 +230,46 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
               <CtlButton label={t('home.nextSlide')} onClick={() => goManual(i + 1)}>
                 <ChevronRight size={20} />
               </CtlButton>
+            </div>
+
+            {/* Telefon (karsu.uz kabi): o'ng pastda, tugma qatorida kvadrat nuqtalar. Faol nuqta ichidagi
+                ko'rinmas chiziq vaqtni o'lchaydi — tugaganda keyingi slayd (kompyuterdagi progress kabi) */}
+            <div
+              className="absolute right-3 bottom-7 z-10 flex h-12 items-center tab:hidden"
+              onKeyDown={onTabKey}
+            >
+              {slides.map((s, n) => {
+                const on = n === i
+                return (
+                  <button
+                    key={n}
+                    type="button"
+                    onClick={() => goManual(n)}
+                    aria-current={on ? 'true' : undefined}
+                    aria-label={`${t('home.slide', { n: n + 1 })}: ${s.a ?? ''}`}
+                    className="flex size-6 cursor-pointer items-center justify-center"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`relative block size-2 overflow-hidden transition-colors duration-200 ease-out ${on ? 'bg-white' : 'bg-white/45'}`}
+                    >
+                      {on && (
+                        <span
+                          key={i}
+                          className="hero-progress absolute inset-0 opacity-0"
+                          style={
+                            {
+                              animationDuration: `${DURATION}ms`,
+                              animationPlayState: held ? 'paused' : 'running',
+                            } as CSSProperties
+                          }
+                          onAnimationEnd={() => go(i + 1)}
+                        />
+                      )}
+                    </span>
+                  </button>
+                )
+              })}
             </div>
 
             {/* Pastda barcha slaydlar: progress + kichik rasm + meta + sarlavha */}
