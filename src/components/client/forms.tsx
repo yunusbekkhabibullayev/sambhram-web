@@ -297,9 +297,6 @@ function AdmissionFormInner({
               </svg>
             )}
           </button>
-          <p className="m-0 text-center text-[15px] leading-normal text-[#6B7280]">
-            {t('admission.consentNote')}
-          </p>
         </div>
       ) : (
         <div className="col-span-full mt-2 flex flex-wrap items-center gap-x-6 gap-y-3">
