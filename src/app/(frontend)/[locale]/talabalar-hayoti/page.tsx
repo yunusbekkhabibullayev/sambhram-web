@@ -266,8 +266,8 @@ export default async function LifePage({ params }: Props) {
                               sizes="52px"
                             />
                           ) : (
-                            <span className="flex size-[52px] items-center justify-center rounded-xl bg-soft text-accent">
-                              <Icon size={24} strokeWidth={1.75} />
+                            <span className="flex size-[52px] items-center justify-center rounded-xl bg-grad text-white">
+                              <Icon size={24} strokeWidth={2} />
                             </span>
                           )}
                           <div className="flex min-w-0 flex-col gap-1">
