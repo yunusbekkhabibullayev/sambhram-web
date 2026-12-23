@@ -31,6 +31,8 @@ export default async function StaffPage({ params }: Props) {
     group: s.role === 'senior' ? 'teacher' : s.role,
     dept: s.dept ? t(`staff.depts.${s.dept}`) : '',
     meta: [s.role && t(`staff.roles.${s.role}`), s.phd && 'PhD'].filter(Boolean).join(' · '),
+    role: s.role ? t(`staff.roles.${s.role}`) : '',
+    phd: !!s.phd,
     photo: s.photo,
     href: `/universitet/xodimlar/${staffSlug(s.name)}`,
   }))

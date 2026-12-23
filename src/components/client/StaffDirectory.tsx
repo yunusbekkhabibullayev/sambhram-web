@@ -10,6 +10,9 @@ export type StaffCard = {
   group: 'prof' | 'dots' | 'teacher' | ''
   dept: string
   meta: string
+  /** Telefon kartasi uchun: lavozim alohida, PhD rasm ustidagi belgida */
+  role: string
+  phd: boolean
   photo: string
   href: string
 }
@@ -124,14 +127,12 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
       {shown.length === 0 ? (
         <p className="m-0 border-t border-line py-10 text-lg text-subtle">{labels.empty}</p>
       ) : (
-        <ul className="m-0 grid list-none gap-x-8 gap-y-12 p-0 max-tab:gap-0 max-tab:border-b max-tab:border-line tab:grid-cols-3 lap:grid-cols-4">
+        // Telefon: 2 ustunli to'r (B variant) — katta rasm, PhD belgisi rasm ustida, ostida ism va lavozim
+        <ul className="m-0 grid list-none gap-x-8 gap-y-12 p-0 max-tab:grid-cols-2 max-tab:gap-x-3 max-tab:gap-y-5 tab:grid-cols-3 lap:grid-cols-4">
           {paged.map((x) => (
-            <li key={x.name} className="max-tab:border-t max-tab:border-line">
-              <Link
-                href={x.href}
-                className="group flex flex-col gap-4 max-tab:grid max-tab:grid-cols-[88px_minmax(0,1fr)] max-tab:items-center max-tab:py-3.5"
-              >
-                <div className="aspect-[4/5] overflow-hidden bg-soft max-tab:h-[110px] max-tab:w-[88px]">
+            <li key={x.name}>
+              <Link href={x.href} className="group flex flex-col gap-4 max-tab:gap-2.5">
+                <div className="relative aspect-[4/5] overflow-hidden bg-soft max-tab:rounded-xl">
                   {/* eslint-disable-next-line @next/next/no-img-element -- portretlar rasmiy saytdan */}
                   <img
                     src={x.photo}
@@ -140,22 +141,28 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
                     decoding="async"
                     className="block size-full object-cover object-[50%_22%] transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:scale-[1.04]"
                   />
+                  {x.phd && (
+                    <span className="absolute bottom-2 left-2 inline-flex h-6 items-center rounded-md bg-white px-2 text-[13px] font-semibold tab:hidden">
+                      PhD
+                    </span>
+                  )}
                 </div>
                 <div className="flex min-w-0 flex-col gap-1.5 max-tab:gap-1">
-                  {/* Telefonda kafedra ism va lavozimdan keyin: ism har qatorda bir joyda turadi */}
+                  {/* Kafedra faqat kompyuterda; telefon kartasida rasm, ism va lavozim */}
                   {x.dept && (
-                    <span className="text-[13px] font-semibold tracking-[.06em] text-grad uppercase max-tab:order-3 max-tab:tracking-[.04em]">
+                    <span className="text-[13px] font-semibold tracking-[.06em] text-grad uppercase max-tab:hidden">
                       {x.dept}
                     </span>
                   )}
-                  <span className="text-xl leading-[1.3] font-bold tracking-[-.01em] transition-colors duration-150 group-hover:text-grad max-tab:text-base max-tab:font-semibold!">
+                  <span className="text-xl leading-[1.3] font-bold tracking-[-.01em] transition-colors duration-150 group-hover:text-grad max-tab:text-[15px] max-tab:font-semibold!">
                     {x.name}
                   </span>
                   {x.meta && (
-                    <span className="text-[15px] font-semibold text-subtle max-tab:order-2 max-tab:text-[13px]">
+                    <span className="text-[15px] font-semibold text-subtle max-tab:hidden">
                       {x.meta}
                     </span>
                   )}
+                  {x.role && <span className="text-[13px] text-subtle tab:hidden">{x.role}</span>}
                 </div>
               </Link>
             </li>
