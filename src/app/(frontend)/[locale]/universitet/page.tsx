@@ -373,7 +373,7 @@ export default async function AboutPage({ params }: Props) {
                       <CmsImage
                         media={l.photo}
                         label={t('common.photo')}
-                        className={`aspect-[4/5] ${l === rector ? '[&_img]:object-[45%_30%]' : '[&_img]:object-[50%_22%]'}`}
+                        className={`aspect-[4/5] max-tab:aspect-[4/3] ${l === rector ? '[&_img]:object-[45%_30%]' : '[&_img]:object-[50%_22%]'}`}
                         sizes="(max-width: 1280px) 20vw, 250px"
                         zoom
                       />
