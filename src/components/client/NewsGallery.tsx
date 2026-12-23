@@ -46,17 +46,17 @@ export function NewsGallery({ images }: { images: GalleryImage[] }) {
               type="button"
               onClick={() => go(-1)}
               aria-label={t('prevPhoto')}
-              className="absolute top-1/2 left-3 flex size-11 max-tab:left-2.5 max-tab:size-10 -translate-y-1/2 cursor-pointer items-center justify-center text-accent-bright drop-shadow-[0_1px_2px_rgba(255,255,255,.9)] transition-transform duration-150 active:scale-[0.97]"
+              className="absolute top-1/2 left-3 flex size-11 max-tab:left-2.5 max-tab:size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-[#b3132b] bg-white text-[#b3132b] shadow-md transition-[scale,background-color,color] duration-150 active:scale-[0.97] [@media(hover:hover)]:hover:bg-grad [@media(hover:hover)]:hover:text-white"
             >
-              <ChevronLeft size={30} />
+              <ChevronLeft size={20} />
             </button>
             <button
               type="button"
               onClick={() => go(1)}
               aria-label={t('nextPhoto')}
-              className="absolute top-1/2 right-3 flex size-11 max-tab:right-2.5 max-tab:size-10 -translate-y-1/2 cursor-pointer items-center justify-center text-accent-bright drop-shadow-[0_1px_2px_rgba(255,255,255,.9)] transition-transform duration-150 active:scale-[0.97]"
+              className="absolute top-1/2 right-3 flex size-11 max-tab:right-2.5 max-tab:size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-[#b3132b] bg-white text-[#b3132b] shadow-md transition-[scale,background-color,color] duration-150 active:scale-[0.97] [@media(hover:hover)]:hover:bg-grad [@media(hover:hover)]:hover:text-white"
             >
-              <ChevronRight size={30} />
+              <ChevronRight size={20} />
             </button>
             <span
               aria-live="polite"
