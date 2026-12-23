@@ -94,6 +94,12 @@ body {
     border-color: transparent;
     box-shadow: none;
   }
+  /* Paragraflar ikki tomondan tekislanadi (o'ng tomoni zinapoya bo'lmaydi); so'z bo'linishi
+     bo'shliqlarni kichraytiradi. Markazlangan yoki o'ngga tekislangan matnlarga tegmaydi */
+  main p:not(:where(.text-center, .text-center *, .text-right, .text-right *)) {
+    text-align: justify;
+    hyphens: auto;
+  }
   /* .keep-bg: o'z foni bor bloklar (masalan qizil bo'limdagi shaffof kartalar) oqarmaydi */
   main [class*='rounded-'][class*='border-line']:not(.input, .chip, .btn, .keep-bg) {
     border-color: transparent;

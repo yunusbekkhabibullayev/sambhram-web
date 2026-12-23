@@ -103,10 +103,6 @@ export async function ApplySection({ locale }: { locale: Locale }) {
               role="note"
               className="m-0 flex gap-2.5 rounded-[10px] bg-tint px-5 py-4 text-base leading-[1.55] font-medium text-ink max-tab:px-3.5 max-tab:py-3 max-tab:text-[15px] max-tab:text-[#7A1020]"
             >
-              <span
-                aria-hidden="true"
-                className="mt-[7px] size-2 flex-none rounded-full bg-accent tab:hidden"
-              />
               {t('admission.closedNote')}
             </p>
           )}

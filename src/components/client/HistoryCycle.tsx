@@ -90,7 +90,7 @@ export function HistoryCycle({
             >
               {!last && (
                 <span
-                  className={`absolute top-1/2 right-0 left-[7px] h-0.5 -translate-y-1/2 max-tab:top-[18px] max-tab:right-auto max-tab:left-[10px] max-tab:h-auto max-tab:w-0.5 max-tab:translate-y-0 ${gap && gapLabel ? 'max-tab:-bottom-14' : 'max-tab:-bottom-8'} ${gap ? 'bg-[repeating-linear-gradient(90deg,var(--color-accent)_0_6px,transparent_6px_12px)] opacity-45 max-tab:bg-[repeating-linear-gradient(180deg,var(--color-accent)_0_6px,transparent_6px_12px)]' : 'bg-accent/35'}`}
+                  className={`absolute top-1/2 right-0 left-[7px] h-0.5 -translate-y-1/2 max-tab:top-[18px] max-tab:right-auto max-tab:left-[10px] max-tab:h-auto max-tab:w-0.5 max-tab:translate-y-0 ${gap && gapLabel ? 'max-tab:-bottom-[68px]' : 'max-tab:-bottom-[44px]'} ${gap ? 'bg-[repeating-linear-gradient(90deg,var(--color-accent)_0_6px,transparent_6px_12px)] opacity-45 max-tab:bg-[repeating-linear-gradient(180deg,var(--color-accent)_0_6px,transparent_6px_12px)]' : 'bg-accent/35'}`}
                 />
               )}
               {/* Faol yildan keyingi chiziq qizil bo'lib to'ladi */}
@@ -106,7 +106,7 @@ export function HistoryCycle({
                   {gapLabel}
                 </span>
               )}
-              <span className="relative flex size-[22px] items-center">
+              <span className="relative flex size-[22px] items-center max-tab:justify-center">
                 <span
                   className={`rounded-full transition-all duration-300 ease-out ${on ? 'size-[22px] bg-accent shadow-[0_0_0_6px_#FDE3E7]' : 'size-3.5 border-[3px] border-accent bg-white'}`}
                 />
