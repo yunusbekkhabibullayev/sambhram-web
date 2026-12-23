@@ -65,7 +65,8 @@ export default async function AboutPage({ params }: Props) {
 
   return (
     <>
-      <div>
+      {/* Telefonda bosh sahifadagidek oq fon va yengil qalinlik (globals.css) */}
+      <div className="about-page">
         {/* Kompyuter (≥1101px): matn rasm tepasida, rasm alohida, ostida fakt kartalari.
           Rasm balandligi ekranga qarab: hero kartalar bilan birinchi ekranga sigadi */}
         <section className="wrap pt-6" data-no-reveal>
@@ -73,7 +74,7 @@ export default async function AboutPage({ params }: Props) {
             <Crumbs items={[{ label: t('common.home'), href: '/' }, { label: t('nav.about') }]} />
             <AccentTitle parts={t.raw('titles.about')} />
           </div>
-          <div className="relative h-[clamp(300px,calc(100svh-390px),480px)] overflow-hidden bg-soft">
+          <div className="relative h-[clamp(300px,calc(100svh-390px),480px)] overflow-hidden bg-soft max-tab:aspect-[4/3] max-tab:h-auto">
             {mediaUrl(a.image, 'hero') && (
               <Image
                 src={mediaUrl(a.image, 'hero')!}
@@ -96,7 +97,7 @@ export default async function AboutPage({ params }: Props) {
                   <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                   {t('about.dAboutKicker')}
                 </span>
-                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.15] font-extrabold tracking-[-.02em] text-ink">
+                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.15] font-extrabold tracking-[-.02em] max-tab:font-bold text-ink">
                   {t('about.dAboutTitle')}
                 </h2>
               </div>
@@ -105,8 +106,8 @@ export default async function AboutPage({ params }: Props) {
                   key={i}
                   className={
                     i === 0
-                      ? 'text-long m-0 text-[19px] leading-[1.65] font-medium text-ink'
-                      : 'text-long m-0 text-lg leading-[1.7] text-muted'
+                      ? 'text-long m-0 text-[19px] leading-[1.65] font-medium text-ink max-tab:text-left max-tab:text-base max-tab:leading-[1.6]'
+                      : 'text-long m-0 text-lg leading-[1.7] text-muted max-tab:text-left max-tab:text-[15px] max-tab:leading-[1.65]'
                   }
                 >
                   {keepNumbers(x)}
@@ -134,7 +135,9 @@ export default async function AboutPage({ params }: Props) {
                             href={`/talim/${p.slug}`}
                             className="group grid grid-cols-[104px_minmax(0,1fr)_18px] items-center gap-4 py-4"
                           >
-                            <b className="text-[17px] font-bold text-ink">{p.degree}</b>
+                            <b className="text-[17px] font-bold text-ink max-tab:text-base">
+                              {p.degree}
+                            </b>
                             <span className="text-[15px] leading-[1.4] text-muted transition-colors group-hover:text-ink">
                               {p.title}
                             </span>
@@ -157,7 +160,7 @@ export default async function AboutPage({ params }: Props) {
         {/* Kompyuter (≥1101px): missiya keng rasm ustida */}
         {a.mission && (
           <section className="wrap section">
-            <div className="relative h-[520px] overflow-hidden bg-ink text-white">
+            <div className="relative h-[520px] overflow-hidden bg-ink text-white max-tab:flex max-tab:h-auto max-tab:min-h-[440px] max-tab:flex-col max-tab:justify-end">
               {mediaUrl(a.missionImage, 'hero') && (
                 <Image
                   src={mediaUrl(a.missionImage, 'hero')!}
@@ -169,14 +172,15 @@ export default async function AboutPage({ params }: Props) {
               )}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-[linear-gradient(90deg,rgba(20,6,10,.92)_0%,rgba(20,6,10,.8)_42%,rgba(20,6,10,.25)_70%,rgba(20,6,10,.1)_100%)]"
+                className="absolute inset-0 bg-[linear-gradient(90deg,rgba(20,6,10,.92)_0%,rgba(20,6,10,.8)_42%,rgba(20,6,10,.25)_70%,rgba(20,6,10,.1)_100%)] max-tab:bg-[linear-gradient(180deg,rgba(20,6,10,.3)_0%,rgba(20,6,10,.85)_45%,rgba(20,6,10,.95)_100%)]"
               />
-              <div className="absolute top-16 left-16 flex w-[600px] flex-col gap-5">
-                <h2 className="m-0 flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-grad-bright uppercase">
+              {/* Telefonda matn rasm ustida pastda, ekran kengligida */}
+              <div className="absolute top-16 left-16 flex w-[600px] flex-col gap-5 max-tab:relative max-tab:top-auto max-tab:left-auto max-tab:w-auto max-tab:gap-4 max-tab:px-5 max-tab:pt-24 max-tab:pb-8">
+                <h2 className="m-0 flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-grad-bright uppercase max-tab:font-semibold">
                   <span aria-hidden="true" className="h-0.5 w-7 bg-accent-bright" />
                   {t('about.ourMission')}
                 </h2>
-                <p className="m-0 text-[27px] leading-[1.45] font-semibold tracking-[-.015em]">
+                <p className="m-0 text-[27px] leading-[1.45] font-semibold tracking-[-.015em] max-tab:text-xl max-tab:leading-[1.5]">
                   <Typewriter text={a.mission} speed={32} />
                 </p>
               </div>
@@ -187,26 +191,26 @@ export default async function AboutPage({ params }: Props) {
         {/* Kompyuter: tarix — gorizontal vaqt chizig'i; ikki davr, asosiy sana 2021 */}
         {history.length > 0 && (
           <section className="wrap section flex flex-col gap-10">
-            <div className="flex items-end justify-between gap-12">
+            <div className="flex items-end justify-between gap-12 max-tab:flex-col max-tab:items-start max-tab:gap-4">
               <div className="flex flex-col gap-3.5">
                 <span className="flex items-center gap-3 text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                   <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                   {t('about.history')}
                 </span>
-                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.15] font-extrabold tracking-[-.02em] text-ink">
+                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.15] font-extrabold tracking-[-.02em] max-tab:font-bold text-ink">
                   {t('about.dHistTitle', { year: history[0].year ?? '' })}
                 </h2>
               </div>
-              <p className="m-0 max-w-[460px] text-[17px] leading-[1.6] text-muted">
+              <p className="m-0 max-w-[460px] text-[17px] leading-[1.6] text-muted max-tab:text-base">
                 {t('about.dHistLead')}
               </p>
             </div>
-            {/* Planshetda tarix chizig'i gorizontal suriladi (ustunlar siqilmasligi uchun) */}
-            <div className="max-lap:-mx-4 max-lap:overflow-x-auto max-lap:px-4 max-lap:pb-3 tab:max-lap:-mx-8 tab:max-lap:px-8">
+            {/* Planshetda tarix chizig'i gorizontal suriladi (ustunlar siqilmasligi uchun); telefonda vertikal */}
+            <div className="max-lap:-mx-4 max-lap:overflow-x-auto max-lap:px-4 max-lap:pb-3 tab:max-lap:-mx-8 tab:max-lap:px-8 max-tab:mx-0 max-tab:overflow-visible max-tab:px-0 max-tab:pb-0">
               {founded > 0 && (
                 <div
                   aria-hidden="true"
-                  className="grid max-lap:min-w-[940px]"
+                  className="grid max-lap:min-w-[940px] max-tab:hidden"
                   style={{ gridTemplateColumns: `repeat(${history.length}, minmax(0, 1fr))` }}
                 >
                   {[
@@ -262,7 +266,7 @@ export default async function AboutPage({ params }: Props) {
                   <span aria-hidden="true" className="h-0.5 w-7 bg-white/60" />
                   {t('about.dNumbersKicker')}
                 </span>
-                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.15] font-extrabold tracking-[-.02em] text-white">
+                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.15] font-extrabold tracking-[-.02em] max-tab:font-bold text-white">
                   {t('about.inNumbers')}
                 </h2>
               </div>
@@ -277,11 +281,11 @@ export default async function AboutPage({ params }: Props) {
                       key={f.id ?? i}
                       className={`flex flex-col gap-3 px-3 tab:px-6 ${i > 0 ? 'border-l border-white/[.18]' : ''}`}
                     >
-                      <span className="text-[30px] leading-none font-extrabold tab:text-[clamp(38px,3vw,48px)] tracking-[-.035em] whitespace-nowrap tabular-nums">
+                      <span className="text-[32px] leading-none font-extrabold tab:text-[clamp(38px,3vw,48px)] tracking-[-.035em] whitespace-nowrap tabular-nums">
                         <span data-countup>{m?.[1] ?? f.value}</span>
                         {m?.[2] && <span className="text-accent-light">{m[2]}</span>}
                       </span>
-                      <span className="text-sm leading-[1.4] [overflow-wrap:anywhere] text-white/80 hyphens-auto tab:text-base">
+                      <span className="text-[13px] leading-[1.4] [overflow-wrap:anywhere] text-white/80 hyphens-auto tab:text-base">
                         {f.label}
                       </span>
                     </li>
@@ -302,7 +306,7 @@ export default async function AboutPage({ params }: Props) {
                   {t('about.ourValues')}
                 </span>
               )}
-              <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.15] font-extrabold tracking-[-.02em] text-ink">
+              <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.15] font-extrabold tracking-[-.02em] max-tab:font-bold text-ink">
                 {a.values || t('about.ourValues')}
               </h2>
             </div>
@@ -313,17 +317,17 @@ export default async function AboutPage({ params }: Props) {
               {values.map((v, i) => (
                 <li
                   key={v.id ?? i}
-                  className="relative flex flex-col gap-3.5 border-t-2 border-line pt-7"
+                  className="relative flex flex-col gap-3.5 border-t-2 border-line pt-7 max-tab:gap-2.5 max-tab:pt-5"
                 >
                   <span
                     aria-hidden="true"
                     className="absolute -top-0.5 left-0 h-0.5 w-12 bg-accent"
                   />
-                  <h3 className="m-0 text-[26px] leading-[1.2] font-extrabold tracking-[-.015em] text-ink">
+                  <h3 className="m-0 text-[26px] leading-[1.2] font-extrabold tracking-[-.015em] text-ink max-tab:text-xl max-tab:font-bold">
                     {v.title}
                   </h3>
                   {v.text && (
-                    <p className="m-0 max-w-[36ch] text-[17px] leading-[1.65] text-muted">
+                    <p className="m-0 max-w-[36ch] text-[17px] leading-[1.65] text-muted max-tab:text-[15px]">
                       {v.text}
                     </p>
                   )}
@@ -342,32 +346,35 @@ export default async function AboutPage({ params }: Props) {
                   <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                   {t('about.leadership')}
                 </span>
-                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.15] font-extrabold tracking-[-.02em] text-ink">
+                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.15] font-extrabold tracking-[-.02em] max-tab:font-bold text-ink">
                   {t('about.dLeadersTitle')}
                 </h2>
               </div>
               <ul
-                className="m-0 grid list-none grid-cols-2 items-start gap-4 p-0 tab:grid-cols-3 tab:gap-6 lap:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
+                className="m-0 grid list-none grid-cols-2 items-start gap-4 p-0 max-tab:grid-cols-1 max-tab:gap-0 max-tab:border-b max-tab:border-line tab:grid-cols-3 tab:gap-6 lap:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
                 style={{ '--n': Math.min(leaders.docs.length, 5) } as CSSProperties}
               >
                 {leaders.docs.map((l) => (
-                  <li key={l.id}>
+                  <li key={l.id} className="max-tab:border-t max-tab:border-line">
+                    {/* Telefonda ro'yxat qatori: chapda kichik rasm, o'ngda ism va lavozim */}
                     <Link
                       href={`/universitet/rahbariyat/${l.slug}`}
-                      className="group flex flex-col gap-4"
+                      className="group flex flex-col gap-4 max-tab:flex-row max-tab:items-center max-tab:py-3"
                     >
                       <CmsImage
                         media={l.photo}
                         label={t('common.photo')}
-                        className={`aspect-[4/5] ${l === rector ? '[&_img]:object-[45%_30%]' : '[&_img]:object-[50%_22%]'}`}
+                        className={`aspect-[4/5] max-tab:w-[84px] max-tab:flex-none ${l === rector ? '[&_img]:object-[45%_30%]' : '[&_img]:object-[50%_22%]'}`}
                         sizes="(max-width: 1280px) 20vw, 250px"
                         zoom
                       />
                       <span className="flex flex-col gap-1.5">
-                        <b className="self-start text-lg leading-[1.3] font-bold text-ink group-hover:text-grad group-focus-visible:text-grad">
+                        <b className="self-start text-lg leading-[1.3] font-bold text-ink group-hover:text-grad group-focus-visible:text-grad max-tab:text-base">
                           {l.name}
                         </b>
-                        <span className="text-[15px] leading-[1.45] text-muted">{l.position}</span>
+                        <span className="text-[15px] leading-[1.45] text-muted max-tab:text-[13px]">
+                          {l.position}
+                        </span>
                       </span>
                     </Link>
                   </li>
@@ -386,11 +393,11 @@ export default async function AboutPage({ params }: Props) {
                   <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                   {t('about.dDocsKicker')}
                 </span>
-                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.15] font-extrabold tracking-[-.02em] text-ink">
+                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.15] font-extrabold tracking-[-.02em] max-tab:font-bold text-ink">
                   {t('about.documents')}
                 </h2>
               </div>
-              <Link href="/ochiq-malumotlar" className="link-more pb-1.5">
+              <Link href="/ochiq-malumotlar" className="link-more min-h-11 pb-1.5 max-tab:pb-0">
                 {t('nav.openData')}
                 <ArrowRight size={18} />
               </Link>
@@ -413,7 +420,10 @@ export default async function AboutPage({ params }: Props) {
                   <th scope="col" className="w-[170px] pb-3.5 font-semibold max-lap:hidden">
                     {t('about.dDocSource')}
                   </th>
-                  <th scope="col" className="w-[104px] pb-3.5 tab:w-[120px] lap:w-[190px]">
+                  <th
+                    scope="col"
+                    className="w-[104px] pb-3.5 max-tab:w-11 tab:w-[120px] lap:w-[190px]"
+                  >
                     <span className="sr-only">{t('about.dDocOpen')}</span>
                   </th>
                 </tr>
@@ -438,7 +448,7 @@ export default async function AboutPage({ params }: Props) {
                       >
                         {String(i + 1).padStart(2, '0')}
                       </td>
-                      <td className="py-[22px] pr-3 text-base leading-[1.4] font-bold [overflow-wrap:anywhere] hyphens-auto tab:pr-8 tab:text-[17px]">
+                      <td className="py-[22px] pr-3 align-top text-base leading-[1.4] font-bold [overflow-wrap:anywhere] hyphens-auto tab:pr-8 tab:text-[17px]">
                         {href ? (
                           <a
                             href={href}
@@ -449,7 +459,13 @@ export default async function AboutPage({ params }: Props) {
                             {d.title}
                           </a>
                         ) : (
-                          <span className="text-muted">{d.title}</span>
+                          <>
+                            <span className="text-muted">{d.title}</span>
+                            {/* Telefonda "hali e'lon qilinmagan" nom ostida */}
+                            <span className="mt-1 block text-[13px] font-semibold text-subtle tab:hidden">
+                              {t('about.dDocPending')}
+                            </span>
+                          </>
                         )}
                       </td>
                       <td className="py-[22px] pr-6 text-[15px] whitespace-nowrap text-muted tabular-nums max-tab:hidden">
@@ -458,14 +474,14 @@ export default async function AboutPage({ params }: Props) {
                       <td className="py-[22px] pr-6 text-[15px] whitespace-nowrap text-muted max-lap:hidden">
                         {source || '—'}
                       </td>
-                      <td className="py-[22px] text-right tab:whitespace-nowrap">
+                      <td className="py-[22px] text-right align-top max-tab:py-3 tab:whitespace-nowrap">
                         {href ? (
                           <a
                             href={href}
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`${file ? t('openData.download') : t('about.dDocOpen')}: ${d.title}`}
-                            className="inline-flex items-center gap-1.5 text-[15px] font-bold text-grad"
+                            className="inline-flex items-center gap-1.5 text-[15px] font-bold text-grad max-tab:size-11 max-tab:justify-end"
                           >
                             <span className="max-tab:sr-only">
                               {file ? t('openData.download') : t('about.dDocOpen')}
@@ -476,7 +492,7 @@ export default async function AboutPage({ params }: Props) {
                             />
                           </a>
                         ) : (
-                          <span className="inline-block rounded-full bg-soft px-2.5 py-1.5 text-[13px] leading-tight font-bold text-subtle tab:px-3">
+                          <span className="inline-block rounded-full bg-soft px-2.5 py-1.5 text-[13px] leading-tight font-bold text-subtle max-tab:hidden tab:px-3">
                             {t('about.dDocPending')}
                           </span>
                         )}

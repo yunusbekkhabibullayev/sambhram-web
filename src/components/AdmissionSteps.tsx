@@ -33,17 +33,17 @@ export function AdmissionSteps({
               {kicker}
             </span>
           )}
-          <h2 className="m-0 text-[28px] leading-[1.12] font-extrabold tracking-[-.02em] tab:text-[40px]">
+          <h2 className="m-0 text-[28px] leading-[1.12] font-extrabold tracking-[-.02em] max-tab:font-bold tab:text-[40px]">
             {title}
           </h2>
           {lead && (
-            <p className="m-0 text-[17px] leading-[1.6] font-medium text-subtle tab:text-xl">
+            <p className="m-0 text-[17px] leading-[1.6] font-medium text-subtle max-tab:text-base max-tab:font-normal tab:text-xl">
               {lead}
             </p>
           )}
         </div>
         {applyLabel && (
-          <a href="#ariza" className="link-more">
+          <a href="#ariza" className="link-more min-h-11">
             {applyLabel}
             <ArrowRight width={18} height={18} aria-hidden="true" />
           </a>

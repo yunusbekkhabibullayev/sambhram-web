@@ -61,7 +61,7 @@ export function HistoryCycle({
   return (
     <ol
       ref={ref}
-      className="m-0 mt-6 grid list-none p-0 max-lap:min-w-[940px]"
+      className="m-0 mt-6 grid list-none p-0 max-lap:min-w-[940px] max-tab:mt-2 max-tab:min-w-0 max-tab:grid-cols-1!"
       style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
       onMouseLeave={() => setHold(false)}
     >
@@ -72,33 +72,37 @@ export function HistoryCycle({
         return (
           <li
             key={h.id ?? i}
-            className="relative flex flex-col gap-[18px] pr-7"
+            className={`relative flex flex-col gap-[18px] pr-7 max-tab:grid max-tab:grid-cols-[22px_minmax(0,1fr)] max-tab:gap-x-4 max-tab:gap-y-2 max-tab:pr-0 ${gap && gapLabel ? 'max-tab:pb-14' : 'max-tab:pb-8'}`}
             onMouseEnter={() => {
               setActive(i)
               setHold(true)
             }}
           >
             <span
-              className={`text-[34px] leading-none font-extrabold tracking-[-.03em] tabular-nums transition-colors duration-300 ease-out tab:text-[44px] ${on ? 'text-grad' : 'text-ink'}`}
+              className={`text-[34px] leading-none font-extrabold tracking-[-.03em] tabular-nums transition-colors duration-300 ease-out max-tab:col-start-2 max-tab:row-start-1 max-tab:text-[32px] tab:text-[44px] ${on ? 'text-grad' : 'text-ink'}`}
             >
               {h.year || '[...]'}
             </span>
-            <span aria-hidden="true" className="relative flex h-[22px] items-center">
+            {/* Telefonda nuqta chapda, chiziq pastga (keyingi yilgacha) */}
+            <span
+              aria-hidden="true"
+              className="relative flex h-[22px] items-center max-tab:col-start-1 max-tab:row-span-2 max-tab:row-start-1 max-tab:h-auto max-tab:items-start max-tab:self-stretch max-tab:pt-1.5"
+            >
               {!last && (
                 <span
-                  className={`absolute top-1/2 right-0 left-[7px] h-0.5 -translate-y-1/2 ${gap ? 'bg-[repeating-linear-gradient(90deg,var(--color-accent)_0_6px,transparent_6px_12px)] opacity-45' : 'bg-accent/35'}`}
+                  className={`absolute top-1/2 right-0 left-[7px] h-0.5 -translate-y-1/2 max-tab:top-[18px] max-tab:right-auto max-tab:left-[10px] max-tab:h-auto max-tab:w-0.5 max-tab:translate-y-0 ${gap && gapLabel ? 'max-tab:-bottom-14' : 'max-tab:-bottom-8'} ${gap ? 'bg-[repeating-linear-gradient(90deg,var(--color-accent)_0_6px,transparent_6px_12px)] opacity-45 max-tab:bg-[repeating-linear-gradient(180deg,var(--color-accent)_0_6px,transparent_6px_12px)]' : 'bg-accent/35'}`}
                 />
               )}
               {/* Faol yildan keyingi chiziq qizil bo'lib to'ladi */}
               {!last && on && running && (
                 <span
                   key={active}
-                  className="absolute top-1/2 right-0 left-[7px] h-0.5 origin-left -translate-y-1/2 bg-accent"
+                  className="absolute top-1/2 right-0 left-[7px] h-0.5 origin-left -translate-y-1/2 bg-accent max-tab:hidden"
                   style={{ animation: `hero-fill ${DURATION}ms linear forwards` }}
                 />
               )}
               {gap && gapLabel && (
-                <span className="absolute top-1/2 left-1/2 -translate-1/2 rounded-full border border-line bg-white px-2.5 py-0.5 text-[13px] font-bold whitespace-nowrap text-subtle tabular-nums">
+                <span className="absolute top-1/2 left-1/2 -translate-1/2 rounded-full border border-line bg-white px-2.5 py-0.5 text-[13px] font-bold whitespace-nowrap text-subtle tabular-nums max-tab:top-[calc(100%+4px)] max-tab:left-[34px] max-tab:translate-0">
                   {gapLabel}
                 </span>
               )}
@@ -109,7 +113,7 @@ export function HistoryCycle({
               </span>
             </span>
             <p
-              className={`m-0 max-w-[34ch] text-base leading-[1.6] break-words transition-colors duration-300 ease-out ${on ? 'font-semibold text-ink' : 'text-muted'}`}
+              className={`m-0 max-w-[34ch] text-base leading-[1.6] break-words transition-colors duration-300 ease-out max-tab:col-start-2 max-tab:row-start-2 max-tab:max-w-none max-tab:text-[15px] ${on ? 'font-semibold text-ink' : 'text-muted'}`}
             >
               {h.text}
             </p>
