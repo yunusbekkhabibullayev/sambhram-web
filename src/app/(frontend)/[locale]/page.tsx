@@ -194,7 +194,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 />
               )}
               <span className="absolute bottom-0 left-0 flex items-center gap-2.5 bg-white px-[18px] py-3.5">
-                <b className="text-[28px] leading-none font-extrabold tracking-[-0.02em] text-grad tabular-nums">
+                <b className="text-[28px] leading-none font-extrabold tracking-[-0.02em] text-grad tabular-nums max-tab:text-[32px]">
                   2021
                 </b>
                 <span className="max-w-[90px] text-[13px] leading-[1.3] font-semibold text-[#374151]">
@@ -211,7 +211,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   {t('home.aboutName')}
                 </h2>
               </div>
-              <p className="m-0 max-w-[40ch] text-[20px] leading-[1.55] font-semibold text-pretty text-[#1F2937] max-tab:text-[17px]">
+              <p className="m-0 max-w-[40ch] text-[20px] leading-[1.55] font-semibold text-pretty text-[#1F2937] max-tab:text-base">
                 {t('home.aboutLead')}
               </p>
               <dl className="m-0 border-b border-line">
@@ -224,8 +224,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                       {r.label}
                     </dt>
                     <dd className="m-0 flex flex-col gap-[3px]">
-                      <b className="text-[17px] font-bold text-ink">{r.value}</b>
-                      <span className="text-sm text-[#6B7280]">{r.note}</span>
+                      <b className="text-[17px] font-bold text-ink max-tab:text-base">{r.value}</b>
+                      <span className="text-sm text-[#6B7280] max-tab:text-[13px]">{r.note}</span>
                     </dd>
                   </div>
                 ))}
@@ -258,7 +258,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 {t('home.statsEyebrow')}
               </span>
               <h2 className="h2">{t('home.stats')}</h2>
-              <p className="m-0 max-w-[60ch] text-[17px] leading-relaxed text-pretty text-[#4B5563] max-tab:text-[15px] max-tab:text-white/85">
+              <p className="m-0 max-w-[60ch] text-[17px] leading-relaxed text-pretty text-[#4B5563] max-tab:text-base max-tab:text-white/85">
                 {t('home.statsLead')}
               </p>
             </div>
@@ -275,7 +275,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                         <p className="m-0 flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
                           <span
                             data-countup
-                            className="inline-block text-[56px] leading-[.9] whitespace-nowrap tab:text-[96px] font-extrabold tracking-[-0.04em] tabular-nums"
+                            className="inline-block text-[48px] leading-[.9] whitespace-nowrap tab:text-[96px] font-extrabold tracking-[-0.04em] tabular-nums"
                           >
                             {statMain.value}
                           </span>
@@ -294,11 +294,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                       <div key={s.id} className="flex flex-col gap-2">
                         <span
                           data-countup
-                          className="inline-block text-5xl leading-none font-extrabold tracking-[-0.03em] tabular-nums max-tab:text-[36px]"
+                          className="inline-block text-5xl leading-none font-extrabold tracking-[-0.03em] tabular-nums max-tab:text-[32px]"
                         >
                           {s.value}
                         </span>
-                        <span className="text-[16px] leading-normal text-white/85 max-tab:text-sm">
+                        <span className="text-[16px] leading-normal text-white/85 max-tab:text-[15px]">
                           {cap(s.label)}
                         </span>
                         {i === 1 && statShare > 0 && (
@@ -358,7 +358,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                                   {list.map((x) => (
                                     <span
                                       key={x}
-                                      className="inline-flex h-[34px] items-center rounded-lg bg-tint px-3 text-sm font-bold text-accent max-tab:h-8 max-tab:bg-white/15 max-tab:px-2.5"
+                                      className="inline-flex h-[34px] items-center rounded-lg bg-tint px-3 text-sm font-bold text-accent max-tab:h-8 max-tab:text-[13px] max-tab:bg-white/15 max-tab:px-2.5"
                                     >
                                       <span className="text-grad max-tab:bg-none! max-tab:text-white!">
                                         {x}
@@ -420,14 +420,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     className="absolute inset-0 bg-[linear-gradient(0deg,rgba(10,6,8,.85)_0%,rgba(10,6,8,.35)_32%,rgba(10,6,8,0)_55%)]"
                   />
                   <span className="absolute inset-x-5 bottom-5 flex flex-col gap-1 text-white">
-                    <span className="text-[22px] leading-tight font-extrabold">{rector.name}</span>
-                    <span className="text-sm text-white/85">{t('home.rectorRole')}</span>
+                    <span className="text-xl leading-tight font-extrabold">{rector.name}</span>
+                    <span className="text-[13px] text-white/85">{t('home.rectorRole')}</span>
                   </span>
                 </div>
               )}
               {quoteHead && (
                 <div className="flex flex-col gap-3.5 border-l-[3px] border-accent pl-4">
-                  <blockquote className="m-0 text-[21px] leading-[1.3] font-extrabold tracking-[-0.015em] text-pretty text-ink">
+                  <blockquote className="m-0 text-xl leading-[1.3] font-extrabold tracking-[-0.015em] text-pretty text-ink">
                     {quoteHead}
                   </blockquote>
                   {quoteRest && (
@@ -508,7 +508,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   {t('home.programsEyebrow')}
                 </span>
                 <h2 className="h2">{t('home.programsHeading')}</h2>
-                <p className="m-0 max-w-[62ch] text-[17px] leading-relaxed text-pretty text-[#4B5563]">
+                <p className="m-0 max-w-[62ch] text-[17px] leading-relaxed text-pretty text-[#4B5563] max-tab:text-base">
                   {t('home.programsIntro', {
                     bachelor: programs.docs.filter((p) => p.level !== 'master').length,
                     master: programs.docs.filter((p) => p.level === 'master').length,
@@ -649,14 +649,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   </span>
                   <span aria-hidden="true" className="h-px bg-line tab:h-10 tab:w-px" />
                   <span className="flex flex-col gap-1">
-                    <span className="text-sm text-[#4B5563]">
+                    <span className="text-sm text-[#4B5563] max-tab:text-[13px]">
                       {t('home.reelsSubs')}: <strong className="text-ink">1 160+</strong>
                       <span aria-hidden="true"> · </span>
                       {t('home.reelsPhotos')}: <strong className="text-ink">5 660+</strong>
                       <span aria-hidden="true"> · </span>
                       {t('home.reelsVideosLabel')}: <strong className="text-ink">475</strong>
                     </span>
-                    <span className="flex items-center gap-1.5 text-sm font-bold text-grad">
+                    <span className="flex items-center gap-1.5 text-sm font-bold text-grad max-tab:text-[15px]">
                       {t('home.reelsOpen')}
                       <ArrowRight
                         size={14}
@@ -683,7 +683,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     {t('home.newsEyebrow')}
                   </span>
                   <h2 className="h2">{t('home.newsHeading')}</h2>
-                  <p className="m-0 max-w-[62ch] text-[17px] leading-relaxed text-pretty text-[#4B5563]">
+                  <p className="m-0 max-w-[62ch] text-[17px] leading-relaxed text-pretty text-[#4B5563] max-tab:text-base">
                     {t('home.newsLead')}
                   </p>
                 </div>
@@ -704,14 +704,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     />
                   </span>
                   <span className="flex flex-col gap-3">
-                    <span className="flex items-center gap-2.5 text-sm font-bold">
+                    <span className="flex items-center gap-2.5 text-sm font-bold max-tab:text-[13px]">
                       <span className="text-[13px] tracking-[.06em] text-grad uppercase">
                         {mainNews.categoryLabel}
                       </span>
                       <span aria-hidden="true" className="size-[3px] rounded-full bg-[#9CA3AF]" />
                       <span className="font-semibold text-[#6B7280]">{mainNews.date}</span>
                     </span>
-                    <span className="text-[30px] leading-[1.22] font-extrabold tracking-[-0.015em] text-balance text-ink max-tab:text-[22px] transition-colors duration-150 group-hover:text-grad group-focus-visible:text-grad">
+                    <span className="text-[30px] leading-[1.22] font-extrabold tracking-[-0.015em] text-balance text-ink max-tab:text-xl transition-colors duration-150 group-hover:text-grad group-focus-visible:text-grad">
                       {newsTitle(mainNews.title)}
                     </span>
                     {mainNews.excerpt && (
@@ -775,7 +775,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                       {t('home.partnersEyebrow')}
                     </span>
                     <h2 className="h2">{t('home.partnersTitle')}</h2>
-                    <p className="m-0 max-w-[62ch] text-[17px] leading-relaxed text-pretty text-[#4B5563]">
+                    <p className="m-0 max-w-[62ch] text-[17px] leading-relaxed text-pretty text-[#4B5563] max-tab:text-base">
                       {t('home.partnersLead', {
                         countries: new Set(
                           partners.docs
@@ -820,7 +820,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     {t('home.faqTag')}
                   </span>
                   <h2 className="h2">{t('home.faqHeading')}</h2>
-                  <p className="m-0 text-[17px] leading-relaxed text-pretty text-[#4B5563]">
+                  <p className="m-0 text-[17px] leading-relaxed text-pretty text-[#4B5563] max-tab:text-base">
                     {t('home.faqLead')}
                   </p>
                 </div>
@@ -841,7 +841,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                         <span className="text-[15px] font-bold text-ink">
                           {t('home.faqAskTitle')}
                         </span>
-                        <span className="text-sm font-bold text-accent">{site.phone}</span>
+                        <span className="text-[15px] font-bold text-accent">{site.phone}</span>
                       </span>
                     </a>
                   )}

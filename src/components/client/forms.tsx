@@ -90,8 +90,8 @@ export function AdmissionForm({
 
 // Kompyuter ko'rinishidagi maydon va yorliq uslubi
 const dInput =
-  'h-16 rounded-[10px] border-[#D9DDE3] px-5 text-lg transition-[border-color,box-shadow] duration-150 ease-out focus:border-accent focus:shadow-[0_0_0_4px_rgba(179,19,43,.12)] placeholder:text-[#9CA3AF]'
-const dLabel = 'field gap-2.5 text-lg text-[#374151]'
+  'h-16 rounded-[10px] border-[#D9DDE3] px-5 text-lg max-tab:h-[52px] max-tab:px-4 max-tab:text-base transition-[border-color,box-shadow] duration-150 ease-out focus:border-accent focus:shadow-[0_0_0_4px_rgba(179,19,43,.12)] placeholder:text-[#9CA3AF]'
+const dLabel = 'field gap-2.5 text-lg text-[#374151] max-tab:gap-2 max-tab:text-[15px]'
 const Req = () => (
   <span aria-hidden="true" className="text-grad">
     {' '}
@@ -189,15 +189,15 @@ function AdmissionFormInner({
       {desktop ? (
         // Daraja: ikkita katta tugma (radio) — bitta bosish bilan tanlanadi
         <fieldset className="col-span-full m-0 flex flex-col gap-2.5 border-0 p-0">
-          <legend className="mb-2.5 p-0 text-lg font-semibold text-[#374151]">
+          <legend className="mb-2.5 p-0 text-lg font-semibold text-[#374151] max-tab:mb-2 max-tab:text-[15px]">
             {t('admission.level')}
             <Req />
           </legend>
-          <div className="grid h-16 grid-cols-2 gap-1.5 rounded-[10px] bg-soft p-1.5">
+          <div className="grid h-16 grid-cols-2 gap-1.5 rounded-[10px] bg-soft p-1.5 max-tab:h-[52px] max-tab:p-1">
             {(['bachelor', 'master'] as const).map((l) => (
               <label
                 key={l}
-                className="group flex cursor-pointer items-center justify-center rounded-[10px] text-lg font-semibold text-[#4B5563] transition-[background-color,color,box-shadow] duration-150 ease-out hover:text-ink has-[:checked]:bg-white has-[:checked]:font-bold has-[:checked]:shadow-[0_1px_3px_rgba(16,24,40,.12)] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent"
+                className="group flex cursor-pointer items-center justify-center rounded-[10px] text-lg font-semibold text-[#4B5563] max-tab:text-[15px] transition-[background-color,color,box-shadow] duration-150 ease-out hover:text-ink has-[:checked]:bg-white has-[:checked]:font-bold has-[:checked]:shadow-[0_1px_3px_rgba(16,24,40,.12)] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent"
               >
                 <input
                   type="radio"
@@ -261,7 +261,7 @@ function AdmissionFormInner({
           <button
             type="submit"
             disabled={pending}
-            className="flex h-16 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[10px] bg-grad text-lg font-bold text-white transition-colors duration-150 ease-out hover:bg-grad-dark disabled:opacity-60"
+            className="flex h-16 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[10px] bg-grad text-lg font-bold max-tab:h-[52px] max-tab:text-[15px] text-white transition-colors duration-150 ease-out hover:bg-grad-dark disabled:opacity-60"
           >
             {pending ? t('admission.sending') : t('admission.submit')}
             {!pending && (

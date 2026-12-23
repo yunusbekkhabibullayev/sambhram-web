@@ -51,7 +51,7 @@ export async function ApplySection({ locale }: { locale: Locale }) {
                 <span className="text-[15px] leading-snug font-bold text-ink">
                   {t(`admission.step${n}Title`)}
                 </span>
-                <span className="text-sm leading-normal text-muted">
+                <span className="text-[15px] leading-normal text-muted">
                   {t(`admission.step${n}Text`)}
                 </span>
               </span>
@@ -120,7 +120,7 @@ export async function ApplySection({ locale }: { locale: Locale }) {
           {!admission.isOpen && (
             <p
               role="note"
-              className="m-0 flex gap-2.5 rounded-[10px] bg-tint px-5 py-4 text-base leading-[1.55] font-medium text-ink max-tab:px-3.5 max-tab:py-3 max-tab:text-sm max-tab:text-[#7A1020]"
+              className="m-0 flex gap-2.5 rounded-[10px] bg-tint px-5 py-4 text-base leading-[1.55] font-medium text-ink max-tab:px-3.5 max-tab:py-3 max-tab:text-[15px] max-tab:text-[#7A1020]"
             >
               <span
                 aria-hidden="true"
