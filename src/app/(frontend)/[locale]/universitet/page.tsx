@@ -177,11 +177,8 @@ export default async function AboutPage({ params }: Props) {
               />
               {/* Telefonda matn rasm ustida pastda, ekran kengligida */}
               <div className="absolute top-16 left-16 flex w-[600px] flex-col gap-5 max-tab:relative max-tab:top-auto max-tab:left-auto max-tab:w-auto max-tab:gap-4 max-tab:px-5 max-tab:pt-24 max-tab:pb-8">
-                <h2 className="m-0 flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-grad-bright uppercase max-tab:bg-none! max-tab:font-semibold max-tab:text-[#FFC9D1]!">
-                  <span
-                    aria-hidden="true"
-                    className="h-0.5 w-7 bg-accent-bright max-tab:bg-[#FFC9D1]"
-                  />
+                <h2 className="m-0 flex items-center gap-3 text-[13px] font-extrabold tracking-[.12em] text-grad-bright uppercase max-tab:font-semibold">
+                  <span aria-hidden="true" className="h-0.5 w-7 bg-accent-bright" />
                   {t('about.ourMission')}
                 </h2>
                 {/* Telefon: shior rasm ustida — chapga tekis (so'zlar orasida bo'shliq ochilmaydi), o'rtacha qalinlik */}
