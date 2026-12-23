@@ -73,18 +73,20 @@ export default async function ContactPage({ params }: Props) {
 
   return (
     <>
-      <div>
+      {/* contact-page: telefonda oq fon va yengil qalinlik (globals.css) */}
+      <div className="contact-page">
         <PageHero
           crumbs={[{ label: t('common.home'), href: '/' }, { label: t('nav.contact') }]}
           parts={t.raw('titles.contact')}
           lead={t('contact.lead')}
+          flat
         />
 
         {/* Kompyuter (≥1101px): sarlavha; chapda asosiy aloqa, o'ngda bo'limlar ro'yxati — ustun nomlari bir marta, belgisiz */}
         <section className="wrap section flex flex-col gap-10">
           <div className="flex flex-col gap-2.5">
             <h2 className="h2">{t('contact.listTitle')}</h2>
-            <p className="m-0 text-xl leading-[1.5] font-medium text-subtle">
+            <p className="m-0 text-xl leading-[1.5] font-medium text-subtle max-tab:text-base max-tab:font-normal">
               {t('contact.listLead')}
             </p>
           </div>
@@ -96,30 +98,31 @@ export default async function ContactPage({ params }: Props) {
               {main.phone && (
                 <a
                   href={telHref(main.phone)}
-                  className="self-start text-[32px] leading-[1.1] font-extrabold tracking-[-.01em] whitespace-nowrap transition-colors hover:text-grad"
+                  className="self-start text-[32px] leading-[1.1] font-extrabold tracking-[-.01em] whitespace-nowrap transition-colors hover:text-grad max-tab:inline-flex max-tab:min-h-11 max-tab:items-center max-tab:text-[28px] max-tab:font-bold"
                 >
                   {main.phone}
                 </a>
               )}
-              <div className="flex flex-col gap-3 text-[17px]">
+              <div className="flex flex-col gap-3 text-[17px] max-tab:gap-1 max-tab:text-[15px]">
                 {main.email && (
                   <a
                     href={mailHref(main.email)}
-                    className="flex items-center gap-2.5 self-start font-semibold transition-colors hover:text-grad"
+                    className="flex items-center gap-2.5 self-start font-semibold transition-colors hover:text-grad max-tab:min-h-11"
                   >
                     <MailIcon size={16} className="flex-none text-subtle" />
                     {main.email}
                   </a>
                 )}
                 {filled(main.hours) && (
-                  <span className="flex items-center gap-2.5 font-medium whitespace-nowrap text-muted">
+                  <span className="flex items-center gap-2.5 font-medium whitespace-nowrap text-muted max-tab:min-h-11 max-tab:font-normal">
                     <ClockIcon size={16} className="flex-none text-subtle" />
                     <span className="sr-only">{t('contact.workHours')}: </span>
                     {main.hours}
                   </span>
                 )}
                 {address && (
-                  <span className="flex items-start gap-2.5 font-medium text-muted">
+                  // Telefonda manzil pastdagi "Manzil" bo'limida katta qilib bor
+                  <span className="flex items-start gap-2.5 font-medium text-muted max-tab:hidden">
                     <PinIcon size={16} className="mt-1 flex-none text-subtle" />
                     {address}
                   </span>
@@ -146,7 +149,7 @@ export default async function ContactPage({ params }: Props) {
               <div className="flex flex-col">
                 <div
                   aria-hidden="true"
-                  className={`${ROW} pb-3 text-[13px] font-semibold tracking-[.12em] text-subtle uppercase`}
+                  className={`${ROW} pb-3 text-[13px] font-semibold tracking-[.12em] text-subtle uppercase max-tab:hidden`}
                 >
                   <span>{t('contact.colDept')}</span>
                   <span className="min-[1280px]:hidden">
@@ -159,15 +162,17 @@ export default async function ContactPage({ params }: Props) {
                   {depts.map((o, i) => (
                     <li
                       key={i}
-                      className={`${ROW} group relative border-t border-line py-5 before:absolute before:inset-y-0 before:-inset-x-3 before:rounded-xl before:bg-soft before:opacity-0 before:transition-opacity before:duration-150 before:ease-out hover:before:opacity-100`}
+                      className={`${ROW} group relative border-t border-line py-5 max-tab:border-x-0! max-tab:border-b-0! max-tab:py-4 before:absolute before:inset-y-0 before:-inset-x-3 before:rounded-xl before:bg-soft before:opacity-0 before:transition-opacity before:duration-150 before:ease-out hover:before:opacity-100`}
                     >
-                      <span className="relative text-lg leading-[1.35] font-bold">{o.name}</span>
+                      <span className="relative text-lg leading-[1.35] font-bold max-tab:text-base">
+                        {o.name}
+                      </span>
                       {/* 1280px dan tor ekranda telefon va email bitta ustunda, ustma-ust */}
-                      <div className="relative flex min-w-0 flex-col gap-1.5 min-[1280px]:contents">
+                      <div className="relative flex min-w-0 flex-col gap-1.5 max-tab:gap-0 min-[1280px]:contents">
                         {o.phone ? (
                           <a
                             href={telHref(o.phone)}
-                            className="relative self-start text-base font-semibold whitespace-nowrap tabular-nums transition-colors group-hover:text-grad min-[1280px]:self-center"
+                            className="relative self-start text-base font-semibold whitespace-nowrap tabular-nums transition-colors group-hover:text-grad max-tab:inline-flex max-tab:min-h-11 max-tab:items-center max-tab:text-[15px] min-[1280px]:self-center"
                           >
                             {o.phone}
                           </a>
@@ -180,7 +185,7 @@ export default async function ContactPage({ params }: Props) {
                           <a
                             href={mailHref(o.email)}
                             title={o.email}
-                            className="relative min-w-0 truncate text-base font-semibold transition-colors hover:text-grad"
+                            className="relative min-w-0 truncate text-base font-semibold transition-colors hover:text-grad max-tab:flex max-tab:min-h-11 max-tab:items-center max-tab:self-start max-tab:text-[15px]"
                           >
                             {o.email}
                           </a>
@@ -206,20 +211,21 @@ export default async function ContactPage({ params }: Props) {
                 <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                   {t('nav.contact')}
                 </span>
-                <h2 className="m-0 text-[28px] leading-[1.12] font-extrabold tracking-[-.02em] tab:text-[40px]">
+                <h2 className="m-0 text-[28px] leading-[1.12] font-extrabold tracking-[-.02em] tab:text-[40px] max-tab:font-bold">
                   {t('contact.addressTitle')}
                 </h2>
-                <p className="m-0 mt-1 text-[17px] leading-[1.6] text-muted">
+                <p className="m-0 mt-1 text-[17px] leading-[1.6] text-muted max-tab:text-base">
                   {t('contact.addressLead')}
                 </p>
               </div>
               {/* Manzil katta harfda: ko'cha va uy qizil */}
-              <p className="m-0 text-left text-[24px] leading-[1.3] font-extrabold tracking-[-.015em] text-pretty text-ink [hyphens:none] tab:text-[30px]">
+              <p className="m-0 text-left text-[24px] leading-[1.3] font-extrabold tracking-[-.015em] text-pretty text-ink [hyphens:none] tab:text-[30px] max-tab:text-left! max-tab:text-xl max-tab:font-bold">
                 <span className="sr-only">{t('contact.address')}: </span>
                 {addressHead}
                 <span className="text-grad">{addressTail}</span>
               </p>
-              <dl className="m-0 flex flex-col border-t border-line">
+              {/* Telefonda yashirin: ish vaqti, telefon va email yuqoridagi "Aloqa" blokida bor */}
+              <dl className="m-0 flex flex-col border-t border-line max-tab:hidden">
                 {[
                   main.hours && { label: t('contact.workHours'), value: main.hours },
                   main.phone && {
