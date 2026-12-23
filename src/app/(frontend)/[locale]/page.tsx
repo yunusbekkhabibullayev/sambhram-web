@@ -824,7 +824,36 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     {t('home.faqLead')}
                   </p>
                 </div>
-                <div className="mt-auto flex flex-col gap-5 rounded-[10px] bg-grad p-8 text-white max-lap:order-last max-tab:p-6">
+                {/* Telefon: qizil karta o'rniga telefon raqamli kichik karta va butun kenglikdagi ariza tugmasi */}
+                <div className="flex flex-col gap-3 tab:hidden max-lap:order-last">
+                  {site.phone && (
+                    <a
+                      href={telHref(site.phone)}
+                      className="press flex items-center gap-3.5 rounded-[10px] border border-line p-4"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="flex size-11 flex-none items-center justify-center rounded-xl bg-grad text-white"
+                      >
+                        <PhoneIcon size={18} />
+                      </span>
+                      <span className="flex flex-col gap-0.5">
+                        <span className="text-[15px] font-bold text-ink">
+                          {t('home.faqAskTitle')}
+                        </span>
+                        <span className="text-sm font-bold text-accent">{site.phone}</span>
+                      </span>
+                    </a>
+                  )}
+                  <a
+                    href="#ariza"
+                    className="press flex h-[52px] items-center justify-center gap-2.5 rounded-xl bg-grad text-[15px] font-bold text-white"
+                  >
+                    {t('home.applyNow')}
+                    <ArrowRight size={18} />
+                  </a>
+                </div>
+                <div className="mt-auto flex flex-col gap-5 rounded-[10px] bg-grad p-8 text-white max-lap:order-last max-tab:hidden">
                   <div className="flex flex-col gap-2.5">
                     <h3 className="m-0 text-2xl leading-[1.25] font-bold">
                       {t('home.faqAskTitle')}
@@ -863,7 +892,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 />
                 <Link
                   href="/qabul"
-                  className="mt-6 inline-flex min-h-11 items-center gap-2 self-start text-[15px] font-bold text-grad transition-colors duration-150 ease-out hover:text-[#8F0F22]"
+                  className="mt-6 inline-flex min-h-11 items-center gap-2 self-start text-[15px] font-bold text-grad transition-colors duration-150 ease-out hover:text-[#8F0F22] max-tab:hidden"
                 >
                   {t('home.faqMore')}
                   <ArrowRight size={18} />

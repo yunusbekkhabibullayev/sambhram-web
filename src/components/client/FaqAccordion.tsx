@@ -106,24 +106,38 @@ export function FaqAccordionDesktop({ items }: { items: FaqItem[] }) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpen(isOpen ? null : i)}
-                className="group grid w-full cursor-pointer grid-cols-[36px_minmax(0,1fr)_40px] items-center gap-4 py-6 text-left outline-none"
+                className="group grid w-full cursor-pointer grid-cols-[36px_minmax(0,1fr)_40px] items-center gap-4 py-6 text-left outline-none max-tab:grid-cols-[minmax(0,1fr)_24px] max-tab:gap-3 max-tab:py-[18px]"
               >
-                <span className="text-sm font-bold text-[#9CA3AF] tabular-nums">
+                <span className="text-sm font-bold text-[#9CA3AF] tabular-nums max-tab:hidden">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span
-                  className={`text-[19px] leading-[1.35] font-bold transition-colors duration-150 ease-out group-hover:text-grad group-focus-visible:text-grad ${isOpen ? 'text-grad' : 'text-ink'}`}
+                  className={`text-[19px] leading-[1.35] font-bold max-tab:text-base transition-colors duration-150 ease-out group-hover:text-grad group-focus-visible:text-grad ${isOpen ? 'text-grad' : 'text-ink'}`}
                 >
                   {fixQuotes(f.question)}
                 </span>
                 <span
                   aria-hidden="true"
-                  className={`flex size-10 items-center justify-center rounded-[10px] transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${
+                  className={`flex size-10 items-center justify-center rounded-[10px] transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none max-tab:size-6 max-tab:bg-none! max-tab:bg-transparent! ${
                     isOpen
-                      ? 'bg-grad text-white'
-                      : 'bg-soft text-ink group-hover:text-accent group-focus-visible:text-accent'
+                      ? 'bg-grad text-white max-tab:text-accent'
+                      : 'bg-soft text-ink group-hover:text-accent group-focus-visible:text-accent max-tab:text-[#676A71]'
                   }`}
                 >
+                  {/* Telefon: "+" o'rniga pastga qaragan strelka, ochiqda tepaga aylanadi */}
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className={`tab:hidden transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${isOpen ? 'rotate-180' : ''}`}
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
                   <svg
                     width="18"
                     height="18"
@@ -132,7 +146,7 @@ export function FaqAccordionDesktop({ items }: { items: FaqItem[] }) {
                     stroke="currentColor"
                     strokeWidth="2.2"
                     strokeLinecap="round"
-                    className={`transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${isOpen ? 'rotate-45' : ''}`}
+                    className={`transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none max-tab:hidden ${isOpen ? 'rotate-45' : ''}`}
                   >
                     <path d="M12 5v14M5 12h14" />
                   </svg>
@@ -146,7 +160,7 @@ export function FaqAccordionDesktop({ items }: { items: FaqItem[] }) {
               className={`grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
             >
               <div className="overflow-hidden" inert={!isOpen}>
-                <p className="m-0 max-w-[68ch] pb-7 pl-[52px] text-lg leading-[1.7] whitespace-pre-line text-[#374151] lap:text-[19px]">
+                <p className="m-0 max-w-[68ch] pb-7 pl-[52px] text-lg leading-[1.7] whitespace-pre-line text-[#374151] max-tab:pb-[18px] max-tab:pl-0 max-tab:text-[15px] max-tab:leading-relaxed lap:text-[19px]">
                   {fixQuotes(f.answer)}
                 </p>
               </div>
