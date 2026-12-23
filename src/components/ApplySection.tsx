@@ -30,34 +30,15 @@ export async function ApplySection({ locale }: { locale: Locale }) {
     <section id="ariza" className="wrap section scroll-mt-6">
       {/* Kompyuter: belgi, sarlavha va izoh; chapda (400px) "Qanday ishlaydi" — 3 qadam va telefon,
         o'ngda oq kartada forma; ikkala blok bir xil balandlikda */}
-      {/* Telefon: oq fonda belgi va sarlavha, 3 qadam bitta ixcham kartada; qizil panel yashiriladi */}
+      {/* Telefon: oq fonda belgi, sarlavha va qisqa izoh; forma ikki bosqichda; qizil panel yashiriladi */}
       <div className="mb-4 flex flex-col gap-4 tab:hidden">
         <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
           {t('admission.applyTag')}
         </span>
         <h2 className="h2">{t('about.applyTitle')}</h2>
-        <ol className="m-0 list-none rounded-xl border border-line px-4 py-1.5">
-          {[1, 2, 3].map((n) => (
-            <li
-              key={n}
-              className="flex items-start gap-3 border-t border-[#EEF0F3] py-3 first:border-t-0"
-            >
-              <span
-                className={`flex size-[26px] flex-none items-center justify-center rounded-full text-[13px] font-bold ${n === 1 ? 'bg-grad text-white' : 'bg-tint text-accent'}`}
-              >
-                {n}
-              </span>
-              <span className="flex flex-col gap-0.5 pt-0.5">
-                <span className="text-[15px] leading-snug font-bold text-ink">
-                  {t(`admission.step${n}Title`)}
-                </span>
-                <span className="text-[15px] leading-normal text-muted">
-                  {t(`admission.step${n}Text`)}
-                </span>
-              </span>
-            </li>
-          ))}
-        </ol>
+        <p className="m-0 text-base leading-relaxed text-pretty text-[#4B5563]">
+          {t('admission.step1Text')}
+        </p>
       </div>
       <div className="grid grid-cols-[minmax(0,1fr)] lap:grid-cols-[400px_minmax(0,1fr)] overflow-hidden rounded-[10px] border border-[#E4E7EC] bg-white max-tab:overflow-visible max-tab:rounded-none max-tab:border-0 nav:grid-cols-[460px_minmax(0,1fr)]">
         {/* Qizil panel: tepada sarlavha, o'rtada qadamlar (bo'sh joyni teng to'ldiradi, chiziq bilan bog'langan),
@@ -130,23 +111,14 @@ export async function ApplySection({ locale }: { locale: Locale }) {
             </p>
           )}
           <AdmissionForm programs={options} desktop />
-          {/* Telefon: savollar uchun raqam formadan keyin, ingichka chiziq ostida */}
+          {/* Telefon: savollar uchun raqam formadan keyin, bir qatorda markazda */}
           {site.phone && (
-            <a
-              href={telHref(site.phone)}
-              className="press flex items-center gap-3 border-t border-[#EEF0F3] pt-4 tab:hidden"
-            >
-              <span
-                aria-hidden="true"
-                className="flex size-10 flex-none items-center justify-center rounded-[10px] bg-tint text-accent"
-              >
-                <PhoneIcon size={18} />
-              </span>
-              <span className="flex flex-col">
-                <span className="text-[13px] text-muted">{t('admission.phoneLabel')}</span>
-                <span className="text-base font-bold text-ink tabular-nums">{site.phone}</span>
-              </span>
-            </a>
+            <p className="m-0 text-center text-sm text-[#4B5563] tab:hidden">
+              {t('admission.phoneLabel')}:{' '}
+              <a href={telHref(site.phone)} className="font-bold whitespace-nowrap text-accent">
+                {site.phone}
+              </a>
+            </p>
           )}
         </div>
       </div>

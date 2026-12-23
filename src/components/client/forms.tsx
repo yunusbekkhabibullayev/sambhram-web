@@ -1,7 +1,7 @@
 'use client'
 
 import { useLocale, useTranslations } from 'next-intl'
-import { useActionState, useState, type ReactNode } from 'react'
+import { useActionState, useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { submitApplication, submitMessage, type FormState } from '@/app/(frontend)/actions'
 
@@ -113,7 +113,25 @@ function AdmissionFormInner({
   const [state, action, pending] = useActionState(submitApplication, initial)
   const [level, setLevel] = useState<'bachelor' | 'master'>('bachelor')
   const [program, setProgram] = useState('')
+  // Telefonda (desktop formasi) ariza ikki bosqichda: 1 — ism va telefon, 2 — daraja va yo'nalish
+  const [step, setStep] = useState<1 | 2>(1)
+  const formRef = useRef<HTMLFormElement>(null)
   const fe = state.fieldErrors ?? {}
+  // Server ism yoki telefonda xato qaytarsa, birinchi bosqichga qaytamiz
+  useEffect(() => {
+    if (state.fieldErrors?.fullName || state.fieldErrors?.phone) setStep(1)
+  }, [state])
+  const s1 = desktop && step === 2 ? 'max-tab:hidden' : ''
+  const s2 = desktop && step === 1 ? 'max-tab:hidden' : ''
+  const next = () => {
+    const f = formRef.current
+    if (!f) return
+    for (const n of ['fullName', 'phone']) {
+      const el = f.elements.namedItem(n) as HTMLInputElement | null
+      if (el && !el.reportValidity()) return
+    }
+    setStep(2)
+  }
   const err = (k: string) => (fe[k] ? t(`errors.${fe[k]}`) : undefined)
   const v = state.values ?? {}
   // Kompyuter va planshet formalari sahifada birga turadi — id'lar takrorlanmasin
@@ -137,6 +155,7 @@ function AdmissionFormInner({
 
   return (
     <form
+      ref={formRef}
       action={action}
       noValidate
       className={
@@ -149,7 +168,49 @@ function AdmissionFormInner({
       <input type="hidden" name="locale" value={locale} />
       {/* Ariza yuborilishi rozilik sifatida qabul qilinadi (tugma yonidagi izoh) */}
       <input type="hidden" name="consent" value="on" />
-      <label className={desktop ? dLabel : 'field'}>
+      {desktop && (
+        // Telefon: bosqich nomi, "1 / 2" va progress chizig'i; 2-bosqichda "Orqaga"
+        <div className="flex flex-col gap-2 tab:hidden">
+          <div className="flex items-center justify-between gap-3 text-[13px] font-bold">
+            <span className="text-ink">
+              {t('admission.formStep', {
+                n: step,
+                title: t(step === 1 ? 'admission.formStep1' : 'admission.formStep2'),
+              })}
+            </span>
+            {step === 2 ? (
+              <button
+                type="button"
+                onClick={() => setStep(1)}
+                className="flex min-h-11 cursor-pointer items-center gap-1.5 text-accent"
+              >
+                <svg
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M19 12H5M11 6l-6 6 6 6" />
+                </svg>
+                {t('admission.formBack')} · 2 / 2
+              </button>
+            ) : (
+              <span className="text-muted">1 / 2</span>
+            )}
+          </div>
+          <div className="h-1 overflow-hidden rounded-full bg-[#EEF0F3]">
+            <div
+              className={`h-full rounded-full bg-grad transition-[width] duration-300 ease-out motion-reduce:transition-none ${step === 1 ? 'w-1/2' : 'w-full'}`}
+            />
+          </div>
+        </div>
+      )}
+      <label className={desktop ? `${dLabel} ${s1}` : 'field'}>
         <span>
           {t('admission.fullName')}
           {desktop && <Req />}
@@ -166,7 +227,7 @@ function AdmissionFormInner({
         />
         <FieldError id={`${idp}e-fullName`} msg={err('fullName')} />
       </label>
-      <label className={desktop ? dLabel : 'field'}>
+      <label className={desktop ? `${dLabel} ${s1}` : 'field'}>
         <span>
           {t('admission.phone')}
           {desktop && <Req />}
@@ -188,7 +249,7 @@ function AdmissionFormInner({
       </label>
       {desktop ? (
         // Daraja: ikkita katta tugma (radio) — bitta bosish bilan tanlanadi
-        <fieldset className="col-span-full m-0 flex flex-col gap-2.5 border-0 p-0">
+        <fieldset className={`col-span-full m-0 flex flex-col gap-2.5 border-0 p-0 ${s2}`}>
           <legend className="mb-2.5 p-0 text-lg font-semibold text-[#374151] max-tab:mb-2 max-tab:text-[15px]">
             {t('admission.level')}
             <Req />
@@ -228,7 +289,7 @@ function AdmissionFormInner({
           </select>
         </label>
       )}
-      <label className={desktop ? `${dLabel} col-span-full` : 'field'}>
+      <label className={desktop ? `${dLabel} col-span-full ${s2}` : 'field'}>
         <span>
           {t('admission.program')}
           {desktop && <Req />}
@@ -256,8 +317,31 @@ function AdmissionFormInner({
         <FieldError id={`${idp}e-program`} msg={err('program')} />
       </label>
       <FormError state={state} />
+      {desktop && step === 1 && (
+        // Telefon, 1-bosqich: ism va telefon to'g'ri bo'lsa keyingi bosqichga o'tadi
+        <button
+          type="button"
+          onClick={next}
+          className="press flex h-[52px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-[10px] bg-grad text-[15px] font-bold text-white tab:hidden"
+        >
+          {t('admission.formNext')}
+          <svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </button>
+      )}
       {desktop ? (
-        <div className="col-span-full mt-1 flex flex-col gap-3.5">
+        <div className={`col-span-full mt-1 flex flex-col gap-3.5 ${s2}`}>
           <button
             type="submit"
             disabled={pending}

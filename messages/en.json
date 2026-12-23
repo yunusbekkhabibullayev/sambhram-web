@@ -262,6 +262,11 @@
     "onPage": "On this page"
   },
   "admission": {
+    "formStep": "Step {n}: {title}",
+    "formStep1": "About you",
+    "formStep2": "Degree and programme",
+    "formNext": "Continue",
+    "formBack": "Back",
     "steps": "Admission steps",
     "dates": "Key dates",
     "documents": "Required documents",
