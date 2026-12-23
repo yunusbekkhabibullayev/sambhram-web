@@ -188,11 +188,6 @@ export const ContrastIcon = (p: P) => (
     <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
   </Svg>
 )
-export const MoonIcon = (p: P) => (
-  <Svg {...p}>
-    <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
-  </Svg>
-)
 export const MenuIcon = (p: P) => (
   <Svg {...p}>
     <path d="M4 7h16M4 12h16M4 17h16" />

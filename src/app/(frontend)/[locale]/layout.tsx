@@ -61,11 +61,7 @@ export async function generateMetadata({
   }
 }
 
-const a11yScript =
-  `try{var a=localStorage.getItem('a11y');if(a)document.documentElement.dataset.a11y=a}catch(e){}` +
-  // Qorong'i rejim chizilishdan oldin qo'yiladi (oq rang "miltillamaydi"). Odatiy — doim yorug'
-  // (qurilma sozlamasiga qaralmaydi); qorong'i faqat foydalanuvchi o'zi yoqqan bo'lsa.
-  `;try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='dark'?'dark':'light'}catch(e){}`
+const a11yScript = `try{var a=localStorage.getItem('a11y');if(a)document.documentElement.dataset.a11y=a}catch(e){}`
 
 export default async function LocaleLayout({
   children,

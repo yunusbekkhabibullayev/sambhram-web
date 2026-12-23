@@ -16,7 +16,6 @@ import {
   ChevronRight,
   CloseIcon,
   ContrastIcon,
-  MoonIcon,
   EyeIcon,
   GlobeIcon,
   InfoIcon,
@@ -87,17 +86,6 @@ const setA11y = (mode: string) => {
   }
 }
 
-/** Qorong'i rejim: saqlangan tanlov (odatiy — yorug'). <head> skripti ham shu kalitni o'qiydi */
-const setDarkTheme = (on: boolean) => {
-  document.documentElement.dataset.theme = on ? 'dark' : 'light'
-  try {
-    if (on) localStorage.setItem('theme', 'dark')
-    else localStorage.removeItem('theme')
-  } catch {
-    /* localStorage yopiq bo'lishi mumkin */
-  }
-}
-
 export function Header({ phone, email, address, hemisUrl, socials }: Props) {
   const t = useTranslations()
   // Universitet nomi ikki qatorda: birinchi so'z va qolgani
@@ -111,7 +99,6 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
   // Telefondagi yuqori panel oynalari: aloqa, til, maxsus imkoniyatlar
   const [pop, setPop] = useState<'info' | 'lang' | 'a11y' | null>(null)
   const [a11y, setA11yList] = useState<string[]>([])
-  const [dark, setDark] = useState(false)
 
   // Sahifa almashganda menyu va qidiruvni yopamiz (render paytida, effect'siz).
   const [prevPath, setPrevPath] = useState(pathname)
@@ -125,7 +112,6 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
   // Oyna ochilganda joriy holat o'qiladi (qorong'i rejim va maxsus imkoniyatlar)
   const readA11y = () => {
     setA11yList((document.documentElement.dataset.a11y ?? '').split(' ').filter(Boolean))
-    setDark(document.documentElement.dataset.theme === 'dark')
   }
 
   const togglePop = (p: 'info' | 'lang' | 'a11y') => {
@@ -135,26 +121,17 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
   }
 
   const toggleA11y = (m: string) => {
-    if (m === 'dark') {
-      setDark(!dark)
-      return setDarkTheme(!dark)
-    }
     const next = !m ? [] : a11y.includes(m) ? a11y.filter((x) => x !== m) : [...a11y, m]
     setA11yList(next)
     setA11y(next.join(' '))
-    // "Odatiy ko'rinish" qorong'i rejimni ham o'chiradi
-    if (!m) {
-      setDark(false)
-      setDarkTheme(false)
-    }
   }
 
-  // Maxsus imkoniyatlar: qorong'i rejim, katta shrift, kontrast — bir xil tugmali qatorlar
+  // Maxsus imkoniyatlar: katta shrift, kontrast — bir xil tugmali qatorlar
   // (telefon yuqori paneli va kompyuter menyusida bir xil)
   const a11yRows = (
     <>
-      {(['dark', 'large', 'contrast'] as const).map((m) => {
-        const on = m === 'dark' ? dark : a11y.includes(m)
+      {(['large', 'contrast'] as const).map((m) => {
+        const on = a11y.includes(m)
         return (
           <button
             key={m}
@@ -167,18 +144,12 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
             <span className="flex size-[34px] flex-none items-center justify-center rounded-[10px] bg-tint font-bold text-accent">
               {m === 'large' ? (
                 <span className="text-grad text-[13px]">A+</span>
-              ) : m === 'contrast' ? (
-                <ContrastIcon size={18} />
               ) : (
-                <MoonIcon size={18} />
+                <ContrastIcon size={18} />
               )}
             </span>
             <span className="flex-1 text-sm font-semibold text-ink">
-              {m === 'large'
-                ? t('header.a11yLarge')
-                : m === 'contrast'
-                  ? t('header.a11yContrast')
-                  : t('header.themeDark')}
+              {m === 'large' ? t('header.a11yLarge') : t('header.a11yContrast')}
             </span>
             {/* O'chiq holatda iz aniq kulrang — oq doiracha ko'rinib turadi */}
             <span
