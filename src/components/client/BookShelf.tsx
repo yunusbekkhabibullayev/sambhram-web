@@ -427,7 +427,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
           nuqta (bir yilda bir nechta kitob bo'lsa ham). O'tilgan yillar orasidagi chiziq qizil,
           tanlangan yildan keyingisi uzuq-uzuq va o'rtasida keyingi kitobgacha necha yil ekani yoziladi.
           Telefonda faqat tanlangan yil yoziladi */}
-      <ol className="relative m-0 mt-10 flex list-none p-0 pb-9 max-tab:mt-7">
+      <ol data-no-reveal="" className="relative m-0 mt-10 flex list-none p-0 pb-12 max-tab:mt-7">
         {years.map((y, k) => {
           const idx = books.flatMap((b, i) => (b.year === y ? [i] : []))
           const on = k === activeYear
@@ -485,7 +485,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
           aria-label={book.title}
           className="absolute inset-0 z-[200] overflow-hidden bg-paper max-mid:fixed max-mid:z-[1000] max-mid:overflow-x-hidden max-mid:overflow-y-auto max-mid:overscroll-contain"
         >
-          <div className="grid h-full grid-cols-[minmax(0,1fr)_auto] items-center gap-16 max-mid:hidden">
+          <div className="grid h-full grid-cols-[minmax(0,1fr)_auto] items-center gap-16 [container-type:size] max-mid:hidden">
             <div className="flex min-w-0 flex-col items-start">
               <span
                 data-anim="0"
@@ -528,7 +528,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
             <div
               data-anim="1"
               data-from="right"
-              className="aspect-[2/3] w-(--bw) shadow-[0_40px_60px_-28px_rgba(10,10,11,.55)] [--bw:min(330px,28vw)]"
+              className="aspect-[2/3] w-(--bw) shadow-[0_40px_60px_-28px_rgba(10,10,11,.55)] [--bw:min(330px,28vw,calc((100cqh-56px)/1.5))]"
             >
               <Cover book={book} />
             </div>
