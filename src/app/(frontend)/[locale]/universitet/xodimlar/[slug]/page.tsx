@@ -40,9 +40,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           .filter(Boolean)
           .map((x) => x!.replace(/[.\s]+$/, ''))
           .join('. ')
+  // Sarlavha qidiruv natijasida kesilmasligi uchun (" — Sayt nomi" bilan) 65 belgigacha: to'liq lavozim
+  // sig'masa — uning vergulgacha qismi, u ham sig'masa — faqat ism. To'liq lavozim tavsifda qoladi.
+  const budget = 65 - ` — ${t('meta.siteName')}`.length
+  const title =
+    [position, position.split(',')[0].trim()]
+      .filter(Boolean)
+      .map((p) => `${s.name} — ${p}`)
+      .find((x) => x.length <= budget) ?? s.name
   return {
     alternates: alternates(locale, `/universitet/xodimlar/${slug}`),
-    title: position ? `${s.name} — ${position}` : s.name,
+    title,
     description: metaDesc(description),
   }
 }
