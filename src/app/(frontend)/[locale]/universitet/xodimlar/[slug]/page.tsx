@@ -24,10 +24,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!s) return {}
   const t = await getTranslations({ locale })
   const position = s.detail?.position?.[locale] ?? (s.role ? t(`staff.roles.${s.role}`) : '')
+  const field = s.detail?.field?.[locale]
+  const firstBio = s.detail?.bio?.[0]?.[locale]?.trim()
+  // Bio "Ta'lim:" kabi sarlavha yoki juda qisqa bo'lsa, tavsif ism, lavozim, soha (va o'sha qisqa matn)dan tuziladi
+  const bioIsHeading = !!firstBio && firstBio.length < 40 && firstBio.endsWith(':')
+  const description =
+    firstBio && !bioIsHeading && firstBio.length >= 60
+      ? firstBio
+      : [
+          position ? `${s.name} — ${position}` : s.name,
+          field,
+          bioIsHeading || firstBio === field ? undefined : firstBio,
+        ]
+          .filter(Boolean)
+          .map((x) => x!.replace(/[.\s]+$/, ''))
+          .join('. ')
   return {
     alternates: alternates(locale, `/universitet/xodimlar/${slug}`),
     title: position ? `${s.name} — ${position}` : s.name,
-    description: metaDesc(s.detail?.bio?.[0]?.[locale] ?? s.detail?.field?.[locale] ?? position),
+    description: metaDesc(description),
   }
 }
 
