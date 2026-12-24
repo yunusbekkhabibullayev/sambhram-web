@@ -106,7 +106,10 @@ export function LinksCarousel({
         className="m-0 flex snap-x snap-mandatory list-none gap-0 overflow-x-auto p-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {items.map((l) => (
-          <li key={l.url} className="w-full flex-none snap-start pr-6 tab:w-1/2 lap:w-1/4">
+          <li
+            key={l.url}
+            className="w-full flex-none snap-start pr-6 tab:w-1/2 min-[900px]:w-1/3! lap:w-1/4!"
+          >
             <a
               href={l.url}
               target="_blank"

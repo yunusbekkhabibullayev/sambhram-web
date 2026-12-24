@@ -181,7 +181,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         {/* Biz haqimizda: chapda belgi, sarlavha, bitta abzats, uchta fakt va tugmalar; o'ngda bitta statik rasm.
             Karusel yo'q — sahifada faqat hero harakatlanadi. Ikkinchi abzatsdagi raqamlar "Universitet raqamlarda"da bor. */}
         {aboutParagraphs.length > 0 && (
-          <section className="wrap section grid lap:grid-cols-[440px_minmax(0,1fr)] items-stretch gap-14 max-tab:gap-6 nav:grid-cols-[520px_minmax(0,1fr)] nav:gap-20">
+          <section className="wrap section grid tab:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] tab:gap-8 lap:grid-cols-[440px_minmax(0,1fr)] lap:gap-14 items-stretch gap-14 max-tab:gap-6 nav:grid-cols-[520px_minmax(0,1fr)] nav:gap-20">
             {/* Kompyuter: rasm chapda (rektor bo'limida o'ngda — navbatma-navbat), o'ngda belgi,
               universitet nomi, bitta gaplik lead, uch qatorli faktlar va to'liq qizil tugma */}
             <figure className="relative m-0 min-h-[520px] overflow-hidden bg-soft max-tab:aspect-[4/3] max-tab:min-h-0 nav:min-h-[560px]">
@@ -212,14 +212,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   {t('home.aboutName')}
                 </h2>
               </div>
-              <p className="m-0 max-w-[40ch] text-[20px] leading-[1.55] font-semibold text-pretty text-ink max-tab:text-base max-tab:font-normal">
+              <p className="m-0 max-w-[40ch] text-[20px] leading-[1.55] font-semibold text-pretty text-ink max-tab:text-base max-tab:font-normal tab:max-lap:text-[17px]">
                 {t('home.aboutLead')}
               </p>
               <dl className="m-0 border-b border-line">
                 {aboutRows.map((r) => (
                   <div
                     key={r.label}
-                    className="grid grid-cols-[150px_minmax(0,1fr)] gap-6 border-t border-line py-4 max-tab:grid-cols-[108px_minmax(0,1fr)] max-tab:gap-3 max-tab:py-3.5"
+                    className="grid grid-cols-[150px_minmax(0,1fr)] gap-6 border-t border-line py-4 max-tab:grid-cols-[108px_minmax(0,1fr)] max-tab:gap-3 max-tab:py-3.5 tab:max-lap:grid-cols-[112px_minmax(0,1fr)] tab:max-lap:gap-4 tab:max-lap:py-3.5"
                   >
                     <dt className="pt-[3px] text-[13px] font-semibold tracking-[.08em] text-subtle uppercase">
                       {r.label}
@@ -451,7 +451,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 <ArrowRight size={18} />
               </Link>
             </div>
-            <div className="grid lap:grid-cols-[minmax(0,1fr)_400px] items-stretch gap-14 max-tab:hidden nav:grid-cols-[minmax(0,1fr)_460px] nav:gap-20">
+            <div className="grid tab:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] tab:gap-8 lap:grid-cols-[minmax(0,1fr)_400px] lap:gap-14 items-stretch gap-14 max-tab:hidden nav:grid-cols-[minmax(0,1fr)_460px] nav:gap-20">
               <div data-reveal className="flex flex-col justify-between gap-10 py-2">
                 <div className="flex flex-col gap-7">
                   <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
@@ -466,7 +466,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     <path d="M0 60V36.5C0 17.6 9.4 5.4 28.2 0l3.6 7.2C21.4 11.2 16.3 18 15.6 27.6H32V60H0Zm45 0V36.5C45 17.6 54.4 5.4 73.2 0l3.6 7.2C66.4 11.2 61.3 18 60.6 27.6H77V60H45Z" />
                   </svg>
                   {quoteHead && (
-                    <blockquote className="m-0 text-4xl leading-[1.22] font-bold tracking-[-0.02em] text-balance text-ink max-tab:text-[26px] nav:text-[40px] nav:leading-[1.2]">
+                    <blockquote className="m-0 text-4xl leading-[1.22] font-bold tracking-[-0.02em] text-balance text-ink max-tab:text-[26px] tab:max-lap:text-[28px] nav:text-[40px] nav:leading-[1.2]">
                       <Typewriter
                         text={quoteHead}
                         className="bg-[linear-gradient(90deg,#e11d3d_0.07%,#7e1022_78.51%)] bg-clip-text text-transparent"
@@ -474,7 +474,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     </blockquote>
                   )}
                   {quoteRest && (
-                    <p className="m-0 max-w-[58ch] text-lg leading-[1.65] text-muted max-tab:text-base nav:text-xl">
+                    <p className="m-0 max-w-[58ch] text-lg leading-[1.65] text-muted max-tab:text-base tab:max-lap:text-base nav:text-xl">
                       {quoteRest}
                     </p>
                   )}
@@ -701,7 +701,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   <ArrowRight size={18} />
                 </Link>
               </div>
-              <div className="grid lap:grid-cols-[minmax(0,1fr)_440px] items-stretch gap-12 max-tab:gap-4 nav:grid-cols-[minmax(0,1fr)_520px] nav:gap-14">
+              <div className="grid tab:grid-cols-2 tab:gap-8 lap:grid-cols-[minmax(0,1fr)_440px] lap:gap-12 items-stretch gap-12 max-tab:gap-4 nav:grid-cols-[minmax(0,1fr)_520px] nav:gap-14">
                 <Link href={`/yangiliklar/${mainNews.slug}`} className="group flex flex-col gap-5">
                   <span className="block aspect-[16/10] overflow-hidden">
                     <CmsImage
@@ -720,7 +720,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                       <span aria-hidden="true" className="size-[3px] rounded-full bg-subtle" />
                       <span className="font-semibold text-subtle">{mainNews.date}</span>
                     </span>
-                    <span className="text-[30px] leading-[1.22] font-extrabold tracking-[-0.015em] text-balance text-ink max-tab:text-xl transition-colors duration-150 group-hover:text-grad group-focus-visible:text-grad">
+                    <span className="text-[30px] leading-[1.22] font-extrabold tracking-[-0.015em] text-balance text-ink max-tab:text-xl tab:max-lap:text-2xl transition-colors duration-150 group-hover:text-grad group-focus-visible:text-grad">
                       {newsTitle(mainNews.title)}
                     </span>
                     {mainNews.excerpt && (
@@ -736,7 +736,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                       <li key={n.slug} className="flex flex-1 items-center border-t border-line">
                         <Link
                           href={`/yangiliklar/${n.slug}`}
-                          className="group grid w-full grid-cols-[148px_minmax(0,1fr)] items-center gap-5 py-5 max-tab:grid-cols-[112px_minmax(0,1fr)] max-tab:gap-3.5 max-tab:py-4 nav:grid-cols-[168px_minmax(0,1fr)]"
+                          className="group grid w-full grid-cols-[148px_minmax(0,1fr)] items-center gap-5 py-5 max-tab:grid-cols-[112px_minmax(0,1fr)] max-tab:gap-3.5 max-tab:py-4 tab:max-lap:grid-cols-[104px_minmax(0,1fr)] tab:max-lap:gap-3.5 tab:max-lap:py-4 nav:grid-cols-[168px_minmax(0,1fr)]"
                         >
                           <span className="block aspect-[3/2] overflow-hidden">
                             <CmsImage
@@ -757,7 +757,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                               />
                               <span className="font-semibold text-subtle">{n.date}</span>
                             </span>
-                            <span className="line-clamp-3 text-lg leading-[1.35] font-bold text-ink max-tab:text-base transition-colors duration-150 group-hover:text-grad group-focus-visible:text-grad">
+                            <span className="line-clamp-3 text-lg leading-[1.35] font-bold text-ink max-tab:text-base tab:max-lap:text-base transition-colors duration-150 group-hover:text-grad group-focus-visible:text-grad">
                               {newsTitle(n.title)}
                             </span>
                           </span>

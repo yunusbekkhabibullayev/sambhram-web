@@ -159,7 +159,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                 </span>
                 <Title
                   style={rise(1)}
-                  className={`${anim} m-0 line-clamp-4 max-w-[560px] text-[28px] max-tab:line-clamp-3 leading-[1.1] tab:text-[38px] font-extrabold tracking-[-0.025em] text-balance [text-shadow:0_2px_24px_rgba(0,0,0,.35)] lap:max-w-[760px] lap:text-[46px] lap:leading-[1.08] short:max-w-[640px] short:text-[40px]`}
+                  className={`${anim} m-0 line-clamp-4 max-w-[560px] text-[28px] max-tab:line-clamp-3 leading-[1.1] tab:text-[38px] tab:max-w-[640px] tab:max-lap:text-[34px] font-extrabold tracking-[-0.025em] text-balance [text-shadow:0_2px_24px_rgba(0,0,0,.35)] lap:max-w-[760px] lap:text-[46px] lap:leading-[1.08] short:max-w-[640px] short:text-[40px]`}
                 >
                   {s.a}
                   <span className="text-grad-bright [text-shadow:none]">{s.b}</span>
