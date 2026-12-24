@@ -74,7 +74,7 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
             className="h-full min-w-0 flex-1 border-0 bg-transparent text-base outline-none placeholder:text-subtle"
           />
         </label>
-        <div className="flex items-center justify-between gap-4 max-tab:flex-col max-tab:items-stretch">
+        <div className="flex items-center justify-between gap-4 max-tab:flex-col max-tab:items-stretch tab:max-lap:flex-col tab:max-lap:items-start">
           {/* Telefon: lavozim bitta tanlash maydonida (soni bilan) */}
           <label className="flex flex-col gap-2 tab:hidden">
             <span className="text-[13px] font-semibold text-subtle">{labels.position}</span>
@@ -128,7 +128,7 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
         <p className="m-0 border-t border-line py-10 text-lg text-subtle">{labels.empty}</p>
       ) : (
         // Telefon: 2 ustunli to'r (B variant) — katta rasm, PhD belgisi rasm ustida, ostida ism va lavozim
-        <ul className="m-0 grid list-none gap-x-8 gap-y-12 p-0 max-tab:grid-cols-2 max-tab:gap-x-3 max-tab:gap-y-5 tab:grid-cols-3 lap:grid-cols-4">
+        <ul className="m-0 grid list-none gap-x-8 gap-y-12 p-0 max-tab:grid-cols-2 max-tab:gap-x-3 max-tab:gap-y-5 tab:grid-cols-3 tab:max-lap:gap-x-6 mid:grid-cols-4 lap:grid-cols-4">
           {paged.map((x) => (
             <li key={x.name}>
               <Link href={x.href} className="group flex flex-col gap-4 max-tab:gap-2.5">
@@ -154,7 +154,7 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
                       {x.dept}
                     </span>
                   )}
-                  <span className="text-xl leading-[1.3] font-bold tracking-[-.01em] transition-colors duration-150 group-hover:text-grad max-tab:text-[15px] max-tab:font-semibold!">
+                  <span className="text-xl leading-[1.3] font-bold tracking-[-.01em] tab:max-lap:text-lg transition-colors duration-150 group-hover:text-grad max-tab:text-[15px] max-tab:font-semibold!">
                     {x.name}
                   </span>
                   {x.meta && (
