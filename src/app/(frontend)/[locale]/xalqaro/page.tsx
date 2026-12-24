@@ -152,7 +152,7 @@ export default async function InternationalPage({ params }: Props) {
         {/* Bo'lim haqida: chapda sarlavha va missiya/vizyon, o'ngda 01–09 faoliyat yo'nalishlari */}
         <section
           id="bolim-haqida"
-          className="wrap section grid scroll-mt-6 items-start gap-16 lap:grid-cols-[5fr_7fr]"
+          className="wrap section grid scroll-mt-6 items-start gap-16 mid:grid-cols-[5fr_7fr] mid:gap-10 lap:grid-cols-[5fr_7fr] lap:gap-16"
         >
           <div className="flex flex-col gap-8">
             {secHead(
@@ -208,7 +208,7 @@ export default async function InternationalPage({ params }: Props) {
         {/* Hamkorlar: yuqorida sarlavha va davlatlar, pastda logotipli kartalar to'ri (4 ustun) */}
         {partners.docs.length > 0 && (
           <section className="wrap section flex flex-col gap-10">
-            <div className="grid items-end gap-6 lap:grid-cols-[5fr_7fr] lap:gap-16">
+            <div className="grid items-end gap-6 mid:grid-cols-[5fr_7fr] mid:gap-10 lap:grid-cols-[5fr_7fr] lap:gap-16">
               {secHead(
                 t('nav.international'),
                 t('international.partners'),
@@ -232,7 +232,7 @@ export default async function InternationalPage({ params }: Props) {
                 </div>
               )}
             </div>
-            <ul className="m-0 grid list-none gap-4 p-0 tab:grid-cols-2 lap:grid-cols-4 lap:gap-5 max-tab:gap-0 max-tab:border-b max-tab:border-line">
+            <ul className="m-0 grid list-none gap-4 p-0 tab:grid-cols-2 mid:grid-cols-3 lap:grid-cols-4 lap:gap-5 max-tab:gap-0 max-tab:border-b max-tab:border-line">
               {partners.docs.map((p) => {
                 const meta = [filled(p.country), filled(p.kind)].filter(Boolean).join(' · ')
                 const inner = (
@@ -297,7 +297,7 @@ export default async function InternationalPage({ params }: Props) {
         {/* Kompyuter: dasturlar — kulrang 01–03 raqamli ro'yxat, rasm bo'lsa o'ngda;
             "Bo'limga murojaat" bitta, chapda */}
         {programs.length > 0 && (
-          <section className="wrap section grid lap:grid-cols-[5fr_7fr] items-start gap-16">
+          <section className="wrap section grid mid:grid-cols-[5fr_7fr] mid:gap-10 lap:grid-cols-[5fr_7fr] lap:gap-16 items-start gap-16">
             <div className="flex flex-col gap-6">
               {secHead(
                 t('nav.international'),
@@ -313,7 +313,7 @@ export default async function InternationalPage({ params }: Props) {
                 <li
                   key={p.id ?? i}
                   data-reveal
-                  className={`grid items-start gap-4 border-t border-line py-[22px] max-tab:gap-x-3 max-tab:gap-y-2 max-tab:py-5 ${mediaUrl(p.image) ? 'grid-cols-[40px_minmax(0,1fr)] tab:grid-cols-[56px_minmax(0,1fr)_200px]' : 'grid-cols-[40px_minmax(0,1fr)] tab:grid-cols-[56px_minmax(0,1fr)]'}`}
+                  className={`grid items-start gap-4 border-t border-line py-[22px] max-tab:gap-x-3 max-tab:gap-y-2 max-tab:py-5 ${mediaUrl(p.image) ? 'grid-cols-[40px_minmax(0,1fr)] tab:grid-cols-[56px_minmax(0,1fr)_200px] mid:max-lap:grid-cols-[40px_minmax(0,1fr)_150px]' : 'grid-cols-[40px_minmax(0,1fr)] tab:grid-cols-[56px_minmax(0,1fr)]'}`}
                 >
                   <span
                     aria-hidden="true"
@@ -351,7 +351,7 @@ export default async function InternationalPage({ params }: Props) {
         {conferences.length > 0 && (
           <section
             id="konferensiyalar"
-            className="wrap section grid scroll-mt-6 items-start gap-16 lap:grid-cols-[5fr_7fr]"
+            className="wrap section grid scroll-mt-6 items-start gap-16 mid:grid-cols-[5fr_7fr] mid:gap-10 lap:grid-cols-[5fr_7fr] lap:gap-16"
           >
             <div className="flex flex-col gap-6">
               {secHead(t('nav.science'), t('international.confTitle'), t('international.confLead'))}
@@ -413,7 +413,7 @@ export default async function InternationalPage({ params }: Props) {
                   <Link
                     href={`/yangiliklar/${lead.slug}`}
                     data-reveal
-                    className="group flex flex-col gap-[18px]"
+                    className="group flex flex-col gap-[18px] tab:max-lap:grid tab:max-lap:grid-cols-2 tab:max-lap:items-center tab:max-lap:gap-7"
                   >
                     <CmsImage
                       media={lead.cover}
@@ -426,7 +426,7 @@ export default async function InternationalPage({ params }: Props) {
                       <span className="text-sm font-semibold text-subtle max-tab:text-[13px]">
                         {lead.date}
                       </span>
-                      <h3 className="m-0 line-clamp-3 text-[28px] leading-[1.25] font-extrabold tracking-[-.01em] max-tab:text-xl max-tab:font-bold transition-colors duration-150 ease-out group-hover:text-grad">
+                      <h3 className="m-0 line-clamp-3 text-[28px] leading-[1.25] font-extrabold tracking-[-.01em] max-tab:text-xl max-tab:font-bold tab:max-lap:text-2xl transition-colors duration-150 ease-out group-hover:text-grad">
                         {lead.title}
                       </h3>
                       {lead.excerpt && (
@@ -466,7 +466,7 @@ export default async function InternationalPage({ params }: Props) {
         {/* Xorijiy professor-o'qituvchilar: chapda matn va havola, o'ngda uchta raqam */}
         <section
           id="xorijiy-oqituvchilar"
-          className="wrap section grid scroll-mt-6 items-center gap-16 lap:grid-cols-[5fr_7fr]"
+          className="wrap section grid scroll-mt-6 items-center gap-16 mid:grid-cols-[5fr_7fr] mid:gap-10 lap:grid-cols-[5fr_7fr] lap:gap-16"
         >
           <div className="flex flex-col gap-6">
             {secHead(
@@ -503,7 +503,7 @@ export default async function InternationalPage({ params }: Props) {
             (gradient karta o'rniga) */}
         <section
           id="xalqaro-bolim"
-          className="wrap section grid scroll-mt-6 lap:grid-cols-[5fr_7fr] items-start gap-16"
+          className="wrap section grid scroll-mt-6 mid:grid-cols-[5fr_7fr] mid:gap-10 lap:grid-cols-[5fr_7fr] lap:gap-16 items-start gap-16"
         >
           <div className="flex flex-col gap-6">
             {secHead(t('international.contactEyebrow'), t('international.office'), g.foreignNote)}
@@ -525,7 +525,7 @@ export default async function InternationalPage({ params }: Props) {
                 <div
                   key={r.k}
                   data-reveal
-                  className="grid grid-cols-[180px_minmax(0,1fr)] items-baseline gap-6 border-t border-line py-5 max-tab:grid-cols-1 max-tab:gap-1 max-tab:py-4"
+                  className="grid grid-cols-[180px_minmax(0,1fr)] mid:max-lap:grid-cols-[112px_minmax(0,1fr)] items-baseline gap-6 border-t border-line py-5 max-tab:grid-cols-1 max-tab:gap-1 max-tab:py-4"
                 >
                   <dt className="text-[13px] font-semibold tracking-[.06em] text-subtle uppercase">
                     {r.k}
