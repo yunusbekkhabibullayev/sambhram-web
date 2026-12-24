@@ -543,6 +543,7 @@
     "author": "Muallif",
     "year": "Birinchi nashr",
     "position": "{n} / {total}",
+    "topic": "Mavzu",
     "topics": {
       "algorithms": "Algoritmlar",
       "craft": "Dasturlash amaliyoti",

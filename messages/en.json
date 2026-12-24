@@ -543,6 +543,7 @@
     "author": "Author",
     "year": "First published",
     "position": "{n} / {total}",
+    "topic": "Topic",
     "topics": {
       "algorithms": "Algorithms",
       "craft": "Software craftsmanship",

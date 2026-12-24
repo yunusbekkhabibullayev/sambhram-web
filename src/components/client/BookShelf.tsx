@@ -19,6 +19,7 @@ type Labels = {
   open: string
   /** "{n} / {total}" */
   position: string
+  topic: string
 }
 
 /** Kitob o'lchami (px) — ekran kengligiga qarab */
@@ -159,6 +160,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
   const [width, setWidth] = useState(1200)
   const stage = useRef<HTMLDivElement>(null)
   const backBtn = useRef<HTMLButtonElement>(null)
+  const phoneBack = useRef<HTMLButtonElement>(null)
   const centerBtn = useRef<HTMLButtonElement>(null)
   const drag = useRef<{ x: number; moved: boolean } | null>(null)
 
@@ -214,10 +216,20 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
     })
     el.querySelectorAll<HTMLElement>('[data-anim]').forEach((x) => {
       const n = Number(x.dataset.anim)
-      const right = x.dataset.from === 'right'
+      const phone = window.matchMedia('(width < 56.25rem)').matches
+      const right = x.dataset.from === 'right' && !phone
       x.animate(
         [
-          { opacity: 0, transform: right ? 'translateX(60px)' : 'translate(-30px, 18px)' },
+          {
+            opacity: 0,
+            transform: right
+              ? 'translateX(60px)'
+              : x.dataset.from === 'right'
+                ? 'translateY(40px) scale(.94)'
+                : phone
+                  ? 'translateY(18px)'
+                  : 'translate(-30px, 18px)',
+          },
           { opacity: 1, transform: 'none' },
         ],
         { duration: 700, delay: 380 + n * 90, easing: ease, fill: 'backwards' },
@@ -228,7 +240,9 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
   // Ochilganda fokus "Orqaga" tugmasiga, yopilganda markazdagi kitobga
   const wasOpen = useRef(false)
   useEffect(() => {
-    if (open) backBtn.current?.focus({ preventScroll: true })
+    // Kompyuter va telefon ko'rinishlaridan qaysi biri ekranda bo'lsa, o'shaning "Orqaga" tugmasi
+    if (open)
+      (backBtn.current?.offsetParent ? backBtn : phoneBack).current?.focus({ preventScroll: true })
     else if (wasOpen.current) centerBtn.current?.focus()
     wasOpen.current = open
     if (!open) return
@@ -242,6 +256,10 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
     if (stage.current?.contains(document.activeElement))
       centerBtn.current?.focus({ preventScroll: true })
   }, [active])
+
+  const position = labels.position
+    .replace('{n}', String(active + 1).padStart(2, '0'))
+    .replace('{total}', String(books.length).padStart(2, '0'))
 
   const { W, H, D } = sizeFor(width)
   // Burilgan kitobning ekrandagi kengligi (qirra + muqovaning ko'rinadigan bo'lagi)
@@ -400,13 +418,24 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
         <span className="max-tab:hidden"> · {labels.hint}</span>
       </p>
 
-      {/* Yillar shkalasi: har bir kitob — bitta belgi; yil belgi ostida (telefonda faqat tanlangani) */}
-      <div className="relative mt-8 pb-6 max-tab:mt-6">
-        <div aria-hidden="true" className="absolute inset-x-0 top-[11px] h-px bg-line" />
-        <ol className="relative m-0 flex list-none justify-between p-0">
+      {/* Yillar shkalasi: har bir kitob — bitta belgi. Bir xil yil bir marta yoziladi (tanlangan
+          kitob o'sha yilda bo'lsa — uning ostida); telefonda faqat tanlangan kitob yili */}
+      <div className="relative mt-10 pb-9 max-tab:mt-7">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-[15px] h-[2px] rounded-full bg-line"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute left-0 top-[15px] h-[2px] rounded-full bg-grad transition-[width] duration-700 ease-out-soft"
+          style={{ width: `${(active / Math.max(1, books.length - 1)) * 100}%` }}
+        />
+        <ol className="relative m-0 flex list-none flex-nowrap justify-between p-0">
           {books.map((b, i) => {
             const on = i === active
-            const showYear = on || width >= 900
+            const sameYear = books.map((x, k) => (x.year === b.year ? k : -1)).filter((k) => k >= 0)
+            const labelAt = sameYear.includes(active) ? active : sameYear[0]
+            const showYear = on || (width >= 900 && labelAt === i)
             return (
               <li key={b.id} className="relative flex justify-center">
                 <button
@@ -414,16 +443,16 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
                   onClick={() => go(i)}
                   aria-label={`${b.title}, ${b.year}`}
                   aria-current={on ? 'true' : undefined}
-                  className="group flex size-6 items-center justify-center"
+                  className="group flex size-8 items-center justify-center max-tab:w-5"
                 >
                   <span
-                    className={`block rounded-full transition-all duration-300 ${on ? 'size-3 bg-accent ring-4 ring-tint' : 'size-[7px] bg-subtle/40 group-hover:bg-accent'}`}
+                    className={`block rounded-full transition-all duration-300 ${on ? 'size-4 bg-accent ring-[6px] ring-tint' : i < active ? 'size-[11px] bg-accent/70 group-hover:bg-accent' : 'size-[11px] bg-[#c9ccd3] group-hover:bg-accent'}`}
                   />
                 </button>
                 {showYear && (
                   <span
                     aria-hidden="true"
-                    className={`absolute top-7 whitespace-nowrap text-xs tabular-nums ${on ? 'font-bold text-accent' : 'text-subtle'} ${i === 0 ? 'left-0' : i === books.length - 1 ? 'right-0' : 'left-1/2 -translate-x-1/2'}`}
+                    className={`absolute top-10 whitespace-nowrap text-[15px] tabular-nums ${on ? 'font-bold text-accent' : 'font-medium text-subtle'} ${i === 0 ? 'left-0' : i === books.length - 1 ? 'right-0' : 'left-1/2 -translate-x-1/2'}`}
                   >
                     {b.year}
                   </span>
@@ -434,66 +463,162 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
         </ol>
       </div>
 
-      {/* Batafsil ko'rinish: javon ustini to'liq yopadi (telefonda — butun ekran). Chapda katta
-          sarlavha, o'ngda katta muqova; ochilish/yopilish animatsiyasi yuqorida */}
+      {/* Batafsil ko'rinish: javon ustini to'liq yopadi (telefonda — butun ekran).
+          Kompyuterda: chapda katta sarlavha, o'ngda katta muqova.
+          Telefonda: jurnal uslubi — katta tartib raqami, sarlavha va muqova, ma'lumot jadvali,
+          pastda qotgan tugmalar paneli */}
       {open && (
         <div
           ref={panel}
           role="dialog"
+          data-no-reveal=""
           aria-modal="false"
           aria-label={book.title}
-          className="absolute inset-0 z-[200] grid grid-cols-[minmax(0,1fr)_auto] items-center gap-16 overflow-y-auto overscroll-contain bg-paper max-mid:fixed max-mid:z-[1000] max-mid:grid-cols-1 max-mid:content-start max-mid:gap-7 max-mid:px-5 max-mid:pt-8 max-mid:pb-10"
+          className="absolute inset-0 z-[200] overflow-hidden bg-paper max-mid:fixed max-mid:z-[1000] max-mid:overflow-x-hidden max-mid:overflow-y-auto max-mid:overscroll-contain"
         >
-          <div className="flex min-w-0 flex-col items-start max-mid:order-2">
-            <span
-              data-anim="0"
-              className="text-[13px] font-semibold tracking-[.12em] text-subtle uppercase"
-            >
-              {book.topicLabel} · {book.year}
-            </span>
-            <h3
+          <div className="grid h-full grid-cols-[minmax(0,1fr)_auto] items-center gap-16 max-mid:hidden">
+            <div className="flex min-w-0 flex-col items-start">
+              <span
+                data-anim="0"
+                className="text-[13px] font-semibold tracking-[.12em] text-subtle uppercase"
+              >
+                {book.topicLabel}
+              </span>
+              <h3
+                data-anim="1"
+                className="mt-4 mb-0 text-[clamp(40px,6.2vw,88px)] leading-[0.98] font-extrabold tracking-[-.035em] text-grad"
+              >
+                {book.title}
+              </h3>
+              <p data-anim="2" className="mt-6 mb-0 max-w-[520px] text-lg leading-[1.6] text-muted">
+                <span className="text-subtle">{labels.author}:</span>{' '}
+                <span className="font-semibold text-ink">{book.authors}</span>
+                <br />
+                <span className="text-subtle">{labels.year}:</span>{' '}
+                <span className="font-semibold text-ink tabular-nums">{book.year}</span>
+              </p>
+              <div data-anim="3" className="mt-8 flex flex-wrap gap-3">
+                <a
+                  href="https://www.nurlib.uz"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-accent"
+                >
+                  {labels.open}
+                  <ArrowUpRight size={18} />
+                </a>
+                <button ref={backBtn} type="button" onClick={close} className="btn btn-outline">
+                  <ChevronLeft size={18} />
+                  {labels.back}
+                </button>
+              </div>
+              <span data-anim="4" className="mt-8 text-sm text-subtle tabular-nums">
+                {position}
+              </span>
+            </div>
+            <div
               data-anim="1"
-              className="mt-4 mb-0 text-[clamp(40px,6.2vw,88px)] leading-[0.98] font-extrabold tracking-[-.035em] text-grad max-mid:text-[40px]"
+              data-from="right"
+              className="aspect-[2/3] w-(--bw) shadow-[0_40px_60px_-28px_rgba(10,10,11,.55)] [--bw:min(330px,28vw)]"
             >
-              {book.title}
-            </h3>
-            <p
-              data-anim="2"
-              className="mt-6 mb-0 max-w-[520px] text-lg leading-[1.6] text-muted max-tab:text-base"
+              <Cover book={book} />
+            </div>
+          </div>
+
+          <div className="flex min-h-full flex-col mid:hidden">
+            <div className="flex items-center justify-between px-2 pt-2">
+              <button
+                ref={phoneBack}
+                type="button"
+                onClick={close}
+                aria-label={labels.back}
+                className="flex size-11 items-center justify-center rounded-full text-ink"
+              >
+                <ChevronLeft size={24} />
+              </button>
+              <span className="pr-3 text-[13px] font-semibold text-subtle tabular-nums">
+                {position}
+              </span>
+            </div>
+            {/* Katta raqam va mavzu chapda, muqova o'ngda; sarlavha ostida butun kenglikda
+                (uzun nomlar so'z o'rtasidan bo'linmasin) */}
+            <div className="px-5 pb-8">
+              <div className="mt-2 flex items-end justify-between gap-4">
+                <div data-anim="0" className="flex min-w-0 flex-col gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="text-[108px] leading-none font-extrabold tracking-[-.04em] text-transparent tabular-nums [-webkit-text-stroke:1.5px_var(--color-accent)]"
+                  >
+                    {String(active + 1).padStart(2, '0')}
+                  </span>
+                  <span className="text-[11px] font-bold tracking-[.12em] text-subtle uppercase">
+                    {book.topicLabel}
+                  </span>
+                </div>
+                <div
+                  data-anim="1"
+                  data-from="right"
+                  className="aspect-[2/3] w-(--bw) shrink-0 shadow-[0_20px_30px_-16px_rgba(10,10,11,.5)] [--bw:132px]"
+                >
+                  <Cover book={book} />
+                </div>
+              </div>
+              <h3
+                data-anim="1"
+                className="mt-5 mb-0 text-[34px] leading-[1.04] font-extrabold tracking-[-.02em] text-balance text-grad"
+              >
+                {book.title}
+              </h3>
+              <dl data-anim="2" className="mt-7 mb-0 text-sm">
+                {(
+                  [
+                    [labels.author, book.authors],
+                    [labels.year, book.year],
+                    [labels.topic, book.topicLabel],
+                  ] as const
+                ).map(([k, v], i) => (
+                  <div
+                    key={k}
+                    className={`flex justify-between gap-4 py-3.5 ${i === 0 ? 'border-t-2 border-ink' : 'border-t border-line'} ${i === 2 ? 'border-b border-b-line' : ''}`}
+                  >
+                    <dt className="text-subtle">{k}</dt>
+                    <dd className="m-0 text-right font-semibold text-ink tabular-nums">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div
+              data-anim="3"
+              className="sticky bottom-0 mt-auto flex gap-2.5 border-t border-line bg-paper px-5 pt-3.5 pb-[max(1.75rem,env(safe-area-inset-bottom))]"
             >
-              <span className="text-subtle">{labels.author}:</span>{' '}
-              <span className="font-semibold text-ink">{book.authors}</span>
-              <br />
-              <span className="text-subtle">{labels.year}:</span>{' '}
-              <span className="font-semibold text-ink tabular-nums">{book.year}</span>
-            </p>
-            <div data-anim="3" className="mt-8 flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={() => go(active - 1)}
+                disabled={active === 0}
+                aria-label={labels.prev}
+                className="flex size-[52px] shrink-0 items-center justify-center keep-bg rounded-[14px] border border-line text-ink disabled:opacity-35"
+              >
+                <ChevronLeft size={20} />
+              </button>
               <a
                 href="https://www.nurlib.uz"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-accent"
+                className="btn btn-accent h-[52px] flex-1"
               >
                 {labels.open}
                 <ArrowUpRight size={18} />
               </a>
-              <button ref={backBtn} type="button" onClick={close} className="btn btn-outline">
-                <ChevronLeft size={18} />
-                {labels.back}
+              <button
+                type="button"
+                onClick={() => go(active + 1)}
+                disabled={active === books.length - 1}
+                aria-label={labels.next}
+                className="flex size-[52px] shrink-0 items-center justify-center keep-bg rounded-[14px] border border-line text-ink disabled:opacity-35"
+              >
+                <ChevronRight size={20} />
               </button>
             </div>
-            <span data-anim="4" className="mt-8 text-sm text-subtle tabular-nums">
-              {labels.position
-                .replace('{n}', String(active + 1).padStart(2, '0'))
-                .replace('{total}', String(books.length).padStart(2, '0'))}
-            </span>
-          </div>
-          <div
-            data-anim="1"
-            data-from="right"
-            className="aspect-[2/3] w-(--bw) shadow-[0_40px_60px_-28px_rgba(10,10,11,.55)] [--bw:min(330px,28vw)] max-mid:order-1 max-mid:[--bw:150px]"
-          >
-            <Cover book={book} />
           </div>
         </div>
       )}

@@ -95,6 +95,7 @@ export default async function LibraryPage({ params }: Props) {
             year: t('library.year'),
             open: t('library.open'),
             position: t.raw('library.position'),
+            topic: t('library.topic'),
           }}
         />
       </section>
