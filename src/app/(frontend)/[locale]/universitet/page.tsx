@@ -457,7 +457,7 @@ export default async function AboutPage({ params }: Props) {
                     : d.url
                       ? hostOf(d.url)
                       : null
-                  const date = d.publishedAt ? formatDate(d.publishedAt, locale) : ''
+                  const date = d.publishedAt ? formatDate(d.publishedAt) : ''
                   return (
                     <tr
                       key={d.id}

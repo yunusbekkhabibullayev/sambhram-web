@@ -12,7 +12,7 @@ export const toNewsItem = (n: News, locale: Locale, t: T): NewsItem => ({
   title: n.title,
   category: n.category,
   categoryLabel: t(`news.categories.${n.category}`),
-  date: formatDate(n.publishedAt, locale),
+  date: formatDate(n.publishedAt),
   excerpt: n.excerpt,
   cover: n.cover,
   readTime: t('news.readTime', { n: readMinutes(n.content) }),

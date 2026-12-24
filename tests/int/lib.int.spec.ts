@@ -48,8 +48,8 @@ describe('alternates', () => {
 
 describe('formatDate', () => {
   it('dd.mm.yyyy, Toshkent vaqti', () => {
-    expect(formatDate('2026-11-27T20:00:00Z', 'uz')).toBe('28.11.2026')
-    expect(formatDate(null, 'uz')).toBe('')
+    expect(formatDate('2026-11-27T20:00:00Z')).toBe('28.11.2026')
+    expect(formatDate(null)).toBe('')
   })
 })
 

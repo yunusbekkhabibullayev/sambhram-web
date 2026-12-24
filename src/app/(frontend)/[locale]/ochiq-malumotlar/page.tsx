@@ -110,7 +110,7 @@ export default async function OpenDataPage({ params, searchParams }: Props) {
                     d.publishedAt
                       ? // "PDF" faqat yuklangan faylda; tashqi havola (lex.uz va h.k.) uchun yozilmaydi
                         t(mediaUrl(d.file) ? 'openData.uploaded' : 'openData.published', {
-                          date: formatDate(d.publishedAt, locale),
+                          date: formatDate(d.publishedAt),
                         })
                       : undefined
                   }

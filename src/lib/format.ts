@@ -12,7 +12,7 @@ export const localizePrice = (price: string, unit: string): string => {
 }
 
 /** 28.11.2026 ko'rinishidagi sana (barcha tillarda bir xil, aniq va qisqa). */
-export const formatDate = (iso: string | null | undefined, locale: Locale): string => {
+export const formatDate = (iso: string | null | undefined): string => {
   if (!iso) return ''
   const d = new Date(iso)
   if (Number.isNaN(d.getTime())) return ''

@@ -203,7 +203,7 @@ export default async function ArticlePage({ params }: Props) {
               </h1>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] text-muted">
                 <time dateTime={n.publishedAt ?? undefined} className="uppercase">
-                  {shortDate(n.publishedAt, locale) ?? formatDate(n.publishedAt, locale)}
+                  {shortDate(n.publishedAt, locale) ?? formatDate(n.publishedAt)}
                 </time>
                 <span aria-hidden="true" className="size-1 rounded-full bg-muted/60" />
                 <span className="flex items-center gap-1.5">
@@ -267,7 +267,7 @@ export default async function ArticlePage({ params }: Props) {
                         className="group flex flex-col gap-1.5 py-4"
                       >
                         <span className="text-[13px] font-semibold text-grad uppercase">
-                          {shortDate(x.publishedAt, locale) ?? formatDate(x.publishedAt, locale)}
+                          {shortDate(x.publishedAt, locale) ?? formatDate(x.publishedAt)}
                         </span>
                         <span className="line-clamp-3 text-[15px] leading-[1.4] font-bold transition-colors group-hover:text-grad">
                           {cleanTitle(x.title)}
