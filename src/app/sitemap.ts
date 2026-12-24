@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 
+import { STAFF, staffSlug } from '@/data/staff'
 import { locales } from '@/i18n/locales'
 import { list } from '@/lib/cms'
 import { serverURL } from '@/lib/seo'
@@ -32,6 +33,8 @@ const entry = (path: string, lastModified?: string | Date): MetadataRoute.Sitema
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const items: MetadataRoute.Sitemap = STATIC.flatMap((p) => entry(p))
+  // Professor-o'qituvchilar sahifalari kod ichidagi ro'yxatdan (src/data/staff.ts), bazaga bog'liq emas
+  for (const s of STAFF) items.push(...entry(`/universitet/xodimlar/${staffSlug(s.name)}`))
   try {
     const [news, programs, leaders] = await Promise.all([
       list('news', 'uz', { where: { _status: { equals: 'published' } }, limit: 5000, depth: 0 }),
