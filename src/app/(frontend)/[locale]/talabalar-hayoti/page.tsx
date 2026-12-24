@@ -91,7 +91,7 @@ export default async function LifePage({ params }: Props) {
           </div>
           {(mediaUrl(g.image, 'hero') || lifeEvents.length > 0) && (
             <div
-              className={`mt-9 grid gap-7 ${mediaUrl(g.image, 'hero') && lifeEvents.length > 0 ? 'lap:grid-cols-[minmax(0,1fr)_380px]' : ''}`}
+              className={`mt-9 grid gap-7 ${mediaUrl(g.image, 'hero') && lifeEvents.length > 0 ? 'mid:grid-cols-[minmax(0,1fr)_320px] lap:grid-cols-[minmax(0,1fr)_380px]' : ''}`}
             >
               {mediaUrl(g.image, 'hero') &&
                 (() => {
@@ -220,7 +220,7 @@ export default async function LifePage({ params }: Props) {
             const main = items.find((x) => x.num)
             return (
               <section className="wrap section max-tab:bg-canvas">
-                <div className="grid lap:grid-cols-[5fr_7fr] items-start gap-16 max-tab:gap-8">
+                <div className="grid mid:grid-cols-[5fr_7fr] mid:gap-10 lap:grid-cols-[5fr_7fr] lap:gap-16 items-start gap-16 max-tab:gap-8">
                   <div className="flex flex-col gap-2.5">
                     <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                       {t('life.campusTag')}
@@ -297,7 +297,7 @@ export default async function LifePage({ params }: Props) {
             kulrang "01–08" raqamli 2 ustunli ro'yxat (kartasiz, hover'siz) */}
         {clubs.docs.length > 0 && (
           <section className="wrap section">
-            <div className="grid lap:grid-cols-[5fr_7fr] items-start gap-16">
+            <div className="grid mid:grid-cols-[5fr_7fr] mid:gap-10 lap:grid-cols-[5fr_7fr] lap:gap-16 items-start gap-16">
               <div className="flex flex-col gap-2.5">
                 <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                   {t('life.clubsTag')}
@@ -379,7 +379,7 @@ export default async function LifePage({ params }: Props) {
                   <Link
                     href={`/yangiliklar/${lead.slug}`}
                     data-reveal
-                    className="group flex flex-col gap-[18px]"
+                    className="group flex flex-col gap-[18px] tab:max-lap:grid tab:max-lap:grid-cols-2 tab:max-lap:items-center tab:max-lap:gap-7"
                   >
                     <CmsImage
                       media={lead.cover}
@@ -392,7 +392,7 @@ export default async function LifePage({ params }: Props) {
                       <span className="text-sm font-semibold text-subtle max-tab:text-[13px]">
                         {lead.date}
                       </span>
-                      <h3 className="m-0 line-clamp-3 text-[28px] leading-[1.25] font-extrabold tracking-[-.01em] max-tab:text-xl max-tab:font-bold transition-colors duration-150 ease-out group-hover:text-grad">
+                      <h3 className="m-0 line-clamp-3 text-[28px] leading-[1.25] font-extrabold tracking-[-.01em] max-tab:text-xl max-tab:font-bold tab:max-lap:text-2xl transition-colors duration-150 ease-out group-hover:text-grad">
                         {lead.title}
                       </h3>
                       {lead.excerpt && (
@@ -435,7 +435,7 @@ export default async function LifePage({ params }: Props) {
         {(lifeEvents.length > 0 || hasSupport) && (
           <section
             id="tadbirlar"
-            className={`wrap section grid scroll-mt-6 items-start gap-16 ${lifeEvents.length > 0 ? 'lap:grid-cols-[5fr_7fr]' : ''}`}
+            className={`wrap section grid scroll-mt-6 items-start gap-16 ${lifeEvents.length > 0 ? 'mid:grid-cols-[5fr_7fr] mid:gap-10 lap:grid-cols-[5fr_7fr] lap:gap-16' : ''}`}
           >
             <div className="flex flex-col gap-2.5">
               {lifeEvents.length > 0 && (
