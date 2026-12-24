@@ -3,6 +3,7 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Montserrat } from 'next/font/google'
 import { notFound } from 'next/navigation'
+import Script from 'next/script'
 import type { CSSProperties, ReactNode } from 'react'
 
 import { Footer } from '@/components/Footer'
@@ -85,10 +86,10 @@ export default async function LocaleLayout({
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: a11yScript }} />
-      </head>
       <body style={{ '--accent': accent } as CSSProperties}>
+        <Script id="a11y-init" strategy="beforeInteractive">
+          {a11yScript}
+        </Script>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-paper focus:text-ink focus:px-4 focus:py-3 focus:font-bold"

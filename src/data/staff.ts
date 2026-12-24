@@ -51,7 +51,7 @@ export const staffSlug = (name: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
 
-const M = 'https://www.sambhram.uz/media/'
+const M = '/media/'
 
 const BASE: StaffMember[] = [
   {

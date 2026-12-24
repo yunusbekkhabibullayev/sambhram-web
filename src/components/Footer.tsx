@@ -79,7 +79,7 @@ export async function Footer({ locale }: { locale: Locale }) {
                     <span className="text-[13px] text-white/80">{t('footer.phoneLabel')}</span>
                     <a
                       href={telHref(site.phone)}
-                      className="self-start text-xl leading-snug font-bold tabular-nums underline-offset-4 hover:underline"
+                      className="-my-2 self-start py-2 text-xl leading-snug font-bold tabular-nums underline-offset-4 hover:underline"
                     >
                       {site.phone}
                     </a>
@@ -95,7 +95,7 @@ export async function Footer({ locale }: { locale: Locale }) {
                     <span className="text-[13px] text-white/80">{t('footer.emailLabel')}</span>
                     <a
                       href={`mailto:${site.email}`}
-                      className="self-start text-[15px] leading-snug font-semibold underline-offset-4 hover:underline"
+                      className="-my-3 self-start py-3 text-[15px] leading-snug font-semibold underline-offset-4 hover:underline"
                     >
                       {site.email}
                     </a>

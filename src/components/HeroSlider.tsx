@@ -247,7 +247,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                     onClick={() => goManual(n)}
                     aria-current={on ? 'true' : undefined}
                     aria-label={`${t('home.slide', { n: n + 1 })}: ${s.a ?? ''}`}
-                    className="flex size-6 cursor-pointer items-center justify-center"
+                    className="flex h-11 w-6 cursor-pointer items-center justify-center"
                   >
                     <span
                       aria-hidden="true"
