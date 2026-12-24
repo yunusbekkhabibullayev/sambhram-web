@@ -326,7 +326,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                       <span className="flex min-w-0 flex-col gap-[3px]">
                         {s.tag && (
                           <span
-                            className={`truncate text-[13px] font-bold tabular-nums ${on ? 'text-white/85' : 'text-white/60'}`}
+                            className={`truncate text-[13px] font-bold tabular-nums tab:max-lap:text-xs ${on ? 'text-white/85' : 'text-white/60'}`}
                           >
                             {s.tag}
                           </span>

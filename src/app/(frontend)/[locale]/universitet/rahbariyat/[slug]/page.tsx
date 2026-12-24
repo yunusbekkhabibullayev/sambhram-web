@@ -170,7 +170,7 @@ function DesktopLeader({
               {l.position}
             </span>
           )}
-          <h1 className="m-0 text-[30px] leading-[1.12] font-extrabold tracking-[-.02em] max-tab:text-[28px] max-tab:font-bold tab:text-[40px] lap:text-[56px] lap:leading-[1.05] lap:tracking-[-.025em]">
+          <h1 className="m-0 text-[30px] leading-[1.12] font-extrabold tracking-[-.02em] max-tab:text-[28px] max-tab:font-bold tab:text-[40px] tab:max-lap:text-[32px] [overflow-wrap:break-word] lap:text-[56px] lap:leading-[1.05] lap:tracking-[-.025em]">
             {l.name}
           </h1>
           {l.degree && (

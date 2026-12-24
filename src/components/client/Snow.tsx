@@ -44,12 +44,11 @@ export function Snow() {
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      w = window.innerWidth
-      h = window.innerHeight
+      // O'lchamni CSS (fixed inset-0) beradi: aylantirish chizig'i hisobga olinmaydi, sahifa yonga surilmaydi
+      w = canvas.clientWidth
+      h = canvas.clientHeight
       canvas.width = w * dpr
       canvas.height = h * dpr
-      canvas.style.width = `${w}px`
-      canvas.style.height = `${h}px`
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       // Ekran kengligiga qarab: telefonda kamroq, kompyuterda ko'proq (eng ko'pi 110)
       const count = Math.min(110, Math.round(w / 14))
@@ -87,11 +86,13 @@ export function Snow() {
 
     resize()
     raf = requestAnimationFrame(draw)
-    window.addEventListener('resize', resize)
+    // Aylantirish chizig'i paydo bo'lganda ham (window resize bo'lmaydi) o'lchamni yangilaydi
+    const ro = new ResizeObserver(resize)
+    ro.observe(canvas)
     document.addEventListener('visibilitychange', onVisibility)
     return () => {
       cancelAnimationFrame(raf)
-      window.removeEventListener('resize', resize)
+      ro.disconnect()
       document.removeEventListener('visibilitychange', onVisibility)
     }
   }, [])
@@ -100,7 +101,7 @@ export function Snow() {
     <canvas
       ref={ref}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[70] print:hidden"
+      className="pointer-events-none fixed inset-0 z-[70] size-full print:hidden"
     />
   )
 }
