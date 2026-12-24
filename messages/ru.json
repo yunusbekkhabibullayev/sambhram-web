@@ -543,7 +543,7 @@
     "author": "Автор",
     "year": "Первое издание",
     "position": "{n} / {total}",
-    "topic": "Тема",
+    "gap": "{n, plural, one {# год} few {# года} other {# лет}}",
     "topics": {
       "algorithms": "Алгоритмы",
       "craft": "Практика программирования",

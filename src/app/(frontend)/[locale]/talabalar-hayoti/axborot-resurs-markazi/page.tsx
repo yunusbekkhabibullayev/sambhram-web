@@ -42,6 +42,9 @@ export default async function LibraryPage({ params }: Props) {
   const books = [...BOOKS]
     .sort((a, b) => a.year - b.year)
     .map((b) => ({ ...b, topicLabel: t(`library.topics.${b.topic}`) }))
+  // Shkaladagi qo'shni yillar orasidagi farqlar ("9 yil" yorliqlari uchun)
+  const years = [...new Set(books.map((b) => b.year))]
+  const gaps = [...new Set(years.slice(1).map((y, i) => y - years[i]))]
 
   return (
     <div className="library-page pb-20 lap:pb-24">
@@ -95,7 +98,7 @@ export default async function LibraryPage({ params }: Props) {
             year: t('library.year'),
             open: t('library.open'),
             position: t.raw('library.position'),
-            topic: t('library.topic'),
+            gaps: Object.fromEntries(gaps.map((n) => [n, t('library.gap', { n })])),
           }}
         />
       </section>

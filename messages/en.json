@@ -543,7 +543,7 @@
     "author": "Author",
     "year": "First published",
     "position": "{n} / {total}",
-    "topic": "Topic",
+    "gap": "{n, plural, one {# year} other {# years}}",
     "topics": {
       "algorithms": "Algorithms",
       "craft": "Software craftsmanship",
