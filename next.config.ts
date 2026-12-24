@@ -43,6 +43,13 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },
+      // public/media fayllari (rasm, logotip, PDF) nomi xeshsiz: brauzer 7 kun saqlaydi, keyin fonda yangilaydi
+      {
+        source: '/media/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' },
+        ],
+      },
       {
         source: '/:path((?!admin|api).*)',
         headers: [{ key: 'Content-Security-Policy', value: csp }],
@@ -52,6 +59,8 @@ const nextConfig: NextConfig = {
   // Bazasiz demo rejimida kontent shu fayldan o'qiladi (src/lib/snapshot.ts)
   outputFileTracingIncludes: { '/**': ['./src/data/snapshot.json'] },
   images: {
+    // Optimallashtirilgan rasm nusxasi 30 kun saqlanadi (birinchi optimallashtirish sekin)
+    minimumCacheTTL: 2592000,
     localPatterns: [
       {
         pathname: '/api/media/file/**',
