@@ -40,6 +40,20 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 const nextConfig: NextConfig = {
   output: 'standalone',
   poweredByHeader: false,
+  // Kirillcha slug lotinchaga o'zgartirilgan yangilik: eski manzil (ulashilgan havolalar) yangisiga olib boradi
+  async redirects() {
+    const oldSlug = encodeURI(
+      '2023-йил-8-aprel-kuni-ozbekistonda-ayollar-uchun-gap-it-klubi-doirasida-yangi',
+    )
+    return [
+      {
+        source: `/:locale(uz|en|ru)/yangiliklar/${oldSlug}`,
+        destination:
+          '/:locale/yangiliklar/2023-yil-8-aprel-kuni-ozbekistonda-ayollar-uchun-gap-it-klubi-doirasida-yangi',
+        permanent: true,
+      },
+    ]
+  },
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },
