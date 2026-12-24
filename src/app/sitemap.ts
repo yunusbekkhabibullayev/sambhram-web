@@ -17,6 +17,7 @@ const STATIC = [
   '/universitet/xodimlar',
   '/xalqaro',
   '/talabalar-hayoti',
+  '/talabalar-hayoti/axborot-resurs-markazi',
   '/ochiq-malumotlar',
   '/aloqa',
 ]

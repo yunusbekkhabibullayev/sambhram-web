@@ -198,6 +198,7 @@
     "linksEyebrow": "Davlat resurslari"
   },
   "titles": {
+    "library": ["Axborot-resurs ", "markazi"],
     "about": ["Universitet ", "haqida"],
     "programs": ["Ta'lim ", "yo'nalishlari"],
     "news": ["Yangiliklar va ", "e'lonlar"],
@@ -526,6 +527,30 @@
     "clubsTag": "Qiziqishlar",
     "sportTag": "Sport",
     "eventsTag": "Taqvim"
+  },
+  "library": {
+    "metaTitle": "Axborot-resurs markazi",
+    "open": "nurlib.uz'ga kirish",
+    "shelfTag": "Tavsiya",
+    "shelfTitle": "Dasturlash bo'yicha tavsiya etiladigan adabiyotlar",
+    "shelfLead": "Dasturchilar uchun mumtoz kitoblar. Kitobni tanlang — batafsil ma'lumot ochiladi.",
+    "shelfLabel": "Kitoblar javoni",
+    "hint": "Surib yoki strelkalar bilan aylantiring",
+    "prev": "Oldingi kitob",
+    "next": "Keyingi kitob",
+    "details": "Batafsil",
+    "back": "Javonga qaytish",
+    "author": "Muallif",
+    "year": "Birinchi nashr",
+    "position": "{n} / {total}",
+    "topics": {
+      "algorithms": "Algoritmlar",
+      "craft": "Dasturlash amaliyoti",
+      "architecture": "Dasturiy arxitektura",
+      "languages": "Dasturlash tillari",
+      "data": "Ma'lumotlar tizimlari",
+      "management": "Loyiha boshqaruvi"
+    }
   },
   "openData": {
     "sections": "Bo'limlar",

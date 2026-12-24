@@ -198,6 +198,7 @@
     "linksEyebrow": "Government resources"
   },
   "titles": {
+    "library": ["Information Resource ", "Center"],
     "about": ["About the ", "university"],
     "programs": ["Study ", "programmes"],
     "news": ["News and ", "announcements"],
@@ -526,6 +527,30 @@
     "clubsTag": "Interests",
     "sportTag": "Sport",
     "eventsTag": "Calendar"
+  },
+  "library": {
+    "metaTitle": "Information Resource Center",
+    "open": "Go to nurlib.uz",
+    "shelfTag": "Recommended",
+    "shelfTitle": "Recommended programming books",
+    "shelfLead": "Classic books for programmers. Pick a book to see its details.",
+    "shelfLabel": "Bookshelf",
+    "hint": "Swipe or use the arrows to browse",
+    "prev": "Previous book",
+    "next": "Next book",
+    "details": "Details",
+    "back": "Back to the shelf",
+    "author": "Author",
+    "year": "First published",
+    "position": "{n} / {total}",
+    "topics": {
+      "algorithms": "Algorithms",
+      "craft": "Software craftsmanship",
+      "architecture": "Software architecture",
+      "languages": "Programming languages",
+      "data": "Data systems",
+      "management": "Project management"
+    }
   },
   "openData": {
     "sections": "Sections",

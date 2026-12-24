@@ -254,12 +254,12 @@ export default async function LifePage({ params }: Props) {
                   <div className="border-b border-line max-tab:flex max-tab:flex-col max-tab:gap-3 max-tab:border-b-0">
                     {items.map(({ f, Icon, num }) => {
                       const text = num ? num.text : f.text
-                      return (
-                        <div
-                          key={f.id ?? f.title}
-                          data-reveal
-                          className="grid grid-cols-[52px_minmax(0,1fr)] items-center gap-5 border-t border-line py-[22px] max-tab:grid-cols-[52px_minmax(0,1fr)_auto] max-tab:gap-4 max-tab:rounded-2xl max-tab:border-t-0 max-tab:bg-paper max-tab:p-4 max-tab:shadow-[0_6px_20px_rgba(17,24,39,.07)]"
-                        >
+                      // Kutubxona (izohida "nurlib") — Axborot-resurs markazi sahifasiga olib boradi
+                      const isLibrary = /nurlib/i.test(f.text ?? '')
+                      const rowClass =
+                        'grid grid-cols-[52px_minmax(0,1fr)] items-center gap-5 border-t border-line py-[22px] max-tab:grid-cols-[52px_minmax(0,1fr)_auto] max-tab:gap-4 max-tab:rounded-2xl max-tab:border-t-0 max-tab:bg-paper max-tab:p-4 max-tab:shadow-[0_6px_20px_rgba(17,24,39,.07)]'
+                      const inner = (
+                        <>
                           {mediaUrl(f.image) ? (
                             <CmsImage
                               media={f.image}
@@ -284,6 +284,26 @@ export default async function LifePage({ params }: Props) {
                             )}
                           </div>
                           <ChevronRight size={20} className="text-subtle tab:hidden" />
+                          {isLibrary && (
+                            <ArrowRight
+                              size={20}
+                              className="text-accent transition-transform group-hover:translate-x-1 max-tab:hidden"
+                            />
+                          )}
+                        </>
+                      )
+                      return isLibrary ? (
+                        <Link
+                          key={f.id ?? f.title}
+                          href="/talabalar-hayoti/axborot-resurs-markazi"
+                          data-reveal
+                          className={`${rowClass} group tab:grid-cols-[52px_minmax(0,1fr)_auto] [&_h3]:transition-colors hover:[&_h3]:text-accent`}
+                        >
+                          {inner}
+                        </Link>
+                      ) : (
+                        <div key={f.id ?? f.title} data-reveal className={rowClass}>
+                          {inner}
                         </div>
                       )
                     })}
