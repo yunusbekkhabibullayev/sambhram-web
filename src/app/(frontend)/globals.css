@@ -30,6 +30,7 @@
   --color-accent-bright: var(--accent-bright);
 
   --breakpoint-tab: 45.0625rem; /* 721px */
+  --breakpoint-mid: 56.25rem; /* 900px — yotiq planshet */
   --breakpoint-lap: 68.8125rem; /* 1101px */
   --breakpoint-nav: 83.75rem; /* 1340px — undan tor ekranda burger menyu */
 }

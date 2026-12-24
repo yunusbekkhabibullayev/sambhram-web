@@ -101,7 +101,7 @@ export default async function AboutPage({ params }: Props) {
             <Crumbs items={[{ label: t('common.home'), href: '/' }, { label: t('nav.about') }]} />
             <AccentTitle parts={t.raw('titles.about')} />
           </div>
-          <div className="relative h-[clamp(300px,calc(100svh-390px),480px)] overflow-hidden bg-soft max-tab:-mx-4 max-tab:aspect-[4/3] max-tab:h-auto">
+          <div className="relative h-[clamp(300px,calc(100svh-390px),480px)] overflow-hidden bg-soft tab:max-lap:h-[clamp(280px,40vw,400px)] max-tab:-mx-4 max-tab:aspect-[4/3] max-tab:h-auto">
             {mediaUrl(a.image, 'hero') && (
               <Image
                 src={mediaUrl(a.image, 'hero')!}
@@ -117,7 +117,7 @@ export default async function AboutPage({ params }: Props) {
 
         {/* Kompyuter: qisqacha ma'lumot — chapda matn, o'ngda dasturlar ro'yxati */}
         {paragraphs.length > 0 && (
-          <section className="wrap section grid lap:grid-cols-[minmax(0,1fr)_460px] items-start gap-16">
+          <section className="wrap section grid mid:grid-cols-[minmax(0,1fr)_340px] mid:gap-10 lap:grid-cols-[minmax(0,1fr)_460px] lap:gap-16 items-start gap-16">
             <div className="flex flex-col gap-[22px]">
               <div className="flex flex-col gap-3.5">
                 <span className="flex items-center gap-3 text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
@@ -133,8 +133,8 @@ export default async function AboutPage({ params }: Props) {
                   key={i}
                   className={
                     i === 0
-                      ? 'text-long m-0 text-[19px] leading-[1.65] font-medium text-ink max-tab:text-base max-tab:leading-[1.6]'
-                      : 'text-long m-0 text-lg leading-[1.7] text-muted max-tab:text-[15px] max-tab:leading-[1.65]'
+                      ? 'text-long tab:max-lap:text-left m-0 text-[19px] leading-[1.65] font-medium text-ink max-tab:text-base max-tab:leading-[1.6]'
+                      : 'text-long tab:max-lap:text-left m-0 text-lg leading-[1.7] text-muted max-tab:text-[15px] max-tab:leading-[1.65]'
                   }
                 >
                   {keepNumbers(x)}

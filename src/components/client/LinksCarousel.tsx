@@ -108,7 +108,7 @@ export function LinksCarousel({
         {items.map((l) => (
           <li
             key={l.url}
-            className="w-full flex-none snap-start pr-6 tab:w-1/2 min-[900px]:w-1/3! lap:w-1/4!"
+            className="w-full flex-none snap-start pr-6 tab:w-1/2 mid:w-1/3 lap:w-1/4"
           >
             <a
               href={l.url}
