@@ -35,7 +35,7 @@ type Office = { name: string; phone?: string | null; email?: string | null; hour
  */
 // Kompyuter: bo'limlar ro'yxati ustunlari (1280px dan tor ekranda telefon va email bitta ustunda)
 const ROW =
-  'grid lap:grid-cols-[minmax(0,1fr)_312px] items-center gap-x-7 min-[1280px]:grid-cols-[minmax(0,1fr)_180px_312px]'
+  'grid tab:grid-cols-[minmax(0,1fr)_300px] lap:grid-cols-[minmax(0,1fr)_312px] items-center gap-x-7 min-[1280px]:grid-cols-[minmax(0,1fr)_180px_312px]'
 
 export default async function ContactPage({ params }: Props) {
   const { locale } = await params
@@ -90,7 +90,7 @@ export default async function ContactPage({ params }: Props) {
               {t('contact.listLead')}
             </p>
           </div>
-          <div className="grid lap:grid-cols-[340px_minmax(0,1fr)] items-start gap-16">
+          <div className="grid mid:grid-cols-[300px_minmax(0,1fr)] mid:gap-10 lap:grid-cols-[340px_minmax(0,1fr)] lap:gap-16 items-start gap-16">
             <div data-reveal className="flex flex-col gap-[18px]">
               <span className="text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                 {main.name}
@@ -185,7 +185,7 @@ export default async function ContactPage({ params }: Props) {
                           <a
                             href={mailHref(o.email)}
                             title={o.email}
-                            className="relative min-w-0 truncate text-base font-semibold transition-colors hover:text-grad max-tab:flex max-tab:min-h-11 max-tab:items-center max-tab:self-start max-tab:text-[15px]"
+                            className="relative min-w-0 truncate text-base font-semibold tab:max-lap:text-[15px] transition-colors hover:text-grad max-tab:flex max-tab:min-h-11 max-tab:items-center max-tab:self-start max-tab:text-[15px]"
                           >
                             {o.email}
                           </a>
@@ -204,7 +204,7 @@ export default async function ContactPage({ params }: Props) {
         {address && (
           <section
             id="manzil"
-            className="wrap section grid scroll-mt-6 items-stretch gap-10 lap:grid-cols-[minmax(0,520px)_minmax(0,1fr)] lap:gap-16"
+            className="wrap section grid scroll-mt-6 items-stretch gap-10 mid:grid-cols-[minmax(0,470px)_minmax(0,1fr)] lap:grid-cols-[minmax(0,520px)_minmax(0,1fr)] lap:gap-16"
           >
             <div className="flex flex-col gap-8">
               <div className="flex flex-col gap-2.5">
