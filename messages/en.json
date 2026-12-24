@@ -594,11 +594,13 @@
     "placeholder": "Enter a search term",
     "results": "{count} results for “{q}”",
     "empty": "Nothing found. Try another word.",
-    "hint": "Enter a programme, news item or document name.",
+    "hint": "Enter a programme, news item, document or staff member name.",
     "types": {
       "news": "News",
       "programs": "Programme",
-      "documents": "Document"
+      "documents": "Document",
+      "staff": "Faculty member",
+      "leaders": "Leadership"
     }
   },
   "staff": {

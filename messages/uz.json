@@ -594,11 +594,13 @@
     "placeholder": "Qidiruv so'zini kiriting",
     "results": "“{q}” bo'yicha {count} ta natija",
     "empty": "Hech narsa topilmadi. Boshqa so'z bilan urinib ko'ring.",
-    "hint": "Yo'nalish, yangilik yoki hujjat nomini kiriting.",
+    "hint": "Yo'nalish, yangilik, hujjat yoki xodim nomini kiriting.",
     "types": {
       "news": "Yangilik",
       "programs": "Yo'nalish",
-      "documents": "Hujjat"
+      "documents": "Hujjat",
+      "staff": "Professor-o‘qituvchi",
+      "leaders": "Rahbariyat"
     }
   },
   "staff": {

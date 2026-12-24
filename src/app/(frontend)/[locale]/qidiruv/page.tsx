@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { SearchIcon } from '@/components/icons'
 import { CmsImage, PageHero } from '@/components/ui'
+import { STAFF, staffSlug } from '@/data/staff'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { list } from '@/lib/cms'
@@ -28,6 +29,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const PER_PAGE = 10
+
+/** Solishtirish uchun: kichik harf, tutuq belgisi, nuqta, bo'shliq va chiziqchasiz ("B.Tech IT" → "btechit") */
+const norm = (v?: string | null) => (v ?? '').toLowerCase().replace(/[‘’'`ʻʼ.\s-]/g, '')
+
+/** Qidiruv indeksida yo'q bo'limlar: yo'nalish kodi, professor-o'qituvchilar va rahbariyat */
+type Extra = { key: string; href: string; type: string; title: string; sub?: string }
 
 const hrefFor = (collection: string, slug?: string | null) =>
   collection === 'news' && slug
@@ -55,8 +62,54 @@ export default async function SearchPage({ params, searchParams }: Props) {
         })
       : null
   const results = found?.docs ?? []
-  const total = found?.totalDocs ?? 0
   const totalPages = found?.totalPages ?? 0
+
+  // Indeks faqat sarlavha bo'yicha izlaydi: yo'nalish kodi (MBA, BBA), xodim va rahbarlar shu yerda qo'shiladi
+  const extras: Extra[] = []
+  const programDegree = new Map<string, string>()
+  if (q.length >= 2) {
+    const nq = norm(q)
+    const has = (...v: (string | null | undefined)[]) => v.some((x) => norm(x).includes(nq))
+    const [programs, leaders] = await Promise.all([
+      list('programs', locale, { limit: 100, depth: 0 }),
+      list('leaders', locale, { limit: 100, depth: 0 }),
+    ])
+    for (const p of programs.docs) {
+      if (p.slug && p.degree) programDegree.set(p.slug, p.degree)
+      // Nomi bo'yicha topilgani indeks natijalarida bor — bu yerda faqat kodi bo'yicha topilgani
+      if (p.slug && !has(p.title) && has(p.degree))
+        extras.push({
+          key: `p-${p.slug}`,
+          href: `/talim/${p.slug}`,
+          type: t('search.types.programs'),
+          title: `${p.title} (${p.degree})`,
+        })
+    }
+    for (const l of leaders.docs)
+      if (l.slug && has(l.name, l.position, l.degree))
+        extras.push({
+          key: `l-${l.slug}`,
+          href: `/universitet/rahbariyat/${l.slug}`,
+          type: t('search.types.leaders'),
+          title: l.name,
+          sub: l.position ?? undefined,
+        })
+    for (const m of STAFF) {
+      const position =
+        m.detail?.position?.[locale] ?? (m.role ? t(`staff.roles.${m.role}`) : undefined)
+      if (has(m.name, position, m.detail?.field?.[locale]))
+        extras.push({
+          key: `s-${m.name}`,
+          href: `/universitet/xodimlar/${staffSlug(m.name)}`,
+          type: t('search.types.staff'),
+          title: m.name,
+          sub: position,
+        })
+    }
+  }
+  const total = (found?.totalDocs ?? 0) + extras.length
+  // Qo'shimcha natijalar birinchi sahifada, indeks natijalaridan oldin
+  const shownExtras = page === 1 ? extras : []
 
   // Yangilik natijalari uchun rasm, sana, turkum va qisqa matn — yangiliklarning o'zidan olinadi
   const newsSlugs = results
@@ -127,12 +180,25 @@ export default async function SearchPage({ params, searchParams }: Props) {
             <p className="mt-0 mb-6 text-lg font-semibold lap:text-xl" role="status">
               {t('search.results', { q, count: total })}
             </p>
-            {results.length === 0 ? (
+            {results.length === 0 && shownExtras.length === 0 ? (
               <p className="m-0 rounded-[10px] bg-soft p-8 text-lg text-muted lap:text-xl">
                 {t('search.empty')}
               </p>
             ) : (
               <ul className="m-0 flex list-none flex-col border-t border-line p-0">
+                {shownExtras.map((x) => (
+                  <li key={x.key} className="border-b border-line">
+                    <Link href={x.href} className="group flex min-w-0 flex-col gap-2 py-6">
+                      <span className="text-[13px] font-semibold tracking-[.02em] text-subtle uppercase">
+                        <span className="text-grad">{x.type}</span>
+                      </span>
+                      <span className="text-[19px] leading-[1.35] font-bold [overflow-wrap:anywhere] transition-colors duration-150 ease-out group-hover:text-grad">
+                        {x.title}
+                      </span>
+                      {x.sub && <span className="text-base leading-[1.6] text-muted">{x.sub}</span>}
+                    </Link>
+                  </li>
+                ))}
                 {results.map((r) => {
                   const col = r.doc.relationTo
                   const n = col === 'news' && r.slug ? newsBySlug.get(r.slug) : undefined
@@ -159,6 +225,9 @@ export default async function SearchPage({ params, searchParams }: Props) {
                           </span>
                           <span className="text-[19px] leading-[1.35] font-bold [overflow-wrap:anywhere] transition-colors duration-150 ease-out group-hover:text-grad">
                             {cleanTitle(n?.title ?? r.title)}
+                            {col === 'programs' && r.slug && programDegree.has(r.slug) && (
+                              <> ({programDegree.get(r.slug)})</>
+                            )}
                           </span>
                           {n?.excerpt && (
                             <span className="line-clamp-2 text-base leading-[1.6] text-muted">
