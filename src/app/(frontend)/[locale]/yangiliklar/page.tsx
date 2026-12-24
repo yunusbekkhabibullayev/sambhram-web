@@ -157,7 +157,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
           <div className="flex items-end justify-between gap-8 border-b border-line max-tab:hidden">
             <nav
               aria-label={t('news.filterLabel')}
-              className="flex min-w-0 gap-6 overflow-x-auto [scrollbar-width:none] tab:gap-8"
+              className="flex min-w-0 gap-6 overflow-x-auto [scrollbar-width:none] tab:gap-8 tab:max-lap:pr-10 tab:max-lap:[mask-image:linear-gradient(90deg,#000_calc(100%-56px),transparent)]"
             >
               {catOptions.map(({ c, label }) => {
                 const on = cat === c
@@ -195,7 +195,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
                   <Link
                     href={`/yangiliklar/${top[0].slug}`}
                     data-reveal
-                    className="group flex flex-col gap-4 transition-transform duration-150 ease-out active:scale-[.99]"
+                    className="group flex flex-col gap-4 transition-transform duration-150 ease-out active:scale-[.99] tab:max-lap:grid tab:max-lap:grid-cols-2 tab:max-lap:items-center tab:max-lap:gap-7"
                   >
                     <CmsImage
                       media={top[0].cover}
@@ -205,19 +205,22 @@ export default async function NewsListPage({ params, searchParams }: Props) {
                       className="aspect-video [&_img]:transition-transform [&_img]:duration-300 [&_img]:ease-[cubic-bezier(.23,1,.32,1)] group-hover:[&_img]:scale-[1.03]"
                       sizes="(max-width: 1280px) 58vw, 720px"
                     />
-                    <span className="text-[13px] font-semibold tracking-[.02em] text-subtle uppercase">
-                      {top[0].meta.cat && <span className="text-grad">{top[0].meta.cat}</span>}
-                      {top[0].meta.cat && ' · '}
-                      {top[0].meta.date}
+                    {/* Planshetda rasm chapda, matn o'ngda */}
+                    <span className="flex flex-col gap-4">
+                      <span className="text-[13px] font-semibold tracking-[.02em] text-subtle uppercase">
+                        {top[0].meta.cat && <span className="text-grad">{top[0].meta.cat}</span>}
+                        {top[0].meta.cat && ' · '}
+                        {top[0].meta.date}
+                      </span>
+                      <h2 className="m-0 text-[32px] leading-[1.2] font-extrabold tracking-[-.01em] max-tab:text-xl max-tab:font-bold tab:max-lap:text-[26px] transition-colors duration-150 ease-out group-hover:text-grad">
+                        {top[0].title}
+                      </h2>
+                      {top[0].excerpt && (
+                        <p className="m-0 line-clamp-3 max-w-[65ch] text-[17px] leading-[1.6] text-muted max-tab:text-[15px]">
+                          {top[0].excerpt}
+                        </p>
+                      )}
                     </span>
-                    <h2 className="m-0 text-[32px] leading-[1.2] font-extrabold tracking-[-.01em] max-tab:text-xl max-tab:font-bold transition-colors duration-150 ease-out group-hover:text-grad">
-                      {top[0].title}
-                    </h2>
-                    {top[0].excerpt && (
-                      <p className="m-0 line-clamp-3 max-w-[65ch] text-[17px] leading-[1.6] text-muted max-tab:text-[15px]">
-                        {top[0].excerpt}
-                      </p>
-                    )}
                   </Link>
                   {/* Telefon: ikkinchi va uchinchi xabar ham pastdagi kartalar kabi (rasm, sana, sarlavha) */}
                   {top.length > 1 && (
