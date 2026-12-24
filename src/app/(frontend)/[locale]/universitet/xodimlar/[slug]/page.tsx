@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
+import Image from 'next/image'
 import { notFound } from 'next/navigation'
 
 import { ArrowRight, ArrowUpRight, ChevronLeft, MailIcon } from '@/components/icons'
@@ -85,13 +86,14 @@ export default async function StaffMemberPage({ params }: Props) {
 
       {/* Asosiy qism: portret va yonida lavozim, ism, daraja, aloqa, ko'rsatkichlar */}
       <section className="wrap grid gap-6 pt-6 tab:grid-cols-[minmax(0,300px)_minmax(0,1fr)] tab:gap-10 tab:pt-8 lap:grid-cols-[420px_minmax(0,1fr)] lap:gap-16">
-        <div className="aspect-[4/5] overflow-hidden bg-soft max-tab:-mx-4 max-tab:aspect-square">
-          {/* eslint-disable-next-line @next/next/no-img-element -- portretlar rasmiy saytdan */}
-          <img
+        <div className="relative aspect-[4/5] overflow-hidden bg-soft max-tab:-mx-4 max-tab:aspect-square">
+          <Image
             src={s.photo}
             alt={s.name}
-            decoding="async"
-            className="block size-full object-cover object-[50%_22%]"
+            fill
+            priority
+            sizes="(max-width: 720px) 100vw, (max-width: 1100px) 300px, 420px"
+            className="object-cover object-[50%_22%]"
           />
         </div>
         <div className="flex min-w-0 flex-col justify-between gap-8 lap:gap-10 lap:pt-2">
@@ -334,14 +336,13 @@ export default async function StaffMemberPage({ params }: Props) {
                   href={`/universitet/xodimlar/${staffSlug(x.name)}`}
                   className="group flex flex-col gap-3.5"
                 >
-                  <div className="aspect-[4/5] overflow-hidden bg-soft">
-                    {/* eslint-disable-next-line @next/next/no-img-element -- portretlar rasmiy saytdan */}
-                    <img
+                  <div className="relative aspect-[4/5] overflow-hidden bg-soft">
+                    <Image
                       src={x.photo}
                       alt={x.name}
-                      loading="lazy"
-                      decoding="async"
-                      className="block size-full object-cover object-[50%_22%] transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:scale-[1.04]"
+                      fill
+                      sizes="(max-width: 720px) 200px, (max-width: 1340px) 25vw, 300px"
+                      className="object-cover object-[50%_22%] transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:scale-[1.04]"
                     />
                   </div>
                   <div className="flex flex-col gap-1">

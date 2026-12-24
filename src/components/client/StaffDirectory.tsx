@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useMemo, useRef, useState } from 'react'
 
 import { SearchIcon } from '@/components/icons'
@@ -133,13 +134,12 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
             <li key={x.name}>
               <Link href={x.href} className="group flex flex-col gap-4 max-tab:gap-2.5">
                 <div className="relative aspect-[4/5] overflow-hidden bg-soft max-tab:rounded-xl">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- portretlar rasmiy saytdan */}
-                  <img
+                  <Image
                     src={x.photo}
                     alt={x.name}
-                    loading="lazy"
-                    decoding="async"
-                    className="block size-full object-cover object-[50%_22%] transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:scale-[1.04]"
+                    fill
+                    sizes="(max-width: 720px) 50vw, (max-width: 900px) 33vw, 300px"
+                    className="object-cover object-[50%_22%] transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:scale-[1.04]"
                   />
                   {x.phd && (
                     <span className="absolute bottom-2 left-2 inline-flex h-6 items-center rounded-md bg-paper px-2 text-[13px] font-semibold tab:hidden">
