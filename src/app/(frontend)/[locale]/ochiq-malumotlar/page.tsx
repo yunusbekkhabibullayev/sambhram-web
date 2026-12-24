@@ -75,9 +75,9 @@ export default async function OpenDataPage({ params, searchParams }: Props) {
           <nav
             data-reveal
             aria-label={t('openData.sections')}
-            className="flex flex-[1_1_260px] flex-col gap-1 max-tab:hidden lap:sticky lap:top-6 lap:max-w-[300px]"
+            className="flex flex-[1_1_260px] flex-col gap-1 max-tab:hidden tab:max-mid:grid tab:max-mid:basis-full tab:max-mid:grid-cols-3 tab:max-mid:gap-2 lap:sticky lap:top-6 lap:max-w-[300px]"
           >
-            <h2 className="m-0 mb-3 text-sm font-bold tracking-[.06em] text-muted uppercase">
+            <h2 className="m-0 mb-3 text-sm font-bold tracking-[.06em] text-muted uppercase tab:max-mid:col-span-3 tab:max-mid:mb-1">
               {t('openData.sections')}
             </h2>
             {CATS.map((c) => (
@@ -86,7 +86,7 @@ export default async function OpenDataPage({ params, searchParams }: Props) {
                 href={c === CATS[0] ? '/ochiq-malumotlar' : `/ochiq-malumotlar?bolim=${c}`}
                 scroll={false}
                 aria-current={c === cat ? 'page' : undefined}
-                className={`flex min-h-11 items-center justify-between gap-3 rounded-[10px] px-4 py-3 text-[15px] font-semibold ${c === cat ? 'bg-grad text-white' : 'hover:bg-soft'}`}
+                className={`flex min-h-11 items-center justify-between gap-3 rounded-[10px] px-4 py-3 text-[15px] font-semibold ${c === cat ? 'bg-grad text-white' : 'hover:bg-soft tab:max-mid:bg-soft'}`}
               >
                 {t(`openData.categories.${c}`)}
                 <span className={`text-[13px] ${c === cat ? 'text-white/80' : 'text-subtle'}`}>
