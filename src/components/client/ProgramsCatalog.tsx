@@ -47,7 +47,7 @@ export function ProgramsCatalog({ rows, note }: { rows: CatalogRow[]; note?: str
 
   return (
     <section className="wrap flex flex-col gap-9 pt-9">
-      <div className="flex items-center justify-between gap-6 max-tab:flex-col max-tab:items-stretch max-tab:gap-3">
+      <div className="flex items-center justify-between gap-6 max-tab:flex-col max-tab:items-stretch max-tab:gap-3 tab:max-lap:flex-col tab:max-lap:items-start tab:max-lap:gap-4">
         {/* Telefonda filtr — uchta teng tab, tagi chizilgan (ikki qatorga bo'linmaydi) */}
         <div
           role="group"
@@ -112,7 +112,7 @@ export function ProgramsCatalog({ rows, note }: { rows: CatalogRow[]; note?: str
                     </span>
                     {/* Telefonda: kod, keyin nom va izoh to'liq kenglikda, pastda narx va strelka */}
                     <span className="flex min-w-0 flex-col gap-1.5 max-tab:col-span-2 max-tab:row-start-2">
-                      <span className="text-[21px] leading-[1.25] font-bold text-ink max-tab:text-base">
+                      <span className="text-[21px] leading-[1.25] font-bold text-ink max-tab:text-base tab:max-lap:text-lg">
                         {r.title}
                       </span>
                       {r.summary && (
@@ -125,7 +125,7 @@ export function ProgramsCatalog({ rows, note }: { rows: CatalogRow[]; note?: str
                     <span className="text-base font-bold text-ink max-lap:hidden">
                       {r.language}
                     </span>
-                    <span className="text-right text-base font-bold text-ink tabular-nums max-tab:col-start-1 max-tab:row-start-3 max-tab:text-left max-tab:text-[15px]">
+                    <span className="text-right text-base font-bold text-ink tabular-nums tab:max-lap:max-w-[120px] tab:max-lap:justify-self-end max-tab:col-start-1 max-tab:row-start-3 max-tab:text-left max-tab:text-[15px]">
                       {r.price}
                     </span>
                     <span
