@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import roundLogo from '@/assets/sambhram-round.webp'
 
@@ -170,6 +170,27 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
     </>
   )
 
+  // Qidiruv: Esc yopadi va fokus qidiruv tugmasiga qaytadi (telefonda tugma qayta chiziladi)
+  const searchBtnDesk = useRef<HTMLButtonElement>(null)
+  const searchBtnMob = useRef<HTMLButtonElement>(null)
+  const refocusSearch = useRef(false)
+  useEffect(() => {
+    if (!searchOpen) {
+      if (refocusSearch.current) {
+        refocusSearch.current = false
+        ;[searchBtnMob.current, searchBtnDesk.current].find((b) => b?.offsetParent)?.focus()
+      }
+      return
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      refocusSearch.current = true
+      setSearchOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [searchOpen])
+
   useEffect(() => {
     if (!pop) return
     const onKey = (e: KeyboardEvent) => {
@@ -229,6 +250,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
         <div className="flex min-h-[52px] items-center justify-between gap-4 border-b border-line2 text-[13px] font-medium">
           <div className="flex items-center gap-5">
             <button
+              ref={searchBtnDesk}
               type="button"
               onClick={() => setSearchOpen((v) => !v)}
               aria-expanded={searchOpen}
@@ -421,6 +443,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
             <>
               <span className="flex-1" />
               <button
+                ref={searchBtnMob}
                 type="button"
                 onClick={() => {
                   setSearchOpen(true)
