@@ -41,7 +41,7 @@ export function StepsCycle({
   return (
     <ol
       ref={ref}
-      className="m-0 mt-10 grid list-none gap-8 p-0 tab:grid-cols-2 lap:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
+      className="m-0 mt-10 grid list-none gap-8 p-0 tab:grid-cols-2 mid:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
       style={{ '--n': Math.min(steps.length, 4) } as CSSProperties}
       onMouseLeave={() => setHold(false)}
     >

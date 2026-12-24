@@ -171,7 +171,7 @@ export default async function AdmissionPage({ params }: Props) {
           <section id="faq" className="wrap section scroll-mt-6">
             {/* Kompyuter: A variant — 40px sarlavha, chapda "Savolingizni topmadingizmi?" va telefon,
                 o'ngda bosh sahifadagi kulrang "01" raqamli ro'yxat */}
-            <div className="grid lap:grid-cols-[5fr_7fr] items-start gap-16">
+            <div className="grid mid:grid-cols-[5fr_7fr] mid:gap-10 lap:grid-cols-[5fr_7fr] lap:gap-16 items-start gap-16">
               <div className="flex flex-col">
                 <span className="eyebrow mb-3 text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                   {t('home.faqEyebrow')}
