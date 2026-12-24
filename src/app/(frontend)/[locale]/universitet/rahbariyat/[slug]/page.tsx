@@ -3,11 +3,12 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 
 import { ArrowRight, ChevronRight } from '@/components/icons'
+import { absUrl, JsonLd } from '@/components/JsonLd'
 import { CmsImage, Crumbs } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
-import { findBySlug, list } from '@/lib/cms'
-import { alternates, clip, metaDesc } from '@/lib/seo'
+import { findBySlug, list, mediaUrl } from '@/lib/cms'
+import { alternates, clip, metaDesc, serverURL } from '@/lib/seo'
 import type { Leader } from '@/payload-types'
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> }
@@ -40,8 +41,25 @@ export default async function LeaderPage({ params }: Props) {
   const others = all.docs.filter((x) => x.id !== l.id)
   const career = l.career ?? []
 
+  // Qidiruv tizimlari uchun: shaxs (lavozim, ilmiy daraja va rasm — sahifadagi ma'lumot)
+  const personLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: l.name,
+    jobTitle: l.position || undefined,
+    description: l.degree || undefined,
+    image: absUrl(serverURL, mediaUrl(l.photo)),
+    url: `${serverURL}/${locale}/universitet/rahbariyat/${slug}`,
+    worksFor: {
+      '@type': 'CollegeOrUniversity',
+      name: t('meta.siteName'),
+      url: `${serverURL}/${locale}`,
+    },
+  }
+
   return (
     <>
+      <JsonLd data={personLd} />
       <DesktopLeader
         t={t}
         leader={l}

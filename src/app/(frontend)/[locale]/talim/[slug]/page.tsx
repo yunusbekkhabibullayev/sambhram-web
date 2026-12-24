@@ -6,13 +6,14 @@ import { notFound } from 'next/navigation'
 import { Curriculum } from '@/components/client/Curriculum'
 import { ArrowRight, CheckIcon, DocIcon } from '@/components/icons'
 
+import { JsonLd } from '@/components/JsonLd'
 import { RichText } from '@/components/RichText'
 import { Crumbs } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { findBySlug, list, mediaUrl } from '@/lib/cms'
 import { localizePrice } from '@/lib/format'
-import { alternates, clip, metaDesc } from '@/lib/seo'
+import { alternates, clip, metaDesc, serverURL } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> }
 
@@ -84,8 +85,25 @@ export default async function ProgramPage({ params }: Props) {
     ...(p.careers?.length ? [{ id: 'd-careers', label: t('program.careers') }] : []),
   ]
 
+  // Qidiruv tizimlari uchun: ta'lim dasturi (nomi, kodi, qisqa tavsifi va universitet)
+  const courseLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: `${p.title} (${p.degree})`,
+    courseCode: p.degree || undefined,
+    description: p.summary || p.meta?.description || `${p.title} (${p.degree})`,
+    educationalCredentialAwarded: levelLabel,
+    url: `${serverURL}/${locale}/talim/${slug}`,
+    provider: {
+      '@type': 'CollegeOrUniversity',
+      name: t('meta.siteName'),
+      url: `${serverURL}/${locale}`,
+    },
+  }
+
   return (
     <>
+      <JsonLd data={courseLd} />
       {/* Kompyuter (≥1101px): kulrang sarlavha, o'ngda yopishib turuvchi ma'lumot kartasi (D variant) */}
       {/* program-page: telefonda oq fon va yengil qalinlik (globals.css) */}
       <div className="program-page">

@@ -1,8 +1,11 @@
+import { useLocale } from 'next-intl'
 import Image from 'next/image'
 import type { ReactNode } from 'react'
 
+import { JsonLd } from '@/components/JsonLd'
 import { Link } from '@/i18n/navigation'
 import { isExternal, mediaAlt, mediaUrl } from '@/lib/media'
+import { serverURL } from '@/lib/seo'
 import type { Media } from '@/payload-types'
 
 /** Sarlavha: ikkinchi qismi asosiy rangda. */
@@ -41,6 +44,7 @@ export type Crumb = { label: string; href?: string }
 
 export const Crumbs = ({ items, light = false }: { items: Crumb[]; light?: boolean }) => (
   <nav aria-label="Breadcrumb" className={light ? 'crumbs text-white/70' : 'crumbs'}>
+    <CrumbsLd items={items} />
     {items.map((c, i) => (
       <span key={i}>
         {i > 0 && ' / '}
@@ -56,6 +60,26 @@ export const Crumbs = ({ items, light = false }: { items: Crumb[]; light?: boole
     ))}
   </nav>
 )
+
+/** Navigatsiya zanjiri qidiruv tizimlari uchun (BreadcrumbList); oxirgi band — joriy sahifa, havolasiz */
+const CrumbsLd = ({ items }: { items: Crumb[] }) => {
+  const locale = useLocale()
+  const url = (href: string) => `${serverURL}/${locale}${href === '/' ? '' : href}`
+  return (
+    <JsonLd
+      data={{
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: items.map((c, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: c.label,
+          item: c.href ? url(c.href) : undefined,
+        })),
+      }}
+    />
+  )
+}
 
 /** Rasm bo'lsa — next/image, bo'lmasa chiziqli placeholder va izoh. */
 export const CmsImage = ({

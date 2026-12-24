@@ -11,6 +11,7 @@ import { VideoReels } from '@/components/client/VideoReels'
 import { HeroSlider } from '@/components/HeroSlider'
 
 import { ApplySection } from '@/components/ApplySection'
+import { JsonLd } from '@/components/JsonLd'
 import { ArrowRight, PhoneIcon } from '@/components/icons'
 import { CmsImage } from '@/components/ui'
 import { testimonials } from '@/data/testimonials'
@@ -20,7 +21,7 @@ import { getGlobal, list, mediaAlt, mediaUrl } from '@/lib/cms'
 import { displayTitle, telHref } from '@/lib/format'
 import { toNewsItem } from '@/lib/mappers'
 import { partnerMark } from '@/lib/partners'
-import { alternates } from '@/lib/seo'
+import { alternates, serverURL } from '@/lib/seo'
 
 export async function generateMetadata({
   params,
@@ -133,8 +134,28 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   const quoteHead = cut > 0 ? quote.slice(0, cut + 1) : quote
   const quoteRest = cut > 0 ? quote.slice(cut + 1).trim() : ''
 
+  // Qidiruv tizimlari uchun: universitet haqida asosiy ma'lumot (sayt sozlamalaridagi aloqa va tarmoqlar)
+  const orgLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollegeOrUniversity',
+    name: t('meta.siteName'),
+    description: t('meta.description'),
+    url: `${serverURL}/${locale}`,
+    logo: `${serverURL}/icon.png`,
+    image: `${serverURL}/og.png`,
+    telephone: site.phone || undefined,
+    email: site.email || undefined,
+    address: site.address
+      ? { '@type': 'PostalAddress', streetAddress: site.address, addressCountry: 'UZ' }
+      : undefined,
+    sameAs: Object.values(site.socials ?? {}).filter(
+      (v): v is string => typeof v === 'string' && /^https?:\/\//.test(v),
+    ),
+  }
+
   return (
     <>
+      <JsonLd data={orgLd} />
       {/* Bosh sahifaning yagona h1 i (ko'rinmaydi): slayd sarlavhalari h2 */}
       <h1 className="home-page sr-only">{t('header.brandName')}</h1>
       {/* Planshet va kompyuter: bo'limlar tartibi misol saytdagidek: hero → qabul → biz haqimizda →

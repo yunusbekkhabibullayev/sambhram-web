@@ -4,11 +4,12 @@ import Image from 'next/image'
 import { notFound } from 'next/navigation'
 
 import { ArrowRight, ArrowUpRight, ChevronLeft, MailIcon } from '@/components/icons'
+import { absUrl, JsonLd } from '@/components/JsonLd'
 import { Crumbs } from '@/components/ui'
 import { STAFF, staffSlug, type StaffMember } from '@/data/staff'
 import { Link } from '@/i18n/navigation'
 import { locales, type Locale } from '@/i18n/locales'
-import { alternates, metaDesc } from '@/lib/seo'
+import { alternates, metaDesc, serverURL } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> }
 
@@ -78,9 +79,28 @@ export default async function StaffMemberPage({ params }: Props) {
   const hasBody = !!(d.bio?.length || d.articles?.length || career.length)
   const colleagues = colleaguesOf(s)
 
+  // Qidiruv tizimlari uchun: shaxs (sahifadagi lavozim, bo'lim, rasm, email va ilmiy profillar)
+  const personLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: s.name,
+    jobTitle: position || undefined,
+    image: absUrl(serverURL, s.photo),
+    email: d.email ? `mailto:${d.email}` : undefined,
+    url: `${serverURL}/${locale}/universitet/xodimlar/${slug}`,
+    worksFor: {
+      '@type': 'CollegeOrUniversity',
+      name: t('meta.siteName'),
+      url: `${serverURL}/${locale}`,
+      ...(unit ? { department: { '@type': 'Organization', name: unit } } : {}),
+    },
+    sameAs: d.profiles?.map((p) => p.url).filter((u) => /^https?:\/\//.test(u)),
+  }
+
   return (
     // staffdetail-page: telefonda oq fon va yengil qalinlik (globals.css)
     <div className="staffdetail-page pb-20 lap:pb-24">
+      <JsonLd data={personLd} />
       <section className="wrap flex items-center justify-between gap-4 pt-6">
         <Crumbs
           items={[
