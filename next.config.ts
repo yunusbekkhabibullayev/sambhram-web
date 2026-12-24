@@ -7,10 +7,48 @@ import { fileURLToPath } from 'url'
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
+// Xavfsizlik sarlavhalari. CSP'da 'unsafe-inline' qoladi: Next.js sahifaga inline skript qo'shadi,
+// nonce esa har sahifani dinamik renderga majburlaydi. Admin panel va API'ga (/admin, /api) CSP qo'yilmaydi.
+const isDev = process.env.NODE_ENV !== 'production'
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "media-src 'self' blob: https:",
+  "font-src 'self' data:",
+  `connect-src 'self'${isDev ? ' ws: wss:' : ''}`,
+  "frame-src 'self' https://www.google.com https://maps.google.com",
+  "frame-ancestors 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ')
+
+const securityHeaders = [
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  {
+    key: 'Permissions-Policy',
+    value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()',
+  },
+]
+
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  poweredByHeader: false,
+  async headers() {
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      {
+        source: '/:path((?!admin|api).*)',
+        headers: [{ key: 'Content-Security-Policy', value: csp }],
+      },
+    ]
+  },
   // Bazasiz demo rejimida kontent shu fayldan o'qiladi (src/lib/snapshot.ts)
   outputFileTracingIncludes: { '/**': ['./src/data/snapshot.json'] },
   images: {
