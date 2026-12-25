@@ -536,7 +536,7 @@
     "shelfTitle": "Recommended programming books",
     "shelfLead": "Classic books for programmers. Pick a book to see its details.",
     "shelfLabel": "Bookshelf",
-    "hint": "Swipe or use the arrows to browse",
+    "hint": "Drag or use the arrows to browse",
     "prev": "Previous book",
     "next": "Next book",
     "details": "Details",

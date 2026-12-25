@@ -40,8 +40,9 @@ export default async function LibraryPage({ params }: Props) {
   return (
     <div className="library-page pb-20 lap:pb-24">
       <section className="wrap pt-6" data-no-reveal>
-        <div className="flex flex-col gap-[18px] mid:flex-row mid:items-end mid:justify-between mid:gap-10">
-          <div className="flex max-w-[820px] flex-col gap-[18px]">
+        {/* Tugma matn ostida, chapda — sahifa chetida alohida "osilib" turmaydi */}
+        <div className="flex max-w-[820px] flex-col items-start gap-[18px]">
+          <div className="flex flex-col gap-[18px]">
             <Crumbs
               items={[
                 { label: t('common.home'), href: '/' },
@@ -49,14 +50,14 @@ export default async function LibraryPage({ params }: Props) {
                 { label: t('library.metaTitle') },
               ]}
             />
-            <AccentTitle parts={t.raw('titles.library')} />
+            <AccentTitle parts={t.raw('titles.library')} className="h1 tracking-[-0.02em]" />
             <p className="lead m-0 max-tab:text-base">{t('library.intro')}</p>
           </div>
           <a
             href={NURLIB}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-accent shrink-0 self-start mid:self-end"
+            className="btn btn-accent mt-1.5 shrink-0"
           >
             {t('library.open')}
             <ArrowUpRight size={18} />
@@ -66,15 +67,13 @@ export default async function LibraryPage({ params }: Props) {
 
       <section className="wrap section">
         <div className="mb-10 flex max-w-[760px] flex-col gap-2.5 max-tab:mb-6">
-          <span className="text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
+          <span className="text-[13px] font-semibold tracking-[.12em] text-accent uppercase">
             {t('library.shelfTag')}
           </span>
           <h2 className="m-0 text-[28px] leading-[1.12] font-extrabold tracking-[-.02em] tab:text-[40px] max-tab:font-bold">
             {t('library.shelfTitle')}
           </h2>
-          <p className="m-0 text-xl leading-[1.6] font-medium text-subtle max-tab:text-base max-tab:font-normal">
-            {t('library.shelfLead')}
-          </p>
+          <p className="lead m-0 max-tab:text-base">{t('library.shelfLead')}</p>
         </div>
         <BookShelf
           books={books}

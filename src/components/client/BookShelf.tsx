@@ -197,12 +197,13 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
     if (reduceMotion()) return setOpen(false)
     closing.current = true
     el.querySelectorAll<HTMLElement>('[data-anim]').forEach((x) =>
-      x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' }),
+      x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: 'forwards' }),
     )
+    // Yopilish ochilishdan qisqaroq va tezlanib boradi (ease-in) — foydalanuvchi kutmaydi
     el.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 50% 0 50%)' }], {
-      duration: 560,
-      delay: 80,
-      easing: 'cubic-bezier(0.65, 0, 0.35, 1)',
+      duration: 380,
+      delay: 60,
+      easing: 'cubic-bezier(0.4, 0, 1, 1)',
       fill: 'forwards',
     }).onfinish = () => {
       closing.current = false
@@ -221,8 +222,9 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
     const from = b
       ? `inset(${b.top - p.top}px ${p.right - b.right}px ${p.bottom - b.bottom}px ${b.left - p.left}px)`
       : 'inset(50% 50% 50% 50%)'
+    // Jami ≈780ms: panel 480ms, ichki elementlar 160ms dan boshlab 50ms oraliq bilan 420ms
     el.animate([{ clipPath: from }, { clipPath: 'inset(0 0 0 0)' }], {
-      duration: 650,
+      duration: 480,
       easing: ease,
     })
     el.querySelectorAll<HTMLElement>('[data-anim]').forEach((x) => {
@@ -243,7 +245,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
           },
           { opacity: 1, transform: 'none' },
         ],
-        { duration: 700, delay: 380 + n * 90, easing: ease, fill: 'backwards' },
+        { duration: 420, delay: 160 + n * 50, easing: ease, fill: 'backwards' },
       )
     })
   }, [open])
@@ -379,7 +381,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
                 if (center) setOpen(true)
                 else go(i)
               }}
-              className="absolute left-1/2 cursor-pointer [transform-style:preserve-3d] transition-[transform,opacity] duration-700 ease-out-soft motion-reduce:transition-none focus-visible:outline-none [&:focus-visible>.front]:outline-3 [&:focus-visible>.front]:outline-offset-4 [&:focus-visible>.front]:outline-accent"
+              className="group absolute left-1/2 cursor-pointer [transform-style:preserve-3d] [transition:transform_700ms_var(--ease-out-soft),opacity_700ms_var(--ease-out-soft),translate_200ms_var(--ease-out-soft)] motion-reduce:transition-none [@media(hover:hover)]:hover:-translate-y-1.5 focus-visible:outline-none [&:focus-visible>.front]:outline-3 [&:focus-visible>.front]:outline-offset-4 [&:focus-visible>.front]:outline-accent"
               style={
                 {
                   '--bw': `${W}px`,
@@ -396,7 +398,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
               }
             >
               <span
-                className="front absolute inset-0 block [backface-visibility:hidden] shadow-[0_18px_30px_-14px_rgba(10,10,11,.45)]"
+                className="front absolute inset-0 block shadow-(--shadow-2) transition-shadow duration-200 [backface-visibility:hidden] [@media(hover:hover)]:group-hover:shadow-(--shadow-3)"
                 style={{
                   transform: `translateZ(${D / 2}px)`,
                 }}
@@ -417,7 +419,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
           onClick={() => go(active - 1)}
           disabled={active === 0}
           aria-label={labels.prev}
-          className="flex size-12 shrink-0 items-center justify-center rounded-full border border-line bg-paper text-ink transition-colors hover:border-accent hover:text-accent disabled:opacity-35 disabled:hover:border-line disabled:hover:text-ink"
+          className="flex size-12 shrink-0 items-center justify-center rounded-full border border-line bg-paper text-ink transition-[color,border-color,box-shadow,transform] duration-150 hover:border-accent hover:text-accent hover:shadow-(--shadow-1) active:scale-[.94] disabled:opacity-35 disabled:hover:border-line disabled:hover:text-ink disabled:hover:shadow-none disabled:active:scale-100"
         >
           <ChevronLeft size={20} />
         </button>
@@ -437,7 +439,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
           onClick={() => go(active + 1)}
           disabled={active === books.length - 1}
           aria-label={labels.next}
-          className="flex size-12 shrink-0 items-center justify-center rounded-full border border-line bg-paper text-ink transition-colors hover:border-accent hover:text-accent disabled:opacity-35 disabled:hover:border-line disabled:hover:text-ink"
+          className="flex size-12 shrink-0 items-center justify-center rounded-full border border-line bg-paper text-ink transition-[color,border-color,box-shadow,transform] duration-150 hover:border-accent hover:text-accent hover:shadow-(--shadow-1) active:scale-[.94] disabled:opacity-35 disabled:hover:border-line disabled:hover:text-ink disabled:hover:shadow-none disabled:active:scale-100"
         >
           <ChevronRight size={20} />
         </button>
@@ -565,7 +567,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
                   onClick={() => go(active - 1)}
                   disabled={active === 0}
                   aria-label={labels.prev}
-                  className="flex size-11 items-center justify-center rounded-full border border-line bg-paper text-ink transition-colors hover:border-accent hover:text-accent disabled:opacity-35 disabled:hover:border-line disabled:hover:text-ink"
+                  className="flex size-11 items-center justify-center rounded-full border border-line bg-paper text-ink transition-[color,border-color,box-shadow,transform] duration-150 hover:border-accent hover:text-accent hover:shadow-(--shadow-1) active:scale-[.94] disabled:opacity-35 disabled:hover:border-line disabled:hover:text-ink disabled:hover:shadow-none disabled:active:scale-100"
                 >
                   <ChevronLeft size={18} />
                 </button>
@@ -577,7 +579,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
                   onClick={() => go(active + 1)}
                   disabled={active === books.length - 1}
                   aria-label={labels.next}
-                  className="flex size-11 items-center justify-center rounded-full border border-line bg-paper text-ink transition-colors hover:border-accent hover:text-accent disabled:opacity-35 disabled:hover:border-line disabled:hover:text-ink"
+                  className="flex size-11 items-center justify-center rounded-full border border-line bg-paper text-ink transition-[color,border-color,box-shadow,transform] duration-150 hover:border-accent hover:text-accent hover:shadow-(--shadow-1) active:scale-[.94] disabled:opacity-35 disabled:hover:border-line disabled:hover:text-ink disabled:hover:shadow-none disabled:active:scale-100"
                 >
                   <ChevronRight size={18} />
                 </button>
@@ -586,7 +588,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
             <div
               data-anim="1"
               data-from="right"
-              className="aspect-[2/3] w-(--bw) shadow-[0_40px_60px_-28px_rgba(10,10,11,.55)] [--bw:min(330px,28vw,calc((100cqh-56px)/1.5))]"
+              className="aspect-[2/3] w-(--bw) shadow-(--shadow-4) [--bw:min(330px,28vw,calc((100cqh-56px)/1.5))]"
             >
               <Cover book={book} />
             </div>
@@ -625,7 +627,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
                     className="w-4 shrink-0"
                     style={{ background: `color-mix(in srgb, ${book.cover.bg} 70%, black)` }}
                   />
-                  <div className="aspect-[2/3] w-(--bw) shadow-[18px_30px_40px_-20px_rgba(10,10,11,.55)] [--bw:min(52vw,210px)]">
+                  <div className="aspect-[2/3] w-(--bw) shadow-[18px_30px_40px_-20px_rgb(10_10_11/.5)] [--bw:min(52vw,210px)]">
                     <Cover book={book} />
                   </div>
                 </div>
