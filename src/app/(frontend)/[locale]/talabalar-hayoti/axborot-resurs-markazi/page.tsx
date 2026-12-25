@@ -66,15 +66,6 @@ export default async function LibraryPage({ params }: Props) {
       </section>
 
       <section className="wrap section">
-        <div className="mb-10 flex max-w-[760px] flex-col gap-2.5 max-tab:mb-6">
-          <span className="text-[13px] font-semibold tracking-[.12em] text-accent uppercase">
-            {t('library.shelfTag')}
-          </span>
-          <h2 className="m-0 text-[28px] leading-[1.12] font-extrabold tracking-[-.02em] tab:text-[40px] max-tab:font-bold">
-            {t('library.shelfTitle')}
-          </h2>
-          <p className="lead m-0 max-tab:text-base">{t('library.shelfLead')}</p>
-        </div>
         <BookShelf
           books={books}
           labels={{
