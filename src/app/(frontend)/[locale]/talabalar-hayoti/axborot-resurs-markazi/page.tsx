@@ -74,11 +74,6 @@ export default async function LibraryPage({ params }: Props) {
             prev: t('library.prev'),
             next: t('library.next'),
             details: t('library.details'),
-            back: t('library.back'),
-            author: t('library.author'),
-            year: t('library.year'),
-            open: t('library.open'),
-            position: t.raw('library.position'),
             gaps: Object.fromEntries(gaps.map((n) => [n, t('library.gap', { n })])),
           }}
         />
