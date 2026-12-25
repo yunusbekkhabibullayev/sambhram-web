@@ -51,7 +51,7 @@ export default async function LibraryPage({ params }: Props) {
               ]}
             />
             <AccentTitle parts={t.raw('titles.library')} className="h1 tracking-[-0.02em]" />
-            <p className="lead m-0 max-tab:text-base">{t('library.intro')}</p>
+            <p className="lead mask-lead m-0 max-tab:text-base">{t('library.intro')}</p>
           </div>
           <a
             href={NURLIB}

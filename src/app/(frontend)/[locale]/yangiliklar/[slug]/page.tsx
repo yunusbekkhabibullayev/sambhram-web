@@ -15,7 +15,7 @@ import {
 } from '@/components/icons'
 import { RichText } from '@/components/RichText'
 
-import { Crumbs } from '@/components/ui'
+import { Crumbs, MaskWords } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { findBySlug, list, mediaAlt, mediaUrl } from '@/lib/cms'
@@ -199,7 +199,7 @@ export default async function ArticlePage({ params }: Props) {
                 </Link>
               )}
               <h1 className="m-0 text-[26px] leading-[1.2] font-extrabold tracking-tight max-tab:text-[28px] max-tab:font-bold tab:text-[32px] lap:text-[38px]">
-                {title}
+                <MaskWords text={title} />
               </h1>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] text-muted">
                 <time dateTime={n.publishedAt ?? undefined} className="uppercase">

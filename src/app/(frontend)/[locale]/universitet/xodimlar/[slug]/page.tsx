@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation'
 
 import { ArrowRight, ArrowUpRight, ChevronLeft, MailIcon } from '@/components/icons'
 import { absUrl, JsonLd } from '@/components/JsonLd'
-import { Crumbs } from '@/components/ui'
+import { Crumbs, MaskWords } from '@/components/ui'
 import { STAFF, staffSlug, type StaffMember } from '@/data/staff'
 import { Link } from '@/i18n/navigation'
 import { locales, type Locale } from '@/i18n/locales'
@@ -129,7 +129,10 @@ export default async function StaffMemberPage({ params }: Props) {
 
       {/* Asosiy qism: portret va yonida lavozim, ism, daraja, aloqa, ko'rsatkichlar */}
       <section className="wrap grid gap-6 pt-6 tab:grid-cols-[minmax(0,300px)_minmax(0,1fr)] tab:gap-10 tab:pt-8 lap:grid-cols-[420px_minmax(0,1fr)] lap:gap-16">
-        <div className="relative aspect-[4/5] overflow-hidden bg-soft max-tab:-mx-4 max-tab:aspect-square">
+        <div
+          data-no-reveal
+          className="img-reveal img-zoom relative aspect-[4/5] overflow-hidden bg-soft max-tab:-mx-4 max-tab:aspect-square"
+        >
           <Image
             src={s.photo}
             alt={s.name}
@@ -147,7 +150,7 @@ export default async function StaffMemberPage({ params }: Props) {
               </span>
             )}
             <h1 className="m-0 text-[30px] leading-[1.12] font-extrabold tracking-[-.02em] max-tab:text-[28px] max-tab:font-bold tab:text-[40px] tab:max-lap:text-[32px] [overflow-wrap:break-word] lap:text-[56px] lap:leading-[1.05] lap:tracking-[-.025em]">
-              {s.name}
+              <MaskWords text={s.name} />
             </h1>
             {(chips.length > 0 || unit) && (
               <div className="flex flex-wrap gap-2">

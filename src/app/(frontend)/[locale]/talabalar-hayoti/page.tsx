@@ -87,7 +87,7 @@ export default async function LifePage({ params }: Props) {
           <div className="flex max-w-[820px] flex-col gap-[18px]">
             <Crumbs items={[{ label: t('common.home'), href: '/' }, { label: t('nav.life') }]} />
             <AccentTitle parts={t.raw('titles.life')} />
-            {g.intro && <p className="lead m-0 max-tab:text-base">{g.intro}</p>}
+            {g.intro && <p className="lead mask-lead m-0 max-tab:text-base">{g.intro}</p>}
           </div>
           {(mediaUrl(g.image, 'hero') || lifeEvents.length > 0) && (
             <div

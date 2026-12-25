@@ -8,7 +8,7 @@ import { ArrowRight, CheckIcon, DocIcon } from '@/components/icons'
 
 import { JsonLd } from '@/components/JsonLd'
 import { RichText } from '@/components/RichText'
-import { Crumbs } from '@/components/ui'
+import { Crumbs, MaskWords } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { findBySlug, list, mediaUrl } from '@/lib/cms'
@@ -127,9 +127,11 @@ export default async function ProgramPage({ params }: Props) {
               </span>
               <h1 className="h1 max-w-[880px] text-ink">
                 <span className="sr-only">{p.degree} — </span>
-                {p.title}
+                <MaskWords text={p.title} />
               </h1>
-              {p.summary && <p className="lead m-0 max-w-[760px] max-tab:text-base">{p.summary}</p>}
+              {p.summary && (
+                <p className="lead mask-lead m-0 max-w-[760px] max-tab:text-base">{p.summary}</p>
+              )}
             </div>
             <div className="mt-7 flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
               {/* Telefonda 2×2 to'r: "O'rinlar" yolg'iz qolmaydi */}
