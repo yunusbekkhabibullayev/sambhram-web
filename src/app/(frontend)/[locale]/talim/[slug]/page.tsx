@@ -204,7 +204,7 @@ export default async function ProgramPage({ params }: Props) {
           <div>
             <div className="flex max-w-[880px] min-w-0 flex-col gap-12 pt-12">
               <section id="d-about" className="flex scroll-mt-6 flex-col gap-4">
-                <h2 className="m-0 text-[28px] font-extrabold tracking-[-.015em] text-ink max-tab:font-bold">
+                <h2 className="m-0 text-[28px] font-bold tracking-[-.015em] text-ink">
                   {t('program.about')}
                 </h2>
                 <RichText
@@ -214,7 +214,7 @@ export default async function ProgramPage({ params }: Props) {
               </section>
               {!!p.skills?.length && (
                 <section id="d-learn" className="flex scroll-mt-6 flex-col gap-[18px]">
-                  <h2 className="m-0 text-[28px] font-extrabold tracking-[-.015em] text-ink max-tab:font-bold">
+                  <h2 className="m-0 text-[28px] font-bold tracking-[-.015em] text-ink">
                     {t('program.learn')}
                   </h2>
                   <ul className="m-0 grid list-none grid-cols-2 gap-x-7 gap-y-4 p-0 max-tab:grid-cols-1 max-tab:gap-y-3">
@@ -234,7 +234,7 @@ export default async function ProgramPage({ params }: Props) {
               )}
               {!!p.careers?.length && (
                 <section id="d-careers" className="flex scroll-mt-6 flex-col gap-[18px]">
-                  <h2 className="m-0 text-[28px] font-extrabold tracking-[-.015em] text-ink max-tab:font-bold">
+                  <h2 className="m-0 text-[28px] font-bold tracking-[-.015em] text-ink">
                     {t('program.careers')}
                   </h2>
                   <ul className="m-0 flex list-none flex-wrap gap-2.5 p-0">
@@ -251,7 +251,7 @@ export default async function ProgramPage({ params }: Props) {
               )}
               {years.length > 0 && (
                 <section className="flex flex-col gap-2">
-                  <h2 className="m-0 text-[28px] font-extrabold tracking-[-.015em] text-ink max-tab:font-bold">
+                  <h2 className="m-0 text-[28px] font-bold tracking-[-.015em] text-ink">
                     {t('program.curriculum')}
                   </h2>
                   <p className="mt-0 mb-3 text-base text-subtle">{t('program.sampleNote')}</p>
@@ -266,7 +266,7 @@ export default async function ProgramPage({ params }: Props) {
           <section id="d-other" className="wrap section scroll-mt-6 max-tab:pt-12">
             <div className="flex flex-col gap-5 border-t border-line pt-12 max-tab:pt-8">
               <div className="flex items-end justify-between gap-6">
-                <h2 className="m-0 text-[28px] font-extrabold tracking-[-.015em] text-ink max-tab:font-bold">
+                <h2 className="m-0 text-[28px] font-bold tracking-[-.015em] text-ink">
                   {t('program.otherTitle')}
                 </h2>
                 <Link href="/talim" className="link-more min-h-11 flex-none">

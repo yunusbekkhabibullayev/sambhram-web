@@ -118,7 +118,7 @@ function DesktopCareerRows({
 /** Bo'lim sarlavhasi — xodim sahifasidagi kabi */
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="m-0 text-[22px] leading-[1.2] font-extrabold tracking-[-.02em] max-tab:text-[28px] max-tab:font-bold lap:text-[28px]">
+    <h2 className="m-0 text-[22px] leading-[1.2] font-bold tracking-[-.02em] max-tab:text-[28px] lap:text-[28px]">
       {children}
     </h2>
   )
@@ -300,7 +300,7 @@ function DesktopLeader({
               <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                 {t('about.leadership')}
               </span>
-              <h2 className="m-0 text-[34px] leading-[1.2] font-extrabold tracking-[-.015em] text-ink max-tab:text-[28px] max-tab:font-bold">
+              <h2 className="m-0 text-[34px] leading-[1.2] font-bold tracking-[-.015em] text-ink max-tab:text-[28px]">
                 {t('about.otherLeaders')}
               </h2>
             </div>

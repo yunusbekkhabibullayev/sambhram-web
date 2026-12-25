@@ -211,7 +211,7 @@ export default async function ContactPage({ params }: Props) {
                 <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                   {t('nav.contact')}
                 </span>
-                <h2 className="m-0 text-[28px] leading-[1.12] font-extrabold tracking-[-.02em] tab:text-[40px] max-tab:font-bold">
+                <h2 className="m-0 text-[28px] leading-[1.12] font-bold tracking-[-.02em] tab:text-[40px]">
                   {t('contact.addressTitle')}
                 </h2>
                 <p className="m-0 mt-1 text-[17px] leading-[1.6] text-muted max-tab:text-base">

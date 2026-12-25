@@ -127,7 +127,7 @@ export default async function OpenDataPage({ params, searchParams }: Props) {
           <section className="wrap pb-16 tab:pb-24">
             <div className="box flex flex-wrap items-center justify-between gap-6 rounded-[10px] bg-soft">
               <div className="flex-[1_1_320px]">
-                <h2 className="m-0 text-2xl font-extrabold">{t('openData.rateTitle')}</h2>
+                <h2 className="m-0 text-2xl font-bold">{t('openData.rateTitle')}</h2>
                 <p className="m-0 mt-2 text-lg text-muted lap:text-xl">{t('openData.rateText')}</p>
               </div>
               <SmartLink href={survey} className="btn btn-accent">

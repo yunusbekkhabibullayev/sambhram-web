@@ -256,7 +256,7 @@ export default async function ArticlePage({ params }: Props) {
           {latest.docs.length > 0 && (
             <aside className="self-start lap:sticky lap:top-6">
               <div className="border-t-2 border-accent pt-5">
-                <h2 className="m-0 mb-1 text-lg font-extrabold max-tab:text-[28px] max-tab:font-bold">
+                <h2 className="m-0 mb-1 text-lg font-bold max-tab:text-[28px]">
                   {t('news.latest')}
                 </h2>
                 <ul className="m-0 list-none p-0">

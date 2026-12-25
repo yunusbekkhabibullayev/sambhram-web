@@ -212,7 +212,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
                         {top[0].meta.cat && ' · '}
                         {top[0].meta.date}
                       </span>
-                      <h2 className="m-0 text-[32px] leading-[1.2] font-extrabold tracking-[-.01em] max-tab:text-xl max-tab:font-bold tab:max-lap:text-[26px] transition-colors duration-150 ease-out group-hover:text-grad">
+                      <h2 className="m-0 text-[32px] leading-[1.2] font-bold tracking-[-.01em] max-tab:text-xl tab:max-lap:text-[26px] transition-colors duration-150 ease-out group-hover:text-grad">
                         {top[0].title}
                       </h2>
                       {top[0].excerpt && (
@@ -342,7 +342,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
                 <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                   {t('news.socialEyebrow')}
                 </span>
-                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em] max-tab:font-bold">
+                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-bold tracking-[-.02em]">
                   {t('news.socialTitle')}
                 </h2>
                 <p className="m-0 text-xl leading-[1.6] font-medium text-subtle max-tab:text-base max-tab:font-normal">

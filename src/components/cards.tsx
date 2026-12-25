@@ -26,7 +26,7 @@ export const NewsLead = ({ n, more }: { n: NewsItem; more: string }) => (
       <span className="text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
         {n.categoryLabel}
       </span>
-      <h2 className="m-0 text-4xl leading-[1.18] font-extrabold tracking-[-.02em] transition-colors duration-150 ease-out group-hover:text-grad">
+      <h2 className="m-0 text-4xl leading-[1.18] font-bold tracking-[-.02em] transition-colors duration-150 ease-out group-hover:text-grad">
         {n.title}
       </h2>
       {n.excerpt && (

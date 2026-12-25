@@ -173,7 +173,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 <span className="self-start rounded-full bg-sun px-3 py-1.5 text-[13px] font-bold text-sun-ink">
                   {t('home.admissionOpen')}
                 </span>
-                <h2 className="h2 font-extrabold">{admission.title}</h2>
+                <h2 className="h2 font-bold">{admission.title}</h2>
                 <div className="flex flex-wrap gap-x-6 gap-y-2 text-[17px] font-semibold tab:text-lg lap:text-xl">
                   <span>{t('home.admissionPoint1')}</span>
                   <span>{t('home.admissionPoint2')}</span>

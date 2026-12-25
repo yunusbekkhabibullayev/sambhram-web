@@ -79,7 +79,7 @@ export default async function InternationalPage({ params }: Props) {
       <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
         {eyebrow}
       </span>
-      <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em] max-tab:font-bold">
+      <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-bold tracking-[-.02em]">
         {title}
       </h2>
       {lead && (

@@ -52,7 +52,7 @@ export function GrantCard({
         <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
           {t('programs.grantsTitle')}
         </span>
-        <h2 className="m-0 text-2xl leading-[1.15] tab:text-[30px] font-extrabold text-ink max-tab:text-[28px] max-tab:font-bold min-[1280px]:text-[34px]">
+        <h2 className="m-0 text-2xl leading-[1.15] tab:text-[30px] font-bold text-ink max-tab:text-[28px] min-[1280px]:text-[34px]">
           {grantPct
             ? t.rich('programs.grantHead', {
                 pct: grantPct,

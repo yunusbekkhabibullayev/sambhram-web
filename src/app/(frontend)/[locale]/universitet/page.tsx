@@ -124,7 +124,7 @@ export default async function AboutPage({ params }: Props) {
                   <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                   {t('about.dAboutKicker')}
                 </span>
-                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.15] font-extrabold tracking-[-.02em] max-tab:font-bold text-ink">
+                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.15] font-bold tracking-[-.02em] text-ink">
                   {t('about.dAboutTitle')}
                 </h2>
               </div>
@@ -225,7 +225,7 @@ export default async function AboutPage({ params }: Props) {
                   <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                   {t('about.history')}
                 </span>
-                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.15] font-extrabold tracking-[-.02em] max-tab:font-bold text-ink">
+                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.15] font-bold tracking-[-.02em] text-ink">
                   {t('about.dHistTitle', { year: history[0].year ?? '' })}
                 </h2>
               </div>
@@ -294,7 +294,7 @@ export default async function AboutPage({ params }: Props) {
                   <span aria-hidden="true" className="h-0.5 w-7 bg-white/60" />
                   {t('about.dNumbersKicker')}
                 </span>
-                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.15] font-extrabold tracking-[-.02em] max-tab:font-bold text-white">
+                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.15] font-bold tracking-[-.02em] text-white">
                   {t('about.inNumbers')}
                 </h2>
               </div>
@@ -343,7 +343,7 @@ export default async function AboutPage({ params }: Props) {
                   {t('about.ourValues')}
                 </span>
               )}
-              <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.15] font-extrabold tracking-[-.02em] max-tab:font-bold text-ink">
+              <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.15] font-bold tracking-[-.02em] text-ink">
                 {a.values || t('about.ourValues')}
               </h2>
             </div>
@@ -360,7 +360,7 @@ export default async function AboutPage({ params }: Props) {
                     aria-hidden="true"
                     className="absolute -top-0.5 left-0 h-0.5 w-12 bg-accent"
                   />
-                  <h3 className="m-0 text-[26px] leading-[1.2] font-extrabold tracking-[-.015em] text-ink max-tab:text-xl max-tab:font-bold">
+                  <h3 className="m-0 text-[26px] leading-[1.2] font-bold tracking-[-.015em] text-ink max-tab:text-xl">
                     {v.title}
                   </h3>
                   {v.text && (
@@ -384,7 +384,7 @@ export default async function AboutPage({ params }: Props) {
                   <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                   {t('about.leadership')}
                 </span>
-                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.15] font-extrabold tracking-[-.02em] max-tab:font-bold text-ink">
+                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.15] font-bold tracking-[-.02em] text-ink">
                   {t('about.dLeadersTitle')}
                 </h2>
               </div>
@@ -413,7 +413,7 @@ export default async function AboutPage({ params }: Props) {
                   <span aria-hidden="true" className="h-0.5 w-7 bg-accent" />
                   {t('about.dDocsKicker')}
                 </span>
-                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.15] font-extrabold tracking-[-.02em] max-tab:font-bold text-ink">
+                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.15] font-bold tracking-[-.02em] text-ink">
                   {t('about.documents')}
                 </h2>
               </div>

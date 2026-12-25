@@ -84,7 +84,7 @@ export default async function AdmissionPage({ params }: Props) {
                   <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                     {t('admission.applyTag')}
                   </span>
-                  <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em] max-tab:font-bold">
+                  <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-bold tracking-[-.02em]">
                     {t('admission.steps')}
                   </h2>
                 </div>
@@ -105,7 +105,7 @@ export default async function AdmissionPage({ params }: Props) {
             >
               {dates.length > 0 && (
                 <div data-reveal className="flex flex-col gap-5">
-                  <h2 className="m-0 text-[28px] leading-[1.2] font-extrabold tracking-[-.015em] max-tab:font-bold">
+                  <h2 className="m-0 text-[28px] leading-[1.2] font-bold tracking-[-.015em]">
                     {t('admission.dates')}
                   </h2>
                   <dl className="m-0 border-b border-line">
@@ -128,7 +128,7 @@ export default async function AdmissionPage({ params }: Props) {
               )}
               {documents.length > 0 && (
                 <div data-reveal className="flex flex-col gap-5">
-                  <h2 className="m-0 text-[28px] leading-[1.2] font-extrabold tracking-[-.015em] max-tab:font-bold">
+                  <h2 className="m-0 text-[28px] leading-[1.2] font-bold tracking-[-.015em]">
                     {t('admission.documents')}
                   </h2>
                   <ul
@@ -176,7 +176,7 @@ export default async function AdmissionPage({ params }: Props) {
                 <span className="eyebrow mb-3 text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                   {t('home.faqEyebrow')}
                 </span>
-                <h2 className="m-0 mb-3 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em] max-tab:font-bold">
+                <h2 className="m-0 mb-3 text-[28px] tab:text-[40px] leading-[1.12] font-bold tracking-[-.02em]">
                   {t('admission.faq')}
                 </h2>
                 <p className="m-0 text-xl leading-[1.6] font-medium text-subtle max-tab:text-base max-tab:font-normal">

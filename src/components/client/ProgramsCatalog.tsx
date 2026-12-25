@@ -93,7 +93,7 @@ export function ProgramsCatalog({ rows, note }: { rows: CatalogRow[]; note?: str
         {groups.map((g) => (
           <section key={g.level} className="flex flex-col">
             <div className="flex items-baseline gap-3.5 px-7 pb-3.5 max-tab:px-0">
-              <h2 className="m-0 text-[28px] font-extrabold tracking-[-.015em] text-ink max-tab:font-bold">
+              <h2 className="m-0 text-[28px] font-bold tracking-[-.015em] text-ink">
                 {g.level === 'master' ? t('common.master') : t('common.bachelor')}
               </h2>
               <span className="text-[15px] font-semibold text-subtle max-tab:text-[13px]">

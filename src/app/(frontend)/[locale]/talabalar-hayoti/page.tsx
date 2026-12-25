@@ -225,7 +225,7 @@ export default async function LifePage({ params }: Props) {
                     <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                       {t('life.campusTag')}
                     </span>
-                    <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em] max-tab:font-bold">
+                    <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-bold tracking-[-.02em]">
                       {t('life.campus')}
                     </h2>
                     <p className="m-0 text-xl leading-[1.6] font-medium text-subtle max-tab:text-base max-tab:font-normal">
@@ -322,7 +322,7 @@ export default async function LifePage({ params }: Props) {
                 <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                   {t('life.clubsTag')}
                 </span>
-                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em] max-tab:font-bold">
+                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-bold tracking-[-.02em]">
                   {t('life.clubs')}
                 </h2>
                 <p className="m-0 text-xl leading-[1.6] font-medium text-subtle max-tab:text-base max-tab:font-normal">
@@ -382,7 +382,7 @@ export default async function LifePage({ params }: Props) {
                     <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                       {t('life.sportTag')}
                     </span>
-                    <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em] max-tab:font-bold">
+                    <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-bold tracking-[-.02em]">
                       {t('life.sportTitle')}
                     </h2>
                     <p className="m-0 text-xl leading-[1.6] font-medium text-subtle max-tab:text-base max-tab:font-normal">
@@ -463,7 +463,7 @@ export default async function LifePage({ params }: Props) {
                   <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                     {t('life.eventsTag')}
                   </span>
-                  <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-extrabold tracking-[-.02em] max-tab:font-bold">
+                  <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.12] font-bold tracking-[-.02em]">
                     {t('life.events')}
                   </h2>
                   <p className="m-0 text-xl leading-[1.6] font-medium text-subtle max-tab:text-base max-tab:font-normal">

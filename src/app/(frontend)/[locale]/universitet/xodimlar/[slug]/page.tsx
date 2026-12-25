@@ -244,7 +244,7 @@ export default async function StaffMemberPage({ params }: Props) {
           <div className="flex min-w-0 flex-col gap-12 lap:gap-[72px]">
             {d.bio?.length ? (
               <div className="flex flex-col gap-4 lap:gap-5">
-                <h2 className="m-0 text-[22px] leading-[1.2] font-extrabold tracking-[-.02em] max-tab:text-[28px] max-tab:font-bold lap:text-[28px]">
+                <h2 className="m-0 text-[22px] leading-[1.2] font-bold tracking-[-.02em] max-tab:text-[28px] lap:text-[28px]">
                   {t('staff.bio')}
                 </h2>
                 <BioText lines={d.bio.flatMap((p) => p[locale].split('\n'))} />
@@ -261,7 +261,7 @@ export default async function StaffMemberPage({ params }: Props) {
             {d.articles?.length ? (
               <div className="flex flex-col gap-4 lap:gap-6">
                 <div className="flex flex-wrap items-end justify-between gap-3">
-                  <h2 className="m-0 text-[22px] leading-[1.2] font-extrabold tracking-[-.02em] max-tab:text-[28px] max-tab:font-bold lap:text-[28px]">
+                  <h2 className="m-0 text-[22px] leading-[1.2] font-bold tracking-[-.02em] max-tab:text-[28px] lap:text-[28px]">
                     {t('staff.articles')}
                   </h2>
                   {scholar && (
@@ -306,7 +306,7 @@ export default async function StaffMemberPage({ params }: Props) {
 
             {career.length ? (
               <div className="flex flex-col gap-5 lap:gap-7">
-                <h2 className="m-0 text-[22px] leading-[1.2] font-extrabold tracking-[-.02em] max-tab:text-[28px] max-tab:font-bold lap:text-[28px]">
+                <h2 className="m-0 text-[22px] leading-[1.2] font-bold tracking-[-.02em] max-tab:text-[28px] lap:text-[28px]">
                   {t('staff.career')}
                 </h2>
                 <ol className="m-0 list-none p-0">
@@ -363,7 +363,7 @@ export default async function StaffMemberPage({ params }: Props) {
               <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                 {t('staff.colleaguesEyebrow')}
               </span>
-              <h2 className="m-0 text-[22px] leading-[1.2] font-extrabold tracking-[-.02em] max-tab:text-[28px] max-tab:font-bold lap:text-4xl">
+              <h2 className="m-0 text-[22px] leading-[1.2] font-bold tracking-[-.02em] max-tab:text-[28px] lap:text-4xl">
                 {t('staff.colleagues')}
               </h2>
             </div>

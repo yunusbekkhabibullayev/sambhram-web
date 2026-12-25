@@ -33,7 +33,7 @@ export function AdmissionSteps({
               {kicker}
             </span>
           )}
-          <h2 className="m-0 text-[28px] leading-[1.12] font-extrabold tracking-[-.02em] max-tab:font-bold tab:text-[40px]">
+          <h2 className="m-0 text-[28px] leading-[1.12] font-bold tracking-[-.02em] tab:text-[40px]">
             {title}
           </h2>
           {lead && (
