@@ -530,6 +530,7 @@
   },
   "library": {
     "metaTitle": "Information Resource Center",
+    "intro": "The Information Resource Center is a source of textbooks, study guides and academic literature for students and teachers. The digital library is available through the nurlib.uz system.",
     "open": "Go to nurlib.uz",
     "shelfTag": "Recommended",
     "shelfTitle": "Recommended programming books",

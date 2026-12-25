@@ -426,18 +426,24 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
       {/* Yillar shkalasi ("Universitet tarixi" vaqt chizig'i uslubida): har bir yil — bitta
           nuqta (bir yilda bir nechta kitob bo'lsa ham). O'tilgan yillar orasidagi chiziq qizil,
           tanlangan yildan keyingisi uzuq-uzuq va o'rtasida keyingi kitobgacha necha yil ekani yoziladi.
-          Telefonda faqat tanlangan yil yoziladi */}
-      <ol data-no-reveal="" className="relative m-0 mt-10 flex list-none p-0 pb-12 max-tab:mt-7">
+          Telefonda tanlangan yil nuqta tagida markazda, chetlarda esa birinchi va oxirgi yil yoziladi
+          (tanlangan yilga juda yaqin bo'lsa yashiriladi). */}
+      <ol
+        data-no-reveal=""
+        className="relative m-0 mt-10 flex list-none p-0 pb-12 max-tab:mt-8 max-tab:px-1"
+      >
         {years.map((y, k) => {
           const idx = books.flatMap((b, i) => (b.year === y ? [i] : []))
           const on = k === activeYear
           const last = k === years.length - 1
+          // Telefonda chetdagi yil yorlig'i: tanlangan yil yonida bo'lsa ustma-ust tushmasin
+          const edge = (k === 0 && activeYear > 1) || (last && activeYear < years.length - 2)
           return (
             <li key={y} className={`relative ${last ? 'flex-none' : 'flex-1'}`}>
               {!last && (
                 <span
                   aria-hidden="true"
-                  className={`absolute top-[11px] right-0 left-[11px] h-0.5 -translate-y-1/2 ${on ? 'bg-accent/35 tab:bg-transparent tab:bg-[repeating-linear-gradient(90deg,var(--color-accent)_0_6px,transparent_6px_12px)] tab:opacity-60' : k < activeYear ? 'bg-accent' : 'bg-accent/35'}`}
+                  className={`absolute top-[11px] right-0 left-[11px] h-0.5 -translate-y-1/2 ${on ? 'bg-[repeating-linear-gradient(90deg,var(--color-accent)_0_6px,transparent_6px_12px)] opacity-60 max-tab:bg-[repeating-linear-gradient(90deg,var(--color-accent)_0_4px,transparent_4px_8px)]' : k < activeYear ? 'bg-accent' : 'bg-accent/35'}`}
                 />
               )}
               {on && !last && (
@@ -458,12 +464,12 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
                 className="group relative flex size-[22px] items-center justify-center before:absolute before:-inset-[11px] before:content-['']"
               >
                 <span
-                  className={`rounded-full transition-all duration-300 ease-out ${on ? 'size-[22px] bg-accent shadow-[0_0_0_6px_#FDE3E7]' : 'size-3.5 border-[3px] border-accent bg-paper group-hover:bg-accent'}`}
+                  className={`rounded-full transition-all duration-300 ease-out ${on ? 'size-[22px] bg-accent shadow-[0_0_0_6px_#FDE3E7] max-tab:size-5 max-tab:shadow-[0_0_0_5px_#FDE3E7]' : `size-3.5 border-[3px] border-accent group-hover:bg-accent max-tab:size-3 max-tab:border-2 ${k < activeYear ? 'bg-paper max-tab:bg-accent' : 'bg-paper'}`}`}
                 />
               </button>
               <span
                 aria-hidden="true"
-                className={`absolute top-[38px] text-[15px] whitespace-nowrap tabular-nums transition-colors duration-300 ${last ? 'right-0' : 'left-0'} ${on ? 'font-bold text-accent' : 'font-medium text-subtle max-tab:hidden'}`}
+                className={`absolute top-[38px] text-[15px] whitespace-nowrap tabular-nums transition-colors duration-300 ${last ? 'right-0' : 'left-0'} ${on ? 'font-bold text-accent max-tab:top-9 max-tab:left-[11px] max-tab:-translate-x-1/2 max-tab:text-base' : `font-medium text-subtle max-tab:top-9 max-tab:text-xs ${edge ? '' : 'max-tab:hidden'}`}`}
               >
                 {y}
               </span>

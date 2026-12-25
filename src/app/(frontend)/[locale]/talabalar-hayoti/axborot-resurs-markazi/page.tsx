@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function LibraryPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
-  const [t, lib] = await Promise.all([getTranslations({ locale }), libraryOf(locale)])
+  const t = await getTranslations({ locale })
   const books = [...BOOKS]
     .sort((a, b) => a.year - b.year)
     .map((b) => ({ ...b, topicLabel: t(`library.topics.${b.topic}`) }))
@@ -59,7 +59,7 @@ export default async function LibraryPage({ params }: Props) {
               ]}
             />
             <AccentTitle parts={t.raw('titles.library')} />
-            {lib?.text && <p className="lead m-0 max-tab:text-base">{lib.text}</p>}
+            <p className="lead m-0 max-tab:text-base">{t('library.intro')}</p>
           </div>
           <a
             href={NURLIB}
