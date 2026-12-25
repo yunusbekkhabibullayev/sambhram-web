@@ -100,7 +100,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
   // Telefondagi yuqori panel oynalari: aloqa, til, maxsus imkoniyatlar
   const [pop, setPop] = useState<'info' | 'lang' | 'a11y' | null>(null)
   const [a11y, setA11yList] = useState<string[]>([])
-  // O'zbekcha sahifa doim yangi lotin alifbosida (oʻ→ó, gʻ→ǵ, sh→ş, ch→ç, ng→ñ).
+  // O'zbekcha sahifa doim yangi lotin alifbosida (oʻ→ö, gʻ→ğ, sh→ş, ch→ç).
   // Til almashganda asl matn qaytadi
   useEffect(() => {
     if (locale !== 'uz') return

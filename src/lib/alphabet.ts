@@ -1,7 +1,7 @@
 /**
  * Yangi o'zbek lotin alifbosi: o'zbekcha sahifada doim yoqilgan (Header).
  *
- * Sahifadagi matn brauzerda almashtiriladi: oʻ → ó, gʻ → ǵ, sh → ş, ch → ç, ng → ñ.
+ * Sahifadagi matn brauzerda almashtiriladi: oʻ → ö, gʻ → ğ, sh → ş, ch → ç (ng o'zgarmaydi).
  * Asl matn eslab qolinadi, boshqa tilga o'tilganda aynan o'zi qaytariladi. Sahifa almashganda yoki
  * React matnni yangilaganda (MutationObserver) yangi matn ham darhol almashtiriladi.
  *
@@ -9,7 +9,7 @@
  * va boshqa tildagi (`lang="en"` kabi) elementlar — masalan, inglizcha kitob nomlari.
  */
 
-const OG: Record<string, string> = { o: 'ó', O: 'Ó', g: 'ǵ', G: 'Ǵ' }
+const OG: Record<string, string> = { o: 'ö', O: 'Ö', g: 'ğ', G: 'Ğ' }
 
 export function toNewAlphabet(text: string): string {
   return text
@@ -18,12 +18,10 @@ export function toNewAlphabet(text: string): string {
     .replace(/S[hH]/g, 'Ş')
     .replace(/ch/g, 'ç')
     .replace(/C[hH]/g, 'Ç')
-    .replace(/ng/g, 'ñ')
-    .replace(/N[gG]/g, 'Ñ')
 }
 
 /** Tez tekshiruv: almashtiriladigan harf birikmasi bormi */
-const HAS = /[OoGg][ʻ‘'`’]|[SsCc][hH]|[Nn][gG]/
+const HAS = /[OoGg][ʻ‘'`’]|[SsCc][hH]/
 
 const SKIP_TAGS = new Set([
   'SCRIPT',
