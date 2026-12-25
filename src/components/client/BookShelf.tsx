@@ -426,7 +426,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
           onClick={() => go(active - 1)}
           disabled={active === 0}
           aria-label={labels.prev}
-          className="flex size-12 shrink-0 items-center justify-center rounded-full border border-line bg-paper text-ink transition-[color,border-color,box-shadow,transform] duration-150 hover:border-accent hover:text-accent hover:shadow-(--shadow-1) active:scale-[.94] disabled:opacity-35 disabled:hover:border-line disabled:hover:text-ink disabled:hover:shadow-none disabled:active:scale-100"
+          className="arrow-btn size-12"
         >
           <ChevronLeft size={20} />
         </button>
@@ -452,7 +452,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
           onClick={() => go(active + 1)}
           disabled={active === books.length - 1}
           aria-label={labels.next}
-          className="flex size-12 shrink-0 items-center justify-center rounded-full border border-line bg-paper text-ink transition-[color,border-color,box-shadow,transform] duration-150 hover:border-accent hover:text-accent hover:shadow-(--shadow-1) active:scale-[.94] disabled:opacity-35 disabled:hover:border-line disabled:hover:text-ink disabled:hover:shadow-none disabled:active:scale-100"
+          className="arrow-btn size-12"
         >
           <ChevronRight size={20} />
         </button>
@@ -584,7 +584,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
                   onClick={() => go(active - 1)}
                   disabled={active === 0}
                   aria-label={labels.prev}
-                  className="flex size-11 items-center justify-center rounded-full border border-line bg-paper text-ink transition-[color,border-color,box-shadow,transform] duration-150 hover:border-accent hover:text-accent hover:shadow-(--shadow-1) active:scale-[.94] disabled:opacity-35 disabled:hover:border-line disabled:hover:text-ink disabled:hover:shadow-none disabled:active:scale-100"
+                  className="arrow-btn size-11"
                 >
                   <ChevronLeft size={18} />
                 </button>
@@ -596,7 +596,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
                   onClick={() => go(active + 1)}
                   disabled={active === books.length - 1}
                   aria-label={labels.next}
-                  className="flex size-11 items-center justify-center rounded-full border border-line bg-paper text-ink transition-[color,border-color,box-shadow,transform] duration-150 hover:border-accent hover:text-accent hover:shadow-(--shadow-1) active:scale-[.94] disabled:opacity-35 disabled:hover:border-line disabled:hover:text-ink disabled:hover:shadow-none disabled:active:scale-100"
+                  className="arrow-btn size-11"
                 >
                   <ChevronRight size={18} />
                 </button>
@@ -685,7 +685,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
                 onClick={() => go(active - 1)}
                 disabled={active === 0}
                 aria-label={labels.prev}
-                className="keep-bg flex size-[52px] shrink-0 items-center justify-center rounded-full border border-line bg-paper text-ink disabled:opacity-35"
+                className="keep-bg arrow-btn size-[52px]"
               >
                 <ChevronLeft size={20} />
               </button>
@@ -703,7 +703,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
                 onClick={() => go(active + 1)}
                 disabled={active === books.length - 1}
                 aria-label={labels.next}
-                className="keep-bg flex size-[52px] shrink-0 items-center justify-center rounded-full border border-line bg-paper text-ink disabled:opacity-35"
+                className="keep-bg arrow-btn size-[52px]"
               >
                 <ChevronRight size={20} />
               </button>

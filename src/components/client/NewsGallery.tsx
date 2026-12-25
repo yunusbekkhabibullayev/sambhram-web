@@ -46,7 +46,7 @@ export function NewsGallery({ images }: { images: GalleryImage[] }) {
               type="button"
               onClick={() => go(-1)}
               aria-label={t('prevPhoto')}
-              className="absolute top-1/2 left-3 flex size-11 max-tab:left-2.5 max-tab:size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[10px] bg-grad text-white shadow-[0_6px_14px_rgba(143,15,34,.35)] transition-[scale,filter] duration-150 active:scale-[0.94] active:brightness-90 [@media(hover:hover)]:hover:brightness-110"
+              className="arrow-btn absolute top-1/2 left-3 size-12 -translate-y-1/2 shadow-md max-tab:left-2.5 max-tab:size-10"
             >
               <ChevronLeft size={20} />
             </button>
@@ -54,7 +54,7 @@ export function NewsGallery({ images }: { images: GalleryImage[] }) {
               type="button"
               onClick={() => go(1)}
               aria-label={t('nextPhoto')}
-              className="absolute top-1/2 right-3 flex size-11 max-tab:right-2.5 max-tab:size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[10px] bg-grad text-white shadow-[0_6px_14px_rgba(143,15,34,.35)] transition-[scale,filter] duration-150 active:scale-[0.94] active:brightness-90 [@media(hover:hover)]:hover:brightness-110"
+              className="arrow-btn absolute top-1/2 right-3 size-12 -translate-y-1/2 shadow-md max-tab:right-2.5 max-tab:size-10"
             >
               <ChevronRight size={20} />
             </button>

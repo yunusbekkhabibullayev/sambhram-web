@@ -472,6 +472,10 @@ html[data-a11y~='contrast'] .phd {
   .h2 {
     @apply m-0 text-[28px] leading-[1.2] font-bold tab:text-[32px] lap:text-[40px];
   }
+  /* Oldinga/orqaga strelka tugmasi: oq doira, qizil chegara va strelka; ustida qizil gradient */
+  .arrow-btn {
+    @apply flex flex-none cursor-pointer items-center justify-center rounded-full border-[1.5px] border-accent bg-paper text-accent transition-[color,background-color,scale] duration-150 ease-out hover:bg-grad hover:text-white active:scale-[0.96] disabled:cursor-default disabled:opacity-40 disabled:hover:bg-paper disabled:hover:text-accent disabled:active:scale-100;
+  }
   .h2s {
     @apply m-0 text-[26px] leading-[1.2] font-bold tab:text-[30px] lap:text-[36px];
   }
