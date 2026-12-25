@@ -214,6 +214,54 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
     }
   }, [])
 
+  // Har bir kitobning o'z havolasi bor (?kitob=id): ulashsa bo'ladi, brauzerdagi "Orqaga" javonga
+  // qaytaradi. Ochilganda tarixga yozuv qo'shiladi, tafsilotda kitob almashsa — o'sha yozuv yangilanadi
+  const urlFor = (id: string | null) => {
+    const u = new URL(window.location.href)
+    if (id) u.searchParams.set('kitob', id)
+    else u.searchParams.delete('kitob')
+    return `${u.pathname}${u.search}${u.hash}`
+  }
+  const openDetail = () => {
+    setOpen(true)
+    window.history.pushState({ kitob: true }, '', urlFor(books[active].id))
+  }
+  // Tugma yoki Esc bilan yopish: o'zimiz qo'shgan yozuv bo'lsa — "Orqaga" (popstate yopadi),
+  // havola orqali to'g'ridan-to'g'ri kirilgan bo'lsa — manzildan ?kitob olib tashlanadi
+  const requestClose = useCallback(() => {
+    if ((window.history.state as { kitob?: boolean } | null)?.kitob) window.history.back()
+    else {
+      window.history.replaceState(window.history.state, '', urlFor(null))
+      close()
+    }
+  }, [close])
+  useEffect(() => {
+    const sync = () => {
+      const id = new URLSearchParams(window.location.search).get('kitob')
+      const i = id ? books.findIndex((b) => b.id === id) : -1
+      if (i >= 0) {
+        setActive(i)
+        setOpen(true)
+      } else close()
+    }
+    // Havola bilan kirilganda kitob darhol ochiladi (gidratsiyadan keyin)
+    const raf = requestAnimationFrame(() => {
+      if (new URLSearchParams(window.location.search).get('kitob')) sync()
+    })
+    window.addEventListener('popstate', sync)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('popstate', sync)
+    }
+  }, [books, close])
+  useEffect(() => {
+    if (!open) return
+    const id = books[active]?.id
+    if (id && new URLSearchParams(window.location.search).get('kitob') !== id) {
+      window.history.replaceState(window.history.state, '', urlFor(id))
+    }
+  }, [open, active, books])
+
   // Ochish: oq panel markazdagi kitob o'rnidan kattalashib butun javonni yopadi,
   // so'ng muqova o'ngdan, matn chapdan navbat bilan suzib chiqadi
   useLayoutEffect(() => {
@@ -262,10 +310,10 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
     else if (wasOpen.current) centerBtn.current?.focus()
     wasOpen.current = open
     if (!open) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close()
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && requestClose()
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [open, close])
+  }, [open, requestClose])
 
   // To'liq ekranli oyna ochiq paytda: orqadagi sahifa scroll bo'lmaydi va undagi elementlar
   // fokuslanmaydi (inert) — oynadan ota elementlargacha har bir qavatdagi qo'shnilar o'chiriladi
@@ -385,7 +433,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
               aria-label={center ? `${b.title} — ${b.authors}. ${labels.details}` : b.title}
               onClick={() => {
                 if (drag.current?.moved) return
-                if (center) setOpen(true)
+                if (center) openDetail()
                 else go(i)
               }}
               className="group absolute left-1/2 cursor-pointer [transform-style:preserve-3d] [transition:transform_700ms_var(--ease-out-soft),opacity_700ms_var(--ease-out-soft),translate_200ms_var(--ease-out-soft)] motion-reduce:transition-none [@media(hover:hover)]:hover:-translate-y-1.5 focus-visible:outline-none [&:focus-visible>.front]:outline-3 [&:focus-visible>.front]:outline-offset-4 [&:focus-visible>.front]:outline-accent"
@@ -460,7 +508,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
       <p className="mt-3 mb-0 text-center text-sm text-subtle">
         <button
           type="button"
-          onClick={() => setOpen(true)}
+          onClick={openDetail}
           className="-my-3 py-3 font-bold text-accent underline-offset-4 hover:underline"
         >
           {labels.details}
@@ -572,7 +620,12 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
                   {labels.open}
                   <ArrowUpRight size={18} />
                 </a>
-                <button ref={backBtn} type="button" onClick={close} className="btn btn-outline">
+                <button
+                  ref={backBtn}
+                  type="button"
+                  onClick={requestClose}
+                  className="btn btn-outline"
+                >
                   <ChevronLeft size={18} />
                   {labels.back}
                 </button>
@@ -618,7 +671,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
               <button
                 ref={phoneBack}
                 type="button"
-                onClick={close}
+                onClick={requestClose}
                 aria-label={labels.back}
                 className="keep-bg flex size-11 items-center justify-center rounded-full bg-soft text-ink"
               >

@@ -1,7 +1,8 @@
 /**
  * Yangi o'zbek lotin alifbosi: o'zbekcha sahifada doim yoqilgan (Header).
  *
- * Sahifadagi matn brauzerda almashtiriladi: oʻ → ö, gʻ → ğ, sh → ş, ch → ç (ng o'zgarmaydi).
+ * Sahifadagi matn brauzerda almashtiriladi: oʻ → ö, gʻ → ğ, sh → ş, ch → ç (ng o'zgarmaydi),
+ * qo'shtirnoq “…” → «…».
  * Asl matn eslab qolinadi, boshqa tilga o'tilganda aynan o'zi qaytariladi. Sahifa almashganda yoki
  * React matnni yangilaganda (MutationObserver) yangi matn ham darhol almashtiriladi.
  *
@@ -11,20 +12,69 @@
 
 const OG: Record<string, string> = { o: 'ö', O: 'Ö', g: 'ğ', G: 'Ğ' }
 
+/**
+ * Chet tilidagi so'z va nomlar (B.Tech, Machine, Research, Shinawatra, Venkatesh) almashtirilmaydi.
+ * O'zbek lotin yozuvida w, th, ph va "h" dan boshqa harf oldidagi c uchramaydi; qolganlari ro'yxatda.
+ */
+const FOREIGN = /[Ww]|[Tt]h|[Pp]h|[Cc](?![Hh])/
+const FOREIGN_WORDS =
+  /^(?:i?tech|school|scholar|schedule|machine|research|venkatesh|exchange|english|bachelor|fashion|cash|chat|chip|check|chess|teacher|search|share|leadership|show|shop|flash|fresh|push|dashboard)/i
+
+const isForeign = (word: string) =>
+  FOREIGN.test(word) || FOREIGN_WORDS.test(word.replace(/^[^A-Za-z]+/, ''))
+
+function convertWord(word: string): string {
+  return word
+    .replace(/([OoGg])[ʻ‘'`’]/g, (_, c: string) => OG[c])
+    .replace(/sh/g, 'ş')
+    .replace(/S[hH]/g, 'Ş')
+    .replace(/ch/g, 'ç')
+    .replace(/C[hH]/g, 'Ç')
+}
+
 export function toNewAlphabet(text: string): string {
+  // So'zma-so'z: har bir so'z alohida tekshiriladi (iTechArt kabi aralash yozuvlar ham butunligicha)
   return (
     text
-      .replace(/([OoGg])[ʻ‘'`’]/g, (_, c: string) => OG[c])
-      .replace(/sh/g, 'ş')
-      .replace(/S[hH]/g, 'Ş')
-      // "sch" o'zbekchada uchramaydi — inglizcha so'zlar (School) buzilmasin
-      .replace(/(?<![Ss])ch/g, 'ç')
-      .replace(/(?<![Ss])C[hH]/g, 'Ç')
+      .replace(/[A-Za-z][A-Za-zʻ‘'`’]*/g, (w) => (isForeign(w) ? w : convertWord(w)))
+      // Qo'shtirnoq o'zbekcha uslubda: “Rektor kubogi” / "Rektor kubogi" → «Rektor kubogi»
+      .replace(/[“"„]([^“”"„\n]+?)[”"“]/g, '«$1»')
   )
 }
 
+/**
+ * Qidiruv uchun: yangi harflar eski yozuvga qaytariladi va tutuq belgisining har xil shakllari
+ * bilan variantlar beriladi (bazada matn eski alifboda, foydalanuvchi esa ekranda yangisini ko'radi).
+ */
+export function searchVariants(query: string): string[] {
+  const APOS = ['‘', "'", 'ʻ', '’']
+  const base = query
+    .replace(/ö/g, 'o\u0000')
+    .replace(/Ö/g, 'O\u0000')
+    .replace(/ğ/g, 'g\u0000')
+    .replace(/Ğ/g, 'G\u0000')
+    .replace(/ş/g, 'sh')
+    .replace(/Ş/g, 'Sh')
+    .replace(/ç/g, 'ch')
+    .replace(/Ç/g, 'Ch')
+    .replace(/[ʻ‘'`’]/g, '\u0000')
+  if (!base.includes('\u0000')) return base === query ? [query] : [query, base]
+  return [...new Set([query, ...APOS.map((a) => base.replaceAll('\u0000', a))])]
+}
+
+/** Mijoz tomonidagi filtr uchun: matn va so'rov bir xil (eski, kichik harfli) ko'rinishga keltiriladi */
+export function foldUz(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[ʻ‘`’]/g, "'")
+    .replace(/ö/g, "o'")
+    .replace(/ğ/g, "g'")
+    .replace(/ş/g, 'sh')
+    .replace(/ç/g, 'ch')
+}
+
 /** Tez tekshiruv: almashtiriladigan harf birikmasi bormi */
-const HAS = /[OoGg][ʻ‘'`’]|[SsCc][hH]/
+const HAS = /[OoGg][ʻ‘'`’]|[SsCc][hH]|[“"„]/
 
 const SKIP_TAGS = new Set([
   'SCRIPT',

@@ -6,6 +6,7 @@ import { CmsImage, PageHero } from '@/components/ui'
 import { STAFF, staffSlug } from '@/data/staff'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
+import { foldUz, searchVariants } from '@/lib/alphabet'
 import { list } from '@/lib/cms'
 import { cleanTitle, shortDate } from '@/lib/format'
 import { alternates } from '@/lib/seo'
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const PER_PAGE = 10
 
 /** Solishtirish uchun: kichik harf, tutuq belgisi, nuqta, bo'shliq va chiziqchasiz ("B.Tech IT" → "btechit") */
-const norm = (v?: string | null) => (v ?? '').toLowerCase().replace(/[‘’'`ʻʼ.\s-]/g, '')
+const norm = (v?: string | null) => foldUz(v ?? '').replace(/[‘’'`ʻʼ.\s-]/g, '')
 
 /** Qidiruv indeksida yo'q bo'limlar: yo'nalish kodi, professor-o'qituvchilar va rahbariyat */
 type Extra = { key: string; href: string; type: string; title: string; sub?: string }
@@ -54,7 +55,8 @@ export default async function SearchPage({ params, searchParams }: Props) {
   const found =
     q.length >= 2
       ? await list('search', locale, {
-          where: { title: { like: q } },
+          // Yangi alifboda yozilgan so'rov ham (öqituvçi → o‘qituvchi) topiladi
+          where: { or: searchVariants(q).map((v) => ({ title: { like: v } })) },
           sort: '-priority',
           limit: PER_PAGE,
           page,

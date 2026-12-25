@@ -5,6 +5,7 @@ import { useMemo, useRef, useState } from 'react'
 
 import { SearchIcon } from '@/components/icons'
 import { Link } from '@/i18n/navigation'
+import { foldUz } from '@/lib/alphabet'
 
 export type StaffCard = {
   name: string
@@ -39,11 +40,12 @@ export function StaffDirectory({ items, labels }: { items: StaffCard[]; labels: 
   const [page, setPage] = useState(1)
   const top = useRef<HTMLDivElement>(null)
   const shown = useMemo(() => {
-    const s = q.trim().toLowerCase()
+    // Yangi alifboda yozilgan so'rov ham topiladi: ikkala tomon bir xil ko'rinishga keltiriladi
+    const s = foldUz(q.trim())
     return items.filter(
       (x) =>
         (group === 'all' || x.group === group) &&
-        (!s || `${x.name} ${x.meta} ${x.dept}`.toLowerCase().includes(s)),
+        (!s || foldUz(`${x.name} ${x.meta} ${x.dept}`).includes(s)),
     )
   }, [items, group, q])
   const total = Math.max(1, Math.ceil(shown.length / PER_PAGE))

@@ -160,6 +160,8 @@ export function VideoReels({
                 key={`${r.id}-${i}`}
                 className="flex-none pr-3 tab:pr-5"
                 aria-hidden={i >= items.length || undefined}
+                // Takror nusxadagi videolarga Tab bilan o'tilmaydi
+                inert={i >= items.length || undefined}
               >
                 <button
                   type="button"

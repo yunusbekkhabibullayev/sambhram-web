@@ -156,8 +156,10 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
             type="button"
             role="switch"
             aria-checked={on}
+            // Odatiy ko'rinish allaqachon yoniq bo'lsa, uni o'chirib bo'lmaydi — ekran o'quvchiga ham aytiladi
+            aria-disabled={(m === 'default' && on) || undefined}
             onClick={() => (m === 'default' ? !on && toggleA11y('') : toggleA11y(m))}
-            className={`flex min-h-12 w-full cursor-pointer items-center gap-3 px-1 text-left ${n < 2 ? 'border-b border-line2' : ''}`}
+            className={`flex min-h-12 w-full items-center ${m === 'default' && on ? 'cursor-default' : 'cursor-pointer'} gap-3 px-1 text-left ${n < 2 ? 'border-b border-line2' : ''}`}
           >
             <span className="flex size-[34px] flex-none items-center justify-center rounded-[10px] bg-tint font-bold text-accent">
               {m === 'large' ? (

@@ -156,12 +156,15 @@ function Row({
             ref={copy === 0 ? setRef : undefined}
             aria-label={copy === 0 ? label : undefined}
             aria-hidden={copy === 1 || undefined}
+            // Takror nusxadagi havolalarga Tab bilan o'tilmaydi
+            inert={copy === 1 || undefined}
             className="m-0 flex list-none p-0"
           >
             {set.map((p, n) => (
               <li
                 key={n}
                 aria-hidden={(copy === 0 && n >= items.length) || undefined}
+                inert={(copy === 0 && n >= items.length) || undefined}
                 className={`flex flex-none items-center py-1 ${logos ? 'pr-16' : 'pr-4'}`}
               >
                 {logos ? <LogoMark p={p} /> : <Logo p={p} />}

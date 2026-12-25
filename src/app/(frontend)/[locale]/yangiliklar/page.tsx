@@ -8,6 +8,7 @@ import { CmsImage, PageHero, SmartLink } from '@/components/ui'
 import { NEWS_CATEGORIES } from '@/collections/content'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
+import { searchVariants } from '@/lib/alphabet'
 import { getGlobal, list } from '@/lib/cms'
 import { cleanTitle, shortDate } from '@/lib/format'
 import { toNewsItem } from '@/lib/mappers'
@@ -52,7 +53,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
       and: [
         published,
         ...(cat ? [{ category: { equals: cat } }] : []),
-        ...(q ? [{ title: { like: q } }] : []),
+        ...(q ? [{ or: searchVariants(q).map((v) => ({ title: { like: v } })) }] : []),
         ...(year
           ? [
               { publishedAt: { greater_than_equal: `${year}-01-01T00:00:00.000Z` } },

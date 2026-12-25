@@ -12,7 +12,7 @@ import { HeroSlider } from '@/components/HeroSlider'
 
 import { ApplySection } from '@/components/ApplySection'
 import { JsonLd } from '@/components/JsonLd'
-import { ArrowRight, PhoneIcon } from '@/components/icons'
+import { ArrowRight, ArrowUpRight, PhoneIcon } from '@/components/icons'
 import { CmsImage } from '@/components/ui'
 import { testimonials } from '@/data/testimonials'
 import { Link } from '@/i18n/navigation'
@@ -666,8 +666,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   rel="noopener noreferrer"
                   className="group self-start"
                 >
-                  <p className="m-0 max-w-[46ch] text-[15px] leading-relaxed text-pretty text-muted transition-colors duration-150 group-hover:text-ink">
+                  {/* Butun izoh kanalga havola: oxiridagi qizil ↗ belgisi va ustiga kelganda tagiga chiziq */}
+                  <p className="m-0 max-w-[46ch] text-left! text-[15px] leading-relaxed text-pretty text-muted underline-offset-4 transition-colors duration-150 group-hover:text-ink group-hover:underline">
                     {t('home.reelsNote')}
+                    <ArrowUpRight
+                      size={15}
+                      aria-hidden="true"
+                      className="ml-1 inline-block -translate-y-px align-middle text-accent transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
                   </p>
                 </a>
               ) : null
