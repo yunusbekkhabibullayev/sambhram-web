@@ -219,7 +219,7 @@ export default async function ContactPage({ params }: Props) {
                 </p>
               </div>
               {/* Manzil katta harfda: ko'cha va uy qizil */}
-              <p className="m-0 text-left text-[24px] leading-[1.3] font-extrabold tracking-[-.015em] text-pretty text-ink [hyphens:none] tab:text-[30px] max-tab:text-left! max-tab:text-xl max-tab:font-bold">
+              <p className="m-0 text-left text-[24px] leading-[1.3] font-bold tracking-[-.015em] text-pretty text-ink [hyphens:none] tab:text-[30px] max-tab:text-left! max-tab:text-xl">
                 <span className="sr-only">{t('contact.address')}: </span>
                 {addressHead}
                 <span className="text-grad">{addressTail}</span>

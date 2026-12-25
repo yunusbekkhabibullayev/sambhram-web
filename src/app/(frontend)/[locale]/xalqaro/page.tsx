@@ -426,7 +426,7 @@ export default async function InternationalPage({ params }: Props) {
                       <span className="text-sm font-semibold text-subtle max-tab:text-[13px]">
                         {lead.date}
                       </span>
-                      <h3 className="m-0 line-clamp-3 text-[28px] leading-[1.25] font-extrabold tracking-[-.01em] max-tab:text-xl max-tab:font-bold tab:max-lap:text-2xl transition-colors duration-150 ease-out group-hover:text-grad">
+                      <h3 className="m-0 line-clamp-3 text-[28px] leading-[1.25] font-bold tracking-[-.01em] max-tab:text-xl tab:max-lap:text-2xl transition-colors duration-150 ease-out group-hover:text-grad">
                         {lead.title}
                       </h3>
                       {lead.excerpt && (

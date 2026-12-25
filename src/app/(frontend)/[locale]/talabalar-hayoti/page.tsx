@@ -112,7 +112,7 @@ export default async function LifePage({ params }: Props) {
                             className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgba(10,10,11,.78),rgba(10,10,11,.25)_50%,rgba(10,10,11,0))]"
                           />
                           <span className="absolute inset-x-8 bottom-7 flex flex-col gap-2.5 text-white max-tab:inset-x-5 max-tab:bottom-5">
-                            <span className="line-clamp-2 text-[32px] leading-[1.2] font-extrabold tracking-[-.015em] max-tab:text-xl">
+                            <span className="line-clamp-2 text-[32px] leading-[1.2] font-bold tracking-[-.015em] max-tab:text-xl">
                               {hero.title}
                             </span>
                             <span className="inline-flex items-center gap-1.5 text-[15px] font-bold text-white/90">
@@ -412,7 +412,7 @@ export default async function LifePage({ params }: Props) {
                       <span className="text-sm font-semibold text-subtle max-tab:text-[13px]">
                         {lead.date}
                       </span>
-                      <h3 className="m-0 line-clamp-3 text-[28px] leading-[1.25] font-extrabold tracking-[-.01em] max-tab:text-xl max-tab:font-bold tab:max-lap:text-2xl transition-colors duration-150 ease-out group-hover:text-grad">
+                      <h3 className="m-0 line-clamp-3 text-[28px] leading-[1.25] font-bold tracking-[-.01em] max-tab:text-xl tab:max-lap:text-2xl transition-colors duration-150 ease-out group-hover:text-grad">
                         {lead.title}
                       </h3>
                       {lead.excerpt && (
