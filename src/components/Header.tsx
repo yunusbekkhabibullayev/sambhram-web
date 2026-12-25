@@ -135,50 +135,59 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
   const toggleA11y = (m: string) => {
     const next = !m ? [] : a11y.includes(m) ? a11y.filter((x) => x !== m) : [...a11y, m]
     setA11yList(next)
-    setA11y(next.join(' '))
+    // Sahifa birdan sakrab o'zgarmasin: brauzer qo'llasa eski va yangi ko'rinish yumshoq almashadi
+    const apply = () => setA11y(next.join(' '))
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown }
+    if (doc.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      doc.startViewTransition(apply)
+    } else apply()
   }
 
   // Maxsus imkoniyatlar: katta shrift, kontrast — bir xil tugmali qatorlar
   // (telefon yuqori paneli va kompyuter menyusida bir xil)
   const a11yRows = (
     <>
-      {(['large', 'contrast'] as const).map((m) => {
-        const on = a11y.includes(m)
+      {(['large', 'contrast', 'default'] as const).map((m, n) => {
+        // "Odatiy ko'rinish" hech qaysi rejim yoqilmaganda yoniq; bosilsa hammasi o'chadi
+        const on = m === 'default' ? a11y.length === 0 : a11y.includes(m)
         return (
           <button
             key={m}
             type="button"
             role="switch"
             aria-checked={on}
-            onClick={() => toggleA11y(m)}
-            className="flex min-h-12 w-full cursor-pointer items-center gap-3 border-b border-line2 px-1 text-left"
+            onClick={() => (m === 'default' ? !on && toggleA11y('') : toggleA11y(m))}
+            className={`flex min-h-12 w-full cursor-pointer items-center gap-3 px-1 text-left ${n < 2 ? 'border-b border-line2' : ''}`}
           >
             <span className="flex size-[34px] flex-none items-center justify-center rounded-[10px] bg-tint font-bold text-accent">
               {m === 'large' ? (
                 <span className="text-grad text-[13px]">A+</span>
-              ) : (
+              ) : m === 'contrast' ? (
                 <ContrastIcon size={18} />
+              ) : (
+                <EyeIcon size={18} />
               )}
             </span>
             <span className="flex-1 text-sm font-semibold text-ink">
-              {m === 'large' ? t('header.a11yLarge') : t('header.a11yContrast')}
+              {m === 'large'
+                ? t('header.a11yLarge')
+                : m === 'contrast'
+                  ? t('header.a11yContrast')
+                  : t('header.a11yReset')}
             </span>
-            {/* O'chiq holatda iz aniq kulrang — oq doiracha ko'rinib turadi */}
-            <span
-              className={`flex h-6 w-10 flex-none rounded-full p-[3px] transition-colors duration-200 ${on ? 'justify-end bg-grad' : 'justify-start bg-subtle/45'}`}
-            >
-              <span className="size-[18px] rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,.25)]" />
+            {/* O'lchamlar px da: brauzer shrifti kichik bo'lsa ham doiracha izdan chiqmaydi.
+              Doiracha suriladi, qizil fon asta paydo bo'ladi */}
+            <span className="relative h-[24px] w-[40px] flex-none overflow-hidden rounded-full bg-subtle/45">
+              <span
+                className={`absolute inset-0 bg-grad transition-opacity duration-200 ease-out ${on ? 'opacity-100' : 'opacity-0'}`}
+              />
+              <span
+                className={`absolute top-[3px] left-[3px] size-[18px] rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,.25)] transition-transform duration-200 ease-out ${on ? 'translate-x-[16px]' : 'translate-x-0'}`}
+              />
             </span>
           </button>
         )
       })}
-      <button
-        type="button"
-        onClick={() => toggleA11y('')}
-        className="press mt-2 h-[42px] cursor-pointer rounded-[10px] bg-soft text-sm font-bold text-body"
-      >
-        {t('header.a11yReset')}
-      </button>
     </>
   )
 
