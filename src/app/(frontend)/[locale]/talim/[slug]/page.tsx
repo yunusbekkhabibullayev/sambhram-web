@@ -201,29 +201,33 @@ export default async function ProgramPage({ params }: Props) {
             </nav>
           </section>
 
-          <div>
-            <div className="flex max-w-[880px] min-w-0 flex-col gap-12 pt-12">
-              <section id="d-about" className="flex scroll-mt-6 flex-col gap-4">
+          <div className="flex flex-col gap-12 pt-12">
+            {/* Kompyuter: chapda dastur matni, o'ngda (bo'sh joyda) "Nimalarni o'rganasiz" kartasi */}
+            <div className="grid items-start gap-12 lap:grid-cols-[minmax(0,1fr)_380px] lap:gap-16">
+              <section id="d-about" className="flex max-w-[760px] scroll-mt-6 flex-col gap-4">
                 <h2 className="m-0 text-[28px] font-bold tracking-[-.015em] text-ink">
                   {t('program.about')}
                 </h2>
                 <RichText
                   data={p.description}
-                  className="prose-uz [&_p]:text-[17px] [&_p+p]:mt-4"
+                  className="prose-uz [&_p]:text-left! [&_p]:text-[17px] [&_p+p]:mt-4"
                 />
               </section>
               {!!p.skills?.length && (
-                <section id="d-learn" className="flex scroll-mt-6 flex-col gap-[18px]">
-                  <h2 className="m-0 text-[28px] font-bold tracking-[-.015em] text-ink">
+                <section
+                  id="d-learn"
+                  className="keep-bg flex scroll-mt-6 flex-col gap-3 rounded-[10px] border border-line bg-paper px-8 pt-7 pb-5 max-tab:px-5 max-tab:pt-5 max-tab:pb-4 lap:sticky lap:top-6"
+                >
+                  <h2 className="m-0 text-2xl font-bold tracking-[-.015em] text-ink">
                     {t('program.learn')}
                   </h2>
-                  <ul className="m-0 grid list-none grid-cols-2 gap-x-7 gap-y-4 p-0 max-tab:grid-cols-1 max-tab:gap-y-3">
+                  <ul className="m-0 list-none border-b border-line p-0">
                     {p.skills.map((s, i) => (
                       <li
                         key={s.id ?? i}
-                        className="flex items-center gap-3 text-[17px] font-semibold text-ink max-tab:items-start max-tab:text-base"
+                        className="flex items-start gap-3 border-t border-line py-2.5 text-base leading-snug font-semibold text-ink"
                       >
-                        <span className="check-dot">
+                        <span className="check-dot mt-px">
                           <CheckIcon />
                         </span>
                         {s.text}
@@ -232,6 +236,8 @@ export default async function ProgramPage({ params }: Props) {
                   </ul>
                 </section>
               )}
+            </div>
+            <div className="flex max-w-[880px] min-w-0 flex-col gap-12">
               {!!p.careers?.length && (
                 <section id="d-careers" className="flex scroll-mt-6 flex-col gap-[18px]">
                   <h2 className="m-0 text-[28px] font-bold tracking-[-.015em] text-ink">
@@ -290,7 +296,7 @@ export default async function ProgramPage({ params }: Props) {
                             {x.degree}
                           </span>
                           <span
-                            className={`rounded-full px-2.5 py-[5px] text-[13px] font-bold ${master ? 'bg-accent/8' : 'bg-soft text-muted'}`}
+                            className={`rounded-md px-2.5 py-[5px] text-[13px] font-bold ${master ? 'bg-accent/8' : 'bg-soft text-muted'}`}
                           >
                             <span className={master ? 'text-grad' : ''}>
                               {master ? t('common.master') : t('common.bachelor')}

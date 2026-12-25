@@ -290,11 +290,12 @@ html[data-a11y~='contrast'] .phd {
   }
   /* Ro'yxatlardagi belgi (✓): butun saytda bitta ko'rinish — och pushti doira, qizil belgi */
   .check-dot {
-    @apply flex size-6 flex-none items-center justify-center rounded-full bg-tint text-accent;
+    @apply flex size-[22px] flex-none items-center justify-center rounded-full bg-grad text-white;
   }
   .check-dot > svg {
-    width: 14px;
-    height: 14px;
+    width: 12px;
+    height: 12px;
+    stroke-width: 3;
   }
 
   /* "Barchasi →" kabi matnli havola-tugma: butun saytda bir xil o'lcham (15px, 18px strelka) */
