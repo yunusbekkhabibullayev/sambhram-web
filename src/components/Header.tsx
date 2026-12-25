@@ -192,6 +192,26 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
   )
 
   // Qidiruv: Esc yopadi va fokus qidiruv tugmasiga qaytadi (telefonda tugma qayta chiziladi)
+  // Maxsus imkoniyatlar oynasi: tashqariga bosilsa yoki Esc bosilsa yopiladi (Esc'da fokus tugmaga qaytadi)
+  const a11yBox = useRef<HTMLDivElement>(null)
+  const a11yBtn = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (!a11yOpen) return
+    const onDown = (e: PointerEvent) => {
+      if (!a11yBox.current?.contains(e.target as Node)) setA11yOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setA11yOpen(false)
+      a11yBtn.current?.focus()
+    }
+    document.addEventListener('pointerdown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [a11yOpen])
   const searchBtnDesk = useRef<HTMLButtonElement>(null)
   const searchBtnMob = useRef<HTMLButtonElement>(null)
   const refocusSearch = useRef(false)
@@ -292,21 +312,26 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
             >
               {t('nav.openData')}
             </Link>
-            <div className="relative">
+            <div ref={a11yBox} className="relative">
               <button
+                ref={a11yBtn}
                 type="button"
                 onClick={() => {
                   readA11y()
                   setA11yOpen((v) => !v)
                 }}
                 aria-expanded={a11yOpen}
+                aria-controls="a11y-panel"
                 className="flex h-11 cursor-pointer items-center gap-2 transition-colors hover:text-grad"
               >
                 <EyeIcon size={16} />
                 {t('header.a11y')}
               </button>
               {a11yOpen && (
-                <div className="absolute top-full left-0 z-30 mt-1 flex w-[286px] flex-col gap-1.5 rounded-[10px] border border-line bg-paper p-4 shadow-lg">
+                <div
+                  id="a11y-panel"
+                  className="absolute top-full left-0 z-30 mt-1 flex w-[286px] flex-col gap-1.5 rounded-[10px] border border-line bg-paper p-4 shadow-lg"
+                >
                   {a11yRows}
                 </div>
               )}
