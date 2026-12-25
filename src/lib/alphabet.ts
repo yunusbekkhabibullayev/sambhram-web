@@ -1,8 +1,8 @@
 /**
- * Yangi o'zbek lotin alifbosi (tugma bilan yoqiladi, faqat o'zbekcha sahifada).
+ * Yangi o'zbek lotin alifbosi: o'zbekcha sahifada doim yoqilgan (Header).
  *
  * Sahifadagi matn brauzerda almashtiriladi: oʻ → ó, gʻ → ǵ, sh → ş, ch → ç, ng → ñ.
- * Asl matn eslab qolinadi, tugma o'chirilganda aynan o'zi qaytariladi. Sahifa almashganda yoki
+ * Asl matn eslab qolinadi, boshqa tilga o'tilganda aynan o'zi qaytariladi. Sahifa almashganda yoki
  * React matnni yangilaganda (MutationObserver) yangi matn ham darhol almashtiriladi.
  *
  * Tegilmaydi: script/style, kiritish maydonlari, kod, `translate="no"`, `data-alpha-skip`
