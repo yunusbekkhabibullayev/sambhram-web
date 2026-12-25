@@ -664,36 +664,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   href={site.socials.telegram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex flex-col gap-3 self-start tab:flex-row tab:items-center tab:gap-6"
+                  className="group self-start"
                 >
-                  <span className="flex items-center gap-3">
-                    <span className="text-[32px] leading-none font-extrabold tracking-[-0.02em] text-grad tabular-nums">
-                      475
-                    </span>
-                    <span className="flex flex-col gap-1">
-                      <span className="text-[15px] font-bold text-ink">
-                        {t('home.reelsVideos')}
-                      </span>
-                      <span className="text-[13px] text-subtle">{t('home.reelsSource')}</span>
-                    </span>
-                  </span>
-                  <span aria-hidden="true" className="h-px bg-line tab:h-10 tab:w-px" />
-                  <span className="flex flex-col gap-1">
-                    <span className="text-sm text-muted max-tab:text-[13px]">
-                      {t('home.reelsSubs')}: <strong className="text-ink">1 160+</strong>
-                      <span aria-hidden="true"> · </span>
-                      {t('home.reelsPhotos')}: <strong className="text-ink">5 660+</strong>
-                      <span aria-hidden="true"> · </span>
-                      {t('home.reelsVideosLabel')}: <strong className="text-ink">475</strong>
-                    </span>
-                    <span className="flex items-center gap-1.5 text-sm font-bold text-grad max-tab:text-[15px]">
-                      {t('home.reelsOpen')}
-                      <ArrowRight
-                        size={14}
-                        className="transition-transform duration-200 group-hover:translate-x-0.5"
-                      />
-                    </span>
-                  </span>
+                  <p className="m-0 max-w-[46ch] text-[15px] leading-relaxed text-pretty text-muted transition-colors duration-150 group-hover:text-ink">
+                    {t('home.reelsNote')}
+                  </p>
                 </a>
               ) : null
             }

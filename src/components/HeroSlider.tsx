@@ -179,7 +179,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                 >
                   <Link
                     href={s.href ?? '/talim'}
-                    className="sweep press flex h-[54px] items-center gap-2.5 short:h-[50px] rounded-xl border-[1.5px] border-white/80 bg-transparent pr-6 pl-7 text-[15px] font-bold whitespace-nowrap text-white max-tab:h-12 max-tab:rounded-none max-tab:pr-5 max-tab:pl-6 max-tab:tracking-[.04em] max-tab:uppercase transition-colors duration-150 ease-out hover:border-white hover:bg-white/10"
+                    className="sweep press flex h-[54px] items-center gap-2.5 short:h-[50px] rounded-none border-[1.5px] border-white/80 bg-transparent pr-6 pl-7 text-[15px] font-bold whitespace-nowrap text-white max-tab:h-12 max-tab:pr-5 max-tab:pl-6 max-tab:tracking-[.04em] max-tab:uppercase transition-colors duration-150 ease-out hover:border-white hover:bg-white/10"
                   >
                     {s.cta ?? t('home.heroCta')}
                     <ArrowRight />
@@ -200,7 +200,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
         {many && (
           <>
             {/* Barcha boshqaruvlar bitta pillda — har qanday kenglikda karta ichida */}
-            <div className="absolute top-6 right-6 z-10 flex items-center gap-1 rounded-full max-tab:hidden border border-white/18 bg-[rgba(10,6,8,.38)] py-1 pr-1 pl-4 backdrop-blur-md lap:top-10 lap:right-10 short:top-6 short:right-6">
+            <div className="absolute top-6 right-6 z-10 flex items-center gap-1 rounded-xl max-tab:hidden border border-white/18 bg-[rgba(10,6,8,.38)] py-1 pr-1 pl-4 backdrop-blur-md lap:top-10 lap:right-10 short:top-6 short:right-6">
               <span aria-hidden="true" className="mr-2 text-sm font-bold tabular-nums">
                 {pad(i + 1)}
                 <span className="opacity-55"> / {pad(slides.length)}</span>
@@ -371,7 +371,7 @@ function CtlButton({
       onClick={onClick}
       aria-label={label}
       aria-pressed={pressed}
-      className="press flex size-11 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 ease-out hover:bg-white/16"
+      className="press flex size-11 cursor-pointer items-center justify-center rounded-lg transition-colors duration-150 ease-out hover:bg-white/16"
     >
       {children}
     </button>
