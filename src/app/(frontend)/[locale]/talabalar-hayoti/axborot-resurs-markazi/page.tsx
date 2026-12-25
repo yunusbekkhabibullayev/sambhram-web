@@ -6,28 +6,19 @@ import { ArrowUpRight } from '@/components/icons'
 import { AccentTitle, Crumbs } from '@/components/ui'
 import { BOOKS } from '@/data/books'
 import type { Locale } from '@/i18n/locales'
-import { getGlobal } from '@/lib/cms'
 import { alternates, metaDesc } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
 
 const NURLIB = 'https://www.nurlib.uz'
 
-/** Talabalar hayoti → kampus ro'yxatidagi kutubxona (izohida "nurlib" bor) — matni CMS'dan */
-const libraryOf = async (locale: Locale) =>
-  ((await getGlobal('student-life', locale)).facilities ?? []).find((f) =>
-    /nurlib/i.test(f.text ?? ''),
-  )
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
-  const [t, lib] = await Promise.all([getTranslations({ locale }), libraryOf(locale)])
+  const t = await getTranslations({ locale })
   return {
     alternates: alternates(locale, '/talabalar-hayoti/axborot-resurs-markazi'),
     title: t('library.metaTitle'),
-    description: metaDesc(
-      [lib?.text, t('library.shelfTitle')].filter(Boolean).join('. ') || undefined,
-    ),
+    description: metaDesc(t('library.intro')),
   }
 }
 

@@ -49,7 +49,7 @@ export const BOOKS: Book[] = [
   {
     id: 'introduction-to-algorithms',
     title: 'Introduction to Algorithms',
-    authors: 'Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein',
+    authors: 'Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest',
     year: 1990,
     topic: 'algorithms',
     cover: { bg: '#1f2a44', fg: '#ffffff' },
@@ -124,7 +124,7 @@ export const BOOKS: Book[] = [
     authors: 'Aditya Y. Bhargava',
     year: 2016,
     topic: 'algorithms',
-    cover: { bg: '#e76f51', fg: '#ffffff' },
+    cover: { bg: '#b84d34', fg: '#ffffff' },
     motif: 3,
   },
   {

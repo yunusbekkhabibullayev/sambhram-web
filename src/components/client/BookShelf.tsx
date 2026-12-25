@@ -156,6 +156,15 @@ function Spine({ book, side, D }: { book: ShelfBook; side: 'l' | 'r'; D: number 
 export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Labels }) {
   const [active, setActive] = useState(Math.floor(books.length / 2))
   const [open, setOpen] = useState(false)
+  // Telefon va tik planshetda (< mid) tafsilot butun ekranni egallaydi — u yerda oyna modal
+  const [fullscreen, setFullscreen] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia('(width < 56.25rem)')
+    const sync = () => setFullscreen(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
   const panel = useRef<HTMLDivElement>(null)
   const closing = useRef(false)
   const [width, setWidth] = useState(1200)
@@ -252,6 +261,27 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [open, close])
+
+  // To'liq ekranli oyna ochiq paytda: orqadagi sahifa scroll bo'lmaydi va undagi elementlar
+  // fokuslanmaydi (inert) — oynadan ota elementlargacha har bir qavatdagi qo'shnilar o'chiriladi
+  useEffect(() => {
+    const dlg = panel.current
+    if (!open || !fullscreen || !dlg) return
+    const off: HTMLElement[] = []
+    for (let el: HTMLElement | null = dlg; el && el !== document.body; el = el.parentElement)
+      for (const sib of el.parentElement?.children ?? [])
+        if (sib !== el && sib instanceof HTMLElement && !sib.hasAttribute('inert')) {
+          sib.setAttribute('inert', '')
+          off.push(sib)
+        }
+    const root = document.documentElement
+    const prev = root.style.overflow
+    root.style.overflow = 'hidden'
+    return () => {
+      off.forEach((el) => el.removeAttribute('inert'))
+      root.style.overflow = prev
+    }
+  }, [open, fullscreen])
 
   // Klaviatura bilan aylantirilganda fokus yangi markazdagi kitobga o'tadi
   useEffect(() => {
@@ -425,8 +455,9 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
 
       {/* Yillar shkalasi ("Universitet tarixi" vaqt chizig'i uslubida): har bir yil — bitta
           nuqta (bir yilda bir nechta kitob bo'lsa ham). O'tilgan yillar orasidagi chiziq qizil,
-          tanlangan yildan keyingisi uzuq-uzuq va o'rtasida keyingi kitobgacha necha yil ekani yoziladi.
-          Telefonda tanlangan yil nuqta tagida markazda, chetlarda esa birinchi va oxirgi yil yoziladi
+          tanlangan yildan keyingisi uzuq-uzuq va o'rtasida keyingi kitobgacha necha yil ekani yoziladi
+          (bu yorliq faqat 1101px dan keng ekranda — torroqda nuqtalar orasiga sig'maydi).
+          Telefon va planshetda (< 900px) tanlangan yil nuqta tagida markazda, chetlarda esa birinchi va oxirgi yil yoziladi
           (tanlangan yilga juda yaqin bo'lsa yashiriladi). */}
       <ol
         data-no-reveal=""
@@ -449,7 +480,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
               {on && !last && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-[11px] left-[calc(50%+11px)] -translate-1/2 rounded-full border border-line bg-paper px-2.5 py-0.5 text-[13px] font-bold whitespace-nowrap text-subtle tabular-nums max-tab:hidden"
+                  className="absolute top-[11px] left-[calc(50%+11px)] -translate-1/2 rounded-full border border-line bg-paper px-2 py-0.5 text-xs font-bold whitespace-nowrap text-subtle tabular-nums max-lap:hidden"
                 >
                   {labels.gaps[years[k + 1] - y]}
                 </span>
@@ -469,7 +500,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
               </button>
               <span
                 aria-hidden="true"
-                className={`absolute top-[38px] text-[15px] whitespace-nowrap tabular-nums transition-colors duration-300 ${last ? 'right-0' : 'left-0'} ${on ? 'font-bold text-accent max-tab:top-9 max-tab:left-[11px] max-tab:-translate-x-1/2 max-tab:text-base' : `font-medium text-subtle max-tab:top-9 max-tab:text-xs ${edge ? '' : 'max-tab:hidden'}`}`}
+                className={`absolute top-[38px] text-[15px] whitespace-nowrap tabular-nums transition-colors duration-300 ${last ? 'right-0' : 'left-0'} ${on ? 'font-bold text-accent max-mid:top-9 max-mid:left-[11px] max-mid:-translate-x-1/2 max-mid:text-base' : `font-medium text-subtle max-mid:top-9 max-mid:text-xs ${edge ? '' : 'max-mid:hidden'}`}`}
               >
                 {y}
               </span>
@@ -487,7 +518,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
           ref={panel}
           role="dialog"
           data-no-reveal=""
-          aria-modal="false"
+          aria-modal={fullscreen}
           aria-label={book.title}
           className="absolute inset-0 z-[200] overflow-hidden bg-paper max-mid:fixed max-mid:z-[1000] max-mid:overflow-x-hidden max-mid:overflow-y-auto max-mid:overscroll-contain"
         >
@@ -527,9 +558,30 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
                   {labels.back}
                 </button>
               </div>
-              <span data-anim="4" className="mt-8 text-sm text-subtle tabular-nums">
-                {position}
-              </span>
+              {/* Javonga qaytmasdan oldingi/keyingi kitobga o'tish */}
+              <div data-anim="4" className="mt-8 flex items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => go(active - 1)}
+                  disabled={active === 0}
+                  aria-label={labels.prev}
+                  className="flex size-11 items-center justify-center rounded-full border border-line bg-paper text-ink transition-colors hover:border-accent hover:text-accent disabled:opacity-35 disabled:hover:border-line disabled:hover:text-ink"
+                >
+                  <ChevronLeft size={18} />
+                </button>
+                <span className="min-w-[4.5ch] text-center text-sm text-subtle tabular-nums">
+                  {position}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => go(active + 1)}
+                  disabled={active === books.length - 1}
+                  aria-label={labels.next}
+                  className="flex size-11 items-center justify-center rounded-full border border-line bg-paper text-ink transition-colors hover:border-accent hover:text-accent disabled:opacity-35 disabled:hover:border-line disabled:hover:text-ink"
+                >
+                  <ChevronRight size={18} />
+                </button>
+              </div>
             </div>
             <div
               data-anim="1"
