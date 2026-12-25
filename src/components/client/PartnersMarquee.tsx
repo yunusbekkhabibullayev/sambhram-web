@@ -10,6 +10,8 @@ export type PartnerItem = {
   logo: string | null
   url?: string | null
   country?: string | null
+  /** Logotip keng (nomi yozilgan) — yoniga nom qo'shilmaydi */
+  wide?: boolean
 }
 
 /**
@@ -20,15 +22,31 @@ export type PartnerItem = {
 export function PartnersMarquee({
   items,
   label,
-  single = false,
+  logos = false,
 }: {
   items: PartnerItem[]
   label: string
-  /** Kompyuter: bitta qator, chetlari so'nadi, kartalar bir xil kenglikda (mamlakat va to'liq nom) */
-  single?: boolean
+  /** Kompyuter: kartasiz logotiplar ikki qatorda qarama-qarshi yo'nalishda, chetlari so'nadi */
+  logos?: boolean
 }) {
   if (!items.length) return null
-  if (single) return <Row items={items} dir={-1} label={label} wide />
+  if (logos) {
+    const half = Math.ceil(items.length / 2)
+    const rows = items.length >= 4 ? [items.slice(0, half), items.slice(half)] : [items, items]
+    return (
+      <div className="grid gap-6">
+        {rows.map((row, i) => (
+          <Row
+            key={i}
+            items={row}
+            dir={i === 0 ? -1 : 1}
+            label={i === 0 ? label : undefined}
+            logos
+          />
+        ))}
+      </div>
+    )
+  }
   // Hamkorlar ikki qatorga bo'linadi; kam bo'lsa ikkala qatorda hammasi chiqadi
   const half = Math.ceil(items.length / 2)
   const rows =
@@ -48,12 +66,12 @@ function Row({
   items,
   dir,
   label,
-  wide = false,
+  logos = false,
 }: {
   items: PartnerItem[]
   dir: 1 | -1
   label?: string
-  wide?: boolean
+  logos?: boolean
 }) {
   const trackRef = useRef<HTMLDivElement>(null)
   const setRef = useRef<HTMLUListElement>(null)
@@ -69,7 +87,7 @@ function Row({
   }, [hovered, dragging, focused])
 
   // Bitta to'plam kamida 8 ta logotipdan iborat bo'lsin — keng ekranda ham bo'sh joy qolmaydi
-  const reps = wide ? 1 : Math.max(1, Math.ceil(8 / items.length))
+  const reps = Math.max(1, Math.ceil((logos ? 6 : 8) / items.length))
   const set = Array.from({ length: reps }, () => items).flat()
 
   useEffect(() => {
@@ -117,7 +135,7 @@ function Row({
 
   return (
     <div
-      className={`overflow-hidden select-none touch-pan-y ${dragging ? 'cursor-grabbing' : 'cursor-grab'} ${wide ? 'py-1 [mask-image:linear-gradient(90deg,transparent,#000_120px,#000_calc(100%-120px),transparent)]' : ''}`}
+      className={`overflow-hidden select-none touch-pan-y ${dragging ? 'cursor-grabbing' : 'cursor-grab'} ${logos ? '[mask-image:linear-gradient(90deg,transparent,#000_120px,#000_calc(100%-120px),transparent)]' : ''}`}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
       onPointerDown={onDown}
@@ -144,9 +162,9 @@ function Row({
               <li
                 key={n}
                 aria-hidden={(copy === 0 && n >= items.length) || undefined}
-                className="flex flex-none items-center py-1 pr-4"
+                className={`flex flex-none items-center py-1 ${logos ? 'pr-16' : 'pr-4'}`}
               >
-                {wide ? <WideCard p={p} /> : <Logo p={p} />}
+                {logos ? <LogoMark p={p} /> : <Logo p={p} />}
               </li>
             ))}
           </ul>
@@ -194,43 +212,54 @@ function Logo({ p }: { p: PartnerItem }) {
   )
 }
 
-/** Kompyuter kartasi: 340×120, chapda 72×72 kulrang logotip maydoni, o'ngda mamlakat va to'liq nom */
-function WideCard({ p }: { p: PartnerItem }) {
+/**
+ * Kompyuter: kartasiz logotip. Keng logotipda (nomi rasmning o'zida) faqat rasm, gerb shaklidagi
+ * logotip yonida esa universitet nomi; logotip bo'lmasa bosh harflar katakchasi va nom.
+ */
+function LogoMark({ p }: { p: PartnerItem }) {
   const mark = partnerMark(p.name)
   const inner = (
-    <span className="grid h-[120px] w-[340px] grid-cols-[72px_minmax(0,1fr)] items-center gap-4 rounded-[10px] border border-line bg-paper px-5 transition-colors duration-150 ease-out group-hover:border-accent group-focus-visible:border-accent">
-      <span className="flex size-[72px] items-center justify-center rounded-xl bg-soft p-2.5">
-        {p.logo ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={p.logo}
-            alt=""
-            draggable={false}
-            loading="lazy"
-            className="max-h-full max-w-full object-contain"
-          />
-        ) : (
-          <span className="text-[17px] font-bold text-grad max-tab:text-base">{mark}</span>
-        )}
-      </span>
-      <span className="flex min-w-0 flex-col gap-1">
-        {p.country && (
-          <span className="text-[13px] font-semibold tracking-[.08em] text-subtle uppercase">
-            {p.country}
-          </span>
-        )}
-        <span className="line-clamp-3 text-[15px] leading-[1.3] font-bold text-ink transition-colors duration-150 group-hover:text-grad group-focus-visible:text-grad">
-          {p.name}
+    <span className="flex h-20 items-center gap-3.5">
+      {p.logo ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={p.logo}
+          alt=""
+          draggable={false}
+          loading="lazy"
+          className={`w-auto flex-none object-contain ${p.wide ? 'h-12 max-w-[220px]' : 'h-16 max-w-24'}`}
+        />
+      ) : (
+        <span className="flex size-14 flex-none items-center justify-center rounded-[10px] bg-tint text-lg font-bold">
+          <span className="text-grad">{mark}</span>
         </span>
-      </span>
+      )}
+      {!p.wide && (
+        <span className="line-clamp-2 max-w-[210px] text-[17px] leading-[1.25] font-bold text-ink transition-colors duration-150 group-hover:text-grad group-focus-visible:text-grad">
+          {partnerShort(p.name)}
+        </span>
+      )}
     </span>
   )
-  const cls = 'group block rounded-[10px] outline-none'
+  const cls = 'group block rounded-[10px] outline-offset-4'
   return p.url ? (
-    <a href={p.url} target="_blank" rel="noopener noreferrer" draggable={false} className={cls}>
+    <a
+      href={p.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      draggable={false}
+      aria-label={p.wide ? p.name : undefined}
+      className={cls}
+    >
       {inner}
     </a>
   ) : (
-    <span className={cls}>{inner}</span>
+    <span
+      role={p.wide ? 'img' : undefined}
+      aria-label={p.wide ? p.name : undefined}
+      className={cls}
+    >
+      {inner}
+    </span>
   )
 }

@@ -12,12 +12,15 @@
 const OG: Record<string, string> = { o: 'ö', O: 'Ö', g: 'ğ', G: 'Ğ' }
 
 export function toNewAlphabet(text: string): string {
-  return text
-    .replace(/([OoGg])[ʻ‘'`’]/g, (_, c: string) => OG[c])
-    .replace(/sh/g, 'ş')
-    .replace(/S[hH]/g, 'Ş')
-    .replace(/ch/g, 'ç')
-    .replace(/C[hH]/g, 'Ç')
+  return (
+    text
+      .replace(/([OoGg])[ʻ‘'`’]/g, (_, c: string) => OG[c])
+      .replace(/sh/g, 'ş')
+      .replace(/S[hH]/g, 'Ş')
+      // "sch" o'zbekchada uchramaydi — inglizcha so'zlar (School) buzilmasin
+      .replace(/(?<![Ss])ch/g, 'ç')
+      .replace(/(?<![Ss])C[hH]/g, 'Ç')
+  )
 }
 
 /** Tez tekshiruv: almashtiriladigan harf birikmasi bormi */

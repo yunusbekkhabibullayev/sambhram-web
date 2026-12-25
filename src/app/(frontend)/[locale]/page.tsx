@@ -880,7 +880,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 </Link>
                 <div className="max-tab:hidden">
                   <PartnersMarquee
-                    single
+                    logos
                     label={t('home.partnersTitle')}
                     items={partners.docs.map((p) => ({
                       id: p.id,
@@ -888,6 +888,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                       logo: mediaUrl(p.logo),
                       url: p.url || null,
                       country: p.country,
+                      wide:
+                        typeof p.logo === 'object' &&
+                        !!p.logo?.width &&
+                        !!p.logo?.height &&
+                        p.logo.width / p.logo.height >= 2.5,
                     }))}
                   />
                 </div>
