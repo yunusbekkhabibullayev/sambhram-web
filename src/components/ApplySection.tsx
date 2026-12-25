@@ -48,7 +48,7 @@ export async function ApplySection({ locale }: { locale: Locale }) {
             <span className="text-sm font-bold tracking-[.12em] text-[#FFC9D1] uppercase">
               {t('admission.applyTag')}
             </span>
-            <h2 className="m-0 text-[32px] tab:text-[48px] leading-[1.06] font-extrabold tracking-[-0.025em]">
+            <h2 className="m-0 text-[32px] lap:text-[40px] leading-[1.1] font-bold tracking-[-0.025em]">
               {t('about.applyTitle')}
             </h2>
           </div>

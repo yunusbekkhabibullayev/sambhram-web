@@ -229,7 +229,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                   {t('home.aboutTitle')}
                 </span>
-                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.1] font-bold tracking-[-0.025em] text-ink nav:text-[44px]">
+                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.1] font-bold tracking-[-0.025em] text-ink">
                   {t('home.aboutName')}
                 </h2>
               </div>

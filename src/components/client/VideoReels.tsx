@@ -188,7 +188,7 @@ export function VideoReels({
                     <span className="ml-[3px] size-0 border-y-[10px] border-l-[16px] border-y-transparent border-l-accent" />
                   </span>
                   <span className="absolute inset-x-0 bottom-0 flex flex-col gap-0.5 bg-gradient-to-b from-transparent to-[rgba(10,10,11,.85)] px-5 pt-14 pb-5">
-                    <span className="text-lg leading-tight font-extrabold max-tab:text-base">
+                    <span className="text-lg leading-tight font-bold max-tab:text-base">
                       {r.name}
                     </span>
                     <span className="text-[13px] leading-snug text-white/75">{r.sub}</span>
