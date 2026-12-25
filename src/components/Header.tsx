@@ -2,12 +2,13 @@
 
 import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
 import roundLogo from '@/assets/sambhram-round.webp'
 
 import { Link, usePathname } from '@/i18n/navigation'
 import { localeLabels, locales } from '@/i18n/locales'
+import { startNewAlphabet } from '@/lib/alphabet'
 import { telHref } from '@/lib/format'
 
 import {
@@ -86,6 +87,33 @@ const setA11y = (mode: string) => {
   }
 }
 
+/** Yangi o'zbek alifbosi: tanlov brauzerda saqlanadi (localStorage), tugmalar bir-biri bilan sinxron */
+const ALPHA_EVENT = 'alpha-change'
+const readAlpha = () => {
+  try {
+    return localStorage.getItem('alpha') === 'new'
+  } catch {
+    return false
+  }
+}
+const subscribeAlpha = (cb: () => void) => {
+  window.addEventListener(ALPHA_EVENT, cb)
+  window.addEventListener('storage', cb)
+  return () => {
+    window.removeEventListener(ALPHA_EVENT, cb)
+    window.removeEventListener('storage', cb)
+  }
+}
+const setAlpha = (on: boolean) => {
+  try {
+    if (on) localStorage.setItem('alpha', 'new')
+    else localStorage.removeItem('alpha')
+  } catch {
+    /* localStorage yopiq bo'lishi mumkin */
+  }
+  window.dispatchEvent(new Event(ALPHA_EVENT))
+}
+
 export function Header({ phone, email, address, hemisUrl, socials }: Props) {
   const t = useTranslations()
   // Universitet nomi ikki qatorda: birinchi so'z va qolgani
@@ -99,6 +127,42 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
   // Telefondagi yuqori panel oynalari: aloqa, til, maxsus imkoniyatlar
   const [pop, setPop] = useState<'info' | 'lang' | 'a11y' | null>(null)
   const [a11y, setA11yList] = useState<string[]>([])
+  const alpha = useSyncExternalStore(subscribeAlpha, readAlpha, () => false)
+  const alphaOn = alpha && locale === 'uz'
+
+  // Yangi alifbo faqat o'zbekcha sahifada; o'chirilsa yoki til almashsa asl matn qaytadi
+  useEffect(() => {
+    if (!alphaOn) return
+    document.documentElement.dataset.alpha = 'new'
+    const stop = startNewAlphabet()
+    return () => {
+      stop()
+      delete document.documentElement.dataset.alpha
+    }
+  }, [alphaOn])
+
+  // Tugma: "Ó" belgisi, yoqilganda gradient rangda
+  const alphaBtn = (cls: string, withText: boolean) =>
+    locale === 'uz' && (
+      <button
+        type="button"
+        aria-pressed={alphaOn}
+        aria-label={withText ? undefined : t('header.newAlphabet')}
+        title={t('header.newAlphabetHint')}
+        onClick={() => setAlpha(!alpha)}
+        className={cls}
+      >
+        <span
+          aria-hidden="true"
+          className={`text-[15px] leading-none font-bold ${alphaOn && withText ? 'text-grad' : ''}`}
+        >
+          Ó
+        </span>
+        {withText && (
+          <span className={alphaOn ? 'text-grad font-bold' : ''}>{t('header.newAlphabet')}</span>
+        )}
+      </button>
+    )
 
   // Sahifa almashganda menyu va qidiruvni yopamiz (render paytida, effect'siz).
   const [prevPath, setPrevPath] = useState(pathname)
@@ -263,6 +327,10 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
             <div className="flex gap-4" role="group" aria-label={t('header.language')}>
               {langSwitch('transition-colors hover:text-grad')}
             </div>
+            {alphaBtn(
+              'flex h-11 cursor-pointer items-center gap-2 transition-colors hover:text-grad',
+              true,
+            )}
             <Divider />
             <Link
               href="/ochiq-malumotlar"
@@ -456,6 +524,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
               </button>
             </>
           )}
+          {alphaBtn(`${TOP_BTN} ${alphaOn ? 'bg-white/15' : ''}`, false)}
           <button
             type="button"
             onClick={() => togglePop('a11y')}
@@ -628,6 +697,7 @@ export function Header({ phone, email, address, hemisUrl, socials }: Props) {
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm font-semibold">
             <div className="flex gap-1" role="group" aria-label={t('header.language')}>
               {langSwitch('flex min-h-11 min-w-11 items-center justify-center')}
+              {alphaBtn('flex min-h-11 cursor-pointer items-center gap-2 px-2', true)}
             </div>
             {phone && (
               <a href={telHref(phone)} className="flex min-h-11 items-center font-bold">

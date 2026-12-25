@@ -377,6 +377,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
           return (
             <button
               key={b.id}
+              lang="en"
               ref={center ? centerBtn : undefined}
               type="button"
               tabIndex={center ? 0 : -1}
@@ -436,10 +437,13 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
           <span className="text-[13px] font-semibold tracking-[.12em] text-subtle uppercase max-tab:text-[11px] max-tab:tracking-[.08em]">
             {book.topicLabel}
           </span>
-          <span className="text-[26px] leading-[1.15] font-extrabold tracking-[-.02em] text-grad max-tab:text-xl">
+          <span
+            lang="en"
+            className="text-[26px] leading-[1.15] font-extrabold tracking-[-.02em] text-grad max-tab:text-xl"
+          >
             {book.title}
           </span>
-          <span className="text-[15px] text-muted max-tab:text-sm">
+          <span lang="en" className="text-[15px] text-muted max-tab:text-sm">
             {book.authors} · {book.year}
           </span>
         </div>
@@ -530,6 +534,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
           role="dialog"
           data-no-reveal=""
           aria-modal={fullscreen}
+          data-alpha-attr-skip=""
           aria-label={book.title}
           className="absolute inset-0 z-[200] overflow-hidden bg-paper max-mid:fixed max-mid:z-[1000] max-mid:overflow-x-hidden max-mid:overflow-y-auto max-mid:overscroll-contain"
         >
@@ -543,13 +548,16 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
               </span>
               <h2
                 data-anim="1"
+                lang="en"
                 className="mt-4 mb-0 text-[clamp(40px,6.2vw,88px)] leading-[0.98] font-extrabold tracking-[-.035em] text-grad"
               >
                 {book.title}
               </h2>
               <p data-anim="2" className="mt-6 mb-0 max-w-[520px] text-lg leading-[1.6] text-muted">
                 <span className="text-subtle">{labels.author}:</span>{' '}
-                <span className="font-semibold text-ink">{book.authors}</span>
+                <span lang="en" className="font-semibold text-ink">
+                  {book.authors}
+                </span>
                 <br />
                 <span className="text-subtle">{labels.year}:</span>{' '}
                 <span className="font-semibold text-ink tabular-nums">{book.year}</span>
@@ -649,10 +657,13 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
                 <span className="text-[11px] font-bold tracking-[.12em] text-subtle uppercase">
                   {book.topicLabel}
                 </span>
-                <h2 className="mt-2 mb-0 text-[32px] leading-[1.06] font-extrabold tracking-[-.02em] text-balance text-grad">
+                <h2
+                  lang="en"
+                  className="mt-2 mb-0 text-[32px] leading-[1.06] font-extrabold tracking-[-.02em] text-balance text-grad"
+                >
                   {book.title}
                 </h2>
-                <p className="mt-2.5 mb-0 text-[15px] leading-snug text-muted">
+                <p lang="en" className="mt-2.5 mb-0 text-[15px] leading-snug text-muted">
                   {book.authors} · <span className="tabular-nums">{book.year}</span>
                 </p>
               </div>

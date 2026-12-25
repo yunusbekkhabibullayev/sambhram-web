@@ -229,7 +229,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 <span className="eyebrow text-[13px] font-semibold tracking-[.12em] text-grad uppercase">
                   {t('home.aboutTitle')}
                 </span>
-                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.1] font-extrabold tracking-[-0.025em] text-ink nav:text-[44px]">
+                <h2 className="m-0 text-[28px] tab:text-[40px] leading-[1.1] font-bold tracking-[-0.025em] text-ink nav:text-[44px]">
                   {t('home.aboutName')}
                 </h2>
               </div>
@@ -741,7 +741,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                       <span aria-hidden="true" className="size-[3px] rounded-full bg-subtle" />
                       <span className="font-semibold text-subtle">{mainNews.date}</span>
                     </span>
-                    <span className="text-[30px] leading-[1.22] font-extrabold tracking-[-0.015em] text-balance text-ink max-tab:text-xl tab:max-lap:text-2xl transition-colors duration-150 group-hover:text-grad group-focus-visible:text-grad">
+                    <span className="text-[30px] leading-[1.22] font-bold tracking-[-0.015em] text-balance text-ink max-tab:text-xl tab:max-lap:text-2xl transition-colors duration-150 group-hover:text-grad group-focus-visible:text-grad">
                       {newsTitle(mainNews.title)}
                     </span>
                     {mainNews.excerpt && (

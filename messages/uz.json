@@ -44,6 +44,8 @@
     "a11yLarge": "Katta shrift",
     "a11yContrast": "Yuqori kontrast",
     "a11yReset": "Odatiy ko'rinish",
+    "newAlphabet": "Yangi alifbo",
+    "newAlphabetHint": "Saytni yangi o'zbek lotin alifbosida ko'rsatish (ó, ǵ, ş, ç, ñ)",
     "cabinet": "Talaba kabineti (HEMIS)",
     "mainMenu": "Asosiy menyu",
     "mobileMenu": "Mobil menyu",
