@@ -24,12 +24,15 @@ type Labels = {
 }
 
 /** Kitob o'lchami (px) — ekran kengligiga qarab */
+// Telefonda kitob kengligi javon kengligiga moslashadi (≈39%, 124–168px): 320px ekranda ham,
+// 430px ekranda ham markazdagi muqova va yon qirralardagi yozuvlar o'qiladigan kattalikda
+const phoneSize = (w: number) => {
+  const W = Math.round(Math.min(168, Math.max(124, w * 0.39)))
+  return { W, H: Math.round(W * 1.5), D: Math.round(W * 0.21) }
+}
+
 const sizeFor = (w: number) =>
-  w < 520
-    ? { W: 112, H: 168, D: 24 }
-    : w < 900
-      ? { W: 168, H: 252, D: 32 }
-      : { W: 210, H: 315, D: 38 }
+  w < 520 ? phoneSize(w) : w < 900 ? { W: 168, H: 252, D: 32 } : { W: 210, H: 315, D: 38 }
 
 const TURN = 80 // yon kitoblar burchagi (°): muqova qirrasi tomosha qiluvchiga qaraydi
 const rad = (d: number) => (d * Math.PI) / 180
@@ -317,7 +320,10 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
       prev = w
     }
     const s = Math.max(0.62, 1 - 0.045 * n)
-    return { x: sign * x, z: -n * 18, ry: sign * TURN, s, show: x + turned / 2 < half - 4 }
+    // Telefonda javon ekran chetigacha cho'ziladi: chetdagi kitob qisman ko'rinib, davomi borligini
+    // bildiradi. Kengroq ekranda faqat to'liq sig'adigan kitoblar ko'rsatiladi
+    const show = width < 520 ? x - turned / 2 < half - 6 : x + turned / 2 < half - 4
+    return { x: sign * x, z: -n * 18, ry: sign * TURN, s, show }
   }
 
   const book = books[active]
@@ -330,7 +336,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
         aria-roledescription="carousel"
         aria-label={labels.shelf}
         tabIndex={-1}
-        className="relative touch-pan-y overflow-x-clip outline-none select-none"
+        className="relative touch-pan-y overflow-x-clip max-tab:-mx-4 outline-none select-none"
         style={{ height: H + 70, perspective: 1600, perspectiveOrigin: '50% 38%' }}
         onKeyDown={(e) => {
           const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
@@ -413,7 +419,7 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
       </div>
 
       {/* Markazdagi kitob nomi va boshqaruv */}
-      <div className="mx-auto flex max-w-[720px] items-center justify-between gap-4">
+      <div className="mx-auto flex max-w-[720px] flex-nowrap! items-center justify-between gap-4 max-tab:gap-2">
         <button
           type="button"
           onClick={() => go(active - 1)}
@@ -423,8 +429,11 @@ export function BookShelf({ books, labels }: { books: ShelfBook[]; labels: Label
         >
           <ChevronLeft size={20} />
         </button>
-        <div className="flex min-w-0 flex-col items-center gap-1 text-center" aria-live="polite">
-          <span className="text-[13px] font-semibold tracking-[.12em] text-subtle uppercase">
+        <div
+          className="flex min-w-0 flex-1 flex-col items-center gap-1 text-center"
+          aria-live="polite"
+        >
+          <span className="text-[13px] font-semibold tracking-[.12em] text-subtle uppercase max-tab:text-[11px] max-tab:tracking-[.08em]">
             {book.topicLabel}
           </span>
           <span className="text-[26px] leading-[1.15] font-extrabold tracking-[-.02em] text-grad max-tab:text-xl">
