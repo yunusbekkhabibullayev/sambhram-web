@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 
 import { ArrowRight, ChevronRight } from '@/components/icons'
 import { absUrl, JsonLd } from '@/components/JsonLd'
-import { CmsImage, Crumbs, MaskWords } from '@/components/ui'
+import { CmsImage, Crumbs } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/locales'
 import { findBySlug, list, mediaUrl } from '@/lib/cms'
@@ -192,7 +192,7 @@ function DesktopLeader({
             </span>
           )}
           <h1 className="m-0 text-[30px] leading-[1.12] font-extrabold tracking-[-.02em] max-tab:text-[28px] max-tab:font-bold tab:text-[40px] tab:max-lap:text-[32px] [overflow-wrap:break-word] lap:text-[56px] lap:leading-[1.05] lap:tracking-[-.025em]">
-            <MaskWords text={l.name} />
+            {l.name}
           </h1>
           {l.degree && (
             <div className={`flex flex-wrap gap-2 ${degreeInBio ? 'max-tab:hidden' : ''}`}>

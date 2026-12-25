@@ -55,7 +55,7 @@ export default async function ProgramsPage({ params }: Props) {
               items={[{ label: t('common.home'), href: '/' }, { label: t('nav.programs') }]}
             />
             <AccentTitle parts={t.raw('titles.programs')} />
-            <p className="lead mask-lead m-0 max-tab:text-base">{t('programs.lead')}</p>
+            <p className="lead m-0 max-tab:text-base">{t('programs.lead')}</p>
           </div>
         </section>
         <ProgramsCatalog rows={rows} note={t('programs.tuitionLead')} />

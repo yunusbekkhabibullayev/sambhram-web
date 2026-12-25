@@ -119,9 +119,7 @@ export default async function InternationalPage({ params }: Props) {
               items={[{ label: t('common.home'), href: '/' }, { label: t('nav.international') }]}
             />
             <AccentTitle parts={t.raw('titles.international')} />
-            {g.intro && (
-              <p className="lead mask-lead m-0 max-w-[760px] max-tab:text-base">{g.intro}</p>
-            )}
+            {g.intro && <p className="lead m-0 max-w-[760px] max-tab:text-base">{g.intro}</p>}
           </div>
           {stats.length > 0 && (
             <dl

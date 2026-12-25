@@ -1,38 +1,12 @@
 import { useLocale } from 'next-intl'
 import Image from 'next/image'
-import { Fragment, type CSSProperties, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
 import { JsonLd } from '@/components/JsonLd'
 import { Link } from '@/i18n/navigation'
 import { isExternal, mediaAlt, mediaUrl } from '@/lib/media'
 import { serverURL } from '@/lib/seo'
 import type { Media } from '@/payload-types'
-
-/**
- * Sahifa sarlavhasi animatsiyasi: har bir so'z yashirin qator ortidan ketma-ket ko'tariladi
- * (globals.css: .mask-w). `from` — oldingi so'zlar soni (navbat davom etishi uchun).
- */
-export const MaskWords = ({
-  text,
-  from = 0,
-  className,
-}: {
-  text: string
-  from?: number
-  className?: string
-}) => {
-  const words = text.split(/\s+/).filter(Boolean)
-  return words.map((w, i) => (
-    <Fragment key={i}>
-      <span className="mask-w">
-        <span className={className} style={{ '--i': from + i } as CSSProperties}>
-          {w}
-        </span>
-      </span>
-      {i < words.length - 1 ? ' ' : ''}
-    </Fragment>
-  ))
-}
 
 /** Sarlavha: ikkinchi qismi asosiy rangda. */
 /**
@@ -51,18 +25,10 @@ export const AccentTitle = ({
   light?: boolean
   heading?: boolean
 }) => {
-  // Gradient har bir so'zning o'zida: harakatlanuvchi ichki element ota-onaning
-  // background-clip:text gradientini olmaydi
-  const first = parts[0].split(/\s+/).filter(Boolean).length
   const inner = (
     <>
-      <MaskWords text={parts[0]} />
-      {first > 0 && (/\s$/.test(parts[0]) || /^\s/.test(parts[1])) ? ' ' : ''}
-      <MaskWords
-        text={parts[1]}
-        from={first}
-        className={light ? 'text-accent-light' : 'text-grad'}
-      />
+      {parts[0]}
+      <span className={light ? 'text-accent-light' : 'text-grad'}>{parts[1]}</span>
     </>
   )
   return heading ? (
@@ -221,7 +187,7 @@ export const PageHero = ({
       <div className="flex max-w-[760px] flex-col gap-4 lap:gap-[18px]">
         <Crumbs items={crumbs} />
         <AccentTitle parts={parts} heading={h1} />
-        {lead && <p className={`lead mask-lead ${flat ? 'max-tab:text-base' : ''}`}>{lead}</p>}
+        {lead && <p className={`lead ${flat ? 'max-tab:text-base' : ''}`}>{lead}</p>}
       </div>
       {children}
     </div>

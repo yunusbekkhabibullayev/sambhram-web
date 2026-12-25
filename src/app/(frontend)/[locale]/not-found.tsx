@@ -1,6 +1,5 @@
 import { getTranslations } from 'next-intl/server'
 
-import { MaskWords } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 
 export default async function NotFound() {
@@ -11,10 +10,8 @@ export default async function NotFound() {
       <title>{t('notFoundTitle')}</title>
       <div className="box flex flex-col items-start gap-4 rounded-[10px] bg-soft">
         <div className="text-[64px] leading-none font-extrabold text-grad">404</div>
-        <h1 className="h1">
-          <MaskWords text={t('notFoundTitle')} />
-        </h1>
-        <p className="lead mask-lead">{t('notFoundText')}</p>
+        <h1 className="h1">{t('notFoundTitle')}</h1>
+        <p className="lead">{t('notFoundText')}</p>
         <Link href="/" className="btn btn-accent">
           {t('backHome')}
         </Link>

@@ -638,27 +638,6 @@ html[data-a11y~='contrast'] .phd {
   box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 0%, transparent);
 }
 
-/* Sahifa sarlavhasi (MaskWords): har bir so'z yashirin qator ortidan ketma-ket ko'tariladi,
-   keyin sarlavha ostidagi matn (.mask-lead) chiqadi. Padding harflarning pastki/ustki qismi
-   (g, y, o‘) qirqilmasligi uchun, manfiy margin qator balandligini o'zgartirmaydi. */
-.mask-w {
-  display: inline-block;
-  overflow: clip;
-  vertical-align: top;
-  padding-block: 0.06em 0.14em;
-  margin-block: -0.06em -0.14em;
-}
-.mask-w > span {
-  display: inline-block;
-}
-@keyframes mask-up {
-  from {
-    transform: translate3d(0, 105%, 0);
-  }
-  to {
-    transform: none;
-  }
-}
 /* Rasm: parda pastdan yuqoriga ochiladi, portret esa sekin o'z o'lchamiga qaytadi */
 @keyframes img-curtain {
   from {
@@ -677,14 +656,6 @@ html[data-a11y~='contrast'] .phd {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .js-reveal .mask-w > span {
-    animation: mask-up 0.9s cubic-bezier(0.23, 1, 0.32, 1) both;
-    animation-delay: calc(min(var(--i, 0), 8) * 40ms + 60ms);
-  }
-  .js-reveal .mask-lead {
-    animation: hero-rise 0.5s var(--ease-out-soft) both;
-    animation-delay: 380ms;
-  }
   .js-reveal .img-reveal {
     animation: img-curtain 0.9s cubic-bezier(0.23, 1, 0.32, 1) 0.1s both;
   }
@@ -692,14 +663,11 @@ html[data-a11y~='contrast'] .phd {
     animation: img-settle 1.2s var(--ease-out-soft) 0.1s both;
   }
   /* Birinchi ochilishda yuklanish ekrani yopilguncha kutib turadi */
-  .js-reveal:not([data-splash-done]) :is(.mask-w > span, .mask-lead, .img-reveal, .img-zoom img) {
+  .js-reveal:not([data-splash-done]) :is(.img-reveal, .img-zoom img) {
     animation-play-state: paused;
   }
 }
 @media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
-  .js-reveal .mask-w > span {
-    animation-delay: calc(min(var(--i, 0), 8) * 30ms + 60ms);
-  }
   .js-reveal .img-reveal {
     animation-duration: 0.7s;
   }
